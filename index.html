@@ -4,418 +4,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Great Book</title>
-
-/* =====================================
-   GREAT BOOK - UNIFIED TURQUOISE THEME
-   ===================================== */
+  
+<style>
+/* GREAT BOOK - FACEBOOK STYLE THEME */
 
 :root {
-  --gb-primary: #168f9a;
-  --gb-primary-dark: #107780;
-  --gb-primary-light: #e4f5f5;
-  --gb-bg: #f3f9f9;
+  --gb-blue: #1877f2;
   --gb-white: #ffffff;
-  --gb-text: #243638;
-  --gb-muted: #657b7d;
-  --gb-border: #d9e8e8;
-  --gb-shadow: 0 4px 16px rgba(22, 100, 105, 0.09);
-}
-
-* {
-  box-sizing: border-box;
+  --gb-bg: #f0f2f5;
+  --gb-text: #1c1e21;
+  --gb-border: #e4e6eb;
 }
 
 .hidden {
   display: none !important;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--gb-bg);
-  color: var(--gb-text);
-  font-family: Arial, sans-serif;
-}
-
-/* GLOBAL HEADER */
-
-body > header {
-  background: linear-gradient(135deg, var(--gb-primary-dark), var(--gb-primary));
-  color: white;
-  text-align: center;
-  padding: 24px 12px;
-  font-size: 30px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  box-shadow: var(--gb-shadow);
-}
-
-/* GLOBAL BUTTONS */
-
-button {
-  background: var(--gb-primary);
-  color: white;
-  border: none;
-  border-radius: 9px;
-  padding: 11px 17px;
-  font-weight: bold;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-button:hover {
-  background: var(--gb-primary-dark);
-}
-
-button:active {
-  transform: scale(0.98);
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* GLOBAL INPUTS */
-
-input,
-textarea,
-select {
-  width: 100%;
-  background: white;
-  color: var(--gb-text);
-  border: 1px solid var(--gb-border);
-  border-radius: 10px;
-  padding: 12px;
-  font-family: Arial, sans-serif;
-  font-size: 15px;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: 2px solid var(--gb-primary-light);
-  border-color: var(--gb-primary);
-}
-
-textarea {
-  resize: vertical;
-}
-
-/* LOGIN */
-
-#authForm,
-#otpForm,
-#resetPasswordForm {
-  width: calc(100% - 24px);
-  max-width: 420px;
-  margin: 35px auto;
-  padding: 26px 22px;
-  background: white;
-  border: 1px solid var(--gb-border);
-  border-radius: 18px;
-  box-shadow: var(--gb-shadow);
-}
-
-#authForm h2,
-#otpForm h2,
-#resetPasswordForm h2 {
-  text-align: center;
-  color: var(--gb-primary-dark);
-  font-size: 26px;
-}
-
-#authForm input,
-#otpForm input,
-#resetPasswordForm input {
-  margin: 9px 0;
-}
-
-#authForm #submitBtn,
-#otpForm button,
-#resetPasswordForm button {
-  width: 100%;
-  margin-top: 12px;
-  padding: 14px;
-  font-size: 16px;
-}
-
-#authForm #switchLink,
-#authForm #forgotPassword {
-  color: var(--gb-primary-dark);
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* PROFILE */
-
-#profile {
-  width: calc(100% - 24px);
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 22px;
-  background: white;
-  color: var(--gb-text);
-  border: 1px solid var(--gb-border);
-  border-radius: 16px;
-  box-shadow: var(--gb-shadow);
-}
-
-#profile h2 {
-  color: var(--gb-primary-dark);
-  text-align: center;
-}
-
-#profile input,
-#profile textarea {
-  margin: 8px 0;
-}
-
-#profile button {
-  margin-top: 10px;
-}
-
-/* HOME PAGE */
-
 #homePage {
   width: 100%;
   min-height: 100vh;
-  padding-bottom: 30px;
   background: var(--gb-bg);
   color: var(--gb-text);
   font-family: Arial, sans-serif;
 }
 
-#homePage > header {
-  background: linear-gradient(135deg, var(--gb-primary-dark), var(--gb-primary));
+#homePage header {
+  background: var(--gb-blue);
   color: white;
-  padding: 25px 14px;
+  padding: 16px;
   text-align: center;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: bold;
-  letter-spacing: 1px;
-  border-radius: 0 0 18px 18px;
-  box-shadow: var(--gb-shadow);
+  box-shadow: 0 2px 8px #00000018;
 }
-
-/* SEARCH */
-
-.greatBookSearch {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  margin: 12px auto;
-  max-width: 750px;
-  background: white;
-  border: 1px solid var(--gb-border);
-  border-radius: 14px;
-  box-shadow: var(--gb-shadow);
-}
-
-.greatBookSearch input {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-}
-
-.greatBookSearch button {
-  flex-shrink: 0;
-}
-
-/* NAVIGATION */
 
 #mainNavigation {
   display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  padding: 11px;
-  overflow-x: auto;
-  white-space: nowrap;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  padding: 12px;
   background: white;
   border-bottom: 1px solid var(--gb-border);
-  scrollbar-width: thin;
 }
 
 #mainNavigation button {
-  flex: 0 0 auto;
-  padding: 10px 15px;
+  width: auto;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: white;
+  color: var(--gb-blue);
   border: 1px solid var(--gb-border);
-  border-radius: 20px;
-  background: var(--gb-primary-light);
-  color: var(--gb-primary-dark);
-  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
 #mainNavigation button:hover {
-  background: var(--gb-primary);
-  color: white;
+  background: #e7f3ff;
 }
-
-/* HOME CONTENT */
 
 .homeContainer {
   width: calc(100% - 24px);
   max-width: 1000px;
-  margin: 20px auto;
-  padding: 0;
+  margin: 22px auto;
+  padding: 12px;
+  box-sizing: border-box;
 }
 
-.welcomeBox {
-  display: none;
-}
-
-/* POST AND FEED BOXES */
-
+.welcomeBox,
 .postBox,
 .feedBox {
   background: white;
-  padding: 22px;
-  border-radius: 16px;
-  margin-bottom: 20px;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 12px;
   border: 1px solid var(--gb-border);
-  box-shadow: var(--gb-shadow);
+  box-shadow: 0 1px 3px #00000012;
 }
 
-.postBox h2,
-.feedBox h2 {
-  color: var(--gb-primary-dark);
-  font-size: 23px;
+.welcomeBox {
+  text-align: center;
 }
-
-/* CREATE POST */
 
 #postText {
-  display: block;
+  min-height: 110px;
+  resize: vertical;
   width: 100%;
-  min-height: 125px;
-  padding: 14px;
-  margin-bottom: 10px;
+  box-sizing: border-box;
   border: 1px solid var(--gb-border);
-  border-radius: 12px;
-  font-size: 16px;
-}
-
-#createPostBtn {
-  margin-top: 8px;
-  padding: 13px 23px;
-  background: var(--gb-primary);
-  color: white;
   border-radius: 10px;
-  font-size: 16px;
+  padding: 12px;
+  font-size: 15px;
 }
-
-#createPostBtn:hover {
-  background: var(--gb-primary-dark);
-}
-
-/* NEWS FEED */
 
 #newsFeed {
-  line-height: 1.7;
-  overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 
-.greatBookPost {
-  padding: 16px;
-  margin-bottom: 16px;
-  background: white;
-  border: 1px solid var(--gb-border);
-  border-radius: 13px;
-  box-shadow: 0 2px 8px rgba(22, 100, 105, 0.06);
+#homePage button {
+  cursor: pointer;
 }
-
-.greatBookPost img,
-.greatBookPost video {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 12px 0;
-  border-radius: 10px;
-}
-
-/* FRIENDS SECTION */
-
-#friendsSection {
-  width: calc(100% - 24px);
-  max-width: 1000px;
-  margin: 20px auto;
-  padding: 20px;
-  background: white;
-  border: 1px solid var(--gb-border);
-  border-radius: 15px;
-  box-shadow: var(--gb-shadow);
-}
-
-#friendsSection h2 {
-  color: var(--gb-primary-dark);
-}
-
-.friendsSearch {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 15px;
-}
-
-.friendsSearch input {
-  flex: 1;
-  min-width: 0;
-}
-
-.friendsTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 15px 0;
-}
-
-.friendsTabs button {
-  background: var(--gb-primary-light);
-  color: var(--gb-primary-dark);
-  border: 1px solid var(--gb-border);
-}
-
-.friendsTabs button:hover {
-  background: var(--gb-primary);
-  color: white;
-}
-
-#friendsSearchResults,
-#friendsContent {
-  padding: 12px 0;
-  overflow-wrap: anywhere;
-}
-
-/* LINKS AND TEXT */
-
-a {
-  color: var(--gb-primary-dark);
-}
-
-::selection {
-  background: #c8eeee;
-  color: var(--gb-text);
-}
-
-/* MOBILE DESIGN */
 
 @media (max-width: 600px) {
-
-  body > header {
-    font-size: 25px;
-    padding: 19px 10px;
-  }
-
-  #homePage > header {
-    font-size: 27px;
-    padding: 22px 10px;
-  }
-
   .homeContainer {
     width: 100%;
     margin: 10px auto;
@@ -424,7 +116,7 @@ a {
 
   #mainNavigation {
     gap: 6px;
-    padding: 9px 7px;
+    padding: 8px;
   }
 
   #mainNavigation button {
@@ -432,67 +124,366 @@ a {
     font-size: 13px;
   }
 
+  .welcomeBox,
   .postBox,
   .feedBox {
-    padding: 16px;
-    border-radius: 12px;
+    padding: 14px;
+    border-radius: 10px;
+  }
+}
+
+  
+/* GREAT BOOK - GLOBAL FACEBOOK STYLE */
+
+button {
+  background: #1877f2;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #166fe5;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  background: #ffffff;
+  color: #1c1e21;
+  border: 1px solid #ccd0d5;
+  border-radius: 8px;
+  padding: 11px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #1877f2;
+  border-color: #1877f2;
+}
+
+#profile {
+  background: #ffffff;
+  color: #1c1e21;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 3px #00000018;
+}
+
+a {
+  color: #1877f2;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #1c1e21;
+}
+  
+/* GREAT BOOK - NEW HOME PAGE DESIGN */
+
+#homePage {
+  background: #f0f5ff;
+  color: #172554;
+  padding-bottom: 30px;
+  font-family: Arial, sans-serif;
+}
+
+#homePage > header {
+  background: linear-gradient(135deg, #0756c9, #278cff);
+  color: white;
+  padding: 28px 14px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 5px 18px #0756c933;
+}
+
+#mainNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  background: white;
+}
+
+#mainNavigation button {
+  padding: 12px 17px;
+  border: 1px solid #d9e7ff;
+  border-radius: 12px;
+  background: #f5f9ff;
+  color: #1764c0;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#mainNavigation button:hover {
+  background: #1764c0;
+  color: white;
+}
+
+.homeContainer {
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.welcomeBox {
+  background: linear-gradient(135deg, #0756c9, #54a8ff);
+  color: white;
+  padding: 48px 20px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 8px 24px #0756c933;
+  margin-bottom: 22px;
+}
+
+.welcomeBox h2 {
+  font-size: 30px;
+  margin: 0 0 14px;
+}
+
+.welcomeBox p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.postBox,
+.feedBox {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px #183b6815;
+  border: 1px solid #e2eaf5;
+}
+
+.postBox h2,
+.feedBox h2 {
+  color: #174b91;
+  font-size: 25px;
+}
+
+#postText {
+  width: 100%;
+  min-height: 125px;
+  border: 1px solid #cbdcf2;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+#createPostBtn {
+  margin-top: 12px;
+  padding: 13px 23px;
+  border-radius: 10px;
+  background: #1769d2;
+  color: white;
+  font-size: 16px;
+}
+
+#newsFeed {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #homePage > header {
+    font-size: 27px;
+    padding: 23px 10px;
   }
 
-  .postBox h2,
-  .feedBox h2 {
-    font-size: 21px;
+  #mainNavigation {
+    gap: 7px;
+    padding: 12px 6px;
   }
 
+  #mainNavigation button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .welcomeBox {
+    padding: 36px 15px;
+  }
+
+  .welcomeBox h2 {
+    font-size: 25px;
+  }
+
+  .postBox,
+  .feedBox {
+    padding: 17px;
+  }
+}
+  
+/* GREAT BOOK LOGIN DESIGN */
+
+#authForm {
+  background: white;
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 28px 22px;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(20, 70, 130, 0.12);
+  border: 1px solid #e2eaf5;
+  box-sizing: border-box;
+}
+
+#authForm h2 {
+  text-align: center;
+  color: #0756c9;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+#authForm input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #cbdcf2;
+  border-radius: 11px;
+  font-size: 16px;
+}
+
+#authForm #submitBtn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 11px;
+  background: #1769d2;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#authForm #switchLink,
+#authForm #forgotPassword {
+  color: #1769d2;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  #authForm {
+    width: calc(100% - 24px);
+    padding: 23px 17px;
+  }
+}
+  
+/* GREAT BOOK PAGE BACKGROUND */
+
+body {
+  background: linear-gradient(135deg, #eaf3ff, #f7faff);
+  color: #172554;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+body > header {
+  background: linear-gradient(135deg, #0756c9, #278cff);
+  color: white;
+  text-align: center;
+  padding: 24px 12px;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px #0756c933;
+}
+  
+/* HIDE LARGE WELCOME BANNER */
+#homePage .welcomeBox {
+  display: none;
+}
+  
+/* GREAT BOOK FACEBOOK STYLE NAVIGATION */
+
+#mainNavigation {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 8px;
+  padding: 10px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+#mainNavigation button {
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background: #f0f2f5;
+  color: #1764c0;
+  font-size: 14px;
+}
+
+#mainNavigation button:hover {
+  background: #dceaff;
+  color: #0756c9;
+}
+  
+/* GREAT BOOK SEARCH DESIGN */
+
+.greatBookSearch {
+  display: flex;
+  gap: 8px;
+  padding: 13px;
+  margin: 12px auto;
+  max-width: 750px;
+  background: white;
+  border: 1px solid #dce7f5;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #173b6810;
+}
+
+.greatBookSearch input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d5e1f0;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.greatBookSearch button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #1769d2;
+  color: white;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
   .greatBookSearch {
     margin: 10px;
-    padding: 9px;
-  }
-
-  .greatBookSearch button {
-    padding: 10px 12px;
-  }
-
-  #profile,
-  #friendsSection {
-    padding: 15px;
-  }
-
-  #authForm,
-  #otpForm,
-  #resetPasswordForm {
-    padding: 22px 17px;
-    margin: 22px auto;
-  }
-
-  .friendsSearch {
-    flex-wrap: wrap;
-  }
-
-  .friendsTabs {
-    gap: 6px;
-  }
-
-  .friendsTabs button {
-    font-size: 12px;
-    padding: 9px 11px;
   }
 }
-
-@media (max-width: 360px) {
-
-  .greatBookSearch {
-    flex-wrap: wrap;
-  }
-
-  .greatBookSearch button {
-    width: 100%;
-  }
-
-  #createPostBtn {
-    width: 100%;
-  }
-}
-
   
 </style>
 </head>
@@ -614,7 +605,6 @@ a {
   </div>
 
 <!-- GREAT BOOK HOME PAGE -->
-  
 <div id="homePage" class="hidden">
 
   <header>
@@ -780,7 +770,7 @@ async function loadProfile(user) {
 
   const { data, error } = await supabase
     .from('profiles')
-    .select('full_name, username, about')
+    .select('full_name, about')
     .eq('id', user.id)
     .maybeSingle();
 
@@ -791,10 +781,9 @@ async function loadProfile(user) {
     );
     return;
   }
-document.getElementById('fullName').value =
-  data?.full_name || '';
-  document.getElementById('username').value =
-    data?.username || '';
+
+  document.getElementById('fullName').value =
+    data?.full_name || '';
 
   document.getElementById('aboutMe').value =
     data?.about || '';
@@ -802,10 +791,10 @@ document.getElementById('fullName').value =
   showProfileMessage('');
 }
 
+
 function showUser(user) {
 
-
-authForm.classList.add('hidden');
+  authForm.classList.add('hidden');
   profile.classList.add('hidden');
 document.getElementById('otpForm').classList.add('hidden');
   document.getElementById('homePage')
@@ -817,9 +806,8 @@ document.getElementById('otpForm').classList.add('hidden');
   showMessage('');
 
   loadProfile(user);
-  loadGreatBookFeed();
 }
-  
+
 // OPEN MY PROFILE
 
 document.getElementById('myProfileBtn')
@@ -847,11 +835,7 @@ document.getElementById('switchLink')
 .addEventListener('click', () => {
 
   isSignup = !isSignup;
-document.getElementById('fullNameSignup')
-  .classList.toggle('hidden', !isSignup);
 
-document.getElementById('usernameSignup')
-  .classList.toggle('hidden', !isSignup);
   document.getElementById('heading').textContent =
     isSignup ? 'Create Your Account' : 'Welcome Back!';
 
@@ -873,7 +857,6 @@ document.getElementById('usernameSignup')
 
   showMessage('');
 });
-  
 // BACK TO LOGIN FROM OTP
 
 document.getElementById('backToLoginBtn')
@@ -934,7 +917,7 @@ document.getElementById('forgotPassword')
 });
   
 // LOGIN AND SIGNUP
-//  EMAIL OTP
+// VERIFY EMAIL OTP
 
 document.getElementById('verifyOtpBtn')
 .addEventListener('click', async () => {
@@ -954,7 +937,6 @@ document.getElementById('verifyOtpBtn')
   otpMessage.textContent = 'Verifying your email...';
 
   try {
-
     const { data, error } = await supabase.auth.verifyOtp({
       email: e,
       token: token,
@@ -964,59 +946,20 @@ document.getElementById('verifyOtpBtn')
     if (error) {
       otpMessage.textContent = error.message;
       otpMessage.style.color = 'red';
-      return;
+    } else {
+      document.getElementById('otpForm').classList.add('hidden');
+      showUser(data.user);
+      showMessage('Email verified successfully!', 'green');
     }
-
-    if (!data.user || !data.session) {
-      otpMessage.textContent =
-        'Email verification failed. Please try again.';
-      otpMessage.style.color = 'red';
-      return;
-    }
-
-    const fullName =
-      data.user.user_metadata?.full_name || '';
-
-    const username =
-      data.user.user_metadata?.username || '';
-
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .upsert({
-        id: data.user.id,
-        full_name: fullName,
-        username: username,
-        about: ''
-      }, { onConflict: 'id' });
-
-    if (profileError) {
-      otpMessage.textContent =
-        'Email verified, but profile could not be saved: ' +
-        profileError.message;
-      otpMessage.style.color = 'red';
-      return;
-    }
-
-    document.getElementById('otpForm').classList.add('hidden');
-    showUser(data.user);
-    showMessage('Email verified successfully!', 'green');
 
   } catch (error) {
-
     otpMessage.textContent = error.message;
     otpMessage.style.color = 'red';
-
   } finally {
-
     btn.disabled = false;
-
   }
-
-});
-
-
+  });
 // RESEND EMAIL OTP
-
 document.getElementById('resendOtpBtn')
 .addEventListener('click', async () => {
 
@@ -1043,8 +986,7 @@ document.getElementById('resendOtpBtn')
       otpMessage.textContent = error.message;
       otpMessage.style.color = 'red';
     } else {
-      otpMessage.textContent =
-        'A new verification code has been sent to your email.';
+      otpMessage.textContent = 'A new verification code has been sent to your email.';
       otpMessage.style.color = 'green';
     }
 
@@ -1056,7 +998,6 @@ document.getElementById('resendOtpBtn')
   }
 
 });
-
 document.getElementById('submitBtn')
 .addEventListener('click', async () => {
 
@@ -1089,30 +1030,12 @@ document.getElementById('submitBtn')
     let result;
 
     if (isSignup) {
-const fullName =
-  document.getElementById('fullNameSignup').value.trim();
 
-const username =
-  document.getElementById('usernameSignup').value.trim().toLowerCase();
-
-if (!fullName || !username) {
-  showMessage('Please enter your Full Name and Username.', 'red');
-  return;
-}
-
-if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-  showMessage('Username must be 3-20 characters and contain only letters, numbers, and underscores.', 'red');
-  return;
-}
       result = await supabase.auth.signUp({
         email: e,
         password: p,
         options: {
-  data: {
-    full_name: fullName,
-    username: username
-  },
-  emailRedirectTo:
+          emailRedirectTo:
           'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
         }
       });
@@ -1127,7 +1050,8 @@ if (!/^[a-z0-9_]{3,20}$/.test(username)) {
           'Account created successfully!',
           'green'
         );
-} else {
+
+            } else {
 
         authForm.classList.add('hidden');
 
@@ -1212,71 +1136,78 @@ document.getElementById('updatePasswordBtn')
 
 });
   
-
- // SAVE PROFILE
+// SAVE PROFILE
 
 document.getElementById('saveProfileBtn')
 .addEventListener('click', async () => {
 
   const btn = document.getElementById('saveProfileBtn');
+
   btn.disabled = true;
 
   showProfileMessage('Saving profile...');
 
   try {
+
     const { data: userData, error: userError } =
       await supabase.auth.getUser();
 
     if (userError || !userData.user) {
-      showProfileMessage('Please log in first.', 'red');
-      return;
-    }
-
-    const user = userData.user;
-    
-    const fullName =
-      document.getElementById('fullName').value.trim();
-
-    const username =
-      document.getElementById('username').value.trim().toLowerCase();
-
-    const about =
-      document.getElementById('aboutMe').value.trim();
-
-    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
       showProfileMessage(
-        'Username must be 3-20 characters and contain only letters, numbers, and underscores.',
+        'Please log in first.',
         'red'
       );
       return;
     }
+
+    const user = userData.user;
+
+    const fullName =
+      document.getElementById('fullName').value.trim();
+
+    const about =
+      document.getElementById('aboutMe').value.trim();
 
     const { error } = await supabase
       .from('profiles')
       .upsert({
         id: user.id,
         full_name: fullName,
-        username: username,
         about: about
       }, {
         onConflict: 'id'
       });
 
     if (error) {
-      showProfileMessage('Error: ' + error.message, 'red');
+
+      showProfileMessage(
+        'Error: ' + error.message,
+        'red'
+      );
+
     } else {
-      showProfileMessage('Profile saved successfully!', 'green');
+
+      showProfileMessage(
+        'Profile saved successfully!',
+        'green'
+      );
+
     }
 
   } catch (error) {
-    showProfileMessage(error.message, 'red');
+
+    showProfileMessage(
+      error.message,
+      'red'
+    );
 
   } finally {
+
     btn.disabled = false;
+
   }
 
 });
-  
 
 // LOGOUT
 
@@ -1333,13 +1264,13 @@ if (error) {
     'Session error: ' + error.message,
     'red'
   );
+
 } else if (data.session) {
 
   showUser(data.session.user);
 
 }
 // GREAT BOOK SEARCH BUTTON
-
 const searchBtn = document.getElementById('greatBookSearchBtn');
 const searchInput = document.getElementById('greatBookSearchInput');
 const newsFeed = document.getElementById('newsFeed');
@@ -1366,602 +1297,12 @@ searchBtn.addEventListener('click', performGreatBookSearch);
 
 searchInput.addEventListener('input', performGreatBookSearch);
   
-// GREAT BOOK POST MEDIA PREVIEW
-
-const postMediaInput = document.getElementById('postMedia');
-const postMediaPreview = document.getElementById('postMediaPreview');
-
-let selectedPostMedia = [];
-let postPreviewUrls = [];
-
-if (postMediaInput && postMediaPreview) {
-
-  postMediaInput.addEventListener('change', () => {
-
-    postPreviewUrls.forEach(url => URL.revokeObjectURL(url));
-    postPreviewUrls = [];
-    selectedPostMedia = [];
-
-    postMediaPreview.replaceChildren();
-
-    const files = Array.from(postMediaInput.files || []);
-
-    if (files.length > 10) {
-      alert('You can select up to 10 photos or videos.');
-      postMediaInput.value = '';
-      return;
-    }
-
-    const allowedTypes = [
-      'image/jpeg',
-      'image/png',
-      'image/webp',
-      'image/gif',
-      'video/mp4',
-      'video/webm'
-    ];
-
-    for (const file of files) {
-
-      if (!allowedTypes.includes(file.type)) {
-        alert('Unsupported file: ' + file.name);
-        continue;
-      }
-
-      if (file.size > 50 * 1024 * 1024) {
-        alert('File is larger than 50 MB: ' + file.name);
-        continue;
-      }
-
-      selectedPostMedia.push(file);
-
-      const url = URL.createObjectURL(file);
-      postPreviewUrls.push(url);
-
-      const media = document.createElement(
-        file.type.startsWith('video/') ? 'video' : 'img'
-      );
-
-      media.src = url;
-      media.style.maxWidth = '140px';
-      media.style.maxHeight = '140px';
-      media.style.margin = '6px';
-      media.style.borderRadius = '8px';
-
-      if (file.type.startsWith('video/')) {
-        media.controls = true;
-      }
-
-      postMediaPreview.appendChild(media);
-    }
-  });
-}
-  
-// GREAT BOOK - PUBLISH POST
-
-const publishPostButton =
-  document.getElementById('createPostBtn');
-
-if (publishPostButton) {
-
-  publishPostButton.addEventListener('click', async () => {
-
-    const postText =
-      document.getElementById('postText').value.trim();
-
-    const visibility =
-      document.getElementById('postVisibility').value;
-
-    if (!postText && selectedPostMedia.length === 0) {
-      alert('Please write something or select photos/videos.');
-      return;
-    }
-
-    if (!['public', 'friends', 'private'].includes(visibility)) {
-      alert('Invalid post audience.');
-      return;
-    }
-
-    publishPostButton.disabled = true;
-    publishPostButton.textContent = 'Publishing...';
-
-    let createdPostId = null;
-    const uploadedPaths = [];
-
-    try {
-
-      const { data: userData, error: userError } =
-        await supabase.auth.getUser();
-
-      if (userError || !userData.user) {
-        throw new Error('Please log in before publishing.');
-      }
-
-      const user = userData.user;
-      
-      const { data: authCheck, error: authCheckError } =
-  await supabase.rpc('debug_auth_identity');
-
-alert(
-  'JavaScript User ID: ' + user.id +
-  '\nDatabase Auth UID: ' + (authCheck?.uid || 'NULL') +
-  '\nDatabase Role: ' + (authCheck?.role || 'NULL') +
-  '\nError: ' + (authCheckError?.message || 'None')
-);
-      const { data: sessionData, error: sessionError } =
-  await supabase.auth.getSession();
-
-if (sessionError) throw sessionError;
-
-if (
-  !sessionData.session ||
-  sessionData.session.user.id !== user.id
-) {
-  throw new Error(
-    'Authentication session missing or user mismatch. Please log in again.'
-  );
-}
-      
-// CREATE POST
-
-const newPostId = crypto.randomUUID();
-
-const { error: postError } =
-  await supabase
-  .from('posts')
-    .insert({
-  id: newPostId,
-  author_id: user.id,
-  content: postText,
-  visibility: visibility,
-  background_color:
-    document.getElementById('postText').style.backgroundColor || '#ffffff'
-});
-if (postError) throw postError;
-
-createdPostId = newPostId;
-
-      // UPLOAD SELECTED MEDIA
-
-for (const file of selectedPostMedia) {
-
-        const safeName = file.name.replace(
-          /[^a-zA-Z0-9._-]/g,
-          '_'
-        );
-
-        const storagePath =
-          `${user.id}/${createdPostId}/${crypto.randomUUID()}-${safeName}`;
-
-        const { error: uploadError } =
-          await supabase.storage
-            .from('post-media')
-            .upload(storagePath, file, {
-              contentType: file.type,
-              upsert: false
-            });
-
-        if (uploadError) throw uploadError;
-
-        uploadedPaths.push(storagePath);
-
-        // SAVE MEDIA INFORMATION
-
-
-const { error: mediaError } =
-          await supabase
-            .from('post_media')
-            .insert({
-              post_id: createdPostId,
-              author_id: user.id,
-              storage_path: storagePath,
-              media_type: file.type.startsWith('video/')
-                ? 'video'
-                : 'image',
-              mime_type: file.type,
-              file_size: file.size
-            });
-
-        if (mediaError) throw mediaError;
-      }
-      
-      await loadGreatBookFeed();
-      
-      alert('Your post has been published successfully!');
-
-      document.getElementById('postText').value = '';
-      document.getElementById('postMedia').value = '';
-
-      postMediaPreview.replaceChildren();
-
-      postPreviewUrls.forEach(url =>
-        URL.revokeObjectURL(url)
-      );
-
-      postPreviewUrls = [];
-      selectedPostMedia = [];
-
-    } catch (error) {
-
-      // CLEAN UP FAILED POST
-      
-   if (uploadedPaths.length > 0) {
-        await supabase.storage
-          .from('post-media')
-          .remove(uploadedPaths);
-      }
-
-      if (createdPostId) {
-        await supabase
-          .from('posts')
-          .delete()
-          .eq('id', createdPostId);
-      }
-
-      alert('Could not publish post: ' + error.message);
-
-    } finally {
-
-      publishPostButton.disabled = false;
-      publishPostButton.textContent = 'Create Post';
-
-    }
-
-  });
-
-}
-  
-// GREAT BOOK - DELETE OWN POST
-
-async function deleteGreatBookPost(postId) {
-
-  const confirmed = confirm(
-    'Are you sure you want to permanently delete this post, including its photos and videos?'
-  );
-
-  if (!confirmed) return;
-
-  try {
-
-    const { data: userData, error: userError } =
-      await supabase.auth.getUser();
-
-    if (userError) throw userError;
-
-    const user = userData.user;
-
-    if (!user) {
-      throw new Error('Please log in again.');
-    }
-
-    // GET MEDIA FILE PATHS
-    
-    const { data: mediaFiles, error: mediaError } =
-      await supabase
-        .from('post_media')
-        .select('storage_path')
-        .eq('post_id', postId)
-        .eq('author_id', user.id);
-
-    if (mediaError) throw mediaError;
-
-    const paths = (mediaFiles || []).map(
-      file => file.storage_path
-    );
-
-    // DELETE MEDIA FILES FROM STORAGE
-    
-    if (paths.length > 0) {
-
-      const { error: storageError } =
-        await supabase.storage
-          .from('post-media')
-          .remove(paths);
-
-      if (storageError) throw storageError;
-    }
-
-    // DELETE MEDIA RECORDS
-    
-    const { error: mediaDeleteError } =
-      await supabase
-        .from('post_media')
-        .delete()
-        .eq('post_id', postId)
-        .eq('author_id', user.id);
-
-    if (mediaDeleteError) throw mediaDeleteError;
-
-    // DELETE OWN POST ONLy
-
-const { data: deletedPosts, error: postDeleteError } =
-      await supabase
-        .from('posts')
-        .delete()
-        .eq('id', postId)
-        .eq('author_id', user.id)
-        .select('id');
-
-    if (postDeleteError) throw postDeleteError;
-
-    if (!deletedPosts || deletedPosts.length === 0) {
-      throw new Error('Post was not deleted. Please check ownership and permissions.');
-    }
-
-    await loadGreatBookFeed();
-
-    alert('Your post has been deleted successfully.');
-
-  } catch (error) {
-
-    console.error('Delete post error:', error);
-
-    alert('Could not delete post: ' + error.message);
-  }
-}
-  
-// GREAT BOOK - LOAD POSTS AND PRIVATE MEDIA
-
-
-async function loadGreatBookFeed() {
-
-  const feed = document.getElementById('newsFeed');
-
-  if (!feed) return;
-
-  feed.textContent = 'Loading posts...';
-
-  try {
-    const { data: posts, error } = await supabase
-      .from('posts')
-      .select('id, author_id, content, visibility, background_color, created_at')
-      .order('created_at', { ascending: false })
-      .limit(50);
-
-    if (error) throw error;
-
-    feed.replaceChildren();
-
-    if (!posts || posts.length === 0) {
-      feed.textContent = 'No posts yet. Be the first to share!';
-      return;
-    }
-const { data: authData } =
-  await supabase.auth.getUser();
-
-const currentUser = authData?.user;
-    for (const post of posts) {
-      const card = document.createElement('article');
-      card.className = 'postCard';
-      
-
-      // SHOW SAVED COMMENTS
-
-const commentsBox = document.createElement('div');
-commentsBox.style.marginTop = '12px';
-
-const { data: savedComments, error: commentsError } =
-  await supabase
-    .from('comments')
-    .select('content, created_at')
-    .eq('post_id', post.id)
-    .order('created_at', { ascending: true });
-
-if (commentsError) {
-  console.error('Load comments error:', commentsError);
-} else {
-  (savedComments || []).forEach(comment => {
-    const commentItem = document.createElement('p');
-    commentItem.textContent = comment.content;
-    commentsBox.appendChild(commentItem);
-  });
-}
-
-card.appendChild(commentsBox);
-      
-      // APPLY SAVED POST BACKGROUND COLOR
-
-const postColor = post.background_color || '#ffffff';
-
-card.style.backgroundColor = postColor;
-
-card.style.color =
-  postColor === '#253858' ||
-  postColor === 'rgb(37, 56, 88)'
-    ? '#ffffff'
-    : '#172b3a';
-      
-// DELETE BUTTON FOR POST OWNER
-if (currentUser && currentUser.id === post.author_id) {
-
-  const deleteButton = document.createElement('button');
-
-  deleteButton.type = 'button';
-  deleteButton.textContent = '🗑️ Delete Post';
-
-  deleteButton.style.margin = '8px 0';
-  deleteButton.style.padding = '8px 14px';
-  deleteButton.style.border = '1px solid #dc3545';
-  deleteButton.style.borderRadius = '8px';
-  deleteButton.style.background = '#ffffff';
-  deleteButton.style.color = '#dc3545';
-  deleteButton.style.cursor = 'pointer';
-
-  deleteButton.addEventListener('click', async () => {
-    deleteButton.disabled = true;
-    deleteButton.textContent = 'Deleting...';
-
-    await deleteGreatBookPost(post.id);
-  });
-
-  card.appendChild(deleteButton);
-}
-      const author = document.createElement('p');
-      author.textContent = 'Posted by: ' + post.author_id;
-      card.appendChild(author);
-
-      const content = document.createElement('p');
-      content.textContent = post.content || '';
-      card.appendChild(content);
-
-      const { data: mediaFiles, error: mediaError } =
-        await supabase
-          .from('post_media')
-          .select('storage_path, media_type')
-          .eq('post_id', post.id);
-
-      if (mediaError) throw mediaError;
-
-      for (const file of (mediaFiles || [])) {
-        const { data: signedData, error: signedError } =
-          await supabase.storage
-            .from('post-media')
-            .createSignedUrl(file.storage_path, 3600);
-
-        if (signedError) {
-          console.error('Media access error:', signedError.message);
-          continue;
-        }
-
-        const media = document.createElement(
-          file.media_type === 'video' ? 'video' : 'img'
-        );
-
-        media.src = signedData.signedUrl;
-        media.style.maxWidth = '100%';
-        media.style.height = 'auto';
-        media.style.marginTop = '8px';
-        media.style.borderRadius = '8px';
-
-        if (file.media_type === 'video') {
-          media.controls = true;
-        }
-
-        card.appendChild(media);
-      }
-
-      const date = document.createElement('small');
-      date.textContent = new Date(post.created_at).toLocaleString();
-      card.appendChild(date);
-      
-// GREAT BOOK - COMMENT BOX
-
-const commentInput = document.createElement('textarea');
-commentInput.placeholder = 'Write a comment...';
-commentInput.style.width = '100%';
-commentInput.style.padding = '10px';
-commentInput.style.marginTop = '12px';
-
-const commentButton = document.createElement('button');
-commentButton.type = 'button';
-commentButton.textContent = 'Save Comment';
-
-commentButton.addEventListener('click', async () => {
-  try {
-    await saveGreatBookComment(post.id, commentInput.value);
-    commentInput.value = '';
-  } catch (error) {
-    console.error(error);
-  }
-});
-
-card.appendChild(commentInput);
-card.appendChild(commentButton);
-      feed.appendChild(card);
-    }
-
-  } catch (error) {
-    console.error('Feed loading error:', error);
-    feed.textContent = 'Could not load posts: ' + error.message;
-  }
-}
-
-// LOAD FEED WHEN PAGE OPENS
-  
-loadGreatBookFeed();
-  
-// GREAT BOOK - POST BACKGROUND COLOR PICKER
-
-const postTextBox = document.getElementById('postText');
-
-const postColorButtons = document.querySelectorAll(
-  '[data-post-color]'
-);
-
-postColorButtons.forEach(button => {
-
-  button.addEventListener('click', () => {
-
-    const selectedColor = button.dataset.postColor;
-
-    postTextBox.style.backgroundColor = selectedColor;
-
-    // Keep text readable on dark backgrounds
-    
-    postTextBox.style.color =
-      selectedColor === '#253858' ? '#ffffff' : '#172b3a';
-
-    postColorButtons.forEach(item => {
-      item.style.outline = 'none';
-    });
-
-    button.style.outline = '3px solid #16a99d';
-    button.style.outlineOffset = '3px';
-
-  });
-
-});
-  
-  // GREAT BOOK - SAVE COMMENT
-
-
-async function saveGreatBookComment(postId, commentText) {
-  try {
-    const { data: userData, error: userError } =
-      await supabase.auth.getUser();
-
-    if (userError) throw userError;
-
-    const user = userData.user;
-
-    if (!user) {
-      throw new Error('Please login first.');
-    }
-
-    const text = commentText.trim();
-
-    if (!text) {
-      throw new Error('Please write a comment.');
-    }
-
-    const { error } = await supabase
-      .from('comments')
-      .insert({
-        post_id: postId,
-        author_id: user.id,
-        content: text
-      });
-
-    if (error) throw error;
-
-    alert('Comment saved successfully!');
-
-    await loadGreatBookFeed();
-
-  } catch (error) {
-    console.error('Save comment error:', error);
-    alert('Comment could not be saved: ' + error.message);
-  }
-}
-  
-// ======================================
+// ==========================================
 // GREAT BOOK - FRIENDS SYSTEM
-// ======================================
-
+// ==========================================
 
 const friendsBtn = document.getElementById('friendsBtn');
 const friendsSection = document.getElementById('friendsSection');
-const friendsContent = document.getElementById('friendsContent');
 
 const friendsSearchInput =
   document.getElementById('friendsSearchInput');
@@ -1981,12 +1322,14 @@ const sentRequestsBtn =
 const friendsListBtn =
   document.getElementById('friendsListBtn');
 
+const friendsContent =
+  document.getElementById('friendsContent');
+
 let greatBookFriendRows = [];
 
-// SHOW FRIENDS PAGE
+// SHOW FRIENDS SECTION
 
 if (friendsBtn && friendsSection) {
-
   friendsBtn.addEventListener('click', async () => {
 
     const { data, error } = await supabase.auth.getUser();
@@ -1999,50 +1342,15 @@ if (friendsBtn && friendsSection) {
     document.getElementById('homePage')
       .classList.remove('hidden');
 
-    document.getElementById('profile')
-      .classList.add('hidden');
+    friendsSection.classList.remove('hidden');
 
-    const composer = document.querySelector('.postBox');
-    const feedBox = document.querySelector('.feedBox');
-
-    if (composer) composer.classList.add('hidden');
-    if (feedBox) feedBox.classList.add('hidden');
-
-    friendsSection.hidden = false;
-
-    await loadGreatBookFriends('received');
+    await gbLoadFriendData();
   });
-
-}
-
-// RETURN TO HOME
-
-const homeNavigationButton =
-  Array.from(
-    document.querySelectorAll('#mainNavigation button')
-  ).find(button =>
-    button.textContent.trim() === 'Home'
-  );
-
-if (homeNavigationButton) {
-
-  homeNavigationButton.addEventListener('click', () => {
-
-    friendsSection.hidden = true;
-
-    const composer = document.querySelector('.postBox');
-    const feedBox = document.querySelector('.feedBox');
-
-    if (composer) composer.classList.remove('hidden');
-    if (feedBox) feedBox.classList.remove('hidden');
-
-  });
-
 }
 
 // LOAD FRIEND DATA
 
-async function loadGreatBookFriends(view = 'received') {
+async function gbLoadFriendData() {
 
   if (!friendsContent) return;
 
@@ -2050,191 +1358,211 @@ async function loadGreatBookFriends(view = 'received') {
 
   try {
 
-    const { data, error } =
-      await supabase.rpc('get_great_book_friend_data');
+    const { data, error } = await supabase.rpc(
+      'get_great_book_friend_data'
+    );
 
     if (error) throw error;
 
     greatBookFriendRows = data || [];
 
-    friendsContent.replaceChildren();
-
-    let rows = [];
-
-    if (view === 'received') {
-      rows = greatBookFriendRows.filter(item =>
-        item.direction === 'received' &&
-        item.status === 'pending'
-      );
-    }
-
-    if (view === 'sent') {
-      rows = greatBookFriendRows.filter(item =>
-        item.direction === 'sent' &&
-        item.status === 'pending'
-      );
-    }
-
-    if (view === 'friends') {
-      rows = greatBookFriendRows.filter(item =>
-        item.status === 'accepted'
-      );
-    }
-
-    if (rows.length === 0) {
-
-      const empty = document.createElement('p');
-
-      empty.textContent =
-        view === 'received' ? 'No received requests.' :
-        view === 'sent' ? 'No sent requests.' :
-        'You have no friends yet.';
-
-      friendsContent.appendChild(empty);
-      return;
-    }
-
-    rows.forEach(item => {
-
-      const card = document.createElement('div');
-      card.className = 'friendCard';
-
-      const name = document.createElement('p');
-
-      name.textContent =
-        item.full_name ||
-        item.username ||
-        'Great Book User';
-card.appendChild(name);
-
-      const username = document.createElement('small');
-
-      username.textContent =
-        item.username ? '@' + item.username : '';
-
-      card.appendChild(username);
-
-      if (view === 'received') {
-
-        const acceptBtn = document.createElement('button');
-        acceptBtn.textContent = 'Accept';
-
-        acceptBtn.addEventListener('click', async () => {
-
-          acceptBtn.disabled = true;
-
-          try {
-
-            const { data, error } = await supabase.rpc(
-              'accept_friend_request',
-              { p_request_id: item.request_id }
-            );
-
-            if (error) throw error;
-            if (data?.success === false) {
-              throw new Error(data.message || 'Request could not be accepted.');
-            }
-
-            await loadGreatBookFriends('received');
-            showMessage('Friend request accepted.', 'green');
-
-          } catch (error) {
-            showMessage(error.message, 'red');
-            acceptBtn.disabled = false;
-          }
-
-        });
-
-        const declineBtn = document.createElement('button');
-        declineBtn.textContent = 'Decline';
-
-        declineBtn.addEventListener('click', async () => {
-
-          declineBtn.disabled = true;
-
-          try {
-
-            const { data, error } = await supabase.rpc(
-              'decline_friend_request',
-              { p_request_id: item.request_id }
-            );
-
-            if (error) throw error;
-            if (data?.success === false) {
-              throw new Error(data.message || 'Request could not be declined.');
-            }
-
-            await loadGreatBookFriends('received');
-            showMessage('Friend request declined.');
-
-          } catch (error) {
-            showMessage(error.message, 'red');
-            declineBtn.disabled = false;
-          }
-
-        });
-
-        card.appendChild(acceptBtn);
-        card.appendChild(declineBtn);
-      }
-
-      if (view === 'sent') {
-
-        const cancelBtn = document.createElement('button');
-        cancelBtn.textContent = 'Cancel Request';
-
-        cancelBtn.addEventListener('click', async () => {
-
-          cancelBtn.disabled = true;
-
-          try {
-
-            const { data, error } = await supabase.rpc(
-              'cancel_friend_request',
-              { p_request_id: item.request_id }
-            );
-
-            if (error) throw error;
-            if (data?.success === false) {
-              throw new Error(data.message || 'Request could not be cancelled.');
-            }
-await loadGreatBookFriends('sent');
-            showMessage('Friend request cancelled.');
-
-          } catch (error) {
-            showMessage(error.message, 'red');
-            cancelBtn.disabled = false;
-          }
-
-        });
-
-        card.appendChild(cancelBtn);
-      }
-
-      friendsContent.appendChild(card);
-
-    });
+    gbRenderReceivedRequests();
 
   } catch (error) {
 
+    console.error('Friends loading error:', error);
+
     friendsContent.textContent =
       'Could not load friends: ' + error.message;
+  }
+}
 
+// CREATE FRIEND ACTION BUTTON
+
+function gbCreateFriendButton(label, action) {
+
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.textContent = label;
+
+  button.addEventListener('click', action);
+
+  return button;
+}
+
+// RENDER FRIEND ROW
+
+function gbRenderFriendRow(row, actionButtons = []) {
+
+  const item = document.createElement('div');
+
+  item.style.padding = '12px';
+  item.style.margin = '8px 0';
+  item.style.background = '#ffffff';
+  item.style.border = '1px solid #dce7f5';
+  item.style.borderRadius = '10px';
+
+  const name = document.createElement('strong');
+
+  name.textContent = row.full_name || row.username || 'Great Book User';
+
+  item.appendChild(name);
+
+  if (row.username) {
+
+    const username = document.createElement('p');
+
+    username.textContent = '@' + row.username;
+
+    item.appendChild(username);
   }
 
+  actionButtons.forEach(button => {
+    item.appendChild(button);
+  });
+
+  return item;
+}
+
+// RECEIVED REQUESTS
+
+function gbRenderReceivedRequests() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'received' &&
+    row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No received requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    const acceptButton = gbCreateFriendButton(
+      'Accept',
+      () => gbHandleFriendRequest(
+        'accept_friend_request',
+        row.request_id
+      )
+    );
+
+    const declineButton = gbCreateFriendButton(
+      'Decline',
+      () => gbHandleFriendRequest(
+        'decline_friend_request',
+        row.request_id
+      )
+    );
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row, [
+        acceptButton,
+        declineButton
+      ])
+    );
+  });
+}
+
+// SENT REQUESTS
+
+function gbRenderSentRequests() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'sent' &&
+    row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No sent requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    const cancelButton = gbCreateFriendButton(
+      'Cancel Request',
+      () => gbHandleFriendRequest(
+        'cancel_friend_request',
+        row.request_id
+      )
+    );
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row, [cancelButton])
+    );
+  });
+}
+
+// MY FRIENDS
+
+function gbRenderFriendsList() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.status === 'accepted'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'You have no friends yet.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row)
+    );
+  });
+}
+
+// HANDLE REQUEST ACTIONS
+
+async function gbHandleFriendRequest(functionName, requestId) {
+
+  try {
+
+    const { error } = await supabase.rpc(functionName, {
+      p_request_id: requestId
+    });
+
+    if (error) throw error;
+
+    showMessage('Friend request updated successfully!', 'green');
+
+    await gbLoadFriendData();
+
+  } catch (error) {
+
+    console.error('Friend request error:', error);
+
+    showMessage(
+      'Friend request error: ' + error.message,
+      'red'
+    );
+  }
 }
 
 // SEARCH USERS
 
-async function searchGreatBookUsers() {
+async function gbSearchGreatBookUsers() {
 
   const query = friendsSearchInput.value.trim();
 
   friendsSearchResults.replaceChildren();
 
-  if (query.length < 3) {
+  if (!query) {
+
     friendsSearchResults.textContent =
-      'Please enter at least 3 characters.';
+      'Please enter a name or username.';
+
     return;
   }
 
@@ -2242,9 +1570,18 @@ async function searchGreatBookUsers() {
 
   try {
 
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error('Please log in first.');
+    }
+
     const { data, error } = await supabase.rpc(
       'search_great_book_users',
-      { p_query: query }
+      {
+        p_query: query
+      }
     );
 
     if (error) throw error;
@@ -2252,138 +1589,137 @@ async function searchGreatBookUsers() {
     friendsSearchResults.replaceChildren();
 
     if (!data || data.length === 0) {
+
       friendsSearchResults.textContent =
         'No users found.';
+
       return;
     }
 
     data.forEach(user => {
 
-      const card = document.createElement('div');
-      card.className = 'friendSearchCard';
+      if (user.user_id === userData.user.id) return;
 
-      const name = document.createElement('p');
+      const addButton = gbCreateFriendButton(
+        'Add Friend',
+        async () => {
 
-      name.textContent =
-        user.full_name || user.username || 'Great Book User';
+          addButton.disabled = true;
 
-      card.appendChild(name);
+          try {
 
-      const username = document.createElement('small');
+            const { error } = await supabase.rpc(
+              'send_friend_request',
+              {
+                p_receiver_id: user.user_id
+              }
+            );
 
-      username.textContent =
-        user.username ? '@' + user.username : '';
+            if (error) throw error;
 
-      card.appendChild(username);
+            addButton.textContent = 'Request Sent';
 
-      const existing = greatBookFriendRows.find(item =>
-        item.user_id === user.user_id &&
-        ['pending', 'accepted'].includes(item.status)
+            showMessage(
+              'Friend request sent successfully!',
+              'green'
+            );
+
+            await gbLoadFriendData();
+
+          } catch (error) {
+
+            addButton.disabled = false;
+
+            showMessage(
+              'Could not send request: ' + error.message,
+              'red'
+            );
+          }
+        }
       );
 
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-
-      if (existing?.status === 'accepted') {
-        addBtn.textContent = 'Already Friends';
-        addBtn.disabled = true;
-      } else if (existing?.status === 'pending') {
-        addBtn.textContent =
-          existing.direction === 'sent'
-            ? 'Request Sent'
-            : 'They Sent You a Request';
-        addBtn.disabled = true;
-      } else {
-        addBtn.textContent = 'Add Friend';
-      }
-
-      addBtn.addEventListener('click', async () => {
-
-        addBtn.disabled = true;
-        addBtn.textContent = 'Sending...';
-
-        try {
-
-          const { data, error } = await supabase.rpc(
-            'send_friend_request',
-            { p_receiver_id: user.user_id }
-          );
-
-          if (error) throw error;
-          if (data?.success === false) {
-            throw new Error(data.message || 'Request could not be sent.');
-          }
-
-          addBtn.textContent = 'Request Sent';
-
-          await loadGreatBookFriends('sent');
-
-          showMessage('Friend request sent.', 'green');
-
-        } catch (error) {
-
-          addBtn.disabled = false;
-          addBtn.textContent = 'Add Friend';
-
-          showMessage(error.message, 'red');
-
-        }
-
-      });
-
-      card.appendChild(addBtn);
-      friendsSearchResults.appendChild(card);
-
+      friendsSearchResults.appendChild(
+        gbRenderFriendRow(user, [addButton])
+      );
     });
 
   } catch (error) {
 
+    console.error('User search error:', error);
+
     friendsSearchResults.textContent =
-      'Search failed: ' + error.message;
-
+      'Search error: ' + error.message;
   }
-
 }
 
-if (friendsSearchBtn) {
-  friendsSearchBtn.addEventListener(
-    'click',
-    searchGreatBookUsers
-  );
-}
-
-if (friendsSearchInput) {
-  friendsSearchInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-      searchGreatBookUsers();
-    }
-  });
-}
-
-// FRIEND TABS
+// FRIENDS BUTTONS
 
 if (receivedRequestsBtn) {
   receivedRequestsBtn.addEventListener('click', () => {
-    loadGreatBookFriends('received');
+    gbRenderReceivedRequests();
   });
 }
 
 if (sentRequestsBtn) {
   sentRequestsBtn.addEventListener('click', () => {
-    loadGreatBookFriends('sent');
+    gbRenderSentRequests();
   });
 }
 
 if (friendsListBtn) {
   friendsListBtn.addEventListener('click', () => {
-    loadGreatBookFriends('friends');
+    gbRenderFriendsList();
+  });
+}
+
+if (friendsSearchBtn) {
+  friendsSearchBtn.addEventListener(
+    'click',
+    gbSearchGreatBookUsers
+  );
+}
+
+if (friendsSearchInput) {
+  friendsSearchInput.addEventListener('keydown', event => {
+
+    if (event.key === 'Enter') {
+      gbSearchGreatBookUsers();
+    }
   });
 }
 
 // END GREAT BOOK FRIENDS SYSTEM
-  
-                          
+      
 </script>
+<!--
+========================================
+GREAT BOOK - SAFE BACKUP
+Date: 28 November 2026
 
+CURRENT STATUS:
+- HTML structure saved
+- Login and Signup system
+- Email OTP verification
+- Password reset
+- User profile
+- Supabase connection
+- Home Page
+- Great Book Search
+- Friends button ID: friendsBtn
+
+NEXT WORK:
+- Restore Friends Section HTML
+- Restore Friends System JavaScript
+- Friends CSS
+- Final HTML, CSS and JavaScript review
+
+IMPORTANT:
+Do not delete existing working code.
+Do not change Supabase settings or policies.
+Do not commit changes without approval.
+
+BACKUP CHECKPOINT
+========================================
+-->
 </body>
 </html>
