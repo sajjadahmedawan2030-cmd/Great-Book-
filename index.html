@@ -15,6 +15,7 @@
   --gb-text: #172554;
   --gb-muted: #52607a;
   --gb-border: #dce7f5;
+  --gb-soft: #f0f5ff;
 }
 
 * {
@@ -155,7 +156,7 @@ a:hover {
 #logoutBtn {
   width: 100%;
   margin-top: 8px;
-  background: #eef4ff;
+  background: var(--gb-soft);
   color: var(--gb-primary);
 }
 
@@ -211,7 +212,7 @@ a:hover {
   flex: 0 0 auto;
   padding: 10px 16px;
   border-radius: 20px;
-  background: #f0f5ff;
+  background: var(--gb-soft);
   color: var(--gb-primary);
 }
 
@@ -259,20 +260,112 @@ a:hover {
 }
 
 .postCard {
-  padding: 14px;
-  margin-bottom: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
   border: 1px solid var(--gb-border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #f9fbff;
 }
 
-.postCard p {
-  margin: 0 0 8px 0;
-  white-space: pre-wrap;
+.postAuthor {
+  font-weight: bold;
+  color: var(--gb-primary);
+  margin-bottom: 4px;
+  font-size: 15px;
 }
 
-.postCard small {
+.postTime {
   color: var(--gb-muted);
+  font-size: 12px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.postBody {
+  margin: 0 0 12px 0;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+
+.postStats {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--gb-muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gb-border);
+}
+
+.postActions {
+  display: flex;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.actionBtn {
+  flex: 1;
+  background: var(--gb-soft);
+  color: var(--gb-primary);
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+
+.actionBtn:hover {
+  background: #dceaff;
+}
+
+.actionBtn.liked {
+  background: var(--gb-primary);
+  color: #ffffff;
+}
+
+/* COMMENTS SECTION */
+.commentsBox {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gb-border);
+}
+
+.commentList {
+  margin-bottom: 10px;
+}
+
+.commentItem {
+  background: #ffffff;
+  border: 1px solid var(--gb-border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.commentAuthor {
+  font-weight: bold;
+  color: var(--gb-text);
+  margin-right: 6px;
+}
+
+.commentTime {
+  font-size: 11px;
+  color: var(--gb-muted);
+  display: block;
+  margin-top: 3px;
+}
+
+.commentForm {
+  display: flex;
+  gap: 8px;
+}
+
+.commentForm input {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
+.commentForm button {
+  padding: 9px 14px;
+  white-space: nowrap;
 }
 
 /* FRIENDS SECTION */
@@ -324,6 +417,10 @@ a:hover {
   #friendsSection,
   .infoSection {
     padding: 15px;
+  }
+
+  .commentForm {
+    flex-direction: column;
   }
 }
 </style>
@@ -428,7 +525,7 @@ a:hover {
       <div id="friendsContent">Select an option to view your friends.</div>
     </section>
 
-    <!-- PLACEHOLDER SECTIONS FOR EXTRA TABS -->
+    <!-- EXTRA TABS SECTION -->
     <section id="extraSection" class="infoSection hidden">
       <h2 id="extraSectionTitle">Great Book</h2>
       <p id="extraSectionText">This feature is coming soon on Great Book.</p>
@@ -465,7 +562,9 @@ const SUPABASE_KEY = 'sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let isSignup = false;
+let currentUserId = null;
 let greatBookFriendRows = [];
+const openCommentBoxes = new Set();
 
 const email = document.getElementById('email');
 const password = document.getElementById('password');
@@ -505,6 +604,7 @@ function showFeedTab() {
 }
 
 function showLogin() {
+  currentUserId = null;
   profile.classList.add('hidden');
   homePage.classList.add('hidden');
   document.getElementById('otpForm').classList.add('hidden');
@@ -536,14 +636,110 @@ async function loadProfile(user) {
   showProfileMessage('');
 }
 
+async function getAuthorNameMap(userIds) {
+  const uniqueIds = [...new Set(userIds.filter(Boolean))];
+  const map = new Map();
+
+  if (!uniqueIds.length) return map;
+
+  const { data } = await supabase
+    .from('profiles')
+    .select('id, full_name')
+    .in('id', uniqueIds);
+
+  (data || []).forEach(p => {
+    if (p.full_name) {
+      map.set(p.id, p.full_name);
+    }
+  });
+
+  return map;
+}
+
+async function toggleLike(postId, buttonEl) {
+  if (!currentUserId) {
+    showMessage('Please log in first to like posts.', 'red');
+    return;
+  }
+
+  buttonEl.disabled = true;
+
+  try {
+    const { data: existingLike, error: checkError } = await supabase
+      .from('post_likes')
+      .select('id')
+      .eq('post_id', postId)
+      .eq('user_id', currentUserId)
+      .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    if (existingLike) {
+      const { error: deleteError } = await supabase
+        .from('post_likes')
+        .delete()
+        .eq('id', existingLike.id);
+      if (deleteError) throw deleteError;
+    } else {
+      const { error: insertError } = await supabase
+        .from('post_likes')
+        .insert({
+          post_id: postId,
+          user_id: currentUserId
+        });
+      if (insertError) throw insertError;
+    }
+
+    await loadPosts();
+  } catch (err) {
+    showMessage('Like error: ' + err.message, 'red');
+    buttonEl.disabled = false;
+  }
+}
+
+async function addComment(postId, inputEl, buttonEl) {
+  const commentText = inputEl.value.trim();
+
+  if (!commentText) {
+    showMessage('Please write a comment first.', 'red');
+    return;
+  }
+
+  if (!currentUserId) {
+    showMessage('Please log in first to comment.', 'red');
+    return;
+  }
+
+  buttonEl.disabled = true;
+
+  try {
+    const { error } = await supabase
+      .from('post_comments')
+      .insert({
+        post_id: postId,
+        user_id: currentUserId,
+        content: commentText
+      });
+
+    if (error) throw error;
+
+    openCommentBoxes.add(postId);
+    inputEl.value = '';
+    await loadPosts();
+  } catch (err) {
+    showMessage('Could not add comment: ' + err.message, 'red');
+    buttonEl.disabled = false;
+  }
+}
+
 async function loadPosts() {
   if (!newsFeed) return;
 
   newsFeed.textContent = 'Loading posts...';
 
-  const { data, error } = await supabase
+  const { data: posts, error } = await supabase
     .from('posts')
-    .select('id, content, created_at, user_id')
+    .select('id, content, created_at, author_id')
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -553,236 +749,93 @@ async function loadPosts() {
 
   newsFeed.replaceChildren();
 
-  if (!data || data.length === 0) {
+  if (!posts || posts.length === 0) {
     const emptyP = document.createElement('p');
     emptyP.textContent = 'No posts yet. Be the first to post on Great Book!';
     newsFeed.appendChild(emptyP);
     return;
   }
 
-  data.forEach(post => {
+  const postIds = posts.map(p => p.id);
+
+  const [{ data: likesData }, { data: commentsData }] = await Promise.all([
+    supabase.from('post_likes').select('post_id, user_id').in('post_id', postIds),
+    supabase.from('post_comments').select('id, post_id, user_id, content, created_at').in('post_id', postIds).order('created_at', { ascending: true })
+  ]);
+
+  const likesList = likesData || [];
+  const commentsList = commentsData || [];
+
+  const authorMap = await getAuthorNameMap([
+    ...posts.map(p => p.author_id),
+    ...commentsList.map(c => c.user_id)
+  ]);
+
+  posts.forEach(post => {
     const card = document.createElement('div');
     card.className = 'postCard';
 
+    const postLikes = likesList.filter(l => l.post_id === post.id);
+    const postComments = commentsList.filter(c => c.post_id === post.id);
+    const userLiked = currentUserId ? postLikes.some(l => l.user_id === currentUserId) : false;
+
+    const authorDiv = document.createElement('div');
+    authorDiv.className = 'postAuthor';
+    authorDiv.textContent = authorMap.get(post.author_id) || 'Great Book Member';
+
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'postTime';
+    timeSpan.textContent = new Date(post.created_at).toLocaleString();
+
     const bodyP = document.createElement('p');
+    bodyP.className = 'postBody';
     bodyP.textContent = post.content;
 
-    const timeSmall = document.createElement('small');
-    timeSmall.textContent = new Date(post.created_at).toLocaleString();
+    const statsDiv = document.createElement('div');
+    statsDiv.className = 'postStats';
 
-    card.appendChild(bodyP);
-    card.appendChild(timeSmall);
-    newsFeed.appendChild(card);
-  });
-}
+    const likeCountSpan = document.createElement('span');
+    likeCountSpan.textContent = `${postLikes.length} ${postLikes.length === 1 ? 'Like' : 'Likes'}`;
 
-function showUser(user) {
-  authForm.classList.add('hidden');
-  profile.classList.add('hidden');
-  document.getElementById('otpForm').classList.add('hidden');
-  document.getElementById('resetPasswordForm').classList.add('hidden');
-  showFeedTab();
+    const commentCountSpan = document.createElement('span');
+    commentCountSpan.textContent = `${postComments.length} ${postComments.length === 1 ? 'Comment' : 'Comments'}`;
 
-  document.getElementById('userEmail').textContent = 'Logged in as: ' + user.email;
-  showMessage('');
+    statsDiv.appendChild(likeCountSpan);
+    statsDiv.appendChild(commentCountSpan);
 
-  loadProfile(user);
-  loadPosts();
-}
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'postActions';
 
-// CREATE POST
-const createPostBtn = document.getElementById('createPostBtn');
-const postText = document.getElementById('postText');
+    const likeBtn = document.createElement('button');
+    likeBtn.type = 'button';
+    likeBtn.className = userLiked ? 'actionBtn liked' : 'actionBtn';
+    likeBtn.textContent = userLiked ? 'Liked' : 'Like';
+    likeBtn.addEventListener('click', () => toggleLike(post.id, likeBtn));
 
-if (createPostBtn && postText) {
-  createPostBtn.addEventListener('click', async () => {
-    const content = postText.value.trim();
+    const commentsBox = document.createElement('div');
+    commentsBox.className = openCommentBoxes.has(post.id) ? 'commentsBox' : 'commentsBox hidden';
 
-    if (!content) {
-      showMessage('Please write something before posting.', 'red');
-      return;
-    }
-
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-
-    if (userError || !userData.user) {
-      showMessage('Please log in first to create a post.', 'red');
-      return;
-    }
-
-    createPostBtn.disabled = true;
-    showMessage('Publishing post...');
-
-    try {
-      const { error } = await supabase
-        .from('posts')
-        .insert({
-          user_id: userData.user.id,
-          content: content
-        });
-
-      if (error) throw error;
-
-      postText.value = '';
-      showMessage('Post published successfully!', 'green');
-      await loadPosts();
-    } catch (err) {
-      showMessage('Could not create post: ' + err.message, 'red');
-    } finally {
-      createPostBtn.disabled = false;
-    }
-  });
-}
-
-// NAVIGATION TABS
-document.getElementById('homeNavBtn').addEventListener('click', () => {
-  showFeedTab();
-});
-
-document.getElementById('myProfileBtn').addEventListener('click', async () => {
-  const { data, error } = await supabase.auth.getUser();
-
-  if (error || !data.user) {
-    showMessage('Please log in first.', 'red');
-    return;
-  }
-
-  homePage.classList.add('hidden');
-  profile.classList.remove('hidden');
-  loadProfile(data.user);
-});
-
-function openExtraTab(buttonId, title, description) {
-  homePage.classList.remove('hidden');
-  profile.classList.add('hidden');
-  feedView.classList.add('hidden');
-  friendsSection.classList.add('hidden');
-  extraSection.classList.remove('hidden');
-  document.getElementById('extraSectionTitle').textContent = title;
-  document.getElementById('extraSectionText').textContent = description;
-  setActiveNav(buttonId);
-}
-
-document.getElementById('groupsBtn').addEventListener('click', () => {
-  openExtraTab('groupsBtn', 'Great Book Groups', 'Create and join community groups on Great Book.');
-});
-
-document.getElementById('pagesBtn').addEventListener('click', () => {
-  openExtraTab('pagesBtn', 'Great Book Pages', 'Follow pages, creators, and brands on Great Book.');
-});
-
-document.getElementById('reelsBtn').addEventListener('click', () => {
-  openExtraTab('reelsBtn', 'Great Reels', 'Short videos and highlights from the Great Book community.');
-});
-
-document.getElementById('dreamsBtn').addEventListener('click', () => {
-  openExtraTab('dreamsBtn', 'Great Dreams', 'Share goals, ideas, and inspiration on Great Book.');
-});
-
-// SWITCH BETWEEN LOGIN AND SIGNUP
-document.getElementById('switchLink').addEventListener('click', () => {
-  isSignup = !isSignup;
-
-  document.getElementById('heading').textContent =
-    isSignup ? 'Create Your Account' : 'Welcome Back!';
-  document.getElementById('description').textContent =
-    isSignup ? 'Join the Great Book community' : 'Login to your Great Book account';
-  document.getElementById('submitBtn').textContent =
-    isSignup ? 'Sign Up' : 'Log In';
-  document.getElementById('switchText').textContent =
-    isSignup ? 'Already have an account?' : "Don't have an account?";
-  document.getElementById('switchLink').textContent =
-    isSignup ? 'Log In' : 'Sign Up';
-
-  showMessage('');
-});
-
-// BACK TO LOGIN FROM OTP
-document.getElementById('backToLoginBtn').addEventListener('click', () => {
-  isSignup = false;
-  document.getElementById('heading').textContent = 'Welcome Back!';
-  document.getElementById('description').textContent = 'Login to your Great Book account';
-  document.getElementById('submitBtn').textContent = 'Log In';
-  document.getElementById('switchText').textContent = "Don't have an account?";
-  document.getElementById('switchLink').textContent = 'Sign Up';
-  showLogin();
-  showMessage('');
-});
-
-// FORGOT PASSWORD
-document.getElementById('forgotPassword').addEventListener('click', async (event) => {
-  event.preventDefault();
-
-  const e = email.value.trim();
-  if (!e) {
-    showMessage('Please enter your email address first.', 'red');
-    return;
-  }
-
-  showMessage('Sending password reset email...');
-
-  const { error } = await supabase.auth.resetPasswordForEmail(e, {
-    redirectTo: 'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
-  });
-
-  if (error) {
-    showMessage(error.message, 'red');
-  } else {
-    showMessage('Password reset link sent! Please check your email.', 'green');
-  }
-});
-
-// VERIFY EMAIL OTP
-document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
-  const e = email.value.trim();
-  const token = document.getElementById('otpCode').value.trim();
-  const btn = document.getElementById('verifyOtpBtn');
-  const otpMessage = document.getElementById('otpMessage');
-
-  if (!/^\d{6}$/.test(token)) {
-    otpMessage.textContent = 'Please enter the 6-digit code.';
-    otpMessage.style.color = 'red';
-    return;
-  }
-
-  btn.disabled = true;
-  otpMessage.textContent = 'Verifying your email...';
-
-  try {
-    const { data, error } = await supabase.auth.verifyOtp({
-      email: e,
-      token: token,
-      type: 'signup'
+    const commentToggleBtn = document.createElement('button');
+    commentToggleBtn.type = 'button';
+    commentToggleBtn.className = 'actionBtn';
+    commentToggleBtn.textContent = 'Comment';
+    commentToggleBtn.addEventListener('click', () => {
+      const isHidden = commentsBox.classList.toggle('hidden');
+      if (!isHidden) {
+        openCommentBoxes.add(post.id);
+      } else {
+        openCommentBoxes.delete(post.id);
+      }
     });
 
-    if (error) {
-      otpMessage.textContent = error.message;
-      otpMessage.style.color = 'red';
-    } else {
-      document.getElementById('otpForm').classList.add('hidden');
-      showUser(data.user);
-      showMessage('Email verified successfully!', 'green');
-    }
-  } catch (err) {
-    otpMessage.textContent = err.message;
-    otpMessage.style.color = 'red';
-  } finally {
-    btn.disabled = false;
-  }
-});
+    actionsDiv.appendChild(likeBtn);
+    actionsDiv.appendChild(commentToggleBtn);
 
-// RESEND EMAIL OTP
-document.getElementById('resendOtpBtn').addEventListener('click', async () => {
-  const e = email.value.trim();
-  const btn = document.getElementById('resendOtpBtn');
-  const otpMessage = document.getElementById('otpMessage');
+    const commentListDiv = document.createElement('div');
+    commentListDiv.className = 'commentList';
 
-  if (!e) {
-    otpMessage.textContent = 'Email address is missing.';
-    otpMessage.style.color = 'red';
-    return;
-  }
-
-  btn.disabled = true;
-  otpMessage.textContent = 'Sending a new code...';
-
+    if (!postComments.length) {
+      const noCommentP = document.createElement('p');
+      noCommentP.style.color = '#52607a';
+      noCommentP.style.fontSize = '13px';
+      noCommentP.styl
