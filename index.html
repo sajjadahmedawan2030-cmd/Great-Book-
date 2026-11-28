@@ -553,6 +553,188 @@ a:hover {
 
 </div>
 
+    showMessage('Please log in first to like posts.', 'red');
+    return;
+  }
+
+  buttonEl.disabled = true;
+
+  try {
+    const { data: existingLike, error: checkError } = await supabase
+      .from('post_likes')
+      .select('id')
+      .eq('post_id', postId)
+      .eq('user_id', currentUserId)
+      .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    if (existingLike) {
+      const { error: deleteError } = await supabase
+        .from('post_likes')
+        .delete()
+        .eq('id', existingLike.id);
+      if (deleteError) throw deleteError;
+    } else {
+      const { error: insertError } = await supabase
+        .from('post_likes')
+        .insert({
+          post_id: postId,
+          user_id: currentUserId
+        });
+      if (insertError) throw insertError;
+    }
+
+    await loadPosts();
+  } catch (err) {
+    showMessage('Like error: ' + err.message, 'red');
+    buttonEl.disabled = false;
+  }
+}
+
+async function addComment(postId, inputEl, buttonEl) {
+  const commentText = inputEl.value.trim();
+
+  if (!commentText) {
+    showMessage('Please write a comment first.', 'red');
+    return;
+  }
+
+  if (!currentUserId) {
+    showMessage('Please log in first to comment.', 'red');
+    return;
+  }
+
+  buttonEl.disabled = true;
+
+  try {
+    const { error } = await supabase
+      .from('post_comments')
+      .insert({
+        post_id: postId,
+        user_id: currentUserId,
+        content: commentText
+      });
+
+    if (error) throw error;
+
+    openCommentBoxes.add(postId);
+    inputEl.value = '';
+    await loadPosts();
+  } catch (err) {
+    showMessage('Could not add comment: ' + err.message, 'red');
+    buttonEl.disabled = false;
+  }
+}
+
+async function loadPosts() {
+  if (!newsFeed) return;
+
+  newsFeed.textContent = 'Loading posts...';
+
+  const { data: posts, error } = await supabase
+    .from('posts')
+    .select('id, content, created_at, author_id')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    newsFeed.textContent = 'Could not load posts: ' + error.message;
+    return;
+  }
+
+  newsFeed.replaceChildren();
+
+  if (!posts || posts.length === 0) {
+    const emptyP = document.createElement('p');
+    emptyP.textContent = 'No posts yet. Be the first to post on Great Book!';
+    newsFeed.appendChild(emptyP);
+    return;
+  }
+
+  const postIds = posts.map(p => p.id);
+
+  const [{ data: likesData }, { data: commentsData }] = await Promise.all([
+    supabase.from('post_likes').select('post_id, user_id').in('post_id', postIds),
+    supabase.from('post_comments').select('id, post_id, user_id, content, created_at').in('post_id', postIds).order('created_at', { ascending: true })
+  ]);
+
+  const likesList = likesData || [];
+  const commentsList = commentsData || [];
+
+  const authorMap = await getAuthorNameMap([
+    ...posts.map(p => p.author_id),
+    ...commentsList.map(c => c.user_id)
+  ]);
+
+  posts.forEach(post => {
+    const card = document.createElement('div');
+    card.className = 'postCard';
+
+    const postLikes = likesList.filter(l => l.post_id === post.id);
+    const postComments = commentsList.filter(c => c.post_id === post.id);
+    const userLiked = currentUserId ? postLikes.some(l => l.user_id === currentUserId) : false;
+
+    const authorDiv = document.createElement('div');
+    authorDiv.className = 'postAuthor';
+    authorDiv.textContent = authorMap.get(post.author_id) || 'Great Book Member';
+
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'postTime';
+    timeSpan.textContent = new Date(post.created_at).toLocaleString();
+
+    const bodyP = document.createElement('p');
+    bodyP.className = 'postBody';
+    bodyP.textContent = post.content;
+
+    const statsDiv = document.createElement('div');
+    statsDiv.className = 'postStats';
+
+    const likeCountSpan = document.createElement('span');
+    likeCountSpan.textContent = `${postLikes.length} ${postLikes.length === 1 ? 'Like' : 'Likes'}`;
+
+    const commentCountSpan = document.createElement('span');
+    commentCountSpan.textContent = `${postComments.length} ${postComments.length === 1 ? 'Comment' : 'Comments'}`;
+
+    statsDiv.appendChild(likeCountSpan);
+    statsDiv.appendChild(commentCountSpan);
+
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'postActions';
+
+    const likeBtn = document.createElement('button');
+    likeBtn.type = 'button';
+    likeBtn.className = userLiked ? 'actionBtn liked' : 'actionBtn';
+    likeBtn.textContent = userLiked ? 'Liked' : 'Like';
+    likeBtn.addEventListener('click', () => toggleLike(post.id, likeBtn));
+
+    const commentsBox = document.createElement('div');
+    commentsBox.className = openCommentBoxes.has(post.id) ? 'commentsBox' : 'commentsBox hidden';
+
+    const commentToggleBtn = document.createElement('button');
+    commentToggleBtn.type = 'button';
+    commentToggleBtn.className = 'actionBtn';
+    commentToggleBtn.textContent = 'Comment';
+    commentToggleBtn.addEventListener('click', () => {
+      const isHidden = commentsBox.classList.toggle('hidden');
+      if (!isHidden) {
+        openCommentBoxes.add(post.id);
+      } else {
+        openCommentBoxes.delete(post.id);
+      }
+    });
+
+    actionsDiv.appendChild(likeBtn);
+    actionsDiv.appendChild(commentToggleBtn);
+
+    const commentListDiv = document.createElement('div');
+    commentListDiv.className = 'commentList';
+
+    if (!postComments.length) {
+      const noCommentP = document.createElement('p');
+      noCommentP.style.color = '#52607a';
+      noCommentP.style.fontSize = '13px';
+      noCommentP.styl
+
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -578,12 +760,25 @@ const extraSection = document.getElementById('extraSection');
 const newsFeed = document.getElementById('newsFeed');
 
 function showMessage(text, color = '#2864dc') {
+  if (!message) return;
   message.textContent = text;
   message.style.color = color;
 }
 
+window.addEventListener('error', (event) => {
+  console.error('Page Error:', event.error || event.message);
+  showMessage('Script error: ' + (event.message || 'Unknown error'), 'red');
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+  console.error('Unhandled Promise Error:', event.reason);
+  const msg = event.reason?.message || String(event.reason || 'Unknown error');
+  showMessage('Error: ' + msg, 'red');
+});
+
 function showProfileMessage(text, color = '#2864dc') {
   const result = document.getElementById('profileMessage');
+  if (!result) return;
   result.textContent = text;
   result.style.color = color;
 }
@@ -838,4 +1033,702 @@ async function loadPosts() {
       const noCommentP = document.createElement('p');
       noCommentP.style.color = '#52607a';
       noCommentP.style.fontSize = '13px';
-      noCommentP.styl
+      noCommentP.style.margin = '0 0 10px 0';
+      noCommentP.textContent = 'No comments yet. Write the first comment!';
+      commentListDiv.appendChild(noCommentP);
+    } else {
+      postComments.forEach(c => {
+        const cItem = document.createElement('div');
+        cItem.className = 'commentItem';
+
+        const cAuthor = document.createElement('span');
+        cAuthor.className = 'commentAuthor';
+        cAuthor.textContent = (authorMap.get(c.user_id) || 'Great Book Member') + ':';
+
+        const cText = document.createElement('span');
+        cText.textContent = ' ' + c.content;
+
+        const cTime = document.createElement('span');
+        cTime.className = 'commentTime';
+        cTime.textContent = new Date(c.created_at).toLocaleString();
+
+        cItem.appendChild(cAuthor);
+        cItem.appendChild(cText);
+        cItem.appendChild(cTime);
+        commentListDiv.appendChild(cItem);
+      });
+    }
+
+    const commentFormDiv = document.createElement('div');
+    commentFormDiv.className = 'commentForm';
+
+    const commentInput = document.createElement('input');
+    commentInput.type = 'text';
+    commentInput.placeholder = 'Write a comment...';
+
+    const commentSubmitBtn = document.createElement('button');
+    commentSubmitBtn.type = 'button';
+    commentSubmitBtn.textContent = 'Post Comment';
+
+    commentSubmitBtn.addEventListener('click', () => addComment(post.id, commentInput, commentSubmitBtn));
+    commentInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        addComment(post.id, commentInput, commentSubmitBtn);
+      }
+    });
+
+    commentFormDiv.appendChild(commentInput);
+    commentFormDiv.appendChild(commentSubmitBtn);
+
+    commentsBox.appendChild(commentListDiv);
+    commentsBox.appendChild(commentFormDiv);
+
+    card.appendChild(authorDiv);
+    card.appendChild(timeSpan);
+    card.appendChild(bodyP);
+    card.appendChild(statsDiv);
+    card.appendChild(actionsDiv);
+    card.appendChild(commentsBox);
+
+    newsFeed.appendChild(card);
+  });
+}
+
+function showUser(user) {
+  currentUserId = user.id;
+  authForm.classList.add('hidden');
+  profile.classList.add('hidden');
+  document.getElementById('otpForm').classList.add('hidden');
+  document.getElementById('resetPasswordForm').classList.add('hidden');
+  showFeedTab();
+
+  document.getElementById('userEmail').textContent = 'Logged in as: ' + user.email;
+  showMessage('');
+
+  loadProfile(user);
+  loadPosts();
+}
+
+// CREATE POST
+const createPostBtn = document.getElementById('createPostBtn');
+const postText = document.getElementById('postText');
+
+if (createPostBtn && postText) {
+  createPostBtn.addEventListener('click', async () => {
+    const content = postText.value.trim();
+
+    if (!content) {
+      showMessage('Please write something before posting.', 'red');
+      return;
+    }
+
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      showMessage('Please log in first to create a post.', 'red');
+      return;
+    }
+
+    createPostBtn.disabled = true;
+    showMessage('Publishing post...');
+
+    try {
+      const { error } = await supabase
+        .from('posts')
+        .insert({
+          author_id: userData.user.id,
+          content: content
+        });
+
+      if (error) throw error;
+
+      postText.value = '';
+      showMessage('Post published successfully!', 'green');
+      await loadPosts();
+    } catch (err) {
+      showMessage('Could not create post: ' + err.message, 'red');
+    } finally {
+      createPostBtn.disabled = false;
+    }
+  });
+}
+
+// NAVIGATION TABS
+document.getElementById('homeNavBtn')?.addEventListener('click', () => {
+  showFeedTab();
+  loadPosts();
+});
+
+document.getElementById('myProfileBtn')?.addEventListener('click', async () => {
+  const { data, error } = await supabase.auth.getUser();
+
+  if (error || !data.user) {
+    showMessage('Please log in first.', 'red');
+    return;
+  }
+
+  homePage.classList.add('hidden');
+  profile.classList.remove('hidden');
+  loadProfile(data.user);
+});
+
+function openExtraTab(buttonId, title, description) {
+  homePage.classList.remove('hidden');
+  profile.classList.add('hidden');
+  feedView.classList.add('hidden');
+  friendsSection.classList.add('hidden');
+  extraSection.classList.remove('hidden');
+  document.getElementById('extraSectionTitle').textContent = title;
+  document.getElementById('extraSectionText').textContent = description;
+  setActiveNav(buttonId);
+}
+
+document.getElementById('groupsBtn')?.addEventListener('click', () => {
+  openExtraTab('groupsBtn', 'Great Book Groups', 'Create and join community groups on Great Book.');
+});
+
+document.getElementById('pagesBtn')?.addEventListener('click', () => {
+  openExtraTab('pagesBtn', 'Great Book Pages', 'Follow pages, creators, and brands on Great Book.');
+});
+
+document.getElementById('reelsBtn')?.addEventListener('click', () => {
+  openExtraTab('reelsBtn', 'Great Reels', 'Short videos and highlights from the Great Book community.');
+});
+
+document.getElementById('dreamsBtn')?.addEventListener('click', () => {
+  openExtraTab('dreamsBtn', 'Great Dreams', 'Share goals, ideas, and inspiration on Great Book.');
+});
+
+// SWITCH BETWEEN LOGIN AND SIGNUP
+document.getElementById('switchLink')?.addEventListener('click', () => {
+  isSignup = !isSignup;
+
+  document.getElementById('heading').textContent =
+    isSignup ? 'Create Your Account' : 'Welcome Back!';
+  document.getElementById('description').textContent =
+    isSignup ? 'Join the Great Book community' : 'Login to your Great Book account';
+  document.getElementById('submitBtn').textContent =
+    isSignup ? 'Sign Up' : 'Log In';
+  document.getElementById('switchText').textContent =
+    isSignup ? 'Already have an account?' : "Don't have an account?";
+  document.getElementById('switchLink').textContent =
+    isSignup ? 'Log In' : 'Sign Up';
+
+  showMessage('');
+});
+
+// BACK TO LOGIN FROM OTP
+document.getElementById('backToLoginBtn')?.addEventListener('click', () => {
+  isSignup = false;
+  document.getElementById('heading').textContent = 'Welcome Back!';
+  document.getElementById('description').textContent = 'Login to your Great Book account';
+  document.getElementById('submitBtn').textContent = 'Log In';
+  document.getElementById('switchText').textContent = "Don't have an account?";
+  document.getElementById('switchLink').textContent = 'Sign Up';
+  showLogin();
+  showMessage('');
+});
+
+// FORGOT PASSWORD
+document.getElementById('forgotPassword')?.addEventListener('click', async (event) => {
+  event.preventDefault();
+
+  const e = email.value.trim();
+  if (!e) {
+    showMessage('Please enter your email address first.', 'red');
+    return;
+  }
+
+  showMessage('Sending password reset email...');
+
+  const { error } = await supabase.auth.resetPasswordForEmail(e, {
+    redirectTo: 'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
+  });
+
+  if (error) {
+    showMessage(error.message, 'red');
+  } else {
+    showMessage('Password reset link sent! Please check your email.', 'green');
+  }
+});
+
+// VERIFY EMAIL OTP
+document.getElementById('verifyOtpBtn')?.addEventListener('click', async () => {
+  const e = email.value.trim();
+  const token = document.getElementById('otpCode').value.trim();
+  const btn = document.getElementById('verifyOtpBtn');
+  const otpMessage = document.getElementById('otpMessage');
+
+  if (!/^\d{6}$/.test(token)) {
+    otpMessage.textContent = 'Please enter the 6-digit code.';
+    otpMessage.style.color = 'red';
+    return;
+  }
+
+  btn.disabled = true;
+  otpMessage.textContent = 'Verifying your email...';
+
+  try {
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: e,
+      token: token,
+      type: 'signup'
+    });
+
+    if (error) {
+      otpMessage.textContent = error.message;
+      otpMessage.style.color = 'red';
+    } else {
+      document.getElementById('otpForm').classList.add('hidden');
+      showUser(data.user);
+      showMessage('Email verified successfully!', 'green');
+    }
+  } catch (err) {
+    otpMessage.textContent = err.message;
+    otpMessage.style.color = 'red';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// RESEND EMAIL OTP
+document.getElementById('resendOtpBtn')?.addEventListener('click', async () => {
+  const e = email.value.trim();
+  const btn = document.getElementById('resendOtpBtn');
+  const otpMessage = document.getElementById('otpMessage');
+
+  if (!e) {
+    otpMessage.textContent = 'Email address is missing.';
+    otpMessage.style.color = 'red';
+    return;
+  }
+
+  btn.disabled = true;
+  otpMessage.textContent = 'Sending a new code...';
+
+  try {
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: e
+    });
+
+    if (error) {
+      otpMessage.textContent = error.message;
+      otpMessage.style.color = 'red';
+    } else {
+      otpMessage.textContent = 'A new verification code has been sent to your email.';
+      otpMessage.style.color = 'green';
+    }
+  } catch (err) {
+    otpMessage.textContent = err.message;
+    otpMessage.style.color = 'red';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// LOGIN AND SIGNUP SUBMIT
+document.getElementById('submitBtn')?.addEventListener('click', async () => {
+  const e = email.value.trim();
+  const p = password.value;
+
+  if (!e || !p) {
+    showMessage('Please enter your email and password.', 'red');
+    return;
+  }
+
+  if (p.length < 6) {
+    showMessage('Password must be at least 6 characters.', 'red');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  showMessage('Please wait...');
+
+  try {
+    if (isSignup) {
+      const result = await supabase.auth.signUp({
+        email: e,
+        password: p,
+        options: {
+          emailRedirectTo: 'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
+        }
+      });
+
+      if (result.error) {
+        showMessage(result.error.message, 'red');
+      } else if (result.data.session) {
+        showUser(result.data.user);
+        showMessage('Account created successfully!', 'green');
+      } else {
+        authForm.classList.add('hidden');
+        document.getElementById('otpForm').classList.remove('hidden');
+        document.getElementById('otpCode').value = '';
+        document.getElementById('otpMessage').textContent = '';
+        showMessage('A 6-digit verification code has been sent to your email.', 'green');
+      }
+    } else {
+      const result = await supabase.auth.signInWithPassword({
+        email: e,
+        password: p
+      });
+
+      if (result.error) {
+        showMessage(result.error.message, 'red');
+      } else {
+        showUser(result.data.user);
+        showMessage('Login successful!', 'green');
+      }
+    }
+  } catch (err) {
+    showMessage(err.message, 'red');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// UPDATE NEW PASSWORD
+document.getElementById('updatePasswordBtn')?.addEventListener('click', async () => {
+  const newPassword = document.getElementById('newPassword').value;
+  const resetMessage = document.getElementById('resetMessage');
+
+  if (newPassword.length < 6) {
+    resetMessage.textContent = 'Password must be at least 6 characters.';
+    resetMessage.style.color = 'red';
+    return;
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    resetMessage.textContent = error.message;
+    resetMessage.style.color = 'red';
+  } else {
+    resetMessage.textContent = 'Password updated successfully!';
+    resetMessage.style.color = 'green';
+  }
+});
+
+// SAVE PROFILE
+document.getElementById('saveProfileBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('saveProfileBtn');
+  btn.disabled = true;
+  showProfileMessage('Saving profile...');
+
+  try {
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      showProfileMessage('Please log in first.', 'red');
+      return;
+    }
+
+    const user = userData.user;
+    const fullName = document.getElementById('fullName').value.trim();
+    const about = document.getElementById('aboutMe').value.trim();
+
+    const { error } = await supabase
+      .from('profiles')
+      .upsert({
+        id: user.id,
+        full_name: fullName,
+        about: about
+      }, {
+        onConflict: 'id'
+      });
+
+    if (error) {
+      showProfileMessage('Error: ' + error.message, 'red');
+    } else {
+      showProfileMessage('Profile saved successfully!', 'green');
+      await loadPosts();
+    }
+  } catch (err) {
+    showProfileMessage(err.message, 'red');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// LOGOUT
+document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('logoutBtn');
+  btn.disabled = true;
+
+  const { error } = await supabase.auth.signOut();
+  btn.disabled = false;
+
+  if (error) {
+    showProfileMessage('Logout error: ' + error.message, 'red');
+    return;
+  }
+
+  showLogin();
+  showMessage('You have logged out.');
+});
+
+// AUTH STATE LISTENER
+supabase.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    authForm.classList.add('hidden');
+    profile.classList.add('hidden');
+    homePage.classList.add('hidden');
+    document.getElementById('resetPasswordForm').classList.remove('hidden');
+    showMessage('');
+  }
+});
+
+// EXISTING SESSION CHECK
+try {
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+
+  if (sessionError) {
+    showMessage('Session error: ' + sessionError.message, 'red');
+  } else if (sessionData.session) {
+    showUser(sessionData.session.user);
+  }
+} catch (err) {
+  showMessage('Auth init error: ' + err.message, 'red');
+}
+
+// FEED SEARCH
+const searchBtn = document.getElementById('greatBookSearchBtn');
+const searchInput = document.getElementById('greatBookSearchInput');
+
+function performGreatBookSearch() {
+  const query = searchInput.value.trim().toLowerCase();
+  const posts = newsFeed.children;
+
+  Array.from(posts).forEach(post => {
+    if (!query) {
+      post.style.display = '';
+      return;
+    }
+
+    const postText = post.textContent.toLowerCase();
+    post.style.display = postText.includes(query) ? '' : 'none';
+  });
+}
+
+searchBtn?.addEventListener('click', performGreatBookSearch);
+searchInput?.addEventListener('input', performGreatBookSearch);
+
+// FRIENDS SYSTEM
+const friendsBtn = document.getElementById('friendsBtn');
+const friendsSearchInput = document.getElementById('friendsSearchInput');
+const friendsSearchBtn = document.getElementById('friendsSearchBtn');
+const friendsSearchResults = document.getElementById('friendsSearchResults');
+const receivedRequestsBtn = document.getElementById('receivedRequestsBtn');
+const sentRequestsBtn = document.getElementById('sentRequestsBtn');
+const friendsListBtn = document.getElementById('friendsListBtn');
+const friendsContent = document.getElementById('friendsContent');
+
+if (friendsBtn && friendsSection) {
+  friendsBtn.addEventListener('click', async () => {
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      showMessage('Please log in first.', 'red');
+      return;
+    }
+
+    homePage.classList.remove('hidden');
+    profile.classList.add('hidden');
+    feedView.classList.add('hidden');
+    extraSection.classList.add('hidden');
+    friendsSection.classList.remove('hidden');
+    setActiveNav('friendsBtn');
+
+    await gbLoadFriendData();
+  });
+}
+
+async function gbLoadFriendData() {
+  if (!friendsContent) return;
+
+  friendsContent.textContent = 'Loading friends...';
+
+  try {
+    const { data: rpcData, error: rpcError } = await supabase.rpc('get_great_book_friend_data');
+    if (rpcError) throw rpcError;
+
+    greatBookFriendRows = rpcData || [];
+    gbRenderReceivedRequests();
+  } catch (err) {
+    console.error('Friends loading error:', err);
+    friendsContent.textContent = 'Could not load friends: ' + err.message;
+  }
+}
+
+function gbCreateFriendButton(label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.addEventListener('click', action);
+  return button;
+}
+
+function gbRenderFriendRow(row, actionButtons = []) {
+  const item = document.createElement('div');
+  item.className = 'friendRow';
+
+  const name = document.createElement('strong');
+  name.textContent = row.full_name || row.username || 'Great Book User';
+  item.appendChild(name);
+
+  if (row.username) {
+    const username = document.createElement('p');
+    username.textContent = '@' + row.username;
+    item.appendChild(username);
+  }
+
+  actionButtons.forEach(button => item.appendChild(button));
+  return item;
+}
+
+function gbRenderReceivedRequests() {
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'received' && row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No received requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+    const acceptButton = gbCreateFriendButton('Accept', () =>
+      gbHandleFriendRequest('accept_friend_request', row.request_id)
+    );
+    const declineButton = gbCreateFriendButton('Decline', () =>
+      gbHandleFriendRequest('decline_friend_request', row.request_id)
+    );
+    friendsContent.appendChild(gbRenderFriendRow(row, [acceptButton, declineButton]));
+  });
+}
+
+function gbRenderSentRequests() {
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'sent' && row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No sent requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+    const cancelButton = gbCreateFriendButton('Cancel Request', () =>
+      gbHandleFriendRequest('cancel_friend_request', row.request_id)
+    );
+    friendsContent.appendChild(gbRenderFriendRow(row, [cancelButton]));
+  });
+}
+
+function gbRenderFriendsList() {
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row => row.status === 'accepted');
+
+  if (!rows.length) {
+    friendsContent.textContent = 'You have no friends yet.';
+    return;
+  }
+
+  rows.forEach(row => {
+    friendsContent.appendChild(gbRenderFriendRow(row));
+  });
+}
+
+async function gbHandleFriendRequest(functionName, requestId) {
+  try {
+    const { error: rpcError } = await supabase.rpc(functionName, {
+      p_request_id: requestId
+    });
+    if (rpcError) throw rpcError;
+
+    showMessage('Friend request updated successfully!', 'green');
+    await gbLoadFriendData();
+  } catch (err) {
+    console.error('Friend request error:', err);
+    showMessage('Friend request error: ' + err.message, 'red');
+  }
+}
+
+async function gbSearchGreatBookUsers() {
+  const query = friendsSearchInput.value.trim();
+  friendsSearchResults.replaceChildren();
+
+  if (!query) {
+    friendsSearchResults.textContent = 'Please enter a name or username.';
+    return;
+  }
+
+  friendsSearchResults.textContent = 'Searching...';
+
+  try {
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData.user) {
+      throw new Error('Please log in first.');
+    }
+
+    const { data: usersData, error: searchError } = await supabase.rpc('search_great_book_users', {
+      p_query: query
+    });
+    if (searchError) throw searchError;
+
+    friendsSearchResults.replaceChildren();
+
+    if (!usersData || usersData.length === 0) {
+      friendsSearchResults.textContent = 'No users found.';
+      return;
+    }
+
+    usersData.forEach(targetUser => {
+      if (targetUser.user_id === userData.user.id) return;
+
+      const addButton = gbCreateFriendButton('Add Friend', async () => {
+        addButton.disabled = true;
+
+        try {
+          const { error: sendError } = await supabase.rpc('send_friend_request', {
+            p_receiver_id: targetUser.user_id
+          });
+          if (sendError) throw sendError;
+
+          addButton.textContent = 'Request Sent';
+          showMessage('Friend request sent successfully!', 'green');
+          await gbLoadFriendData();
+        } catch (sendErr) {
+          addButton.disabled = false;
+          showMessage('Could not send request: ' + sendErr.message, 'red');
+        }
+      });
+
+      friendsSearchResults.appendChild(gbRenderFriendRow(targetUser, [addButton]));
+    });
+  } catch (err) {
+    console.error('User search error:', err);
+    friendsSearchResults.textContent = 'Search error: ' + err.message;
+  }
+}
+
+receivedRequestsBtn?.addEventListener('click', gbRenderReceivedRequests);
+sentRequestsBtn?.addEventListener('click', gbRenderSentRequests);
+friendsListBtn?.addEventListener('click', gbRenderFriendsList);
+friendsSearchBtn?.addEventListener('click', gbSearchGreatBookUsers);
+friendsSearchInput?.addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    gbSearchGreatBookUsers();
+  }
+});
+</script>
+</body>
+</html>
