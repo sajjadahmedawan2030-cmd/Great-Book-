@@ -635,6 +635,46 @@ body > header {
 </button>
   </nav>
 
+<!-- GREAT BOOK FRIENDS SECTION -->
+<section id="friendsSection" class="hidden">
+
+  <h2>Great Book Friends</h2>
+
+  <div class="friendsSearch">
+    <input
+      id="friendsSearchInput"
+      type="search"
+      placeholder="Search people on Great Book..."
+    >
+
+    <button id="friendsSearchBtn" type="button">
+      Search
+    </button>
+  </div>
+
+  <div id="friendsSearchResults"></div>
+
+  <div class="friendsTabs">
+    <button id="receivedRequestsBtn" type="button">
+      Received Requests
+    </button>
+
+    <button id="sentRequestsBtn" type="button">
+      Sent Requests
+    </button>
+
+    <button id="friendsListBtn" type="button">
+      My Friends
+    </button>
+  </div>
+
+  <div id="friendsContent">
+    Select an option to view your friends.
+  </div>
+
+</section>
+<!-- END GREAT BOOK FRIENDS SECTION -->
+  
   <main class="homeContainer">
 
     <section class="welcomeBox">
@@ -1258,6 +1298,399 @@ searchBtn.addEventListener('click', performGreatBookSearch);
 
 searchInput.addEventListener('input', performGreatBookSearch);
   
+// ==========================================
+// GREAT BOOK - FRIENDS SYSTEM
+// ==========================================
+
+const friendsBtn = document.getElementById('friendsBtn');
+const friendsSection = document.getElementById('friendsSection');
+
+const friendsSearchInput =
+  document.getElementById('friendsSearchInput');
+
+const friendsSearchBtn =
+  document.getElementById('friendsSearchBtn');
+
+const friendsSearchResults =
+  document.getElementById('friendsSearchResults');
+
+const receivedRequestsBtn =
+  document.getElementById('receivedRequestsBtn');
+
+const sentRequestsBtn =
+  document.getElementById('sentRequestsBtn');
+
+const friendsListBtn =
+  document.getElementById('friendsListBtn');
+
+const friendsContent =
+  document.getElementById('friendsContent');
+
+let greatBookFriendRows = [];
+
+// SHOW FRIENDS SECTION
+
+if (friendsBtn && friendsSection) {
+  friendsBtn.addEventListener('click', async () => {
+
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error || !data.user) {
+      showMessage('Please log in first.', 'red');
+      return;
+    }
+
+    document.getElementById('homePage')
+      .classList.remove('hidden');
+
+    friendsSection.classList.remove('hidden');
+
+    await gbLoadFriendData();
+  });
+}
+
+// LOAD FRIEND DATA
+
+async function gbLoadFriendData() {
+
+  if (!friendsContent) return;
+
+  friendsContent.textContent = 'Loading friends...';
+
+  try {
+
+    const { data, error } = await supabase.rpc(
+      'get_great_book_friend_data'
+    );
+
+    if (error) throw error;
+
+    greatBookFriendRows = data || [];
+
+    gbRenderReceivedRequests();
+
+  } catch (error) {
+
+    console.error('Friends loading error:', error);
+
+    friendsContent.textContent =
+      'Could not load friends: ' + error.message;
+  }
+}
+
+// CREATE FRIEND ACTION BUTTON
+
+function gbCreateFriendButton(label, action) {
+
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.textContent = label;
+
+  button.addEventListener('click', action);
+
+  return button;
+}
+
+// RENDER FRIEND ROW
+
+function gbRenderFriendRow(row, actionButtons = []) {
+
+  const item = document.createElement('div');
+
+  item.style.padding = '12px';
+  item.style.margin = '8px 0';
+  item.style.background = '#ffffff';
+  item.style.border = '1px solid #dce7f5';
+  item.style.borderRadius = '10px';
+
+  const name = document.createElement('strong');
+
+  name.textContent = row.full_name || row.username || 'Great Book User';
+
+  item.appendChild(name);
+
+  if (row.username) {
+
+    const username = document.createElement('p');
+
+    username.textContent = '@' + row.username;
+
+    item.appendChild(username);
+  }
+
+  actionButtons.forEach(button => {
+    item.appendChild(button);
+  });
+
+  return item;
+}
+
+// RECEIVED REQUESTS
+
+function gbRenderReceivedRequests() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'received' &&
+    row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No received requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    const acceptButton = gbCreateFriendButton(
+      'Accept',
+      () => gbHandleFriendRequest(
+        'accept_friend_request',
+        row.request_id
+      )
+    );
+
+    const declineButton = gbCreateFriendButton(
+      'Decline',
+      () => gbHandleFriendRequest(
+        'decline_friend_request',
+        row.request_id
+      )
+    );
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row, [
+        acceptButton,
+        declineButton
+      ])
+    );
+  });
+}
+
+// SENT REQUESTS
+
+function gbRenderSentRequests() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'sent' &&
+    row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No sent requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    const cancelButton = gbCreateFriendButton(
+      'Cancel Request',
+      () => gbHandleFriendRequest(
+        'cancel_friend_request',
+        row.request_id
+      )
+    );
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row, [cancelButton])
+    );
+  });
+}
+
+// MY FRIENDS
+
+function gbRenderFriendsList() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.status === 'accepted'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'You have no friends yet.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row)
+    );
+  });
+}
+
+// HANDLE REQUEST ACTIONS
+
+async function gbHandleFriendRequest(functionName, requestId) {
+
+  try {
+
+    const { error } = await supabase.rpc(functionName, {
+      p_request_id: requestId
+    });
+
+    if (error) throw error;
+
+    showMessage('Friend request updated successfully!', 'green');
+
+    await gbLoadFriendData();
+
+  } catch (error) {
+
+    console.error('Friend request error:', error);
+
+    showMessage(
+      'Friend request error: ' + error.message,
+      'red'
+    );
+  }
+}
+
+// SEARCH USERS
+
+async function gbSearchGreatBookUsers() {
+
+  const query = friendsSearchInput.value.trim();
+
+  friendsSearchResults.replaceChildren();
+
+  if (!query) {
+
+    friendsSearchResults.textContent =
+      'Please enter a name or username.';
+
+    return;
+  }
+
+  friendsSearchResults.textContent = 'Searching...';
+
+  try {
+
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error('Please log in first.');
+    }
+
+    const { data, error } = await supabase.rpc(
+      'search_great_book_users',
+      {
+        p_query: query
+      }
+    );
+
+    if (error) throw error;
+
+    friendsSearchResults.replaceChildren();
+
+    if (!data || data.length === 0) {
+
+      friendsSearchResults.textContent =
+        'No users found.';
+
+      return;
+    }
+
+    data.forEach(user => {
+
+      if (user.user_id === userData.user.id) return;
+
+      const addButton = gbCreateFriendButton(
+        'Add Friend',
+        async () => {
+
+          addButton.disabled = true;
+
+          try {
+
+            const { error } = await supabase.rpc(
+              'send_friend_request',
+              {
+                p_receiver_id: user.user_id
+              }
+            );
+
+            if (error) throw error;
+
+            addButton.textContent = 'Request Sent';
+
+            showMessage(
+              'Friend request sent successfully!',
+              'green'
+            );
+
+            await gbLoadFriendData();
+
+          } catch (error) {
+
+            addButton.disabled = false;
+
+            showMessage(
+              'Could not send request: ' + error.message,
+              'red'
+            );
+          }
+        }
+      );
+
+      friendsSearchResults.appendChild(
+        gbRenderFriendRow(user, [addButton])
+      );
+    });
+
+  } catch (error) {
+
+    console.error('User search error:', error);
+
+    friendsSearchResults.textContent =
+      'Search error: ' + error.message;
+  }
+}
+
+// FRIENDS BUTTONS
+
+if (receivedRequestsBtn) {
+  receivedRequestsBtn.addEventListener('click', () => {
+    gbRenderReceivedRequests();
+  });
+}
+
+if (sentRequestsBtn) {
+  sentRequestsBtn.addEventListener('click', () => {
+    gbRenderSentRequests();
+  });
+}
+
+if (friendsListBtn) {
+  friendsListBtn.addEventListener('click', () => {
+    gbRenderFriendsList();
+  });
+}
+
+if (friendsSearchBtn) {
+  friendsSearchBtn.addEventListener(
+    'click',
+    gbSearchGreatBookUsers
+  );
+}
+
+if (friendsSearchInput) {
+  friendsSearchInput.addEventListener('keydown', event => {
+
+    if (event.key === 'Enter') {
+      gbSearchGreatBookUsers();
+    }
+  });
+}
+
+// END GREAT BOOK FRIENDS SYSTEM
+      
 </script>
 <!--
 ========================================
