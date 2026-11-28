@@ -109,7 +109,6 @@ a:hover {
   color: var(--gb-text);
 }
 
-/* AUTH / OTP / RESET / PROFILE CARDS */
 #authForm,
 #otpForm,
 #resetPasswordForm,
@@ -172,7 +171,6 @@ a:hover {
   font-size: 14px;
 }
 
-/* SEARCH BAR */
 .greatBookSearch {
   display: flex;
   gap: 8px;
@@ -190,7 +188,6 @@ a:hover {
   min-width: 0;
 }
 
-/* NAVIGATION */
 #mainNavigation {
   display: flex;
   flex-wrap: nowrap;
@@ -222,7 +219,6 @@ a:hover {
   color: #ffffff;
 }
 
-/* HOME FEED & SECTIONS */
 .postBox,
 .feedBox,
 #friendsSection,
@@ -319,7 +315,6 @@ a:hover {
   color: #ffffff;
 }
 
-/* COMMENTS SECTION */
 .commentsBox {
   margin-top: 12px;
   padding-top: 12px;
@@ -368,7 +363,6 @@ a:hover {
   white-space: nowrap;
 }
 
-/* FRIENDS SECTION */
 .friendsSearch,
 .friendsTabs {
   display: flex;
@@ -432,7 +426,6 @@ a:hover {
 
 <div class="container">
 
-  <!-- LOGIN AND SIGNUP -->
   <div id="authForm">
     <h2 id="heading">Welcome Back!</h2>
     <p style="text-align:center" id="description">Login to your Great Book account</p>
@@ -452,7 +445,6 @@ a:hover {
     </div>
   </div>
 
-  <!-- EMAIL OTP VERIFICATION -->
   <div id="otpForm" class="hidden">
     <h2>Verify Your Email</h2>
     <p style="text-align:center;">Enter the 6-digit code sent to your email.</p>
@@ -464,7 +456,6 @@ a:hover {
     <p id="otpMessage" style="text-align:center;"></p>
   </div>
 
-  <!-- RESET PASSWORD -->
   <div id="resetPasswordForm" class="hidden">
     <h2>Reset Your Password</h2>
     <p style="text-align:center">Enter your new password</p>
@@ -474,7 +465,6 @@ a:hover {
     <p id="resetMessage" style="text-align:center;"></p>
   </div>
 
-  <!-- USER PROFILE -->
   <div id="profile" class="hidden">
     <h2>My Profile</h2>
     <p id="userEmail" style="text-align:center; overflow-wrap:anywhere;"></p>
@@ -487,7 +477,6 @@ a:hover {
     <button id="logoutBtn" type="button">Log Out</button>
   </div>
 
-  <!-- GREAT BOOK HOME PAGE -->
   <div id="homePage" class="hidden">
 
     <div class="greatBookSearch">
@@ -505,7 +494,6 @@ a:hover {
       <button id="myProfileBtn" type="button">My Profile</button>
     </nav>
 
-    <!-- FRIENDS SECTION -->
     <section id="friendsSection" class="hidden">
       <h2>Great Book Friends</h2>
 
@@ -525,13 +513,11 @@ a:hover {
       <div id="friendsContent">Select an option to view your friends.</div>
     </section>
 
-    <!-- EXTRA TABS SECTION -->
     <section id="extraSection" class="infoSection hidden">
       <h2 id="extraSectionTitle">Great Book</h2>
       <p id="extraSectionText">This feature is coming soon on Great Book.</p>
     </section>
 
-    <!-- FEED VIEW -->
     <main id="feedView">
       <section class="postBox">
         <h2>Create a Post</h2>
@@ -552,188 +538,6 @@ a:hover {
   <p id="message"></p>
 
 </div>
-
-    showMessage('Please log in first to like posts.', 'red');
-    return;
-  }
-
-  buttonEl.disabled = true;
-
-  try {
-    const { data: existingLike, error: checkError } = await supabase
-      .from('post_likes')
-      .select('id')
-      .eq('post_id', postId)
-      .eq('user_id', currentUserId)
-      .maybeSingle();
-
-    if (checkError) throw checkError;
-
-    if (existingLike) {
-      const { error: deleteError } = await supabase
-        .from('post_likes')
-        .delete()
-        .eq('id', existingLike.id);
-      if (deleteError) throw deleteError;
-    } else {
-      const { error: insertError } = await supabase
-        .from('post_likes')
-        .insert({
-          post_id: postId,
-          user_id: currentUserId
-        });
-      if (insertError) throw insertError;
-    }
-
-    await loadPosts();
-  } catch (err) {
-    showMessage('Like error: ' + err.message, 'red');
-    buttonEl.disabled = false;
-  }
-}
-
-async function addComment(postId, inputEl, buttonEl) {
-  const commentText = inputEl.value.trim();
-
-  if (!commentText) {
-    showMessage('Please write a comment first.', 'red');
-    return;
-  }
-
-  if (!currentUserId) {
-    showMessage('Please log in first to comment.', 'red');
-    return;
-  }
-
-  buttonEl.disabled = true;
-
-  try {
-    const { error } = await supabase
-      .from('post_comments')
-      .insert({
-        post_id: postId,
-        user_id: currentUserId,
-        content: commentText
-      });
-
-    if (error) throw error;
-
-    openCommentBoxes.add(postId);
-    inputEl.value = '';
-    await loadPosts();
-  } catch (err) {
-    showMessage('Could not add comment: ' + err.message, 'red');
-    buttonEl.disabled = false;
-  }
-}
-
-async function loadPosts() {
-  if (!newsFeed) return;
-
-  newsFeed.textContent = 'Loading posts...';
-
-  const { data: posts, error } = await supabase
-    .from('posts')
-    .select('id, content, created_at, author_id')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    newsFeed.textContent = 'Could not load posts: ' + error.message;
-    return;
-  }
-
-  newsFeed.replaceChildren();
-
-  if (!posts || posts.length === 0) {
-    const emptyP = document.createElement('p');
-    emptyP.textContent = 'No posts yet. Be the first to post on Great Book!';
-    newsFeed.appendChild(emptyP);
-    return;
-  }
-
-  const postIds = posts.map(p => p.id);
-
-  const [{ data: likesData }, { data: commentsData }] = await Promise.all([
-    supabase.from('post_likes').select('post_id, user_id').in('post_id', postIds),
-    supabase.from('post_comments').select('id, post_id, user_id, content, created_at').in('post_id', postIds).order('created_at', { ascending: true })
-  ]);
-
-  const likesList = likesData || [];
-  const commentsList = commentsData || [];
-
-  const authorMap = await getAuthorNameMap([
-    ...posts.map(p => p.author_id),
-    ...commentsList.map(c => c.user_id)
-  ]);
-
-  posts.forEach(post => {
-    const card = document.createElement('div');
-    card.className = 'postCard';
-
-    const postLikes = likesList.filter(l => l.post_id === post.id);
-    const postComments = commentsList.filter(c => c.post_id === post.id);
-    const userLiked = currentUserId ? postLikes.some(l => l.user_id === currentUserId) : false;
-
-    const authorDiv = document.createElement('div');
-    authorDiv.className = 'postAuthor';
-    authorDiv.textContent = authorMap.get(post.author_id) || 'Great Book Member';
-
-    const timeSpan = document.createElement('span');
-    timeSpan.className = 'postTime';
-    timeSpan.textContent = new Date(post.created_at).toLocaleString();
-
-    const bodyP = document.createElement('p');
-    bodyP.className = 'postBody';
-    bodyP.textContent = post.content;
-
-    const statsDiv = document.createElement('div');
-    statsDiv.className = 'postStats';
-
-    const likeCountSpan = document.createElement('span');
-    likeCountSpan.textContent = `${postLikes.length} ${postLikes.length === 1 ? 'Like' : 'Likes'}`;
-
-    const commentCountSpan = document.createElement('span');
-    commentCountSpan.textContent = `${postComments.length} ${postComments.length === 1 ? 'Comment' : 'Comments'}`;
-
-    statsDiv.appendChild(likeCountSpan);
-    statsDiv.appendChild(commentCountSpan);
-
-    const actionsDiv = document.createElement('div');
-    actionsDiv.className = 'postActions';
-
-    const likeBtn = document.createElement('button');
-    likeBtn.type = 'button';
-    likeBtn.className = userLiked ? 'actionBtn liked' : 'actionBtn';
-    likeBtn.textContent = userLiked ? 'Liked' : 'Like';
-    likeBtn.addEventListener('click', () => toggleLike(post.id, likeBtn));
-
-    const commentsBox = document.createElement('div');
-    commentsBox.className = openCommentBoxes.has(post.id) ? 'commentsBox' : 'commentsBox hidden';
-
-    const commentToggleBtn = document.createElement('button');
-    commentToggleBtn.type = 'button';
-    commentToggleBtn.className = 'actionBtn';
-    commentToggleBtn.textContent = 'Comment';
-    commentToggleBtn.addEventListener('click', () => {
-      const isHidden = commentsBox.classList.toggle('hidden');
-      if (!isHidden) {
-        openCommentBoxes.add(post.id);
-      } else {
-        openCommentBoxes.delete(post.id);
-      }
-    });
-
-    actionsDiv.appendChild(likeBtn);
-    actionsDiv.appendChild(commentToggleBtn);
-
-    const commentListDiv = document.createElement('div');
-    commentListDiv.className = 'commentList';
-
-    if (!postComments.length) {
-      const noCommentP = document.createElement('p');
-      noCommentP.style.color = '#52607a';
-      noCommentP.style.fontSize = '13px';
-      noCommentP.styl
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -1109,7 +913,6 @@ function showUser(user) {
   loadPosts();
 }
 
-// CREATE POST
 const createPostBtn = document.getElementById('createPostBtn');
 const postText = document.getElementById('postText');
 
@@ -1153,7 +956,6 @@ if (createPostBtn && postText) {
   });
 }
 
-// NAVIGATION TABS
 document.getElementById('homeNavBtn')?.addEventListener('click', () => {
   showFeedTab();
   loadPosts();
@@ -1199,7 +1001,6 @@ document.getElementById('dreamsBtn')?.addEventListener('click', () => {
   openExtraTab('dreamsBtn', 'Great Dreams', 'Share goals, ideas, and inspiration on Great Book.');
 });
 
-// SWITCH BETWEEN LOGIN AND SIGNUP
 document.getElementById('switchLink')?.addEventListener('click', () => {
   isSignup = !isSignup;
 
@@ -1217,7 +1018,6 @@ document.getElementById('switchLink')?.addEventListener('click', () => {
   showMessage('');
 });
 
-// BACK TO LOGIN FROM OTP
 document.getElementById('backToLoginBtn')?.addEventListener('click', () => {
   isSignup = false;
   document.getElementById('heading').textContent = 'Welcome Back!';
@@ -1229,7 +1029,6 @@ document.getElementById('backToLoginBtn')?.addEventListener('click', () => {
   showMessage('');
 });
 
-// FORGOT PASSWORD
 document.getElementById('forgotPassword')?.addEventListener('click', async (event) => {
   event.preventDefault();
 
@@ -1252,7 +1051,6 @@ document.getElementById('forgotPassword')?.addEventListener('click', async (even
   }
 });
 
-// VERIFY EMAIL OTP
 document.getElementById('verifyOtpBtn')?.addEventListener('click', async () => {
   const e = email.value.trim();
   const token = document.getElementById('otpCode').value.trim();
@@ -1291,7 +1089,6 @@ document.getElementById('verifyOtpBtn')?.addEventListener('click', async () => {
   }
 });
 
-// RESEND EMAIL OTP
 document.getElementById('resendOtpBtn')?.addEventListener('click', async () => {
   const e = email.value.trim();
   const btn = document.getElementById('resendOtpBtn');
@@ -1327,7 +1124,6 @@ document.getElementById('resendOtpBtn')?.addEventListener('click', async () => {
   }
 });
 
-// LOGIN AND SIGNUP SUBMIT
 document.getElementById('submitBtn')?.addEventListener('click', async () => {
   const e = email.value.trim();
   const p = password.value;
@@ -1388,7 +1184,6 @@ document.getElementById('submitBtn')?.addEventListener('click', async () => {
   }
 });
 
-// UPDATE NEW PASSWORD
 document.getElementById('updatePasswordBtn')?.addEventListener('click', async () => {
   const newPassword = document.getElementById('newPassword').value;
   const resetMessage = document.getElementById('resetMessage');
@@ -1412,7 +1207,6 @@ document.getElementById('updatePasswordBtn')?.addEventListener('click', async ()
   }
 });
 
-// SAVE PROFILE
 document.getElementById('saveProfileBtn')?.addEventListener('click', async () => {
   const btn = document.getElementById('saveProfileBtn');
   btn.disabled = true;
@@ -1453,7 +1247,6 @@ document.getElementById('saveProfileBtn')?.addEventListener('click', async () =>
   }
 });
 
-// LOGOUT
 document.getElementById('logoutBtn')?.addEventListener('click', async () => {
   const btn = document.getElementById('logoutBtn');
   btn.disabled = true;
@@ -1470,7 +1263,6 @@ document.getElementById('logoutBtn')?.addEventListener('click', async () => {
   showMessage('You have logged out.');
 });
 
-// AUTH STATE LISTENER
 supabase.auth.onAuthStateChange((event) => {
   if (event === 'PASSWORD_RECOVERY') {
     authForm.classList.add('hidden');
@@ -1481,7 +1273,6 @@ supabase.auth.onAuthStateChange((event) => {
   }
 });
 
-// EXISTING SESSION CHECK
 try {
   const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
 
@@ -1494,7 +1285,6 @@ try {
   showMessage('Auth init error: ' + err.message, 'red');
 }
 
-// FEED SEARCH
 const searchBtn = document.getElementById('greatBookSearchBtn');
 const searchInput = document.getElementById('greatBookSearchInput');
 
@@ -1516,7 +1306,6 @@ function performGreatBookSearch() {
 searchBtn?.addEventListener('click', performGreatBookSearch);
 searchInput?.addEventListener('input', performGreatBookSearch);
 
-// FRIENDS SYSTEM
 const friendsBtn = document.getElementById('friendsBtn');
 const friendsSearchInput = document.getElementById('friendsSearchInput');
 const friendsSearchBtn = document.getElementById('friendsSearchBtn');
