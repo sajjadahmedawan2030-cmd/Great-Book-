@@ -4,110 +4,418 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Great Book</title>
-  
-<style>
-/* GREAT BOOK - FACEBOOK STYLE THEME */
+
+/* =====================================
+   GREAT BOOK - UNIFIED TURQUOISE THEME
+   ===================================== */
 
 :root {
-  --gb-blue: #1877f2;
+  --gb-primary: #168f9a;
+  --gb-primary-dark: #107780;
+  --gb-primary-light: #e4f5f5;
+  --gb-bg: #f3f9f9;
   --gb-white: #ffffff;
-  --gb-bg: #f0f2f5;
-  --gb-text: #1c1e21;
-  --gb-border: #e4e6eb;
+  --gb-text: #243638;
+  --gb-muted: #657b7d;
+  --gb-border: #d9e8e8;
+  --gb-shadow: 0 4px 16px rgba(22, 100, 105, 0.09);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 .hidden {
   display: none !important;
 }
 
-#homePage {
-  width: 100%;
+body {
+  margin: 0;
   min-height: 100vh;
   background: var(--gb-bg);
   color: var(--gb-text);
   font-family: Arial, sans-serif;
 }
 
-#homePage header {
-  background: var(--gb-blue);
+/* GLOBAL HEADER */
+
+body > header {
+  background: linear-gradient(135deg, var(--gb-primary-dark), var(--gb-primary));
   color: white;
-  padding: 16px;
   text-align: center;
-  font-size: 28px;
+  padding: 24px 12px;
+  font-size: 30px;
   font-weight: bold;
-  box-shadow: 0 2px 8px #00000018;
+  letter-spacing: 1px;
+  box-shadow: var(--gb-shadow);
 }
+
+/* GLOBAL BUTTONS */
+
+button {
+  background: var(--gb-primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: var(--gb-primary-dark);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* GLOBAL INPUTS */
+
+input,
+textarea,
+select {
+  width: 100%;
+  background: white;
+  color: var(--gb-text);
+  border: 1px solid var(--gb-border);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--gb-primary-light);
+  border-color: var(--gb-primary);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* LOGIN */
+
+#authForm,
+#otpForm,
+#resetPasswordForm {
+  width: calc(100% - 24px);
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 26px 22px;
+  background: white;
+  border: 1px solid var(--gb-border);
+  border-radius: 18px;
+  box-shadow: var(--gb-shadow);
+}
+
+#authForm h2,
+#otpForm h2,
+#resetPasswordForm h2 {
+  text-align: center;
+  color: var(--gb-primary-dark);
+  font-size: 26px;
+}
+
+#authForm input,
+#otpForm input,
+#resetPasswordForm input {
+  margin: 9px 0;
+}
+
+#authForm #submitBtn,
+#otpForm button,
+#resetPasswordForm button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+#authForm #switchLink,
+#authForm #forgotPassword {
+  color: var(--gb-primary-dark);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* PROFILE */
+
+#profile {
+  width: calc(100% - 24px);
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 22px;
+  background: white;
+  color: var(--gb-text);
+  border: 1px solid var(--gb-border);
+  border-radius: 16px;
+  box-shadow: var(--gb-shadow);
+}
+
+#profile h2 {
+  color: var(--gb-primary-dark);
+  text-align: center;
+}
+
+#profile input,
+#profile textarea {
+  margin: 8px 0;
+}
+
+#profile button {
+  margin-top: 10px;
+}
+
+/* HOME PAGE */
+
+#homePage {
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 30px;
+  background: var(--gb-bg);
+  color: var(--gb-text);
+  font-family: Arial, sans-serif;
+}
+
+#homePage > header {
+  background: linear-gradient(135deg, var(--gb-primary-dark), var(--gb-primary));
+  color: white;
+  padding: 25px 14px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 0 0 18px 18px;
+  box-shadow: var(--gb-shadow);
+}
+
+/* SEARCH */
+
+.greatBookSearch {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  margin: 12px auto;
+  max-width: 750px;
+  background: white;
+  border: 1px solid var(--gb-border);
+  border-radius: 14px;
+  box-shadow: var(--gb-shadow);
+}
+
+.greatBookSearch input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.greatBookSearch button {
+  flex-shrink: 0;
+}
+
+/* NAVIGATION */
 
 #mainNavigation {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: 8px;
-  padding: 12px;
+  padding: 11px;
+  overflow-x: auto;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: white;
   border-bottom: 1px solid var(--gb-border);
+  scrollbar-width: thin;
 }
 
 #mainNavigation button {
-  width: auto;
-  margin: 0;
-  padding: 10px 16px;
-  border-radius: 8px;
-  background: white;
-  color: var(--gb-blue);
+  flex: 0 0 auto;
+  padding: 10px 15px;
   border: 1px solid var(--gb-border);
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
+  border-radius: 20px;
+  background: var(--gb-primary-light);
+  color: var(--gb-primary-dark);
+  font-size: 14px;
 }
 
 #mainNavigation button:hover {
-  background: #e7f3ff;
+  background: var(--gb-primary);
+  color: white;
 }
+
+/* HOME CONTENT */
 
 .homeContainer {
   width: calc(100% - 24px);
   max-width: 1000px;
-  margin: 22px auto;
-  padding: 12px;
-  box-sizing: border-box;
-}
-
-.welcomeBox,
-.postBox,
-.feedBox {
-  background: white;
-  padding: 20px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  border: 1px solid var(--gb-border);
-  box-shadow: 0 1px 3px #00000012;
+  margin: 20px auto;
+  padding: 0;
 }
 
 .welcomeBox {
-  text-align: center;
+  display: none;
 }
+
+/* POST AND FEED BOXES */
+
+.postBox,
+.feedBox {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--gb-border);
+  box-shadow: var(--gb-shadow);
+}
+
+.postBox h2,
+.feedBox h2 {
+  color: var(--gb-primary-dark);
+  font-size: 23px;
+}
+
+/* CREATE POST */
 
 #postText {
-  min-height: 110px;
-  resize: vertical;
+  display: block;
   width: 100%;
-  box-sizing: border-box;
+  min-height: 125px;
+  padding: 14px;
+  margin-bottom: 10px;
   border: 1px solid var(--gb-border);
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 15px;
+  border-radius: 12px;
+  font-size: 16px;
 }
+
+#createPostBtn {
+  margin-top: 8px;
+  padding: 13px 23px;
+  background: var(--gb-primary);
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+#createPostBtn:hover {
+  background: var(--gb-primary-dark);
+}
+
+/* NEWS FEED */
 
 #newsFeed {
-  line-height: 1.6;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
-#homePage button {
-  cursor: pointer;
+.greatBookPost {
+  padding: 16px;
+  margin-bottom: 16px;
+  background: white;
+  border: 1px solid var(--gb-border);
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(22, 100, 105, 0.06);
 }
+
+.greatBookPost img,
+.greatBookPost video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+
+/* FRIENDS SECTION */
+
+#friendsSection {
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--gb-border);
+  border-radius: 15px;
+  box-shadow: var(--gb-shadow);
+}
+
+#friendsSection h2 {
+  color: var(--gb-primary-dark);
+}
+
+.friendsSearch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.friendsSearch input {
+  flex: 1;
+  min-width: 0;
+}
+
+.friendsTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.friendsTabs button {
+  background: var(--gb-primary-light);
+  color: var(--gb-primary-dark);
+  border: 1px solid var(--gb-border);
+}
+
+.friendsTabs button:hover {
+  background: var(--gb-primary);
+  color: white;
+}
+
+#friendsSearchResults,
+#friendsContent {
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+/* LINKS AND TEXT */
+
+a {
+  color: var(--gb-primary-dark);
+}
+
+::selection {
+  background: #c8eeee;
+  color: var(--gb-text);
+}
+
+/* MOBILE DESIGN */
 
 @media (max-width: 600px) {
+
+  body > header {
+    font-size: 25px;
+    padding: 19px 10px;
+  }
+
+  #homePage > header {
+    font-size: 27px;
+    padding: 22px 10px;
+  }
+
   .homeContainer {
     width: 100%;
     margin: 10px auto;
@@ -116,7 +424,7 @@
 
   #mainNavigation {
     gap: 6px;
-    padding: 8px;
+    padding: 9px 7px;
   }
 
   #mainNavigation button {
@@ -124,366 +432,67 @@
     font-size: 13px;
   }
 
-  .welcomeBox,
   .postBox,
   .feedBox {
-    padding: 14px;
-    border-radius: 10px;
-  }
-}
-
-  
-/* GREAT BOOK - GLOBAL FACEBOOK STYLE */
-
-button {
-  background: #1877f2;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 18px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-button:hover {
-  background: #166fe5;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-input,
-textarea,
-select {
-  background: #ffffff;
-  color: #1c1e21;
-  border: 1px solid #ccd0d5;
-  border-radius: 8px;
-  padding: 11px;
-  font-family: Arial, sans-serif;
-  box-sizing: border-box;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: 2px solid #1877f2;
-  border-color: #1877f2;
-}
-
-#profile {
-  background: #ffffff;
-  color: #1c1e21;
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 1px 3px #00000018;
-}
-
-a {
-  color: #1877f2;
-}
-
-::selection {
-  background: #dbeafe;
-  color: #1c1e21;
-}
-  
-/* GREAT BOOK - NEW HOME PAGE DESIGN */
-
-#homePage {
-  background: #f0f5ff;
-  color: #172554;
-  padding-bottom: 30px;
-  font-family: Arial, sans-serif;
-}
-
-#homePage > header {
-  background: linear-gradient(135deg, #0756c9, #278cff);
-  color: white;
-  padding: 28px 14px;
-  text-align: center;
-  font-size: 32px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  border-radius: 0 0 22px 22px;
-  box-shadow: 0 5px 18px #0756c933;
-}
-
-#mainNavigation {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  padding: 16px 10px;
-  background: white;
-}
-
-#mainNavigation button {
-  padding: 12px 17px;
-  border: 1px solid #d9e7ff;
-  border-radius: 12px;
-  background: #f5f9ff;
-  color: #1764c0;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-#mainNavigation button:hover {
-  background: #1764c0;
-  color: white;
-}
-
-.homeContainer {
-  width: calc(100% - 24px);
-  max-width: 1000px;
-  margin: 20px auto;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.welcomeBox {
-  background: linear-gradient(135deg, #0756c9, #54a8ff);
-  color: white;
-  padding: 48px 20px;
-  border-radius: 22px;
-  text-align: center;
-  box-shadow: 0 8px 24px #0756c933;
-  margin-bottom: 22px;
-}
-
-.welcomeBox h2 {
-  font-size: 30px;
-  margin: 0 0 14px;
-}
-
-.welcomeBox p {
-  font-size: 17px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.postBox,
-.feedBox {
-  background: white;
-  padding: 22px;
-  border-radius: 18px;
-  margin-bottom: 22px;
-  box-shadow: 0 4px 16px #183b6815;
-  border: 1px solid #e2eaf5;
-}
-
-.postBox h2,
-.feedBox h2 {
-  color: #174b91;
-  font-size: 25px;
-}
-
-#postText {
-  width: 100%;
-  min-height: 125px;
-  border: 1px solid #cbdcf2;
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 16px;
-  box-sizing: border-box;
-}
-
-#createPostBtn {
-  margin-top: 12px;
-  padding: 13px 23px;
-  border-radius: 10px;
-  background: #1769d2;
-  color: white;
-  font-size: 16px;
-}
-
-#newsFeed {
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 480px) {
-  #homePage > header {
-    font-size: 27px;
-    padding: 23px 10px;
+    padding: 16px;
+    border-radius: 12px;
   }
 
-  #mainNavigation {
-    gap: 7px;
-    padding: 12px 6px;
+  .postBox h2,
+  .feedBox h2 {
+    font-size: 21px;
   }
 
-  #mainNavigation button {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  .welcomeBox {
-    padding: 36px 15px;
-  }
-
-  .welcomeBox h2 {
-    font-size: 25px;
-  }
-
-  .postBox,
-  .feedBox {
-    padding: 17px;
-  }
-}
-  
-/* GREAT BOOK LOGIN DESIGN */
-
-#authForm {
-  background: white;
-  max-width: 420px;
-  margin: 35px auto;
-  padding: 28px 22px;
-  border-radius: 20px;
-  box-shadow: 0 8px 28px rgba(20, 70, 130, 0.12);
-  border: 1px solid #e2eaf5;
-  box-sizing: border-box;
-}
-
-#authForm h2 {
-  text-align: center;
-  color: #0756c9;
-  font-size: 27px;
-  margin-bottom: 12px;
-}
-
-#authForm input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px;
-  margin: 9px 0;
-  border: 1px solid #cbdcf2;
-  border-radius: 11px;
-  font-size: 16px;
-}
-
-#authForm #submitBtn {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 11px;
-  background: #1769d2;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-}
-
-#authForm #switchLink,
-#authForm #forgotPassword {
-  color: #1769d2;
-  font-weight: bold;
-}
-
-@media (max-width: 480px) {
-  #authForm {
-    width: calc(100% - 24px);
-    padding: 23px 17px;
-  }
-}
-  
-/* GREAT BOOK PAGE BACKGROUND */
-
-body {
-  background: linear-gradient(135deg, #eaf3ff, #f7faff);
-  color: #172554;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-body > header {
-  background: linear-gradient(135deg, #0756c9, #278cff);
-  color: white;
-  text-align: center;
-  padding: 24px 12px;
-  font-size: 30px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  box-shadow: 0 4px 15px #0756c933;
-}
-  
-/* HIDE LARGE WELCOME BANNER */
-#homePage .welcomeBox {
-  display: none;
-}
-  
-/* GREAT BOOK FACEBOOK STYLE NAVIGATION */
-
-#mainNavigation {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  overflow-x: auto;
-  white-space: nowrap;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  gap: 8px;
-  padding: 10px;
-  background: white;
-  border-bottom: 1px solid #ddd;
-}
-
-#mainNavigation button {
-  flex: 0 0 auto;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 20px;
-  background: #f0f2f5;
-  color: #1764c0;
-  font-size: 14px;
-}
-
-#mainNavigation button:hover {
-  background: #dceaff;
-  color: #0756c9;
-}
-  
-/* GREAT BOOK SEARCH DESIGN */
-
-.greatBookSearch {
-  display: flex;
-  gap: 8px;
-  padding: 13px;
-  margin: 12px auto;
-  max-width: 750px;
-  background: white;
-  border: 1px solid #dce7f5;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px #173b6810;
-}
-
-.greatBookSearch input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #d5e1f0;
-  border-radius: 12px;
-  font-size: 15px;
-}
-
-.greatBookSearch button {
-  padding: 12px 18px;
-  border: none;
-  border-radius: 12px;
-  background: #1769d2;
-  color: white;
-  font-weight: bold;
-}
-
-@media (max-width: 480px) {
   .greatBookSearch {
     margin: 10px;
+    padding: 9px;
+  }
+
+  .greatBookSearch button {
+    padding: 10px 12px;
+  }
+
+  #profile,
+  #friendsSection {
+    padding: 15px;
+  }
+
+  #authForm,
+  #otpForm,
+  #resetPasswordForm {
+    padding: 22px 17px;
+    margin: 22px auto;
+  }
+
+  .friendsSearch {
+    flex-wrap: wrap;
+  }
+
+  .friendsTabs {
+    gap: 6px;
+  }
+
+  .friendsTabs button {
+    font-size: 12px;
+    padding: 9px 11px;
   }
 }
+
+@media (max-width: 360px) {
+
+  .greatBookSearch {
+    flex-wrap: wrap;
+  }
+
+  .greatBookSearch button {
+    width: 100%;
+  }
+
+  #createPostBtn {
+    width: 100%;
+  }
+}
+
   
 </style>
 </head>
