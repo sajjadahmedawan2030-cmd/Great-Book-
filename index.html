@@ -3,254 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Great Book</title>
+  <title>Great Book — Connect • Discover • Create</title>
   <style>
     :root {
-      --bg-dark: #090d16;
-      --turquoise-bg: rgba(5, 44, 46, 0.88);
-      --turquoise-surface: rgba(13, 148, 136, 0.14);
-      --turquoise-border: rgba(45, 212, 191, 0.35);
-      --turquoise-accent: #2dd4bf;
-      --turquoise-bright: #5eead4;
-      --text-main: #f0fdfa;
-      --text-muted: #99f6e4;
-      --neutral-card: rgba(17, 24, 39, 0.88);
-      --neutral-border: rgba(255, 255, 255, 0.12);
+      --bg-page: #ecfdf5;
+      --bg-gradient: linear-gradient(135deg, #e6fffa 0%, #ccfbf1 50%, #f0fdfa 100%);
+      --card-bg: #ffffff;
+      --turquoise-primary: #0d9488;
+      --turquoise-bright: #14b8a6;
+      --turquoise-soft: #ccfbf1;
+      --turquoise-tint: #f0fdfa;
+      --turquoise-border: #99f6e4;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-dark);
       min-height: 100vh;
-      padding: 20px 14px 48px;
-      position: relative;
-      overflow-x: hidden;
     }
 
-    /* Gemini-Style Window Theme Background */
-    .gemini-window-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.45;
-      transition: opacity 0.4s ease, filter 0.4s ease;
-      background:
-        radial-gradient(circle at 18% 22%, #4285f4 0%, transparent 45%),
-        radial-gradient(circle at 82% 28%, #9b72cb 0%, transparent 45%),
-        radial-gradient(circle at 50% 80%, #d96570 0%, transparent 45%),
-        radial-gradient(circle at 75% 75%, #38bdf8 0%, transparent 42%);
-      filter: blur(70px);
-      animation: geminiWindowShift 9s ease-in-out infinite alternate;
-    }
-
-    body.commenting-mode .gemini-window-bg {
-      opacity: 0.85;
-      animation-duration: 4s;
-      filter: blur(65px) saturate(1.35);
-    }
-
-    @keyframes geminiWindowShift {
-      0% { transform: scale(1) rotate(0deg); filter: blur(68px) hue-rotate(0deg); }
-      50% { transform: scale(1.12) rotate(8deg); filter: blur(76px) hue-rotate(24deg); }
-      100% { transform: scale(1.05) rotate(-6deg); filter: blur(68px) hue-rotate(-18deg); }
-    }
-
-    @keyframes geminiFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes geminiTitleFlow {
-      to { background-position: 200% center; }
-    }
-
-    .container {
-      max-width: 700px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .brand-bar {
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--turquoise-border);
+      padding: 10px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6, #38bdf8);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: geminiTitleFlow 6s linear infinite;
-    }
-
-    .nav-tabs {
+    .brand-group {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e5e7eb;
-      border: 1px solid var(--neutral-border);
+    .brand-logo {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      background: linear-gradient(135deg, #0d9488, #2dd4bf);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--turquoise-primary);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .brand-tagline { display: inline; }
+    }
+
+    /* 3-Column Social Network Layout */
+    .app-shell {
+      max-width: 1180px;
+      margin: 18px auto;
+      padding: 0 14px 48px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 270px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--turquoise-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 18px rgba(13, 148, 136, 0.08);
+    }
+
+    /* Left Sidebar Navigation */
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
-    .tab-btn[data-tab="home"].active,
-    .tab-btn[data-tab="profile"].active {
+    .nav-item:hover {
+      background: var(--turquoise-tint);
+      color: var(--turquoise-primary);
+    }
+
+    .nav-item.active {
       background: linear-gradient(135deg, #0d9488, #14b8a6);
-      color: #032424;
-      border-color: transparent;
+      color: #ffffff;
     }
 
-    .tab-btn[data-tab="settings"].active,
-    .tab-btn[data-tab="contacts"].active {
-      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
+    .mini-profile-card {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--turquoise-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .mini-profile-card { display: none; }
+    }
+
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #2dd4bf);
       color: #fff;
-      border-color: transparent;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .page-view {
+    .avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Stories Row */
+    .stories-bar {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .story-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 64px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .story-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #0d9488, #2dd4bf, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--turquoise-tint);
+      color: var(--turquoise-primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    /* Views */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view-panel {
       display: none;
       flex-direction: column;
       gap: 16px;
     }
 
-    .page-view.active {
+    .view-panel.active {
       display: flex;
     }
 
-    /* Turquoise Theme for Main Page (Home) & User Profile Page */
-    .turquoise-page .card {
-      background: var(--turquoise-bg);
-      border: 1px solid var(--turquoise-border);
-      color: var(--text-main);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 10px 28px rgba(2, 29, 29, 0.45);
-    }
-
-    .turquoise-page label {
-      color: var(--text-muted);
-    }
-
-    .turquoise-page input[type="text"],
-    .turquoise-page textarea {
-      background: rgba(2, 29, 29, 0.82);
-      color: var(--text-main);
-      border: 1px solid var(--turquoise-border);
-    }
-
-    .turquoise-page .btn-ghost {
-      background: var(--turquoise-surface);
-      color: var(--text-main);
-      border: 1px solid var(--turquoise-border);
-    }
-
-    .turquoise-page .btn-primary {
-      background: linear-gradient(135deg, #14b8a6, #2dd4bf);
-      color: #032424;
-    }
-
-    .turquoise-page .post-item {
-      border-top: 1px solid var(--turquoise-border);
-    }
-
-    .turquoise-page .post-meta {
-      color: var(--text-muted);
-    }
-
-    .turquoise-page .action-btn {
-      background: var(--turquoise-surface);
-      color: var(--text-main);
-      border: 1px solid var(--turquoise-border);
-    }
-
-    .turquoise-page .action-btn.liked {
-      background: rgba(45, 212, 191, 0.28);
-      border-color: var(--turquoise-bright);
-      color: var(--turquoise-bright);
-    }
-
-    .turquoise-page .comment-pill {
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.22);
-      color: var(--text-main);
-    }
-
-    /* Neutral Card for Settings & Contacts */
-    .card {
-      background: var(--neutral-card);
-      border: 1px solid var(--neutral-border);
-      border-radius: 16px;
-      padding: 18px;
-      backdrop-filter: blur(18px);
-    }
-
-    .cover-banner {
-      height: 115px;
-      border-radius: 12px;
-      background: linear-gradient(120deg, #0f766e, #0d9488, #0891b2);
-      background-size: cover;
-      background-position: center;
-      margin-bottom: -40px;
-    }
-
-    .profile-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 0 8px;
-    }
-
-    .avatar-box {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 3px solid #042f2e;
-      background: #0f766e;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
-    .profile-meta { margin-top: 10px; }
-    .profile-name { font-size: 1.15rem; font-weight: 700; }
-    .profile-handle { font-size: 0.86rem; color: var(--text-muted); }
-    .profile-bio { margin-top: 8px; font-size: 0.9rem; line-height: 1.45; }
-
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
-    label { display: block; font-size: 0.82rem; color: #9ca3af; margin-bottom: 5px; }
-
-    input[type="text"], input[type="tel"], select, textarea {
+    textarea, input[type="text"], input[type="tel"], select {
       width: 100%;
-      background: rgba(11, 15, 25, 0.85);
-      color: #f9fafb;
-      border: 1px solid var(--neutral-border);
-      border-radius: 11px;
-      padding: 10px 12px;
+      background: var(--turquoise-tint);
+      color: var(--text-dark);
+      border: 1px solid var(--turquoise-border);
+      border-radius: 12px;
+      padding: 10px 13px;
       font-size: 0.92rem;
       font-family: inherit;
       outline: none;
@@ -258,282 +249,561 @@
 
     textarea { min-height: 82px; resize: vertical; }
 
-    .switch-row {
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--neutral-border);
-      font-size: 0.9rem;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
 
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    button { border: none; border-radius: 10px; padding: 9px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: #f9fafb; }
-    .btn-primary {
-      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
-      color: #fff;
-    }
-    .btn-small { padding: 6px 12px; font-size: 0.82rem; }
-    .status-banner { margin-top: 10px; font-size: 0.84rem; color: #5eead4; min-height: 18px; }
 
-    .preview-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .preview-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--turquoise-border); background: #000; }
-    .preview-item img, .preview-item video { max-width: 150px; max-height: 120px; display: block; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-turquoise {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: #ffffff;
+    }
+
+    .btn-soft {
+      background: var(--turquoise-tint);
+      color: var(--turquoise-primary);
+      border: 1px solid var(--turquoise-border);
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    .preview-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .preview-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--turquoise-border); }
+    .preview-item img, .preview-item video { max-width: 150px; max-height: 115px; display: block; }
     .remove-media {
       position: absolute; top: 4px; right: 4px; width: 22px; height: 22px;
-      border-radius: 50%; background: rgba(0, 0, 0, 0.75); color: #fff; padding: 0; font-size: 11px;
+      border-radius: 50%; background: rgba(15, 23, 42, 0.8); color: #fff; padding: 0; font-size: 11px;
     }
 
-    .post-item { padding: 14px 0; border-top: 1px solid var(--neutral-border); }
-    .post-item:first-child { border-top: none; padding-top: 0; }
-    .post-meta { font-size: 0.78rem; color: #9ca3af; margin-bottom: 6px; }
-    .post-text { font-size: 0.94rem; line-height: 1.45; margin-bottom: 10px; }
+    /* Post Item */
+    .post-card {
+      background: #fff;
+      border: 1px solid var(--turquoise-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(13, 148, 136, 0.06);
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .post-author { font-weight: 700; font-size: 0.95rem; color: var(--text-dark); }
+    .post-time { font-size: 0.78rem; color: var(--text-muted); }
+    .post-body { font-size: 0.94rem; line-height: 1.5; margin-bottom: 10px; }
+
     .post-media { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .post-media img, .post-media video { max-width: 100%; max-height: 360px; border-radius: 12px; }
+    .post-media img, .post-media video { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; }
 
     .post-actions { display: flex; gap: 10px; margin: 10px 0; }
     .action-btn {
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      color: #f9fafb;
-      border: 1px solid var(--neutral-border);
+      background: var(--turquoise-tint);
+      color: var(--turquoise-primary);
+      border: 1px solid var(--turquoise-border);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.86rem;
+      padding: 8px;
       font-weight: 600;
     }
+    .action-btn.liked {
+      background: var(--turquoise-soft);
+      border-color: var(--turquoise-primary);
+    }
 
-    /* Gemini Colors When Commenting */
-    .comment-box-wrapper {
+    /* GEMINI COLOR-SHIFTING COMMENT WINDOW (Green / Purple / Blue / Cyan) */
+    @keyframes geminiCommentShift {
+      0% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.38);
+      }
+      33% {
+        background-position: 50% 50%;
+        box-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
+      }
+      66% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 22px rgba(59, 130, 246, 0.42);
+      }
+      100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.38);
+      }
+    }
+
+    .comment-window {
       margin-top: 8px;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 2px;
       background: var(--turquoise-border);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+      transition: all 0.3s ease;
     }
 
-    .comment-box-wrapper:focus-within {
-      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570, #38bdf8, #4285f4);
+    .comment-window:focus-within {
+      background: linear-gradient(120deg, #10b981, #8b5cf6, #3b82f6, #a855f7, #14b8a6);
       background-size: 300% 300%;
-      animation: geminiFlow 3s ease infinite;
-      box-shadow: 0 0 24px rgba(155, 114, 203, 0.55);
+      animation: geminiCommentShift 3.5s ease infinite;
     }
 
-    .comment-input-row {
+    .comment-inner {
       display: flex;
       gap: 6px;
-      background: #042424;
-      border-radius: 10px;
+      background: #ffffff;
+      border-radius: 12px;
       padding: 6px;
+      transition: background 0.4s ease;
     }
 
-    .comment-input-row input {
-      border: none !important;
-      background: transparent !important;
+    .comment-window:focus-within .comment-inner {
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.08), rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.08));
+    }
+
+    .comment-inner input {
+      border: none;
+      background: transparent;
       padding: 6px 8px;
     }
 
-    .comment-submit-btn {
-      background: linear-gradient(135deg, #14b8a6, #2dd4bf);
-      color: #032424;
-    }
-
-    .comment-box-wrapper:focus-within .comment-submit-btn {
-      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
-      background-size: 200% 200%;
-      animation: geminiFlow 3s ease infinite;
+    .comment-send-btn {
+      background: var(--turquoise-primary);
       color: #fff;
     }
 
+    .comment-window:focus-within .comment-send-btn {
+      background: linear-gradient(120deg, #10b981, #8b5cf6, #3b82f6);
+      background-size: 200% 200%;
+      animation: geminiCommentShift 3s ease infinite;
+    }
+
     .comments-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .comment-pill {
-      background: rgba(255, 255, 255, 0.06);
+    .comment-item {
+      background: var(--turquoise-tint);
+      border: 1px solid var(--turquoise-border);
       padding: 7px 11px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 0.86rem;
     }
 
+    /* Right Sidebar: Search + 9-Ball Gemini Loader + Trending + Suggested */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-box-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* 9 Small Balls Gemini Loader (Wave -> Circle -> Triangle in Circle -> Wave) */
+    .gemini-9balls-container {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--turquoise-tint);
+      border: 1px solid var(--turquoise-border);
+    }
+
+    .gemini-9balls-container.active {
+      display: flex;
+    }
+
+    .gemini-9balls-stage {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .g-ball {
+      position: absolute;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      margin-left: -2.25px;
+      margin-top: -2.25px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.55s ease;
+    }
+
+    .search-status-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--turquoise-primary);
+    }
+
+    .search-results-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .widget-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .trend-item {
+      padding: 8px 0;
+      border-top: 1px solid var(--turquoise-border);
+      font-size: 0.85rem;
+    }
+
+    .trend-item:first-of-type { border-top: none; padding-top: 0; }
+    .trend-tag { font-weight: 700; color: var(--turquoise-primary); }
+    .trend-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+    .suggest-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid var(--turquoise-border);
+    }
+
+    .suggest-row:first-of-type { border-top: none; padding-top: 0; }
+
+    /* Profile Header */
+    .cover-banner {
+      height: 120px;
+      border-radius: 12px;
+      background: linear-gradient(120deg, #0f766e, #14b8a6, #2dd4bf);
+      background-size: cover;
+      background-position: center;
+      margin-bottom: -38px;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: var(--turquoise-primary);
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+
+    .form-stack { display: flex; flex-direction: column; gap: 11px; margin-top: 10px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .switch-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 12px; background: var(--turquoise-tint);
+      border: 1px solid var(--turquoise-border); font-size: 0.88rem;
+    }
+    .status-note { margin-top: 8px; font-size: 0.84rem; color: var(--turquoise-primary); font-weight: 600; }
+
     .contact-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 0; border-top: 1px solid var(--neutral-border);
+      padding: 10px 0; border-top: 1px solid var(--turquoise-border);
     }
     .contact-row:first-child { border-top: none; padding-top: 0; }
-    .contact-name { font-size: 0.92rem; font-weight: 600; }
-    .contact-sub { font-size: 0.8rem; color: #9ca3af; }
-    .badge-joined {
-      font-size: 0.75rem; color: #5eead4; background: rgba(20, 184, 166, 0.18);
-      padding: 3px 8px; border-radius: 999px; margin-left: 6px;
+    .badge-member {
+      font-size: 0.72rem; background: var(--turquoise-soft); color: var(--turquoise-primary);
+      padding: 2px 8px; border-radius: 999px; margin-left: 6px; font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="gemini-window-bg"></div>
 
-  <div class="container">
-    <div class="brand-bar">
-      <div class="brand-title">Great Book</div>
-      <div class="nav-tabs">
-        <button type="button" class="tab-btn active" data-tab="home" id="tab-home" onclick="switchTab('home')">Home</button>
-        <button type="button" class="tab-btn" data-tab="profile" id="tab-profile" onclick="switchTab('profile')">Profile</button>
-        <button type="button" class="tab-btn" data-tab="settings" id="tab-settings" onclick="switchTab('settings')">Settings</button>
-        <button type="button" class="tab-btn" data-tab="contacts" id="tab-contacts" onclick="switchTab('contacts')">Contacts</button>
-      </div>
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-logo">GB</div>
+      <div class="brand-name">GREAT BOOK</div>
+      <span class="brand-tagline">Connect • Discover • Create • Learn • Enjoy</span>
     </div>
+    <button type="button" class="btn-soft btn-sm" onclick="switchView('contacts')">+ Invite Friends</button>
+  </header>
 
-    <!-- MAIN PAGE (HOME) - TURQUOISE THEME -->
-    <div id="view-home" class="page-view turquoise-page active">
-      <div class="card">
-        <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Great Book Feed</h3>
-        <textarea id="homePostInput" placeholder="What's happening on Great Book?"></textarea>
-        <input type="file" id="homeImagePicker" accept="image/*" multiple hidden />
-        <input type="file" id="homeVideoPicker" accept="video/*" multiple hidden />
-        <div id="homePreviewGrid" class="preview-grid"></div>
-        <div class="toolbar">
-          <div class="btn-row">
-            <button type="button" class="btn-ghost" onclick="document.getElementById('homeImagePicker').click()">+ Photo</button>
-            <button type="button" class="btn-ghost" onclick="document.getElementById('homeVideoPicker').click()">+ Video</button>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="card">
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" id="nav-home" onclick="switchView('home')">Home Feed</button>
+        <button type="button" class="nav-item" id="nav-profile" onclick="switchView('profile')">My Profile</button>
+        <button type="button" class="nav-item" id="nav-settings" onclick="switchView('settings')">Profile Settings</button>
+        <button type="button" class="nav-item" id="nav-contacts" onclick="switchView('contacts')">Scan Contacts</button>
+      </nav>
+
+      <div class="mini-profile-card">
+        <div class="avatar-sm" id="sideAvatar">AM</div>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;" id="sideName">Alex Morgan</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);" id="sideHandle">@alex_morgan</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Main Feed / Profile / Settings / Contacts -->
+    <main class="main-column">
+
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view-panel active">
+        <div class="card">
+          <div class="stories-bar">
+            <div class="story-pill"><div class="story-ring"><div class="story-inner">+</div></div><span>Your Story</span></div>
+            <div class="story-pill"><div class="story-ring"><div class="story-inner">SJ</div></div><span>Sarah</span></div>
+            <div class="story-pill"><div class="story-ring"><div class="story-inner">DC</div></div><span>David</span></div>
+            <div class="story-pill"><div class="story-ring"><div class="story-inner">ML</div></div><span>Maya</span></div>
+            <div class="story-pill"><div class="story-ring"><div class="story-inner">OF</div></div><span>Omar</span></div>
           </div>
-          <button type="button" class="btn-primary" onclick="publishFrom('home')">Publish Post</button>
         </div>
-      </div>
 
-      <div class="card">
-        <h3 style="font-size: 1rem; margin-bottom: 10px;">Recent Posts</h3>
-        <div id="homeFeed">
-          <p id="emptyHomeMsg" style="color: var(--text-muted); font-size: 0.88rem;">No posts yet. Create one above.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- USER PROFILE PAGE - TURQUOISE THEME -->
-    <div id="view-profile" class="page-view turquoise-page">
-      <div class="card">
-        <div class="cover-banner" id="profileCoverDisplay"></div>
-        <div class="profile-header-row">
-          <div class="avatar-box" id="profileAvatarDisplay">AM</div>
-          <button type="button" class="btn-ghost btn-small" onclick="switchTab('settings')">Edit Profile</button>
-        </div>
-        <div class="profile-meta">
-          <div class="profile-name" id="profileNameDisplay">Alex Morgan</div>
-          <div class="profile-handle" id="profileHandleDisplay">@alex_morgan</div>
-          <p class="profile-bio" id="profileBioDisplay">Building community spaces on Great Book.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <textarea id="profilePostInput" placeholder="Post directly to your profile..."></textarea>
-        <input type="file" id="profileImagePicker" accept="image/*" multiple hidden />
-        <input type="file" id="profileVideoPicker" accept="video/*" multiple hidden />
-        <div id="profilePreviewGrid" class="preview-grid"></div>
-        <div class="toolbar">
-          <div class="btn-row">
-            <button type="button" class="btn-ghost" onclick="document.getElementById('profileImagePicker').click()">+ Photo</button>
-            <button type="button" class="btn-ghost" onclick="document.getElementById('profileVideoPicker').click()">+ Video</button>
+        <div class="card">
+          <textarea id="homePostInput" placeholder="Share a post, photo, or video on Great Book..."></textarea>
+          <input type="file" id="homeImagePicker" accept="image/*" multiple hidden />
+          <input type="file" id="homeVideoPicker" accept="video/*" multiple hidden />
+          <div id="homePreviewGrid" class="preview-grid"></div>
+          <div class="toolbar">
+            <div class="btn-row">
+              <button type="button" class="btn-soft" onclick="document.getElementById('homeImagePicker').click()">+ Photo</button>
+              <button type="button" class="btn-soft" onclick="document.getElementById('homeVideoPicker').click()">+ Video</button>
+            </div>
+            <button type="button" class="btn-turquoise" onclick="publishPost('home')">Publish Post</button>
           </div>
-          <button type="button" class="btn-primary" onclick="publishFrom('profile')">Save to Profile</button>
+        </div>
+
+        <div id="homeFeedList" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="card" id="emptyHomeNote" style="color: var(--text-muted); font-size: 0.9rem;">
+            Welcome to Great Book! Publish your first post above.
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="view-profile" class="view-panel">
+        <div class="card">
+          <div class="cover-banner" id="profileCoverDisplay"></div>
+          <div class="profile-top">
+            <div class="avatar-lg" id="profileAvatarDisplay">AM</div>
+            <button type="button" class="btn-soft btn-sm" onclick="switchView('settings')">Edit Profile</button>
+          </div>
+          <div style="margin-top: 10px;">
+            <div style="font-size: 1.15rem; font-weight: 700;" id="profileNameDisplay">Alex Morgan</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="profileHandleDisplay">@alex_morgan</div>
+            <p style="margin-top: 8px; font-size: 0.9rem; line-height: 1.45;" id="profileBioDisplay">
+              Building community spaces on Great Book.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <textarea id="profilePostInput" placeholder="Save a new post directly to your profile..."></textarea>
+          <input type="file" id="profileImagePicker" accept="image/*" multiple hidden />
+          <input type="file" id="profileVideoPicker" accept="video/*" multiple hidden />
+          <div id="profilePreviewGrid" class="preview-grid"></div>
+          <div class="toolbar">
+            <div class="btn-row">
+              <button type="button" class="btn-soft" onclick="document.getElementById('profileImagePicker').click()">+ Photo</button>
+              <button type="button" class="btn-soft" onclick="document.getElementById('profileVideoPicker').click()">+ Video</button>
+            </div>
+            <button type="button" class="btn-turquoise" onclick="publishPost('profile')">Save to Profile</button>
+          </div>
+        </div>
+
+        <div id="profileFeedList" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="card" id="emptyProfileNote" style="color: var(--text-muted); font-size: 0.9rem;">
+            All posts you publish are saved automatically here.
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view-panel">
+        <div class="card">
+          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Profile Settings</h3>
+          <div class="form-stack">
+            <div>
+              <label for="inputDisplayName">Display Name</label>
+              <input type="text" id="inputDisplayName" value="Alex Morgan" />
+            </div>
+            <div>
+              <label for="inputUsername">Username</label>
+              <input type="text" id="inputUsername" value="@alex_morgan" />
+            </div>
+            <div>
+              <label for="inputBio">Bio</label>
+              <textarea id="inputBio">Building community spaces on Great Book.</textarea>
+            </div>
+            <div>
+              <label for="avatarFilePicker">Profile Photo</label>
+              <input type="file" id="avatarFilePicker" accept="image/*" />
+            </div>
+            <div>
+              <label for="coverFilePicker">Cover Photo</label>
+              <input type="file" id="coverFilePicker" accept="image/*" />
+            </div>
+            <div>
+              <label for="selectPostVisibility">Post Visibility</label>
+              <select id="selectPostVisibility">
+                <option value="public">Everyone</option>
+                <option value="connections">Connections Only</option>
+                <option value="private">Only Me</option>
+              </select>
+            </div>
+            <div class="switch-row">
+              <span>Allow Comments</span>
+              <input type="checkbox" id="toggleAllowComments" checked />
+            </div>
+            <div class="switch-row">
+              <span>Allow Contact Matching</span>
+              <input type="checkbox" id="toggleContactMatch" checked />
+            </div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn-turquoise" onclick="saveProfileSettings()">Save Settings</button>
+          </div>
+          <div class="status-note" id="settingsStatus"></div>
+        </div>
+      </section>
+
+      <!-- CONTACTS & INVITE VIEW -->
+      <section id="view-contacts" class="view-panel">
+        <div class="card">
+          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Contact Scanning & Invites</h3>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">
+            Scan your contacts to find people already on Great Book or send invite links to grow your community.
+          </p>
+          <div class="toolbar">
+            <div class="btn-row">
+              <button type="button" class="btn-turquoise" onclick="scanDeviceContacts()">Scan Contacts</button>
+              <button type="button" class="btn-soft" onclick="copyInviteLink()">Copy Invite Link</button>
+            </div>
+          </div>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--turquoise-border);">
+            <label for="manualContactName">Add Contact</label>
+            <div class="btn-row" style="margin-top: 6px;">
+              <input type="text" id="manualContactName" placeholder="Name" style="flex: 1; min-width: 120px;" />
+              <input type="tel" id="manualContactPhone" placeholder="+1 555 0199" style="flex: 1; min-width: 120px;" />
+              <button type="button" class="btn-soft" onclick="addManualContact()">Add</button>
+            </div>
+          </div>
+          <div class="status-note" id="contactStatus"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1rem; margin-bottom: 10px;">Contacts List</h3>
+          <div id="contactsList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sidebar: Explore Search (9-Ball Gemini Loader), Trending & Suggested -->
+    <aside class="right-column">
+      <div class="card">
+        <div class="widget-title">Explore Great Book</div>
+        <div class="search-box-row">
+          <input
+            type="text"
+            id="exploreSearchInput"
+            placeholder="Search posts, people..."
+            onkeydown="if(event.key === 'Enter') runExploreSearch()"
+          />
+          <button type="button" class="btn-turquoise btn-sm" onclick="runExploreSearch()">Search</button>
+        </div>
+
+        <!-- 9 Small Balls Gemini Loader (Wave -> Circle -> Triangle in Circle -> Wave) -->
+        <div class="gemini-9balls-container" id="geminiSearchLoader">
+          <div class="gemini-9balls-stage" id="gemini9BallsStage"></div>
+          <span class="search-status-text">Searching Great Book...</span>
+        </div>
+
+        <div class="search-results-box" id="searchResultsBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="widget-title">Trending Now</div>
+        <div class="trend-item">
+          <div class="trend-tag">#GreatBookCommunity</div>
+          <div class="trend-sub">12.4K posts</div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-tag">#CreativeMinds</div>
+          <div class="trend-sub">8.1K posts</div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-tag">#TechAndDesign</div>
+          <div class="trend-sub">5.7K posts</div>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="font-size: 1rem; margin-bottom: 10px;">My Saved Posts</h3>
-        <div id="profileFeed">
-          <p id="emptyProfileMsg" style="color: var(--text-muted); font-size: 0.88rem;">Posts you publish appear here automatically.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- SETTINGS PAGE -->
-    <div id="view-settings" class="page-view">
-      <div class="card">
-        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Profile Settings</h3>
-        <div class="form-grid">
+        <div class="widget-title">Suggested for You</div>
+        <div class="suggest-row">
           <div>
-            <label for="inputDisplayName">Display Name</label>
-            <input type="text" id="inputDisplayName" value="Alex Morgan" />
+            <div style="font-weight: 700; font-size: 0.86rem;">Amelia Stone</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">@amelia_s</div>
           </div>
-          <div>
-            <label for="inputUsername">Username</label>
-            <input type="text" id="inputUsername" value="@alex_morgan" />
-          </div>
-          <div>
-            <label for="inputBio">Bio</label>
-            <textarea id="inputBio">Building community spaces on Great Book.</textarea>
-          </div>
-          <div>
-            <label for="avatarFilePicker">Profile Photo</label>
-            <input type="file" id="avatarFilePicker" accept="image/*" />
-          </div>
-          <div>
-            <label for="coverFilePicker">Cover Photo</label>
-            <input type="file" id="coverFilePicker" accept="image/*" />
-          </div>
-          <div>
-            <label for="selectPostVisibility">Post Visibility</label>
-            <select id="selectPostVisibility">
-              <option value="public">Everyone</option>
-              <option value="connections">Connections Only</option>
-              <option value="private">Only Me</option>
-            </select>
-          </div>
-          <div class="switch-row">
-            <span>Allow Comments</span>
-            <input type="checkbox" id="toggleAllowComments" checked />
-          </div>
-          <div class="switch-row">
-            <span>Allow Contact Matching</span>
-            <input type="checkbox" id="toggleContactMatch" checked />
-          </div>
+          <button type="button" class="btn-turquoise btn-sm" onclick="toggleFollow(this)">Follow</button>
         </div>
-        <div class="toolbar">
-          <button type="button" class="btn-primary" onclick="saveProfileSettings()">Save Settings</button>
+        <div class="suggest-row">
+          <div>
+            <div style="font-weight: 700; font-size: 0.86rem;">James Martin</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">@jmartin</div>
+          </div>
+          <button type="button" class="btn-turquoise btn-sm" onclick="toggleFollow(this)">Follow</button>
         </div>
-        <div class="status-banner" id="settingsStatus"></div>
+        <div class="suggest-row">
+          <div>
+            <div style="font-weight: 700; font-size: 0.86rem;">Olivia Wang</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">@olivia_w</div>
+          </div>
+          <button type="button" class="btn-turquoise btn-sm" onclick="toggleFollow(this)">Follow</button>
+        </div>
       </div>
-    </div>
-
-    <!-- CONTACTS PAGE -->
-    <div id="view-contacts" class="page-view">
-      <div class="card">
-        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Contact Scanning & Invites</h3>
-        <p style="font-size: 0.84rem; color: #9ca3af;">Scan contacts to find members on Great Book or invite friends.</p>
-        <div class="toolbar">
-          <div class="btn-row">
-            <button type="button" class="btn-primary" onclick="scanDeviceContacts()">Scan Contacts</button>
-            <button type="button" class="btn-ghost" onclick="copyInviteLink()">Copy Invite Link</button>
-          </div>
-        </div>
-        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--neutral-border);">
-          <label for="manualContactName">Add Contact</label>
-          <div class="btn-row" style="margin-top: 6px;">
-            <input type="text" id="manualContactName" placeholder="Name" style="flex: 1; min-width: 130px;" />
-            <input type="tel" id="manualContactPhone" placeholder="+1 555 0199" style="flex: 1; min-width: 130px;" />
-            <button type="button" class="btn-ghost" onclick="addTestContact()">Add</button>
-          </div>
-        </div>
-        <div class="status-banner" id="contactStatus"></div>
-      </div>
-
-      <div class="card">
-        <h3 style="font-size: 1rem; margin-bottom: 10px;">Contacts List</h3>
-        <div id="contactsList"></div>
-      </div>
-    </div>
+    </aside>
   </div>
 
   <script>
     const REFERRAL_LINK = 'https://greatbook.app/join?ref=alex_morgan';
     let stagedHomeMedia = [];
     let stagedProfileMedia = [];
-    let uploadedAvatarDataUrl = '';
-    let uploadedCoverDataUrl = '';
+    let uploadedAvatarUrl = '';
+    let uploadedCoverUrl = '';
+    let savedPostsStore = [];
 
     let contactsData = [
       { id: 1, name: 'Sarah Jenkins', phone: '+1 555 0121', onGreatBook: true, connected: false, invited: false },
@@ -542,22 +812,139 @@
       { id: 4, name: 'Omar Farooq', phone: '+1 555 0192', onGreatBook: false, connected: false, invited: false }
     ];
 
-    function setCommentingMode(active) {
-      document.body.classList.toggle('commenting-mode', active);
-    }
-
-    function switchTab(tabName) {
-      ['home', 'profile', 'settings', 'contacts'].forEach((name) => {
-        document.getElementById('view-' + name).classList.toggle('active', name === tabName);
-        document.getElementById('tab-' + name).classList.toggle('active', name === tabName);
+    // Navigation
+    function switchView(name) {
+      ['home', 'profile', 'settings', 'contacts'].forEach((v) => {
+        document.getElementById('view-' + v).classList.toggle('active', v === name);
+        document.getElementById('nav-' + v).classList.toggle('active', v === name);
       });
     }
 
+    function toggleFollow(btn) {
+      if (btn.textContent === 'Follow') {
+        btn.textContent = 'Following';
+        btn.className = 'btn-soft btn-sm';
+      } else {
+        btn.textContent = 'Follow';
+        btn.className = 'btn-turquoise btn-sm';
+      }
+    }
+
+    // 9 Small Balls Gemini Loader (Wave -> Circle -> Triangle in Circle -> Wave)
+    const BALL_COUNT = 9;
+    const BALL_COLORS = ['#10b981', '#14b8a6', '#3b82f6', '#8b5cf6', '#a855f7', '#06b6d4', '#10b981', '#8b5cf6', '#3b82f6'];
+    let ballElements = [];
+    let loaderInterval = null;
+    let loaderPhase = 0;
+
+    function initGemini9Balls() {
+      const stage = document.getElementById('gemini9BallsStage');
+      stage.innerHTML = '';
+      ballElements = [];
+      for (let i = 0; i < BALL_COUNT; i++) {
+        const b = document.createElement('span');
+        b.className = 'g-ball';
+        b.style.backgroundColor = BALL_COLORS[i % BALL_COLORS.length];
+        stage.appendChild(b);
+        ballElements.push(b);
+      }
+      apply9BallsShape(0);
+    }
+
+    function apply9BallsShape(phase) {
+      // Phase 0: Wave (9 dots in a sine wave)
+      // Phase 1: Circle (9 dots around a compact Gemini-sized circle)
+      // Phase 2: Triangle inside Circle (6 dots outer circle + 3 dots inner triangle)
+      const radius = 12;
+      for (let i = 0; i < BALL_COUNT; i++) {
+        let x = 0;
+        let y = 0;
+        if (phase === 0) {
+          // Wave
+          x = (i - 4) * 3.6;
+          y = Math.sin(i * 0.9) * 5.5;
+        } else if (phase === 1) {
+          // Circle
+          const angle = (i / BALL_COUNT) * Math.PI * 2 - Math.PI / 2;
+          x = Math.cos(angle) * radius;
+          y = Math.sin(angle) * radius;
+        } else {
+          // Triangle inside Circle
+          if (i < 6) {
+            const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
+            x = Math.cos(angle) * (radius + 1);
+            y = Math.sin(angle) * (radius + 1);
+          } else {
+            const triIdx = i - 6;
+            const triAngle = (triIdx / 3) * Math.PI * 2 - Math.PI / 2;
+            x = Math.cos(triAngle) * 5.5;
+            y = Math.sin(triAngle) * 5.5;
+          }
+        }
+        ballElements[i].style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      }
+    }
+
+    function start9BallsLoader() {
+      const container = document.getElementById('geminiSearchLoader');
+      container.classList.add('active');
+      loaderPhase = 0;
+      apply9BallsShape(loaderPhase);
+      clearInterval(loaderInterval);
+      loaderInterval = setInterval(() => {
+        loaderPhase = (loaderPhase + 1) % 3;
+        apply9BallsShape(loaderPhase);
+      }, 650);
+    }
+
+    function stop9BallsLoader() {
+      clearInterval(loaderInterval);
+      loaderInterval = null;
+      document.getElementById('geminiSearchLoader').classList.remove('active');
+    }
+
+    function runExploreSearch() {
+      const query = document.getElementById('exploreSearchInput').value.trim();
+      const resultsBox = document.getElementById('searchResultsBox');
+      if (!query) return;
+
+      resultsBox.innerHTML = '';
+      start9BallsLoader();
+
+      // Simulate search processing until results arrive
+      setTimeout(() => {
+        stop9BallsLoader();
+        const qLower = query.toLowerCase();
+        const matchedPosts = savedPostsStore.filter((p) => p.text.toLowerCase().includes(qLower));
+        const matchedPeople = contactsData.filter((c) => c.name.toLowerCase().includes(qLower));
+
+        if (matchedPosts.length === 0 && matchedPeople.length === 0) {
+          resultsBox.innerHTML = `<div style="font-size:0.82rem;color:var(--text-muted);">No matches found for "${escapeHTML(query)}".</div>`;
+          return;
+        }
+
+        matchedPeople.forEach((person) => {
+          const item = document.createElement('div');
+          item.className = 'comment-item';
+          item.innerHTML = `<strong>Member:</strong> ${escapeHTML(person.name)} (${escapeHTML(person.phone)})`;
+          resultsBox.appendChild(item);
+        });
+
+        matchedPosts.forEach((post) => {
+          const item = document.createElement('div');
+          item.className = 'comment-item';
+          item.innerHTML = `<strong>Post:</strong> ${escapeHTML(post.text.slice(0, 80))}`;
+          resultsBox.appendChild(item);
+        });
+      }, 2400);
+    }
+
+    // Profile Settings
     document.getElementById('avatarFilePicker').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { uploadedAvatarDataUrl = reader.result; };
+      reader.onload = () => { uploadedAvatarUrl = reader.result; };
       reader.readAsDataURL(file);
     });
 
@@ -565,7 +952,7 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { uploadedCoverDataUrl = reader.result; };
+      reader.onload = () => { uploadedCoverUrl = reader.result; };
       reader.readAsDataURL(file);
     });
 
@@ -578,16 +965,23 @@
       document.getElementById('profileNameDisplay').textContent = name;
       document.getElementById('profileHandleDisplay').textContent = handle;
       document.getElementById('profileBioDisplay').textContent = bio;
+      document.getElementById('sideName').textContent = name;
+      document.getElementById('sideHandle').textContent = handle;
 
-      const avatarBox = document.getElementById('profileAvatarDisplay');
-      if (uploadedAvatarDataUrl) {
-        avatarBox.innerHTML = `<img src="${uploadedAvatarDataUrl}" alt="Avatar" />`;
+      const initials = name.slice(0, 2).toUpperCase();
+      const lgAv = document.getElementById('profileAvatarDisplay');
+      const smAv = document.getElementById('sideAvatar');
+
+      if (uploadedAvatarUrl) {
+        lgAv.innerHTML = `<img src="${uploadedAvatarUrl}" alt="Avatar" />`;
+        smAv.innerHTML = `<img src="${uploadedAvatarUrl}" alt="Avatar" />`;
       } else {
-        avatarBox.textContent = name.slice(0, 2).toUpperCase();
+        lgAv.textContent = initials;
+        smAv.textContent = initials;
       }
 
-      if (uploadedCoverDataUrl) {
-        document.getElementById('profileCoverDisplay').style.backgroundImage = `url('${uploadedCoverDataUrl}')`;
+      if (uploadedCoverUrl) {
+        document.getElementById('profileCoverDisplay').style.backgroundImage = `url('${uploadedCoverUrl}')`;
       }
 
       const status = document.getElementById('settingsStatus');
@@ -595,136 +989,130 @@
       setTimeout(() => { status.textContent = ''; }, 2500);
     }
 
-    function getStagedArray(scope) {
+    // Media Selection
+    function getStagedMedia(scope) {
       return scope === 'home' ? stagedHomeMedia : stagedProfileMedia;
     }
 
-    function handleMediaSelect(files, type, scope) {
-      const arr = getStagedArray(scope);
+    function handleMediaFiles(files, type, scope) {
+      const list = getStagedMedia(scope);
       Array.from(files).forEach((file) => {
         const maxMB = type === 'image' ? 10 : 50;
         if (file.size > maxMB * 1024 * 1024) {
           alert(`"${file.name}" exceeds ${maxMB}MB limit.`);
           return;
         }
-        arr.push({ type, url: URL.createObjectURL(file) });
+        list.push({ type, url: URL.createObjectURL(file) });
       });
-      renderPreviews(scope);
+      renderMediaPreviews(scope);
     }
 
-    document.getElementById('homeImagePicker').addEventListener('change', (e) => {
-      handleMediaSelect(e.target.files, 'image', 'home');
-      e.target.value = '';
-    });
-    document.getElementById('homeVideoPicker').addEventListener('change', (e) => {
-      handleMediaSelect(e.target.files, 'video', 'home');
-      e.target.value = '';
-    });
-    document.getElementById('profileImagePicker').addEventListener('change', (e) => {
-      handleMediaSelect(e.target.files, 'image', 'profile');
-      e.target.value = '';
-    });
-    document.getElementById('profileVideoPicker').addEventListener('change', (e) => {
-      handleMediaSelect(e.target.files, 'video', 'profile');
-      e.target.value = '';
-    });
+    document.getElementById('homeImagePicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'image', 'home'); e.target.value = ''; });
+    document.getElementById('homeVideoPicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'video', 'home'); e.target.value = ''; });
+    document.getElementById('profileImagePicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'image', 'profile'); e.target.value = ''; });
+    document.getElementById('profileVideoPicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'video', 'profile'); e.target.value = ''; });
 
-    function removeStagedMedia(index, scope) {
-      const arr = getStagedArray(scope);
-      URL.revokeObjectURL(arr[index].url);
-      arr.splice(index, 1);
-      renderPreviews(scope);
+    function removeMedia(idx, scope) {
+      const list = getStagedMedia(scope);
+      URL.revokeObjectURL(list[idx].url);
+      list.splice(idx, 1);
+      renderMediaPreviews(scope);
     }
 
-    function renderPreviews(scope) {
-      const arr = getStagedArray(scope);
-      const gridId = scope === 'home' ? 'homePreviewGrid' : 'profilePreviewGrid';
-      const grid = document.getElementById(gridId);
+    function renderMediaPreviews(scope) {
+      const list = getStagedMedia(scope);
+      const grid = document.getElementById(scope === 'home' ? 'homePreviewGrid' : 'profilePreviewGrid');
       grid.innerHTML = '';
-      arr.forEach((item, idx) => {
+      list.forEach((item, idx) => {
         const div = document.createElement('div');
         div.className = 'preview-item';
         div.innerHTML = item.type === 'image'
-          ? `<img src="${item.url}" alt="Preview" /><button type="button" class="remove-media" onclick="removeStagedMedia(${idx}, '${scope}')">✕</button>`
-          : `<video src="${item.url}" controls></video><button type="button" class="remove-media" onclick="removeStagedMedia(${idx}, '${scope}')">✕</button>`;
+          ? `<img src="${item.url}" alt="Preview" /><button type="button" class="remove-media" onclick="removeMedia(${idx}, '${scope}')">✕</button>`
+          : `<video src="${item.url}" controls></video><button type="button" class="remove-media" onclick="removeMedia(${idx}, '${scope}')">✕</button>`;
         grid.appendChild(div);
       });
     }
 
-    function buildPostElement(postId, text, mediaList, timeStr, allowComments) {
+    // Create Post & Auto-Save to Profile
+    function createPostCard(postId, authorName, authorHandle, text, mediaList, timeStr, allowComments) {
       const mediaHTML = mediaList.map((m) =>
         m.type === 'image'
-          ? `<img src="${m.url}" alt="Post image" />`
+          ? `<img src="${m.url}" alt="Post media" />`
           : `<video src="${m.url}" controls></video>`
       ).join('');
 
-      const commentHTML = allowComments ? `
-        <div class="comment-box-wrapper">
-          <div class="comment-input-row">
+      const commentSection = allowComments ? `
+        <div class="comment-window">
+          <div class="comment-inner">
             <input
               type="text"
               placeholder="Write a comment..."
-              onfocus="setCommentingMode(true)"
-              onblur="setCommentingMode(false)"
-              onkeydown="if(event.key === 'Enter') addCommentByUid('${postId}', this)"
+              onkeydown="if(event.key === 'Enter') submitComment('${postId}', this)"
             />
-            <button type="button" class="btn-small comment-submit-btn" onclick="addCommentByUid('${postId}', this.previousElementSibling)">Comment</button>
+            <button type="button" class="btn-sm comment-send-btn" onclick="submitComment('${postId}', this.previousElementSibling)">Comment</button>
           </div>
         </div>
         <div class="comments-list"></div>
-      ` : `<div class="post-meta">Comments disabled.</div>`;
+      ` : `<div class="post-time">Comments are disabled.</div>`;
 
-      const el = document.createElement('div');
-      el.className = 'post-item';
-      el.dataset.postUid = postId;
-      el.dataset.postText = text;
-      el.innerHTML = `
-        <div class="post-meta">Saved to Profile • ${timeStr}</div>
-        ${text ? `<div class="post-text">${escapeHTML(text)}</div>` : ''}
+      const card = document.createElement('article');
+      card.className = 'post-card';
+      card.dataset.postUid = postId;
+      card.dataset.postText = text;
+      card.innerHTML = `
+        <div class="post-header">
+          <div>
+            <div class="post-author">${escapeHTML(authorName)} <span style="font-weight:400;color:var(--text-muted);font-size:0.82rem;">${escapeHTML(authorHandle)}</span></div>
+            <div class="post-time">Saved to Profile • ${timeStr}</div>
+          </div>
+        </div>
+        ${text ? `<div class="post-body">${escapeHTML(text)}</div>` : ''}
         ${mediaHTML ? `<div class="post-media">${mediaHTML}</div>` : ''}
         <div class="post-actions">
           <button type="button" class="action-btn" data-liked="false" data-count="0" onclick="toggleLike(this)">♡ Like (0)</button>
           <button type="button" class="action-btn" onclick="sharePost('${postId}', this)">↗ Share</button>
         </div>
-        ${commentHTML}
+        ${commentSection}
       `;
-      return el;
+      return card;
     }
 
-    function publishFrom(scope) {
-      const inputId = scope === 'home' ? 'homePostInput' : 'profilePostInput';
-      const input = document.getElementById(inputId);
+    function publishPost(scope) {
+      const input = document.getElementById(scope === 'home' ? 'homePostInput' : 'profilePostInput');
       const text = input.value.trim();
-      const mediaCopy = [...getStagedArray(scope)];
-
+      const mediaCopy = [...getStagedMedia(scope)];
       if (!text && mediaCopy.length === 0) return;
 
-      const emptyHome = document.getElementById('emptyHomeMsg');
+      const emptyHome = document.getElementById('emptyHomeNote');
       if (emptyHome) emptyHome.remove();
-      const emptyProfile = document.getElementById('emptyProfileMsg');
+      const emptyProfile = document.getElementById('emptyProfileNote');
       if (emptyProfile) emptyProfile.remove();
 
+      const authorName = document.getElementById('profileNameDisplay').textContent;
+      const authorHandle = document.getElementById('profileHandleDisplay').textContent;
       const allowComments = document.getElementById('toggleAllowComments').checked;
-      const postId = 'post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      const postId = 'gb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      // Save to both Home feed and User Profile feed
-      document.getElementById('homeFeed').prepend(buildPostElement(postId, text, mediaCopy, timeStr, allowComments));
-      document.getElementById('profileFeed').prepend(buildPostElement(postId, text, mediaCopy, timeStr, allowComments));
+      savedPostsStore.unshift({ id: postId, text, authorName, authorHandle });
+
+      document.getElementById('homeFeedList').prepend(
+        createPostCard(postId, authorName, authorHandle, text, mediaCopy, timeStr, allowComments)
+      );
+      document.getElementById('profileFeedList').prepend(
+        createPostCard(postId, authorName, authorHandle, text, mediaCopy, timeStr, allowComments)
+      );
 
       input.value = '';
-      if (scope === 'home') {
-        stagedHomeMedia = [];
-      } else {
-        stagedProfileMedia = [];
-      }
-      renderPreviews(scope);
+      if (scope === 'home') stagedHomeMedia = [];
+      else stagedProfileMedia = [];
+      renderMediaPreviews(scope);
     }
 
     function toggleLike(btn) {
-      const isLiked = btn.dataset.liked === 'true';
+      const liked = btn.dataset.liked === 'true';
       let count = parseInt(btn.dataset.count, 10) || 0;
-      if (isLiked) {
+      if (liked) {
         count = Math.max(0, count - 1);
         btn.dataset.liked = 'false';
         btn.classList.remove('liked');
@@ -744,30 +1132,29 @@
       const shareUrl = `${window.location.href.split('#')[0]}#${postId}`;
 
       if (navigator.share) {
-        navigator.share({ title: 'Great Book Post', text, url: shareUrl }).catch(() => {});
+        navigator.share({ title: 'Great Book', text, url: shareUrl }).catch(() => {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(`${text} - ${shareUrl}`).catch(() => {});
       }
-
       const orig = btn.innerHTML;
       btn.innerHTML = '✓ Shared';
       setTimeout(() => { btn.innerHTML = orig; }, 2000);
     }
 
-    function addCommentByUid(postId, inputEl) {
+    function submitComment(postId, inputEl) {
       const val = inputEl.value.trim();
       if (!val) return;
       const handle = document.getElementById('profileHandleDisplay').textContent;
-      const matchingPosts = document.querySelectorAll(`[data-post-uid="${postId}"] .comments-list`);
-      matchingPosts.forEach((list) => {
-        const pill = document.createElement('div');
-        pill.className = 'comment-pill';
-        pill.innerHTML = `<strong>${escapeHTML(handle)}:</strong> ${escapeHTML(val)}`;
-        list.appendChild(pill);
+      document.querySelectorAll(`[data-post-uid="${postId}"] .comments-list`).forEach((list) => {
+        const item = document.createElement('div');
+        item.className = 'comment-item';
+        item.innerHTML = `<strong>${escapeHTML(handle)}:</strong> ${escapeHTML(val)}`;
+        list.appendChild(item);
       });
       inputEl.value = '';
     }
 
+    // Contacts & Invites
     async function scanDeviceContacts() {
       const statusEl = document.getElementById('contactStatus');
       if ('contacts' in navigator && typeof navigator.contacts.select === 'function') {
@@ -797,7 +1184,7 @@
       renderContacts();
     }
 
-    function addTestContact() {
+    function addManualContact() {
       const nameInput = document.getElementById('manualContactName');
       const phoneInput = document.getElementById('manualContactPhone');
       const name = nameInput.value.trim();
@@ -826,7 +1213,7 @@
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(msg).catch(() => {});
       }
-      document.getElementById('contactStatus').textContent = `Invite ready for ${target.name}.`;
+      document.getElementById('contactStatus').textContent = `Invite sent for ${target.name}.`;
     }
 
     function copyInviteLink() {
@@ -842,21 +1229,21 @@
       contactsData.forEach((c) => {
         const row = document.createElement('div');
         row.className = 'contact-row';
-        const badge = c.onGreatBook ? `<span class="badge-joined">On Great Book</span>` : '';
+        const badge = c.onGreatBook ? `<span class="badge-member">On Great Book</span>` : '';
         let btn = '';
         if (c.onGreatBook) {
           btn = c.connected
-            ? `<button type="button" class="btn-ghost btn-small" disabled>Connected</button>`
-            : `<button type="button" class="btn-primary btn-small" onclick="connectContact(${c.id})">Connect</button>`;
+            ? `<button type="button" class="btn-soft btn-sm" disabled>Connected</button>`
+            : `<button type="button" class="btn-turquoise btn-sm" onclick="connectContact(${c.id})">Connect</button>`;
         } else {
           btn = c.invited
-            ? `<button type="button" class="btn-ghost btn-small" onclick="inviteContact(${c.id})">Invited ✓</button>`
-            : `<button type="button" class="btn-primary btn-small" onclick="inviteContact(${c.id})">Invite</button>`;
+            ? `<button type="button" class="btn-soft btn-sm" onclick="inviteContact(${c.id})">Invited ✓</button>`
+            : `<button type="button" class="btn-turquoise btn-sm" onclick="inviteContact(${c.id})">Invite</button>`;
         }
         row.innerHTML = `
           <div>
-            <div class="contact-name">${escapeHTML(c.name)}${badge}</div>
-            <div class="contact-sub">${escapeHTML(c.phone)}</div>
+            <div style="font-weight:700;font-size:0.9rem;">${escapeHTML(c.name)}${badge}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHTML(c.phone)}</div>
           </div>
           <div>${btn}</div>
         `;
@@ -870,6 +1257,7 @@
       return div.innerHTML;
     }
 
+    initGemini9Balls();
     renderContacts();
   </script>
 </body>
