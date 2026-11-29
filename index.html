@@ -295,6 +295,103 @@
       .gb-right-col { order: 3; padding-left: 0; }
     }
 
+    /* Facebook-style Settings Hub Layout */
+    .gb-fb-settings-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 460px;
+    }
+    @media (min-width: 768px) {
+      .gb-fb-settings-shell {
+        grid-template-columns: 255px minmax(0, 1fr);
+      }
+    }
+    .gb-fb-settings-sidebar {
+      background-color: var(--gb-surface-muted);
+      border-bottom: 1px solid #a5f3fc;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @media (min-width: 768px) {
+      .gb-fb-settings-sidebar {
+        border-bottom: none;
+        border-right: 1.5px solid #a5f3fc;
+      }
+    }
+    .gb-fb-cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--gb-radius-md);
+      background: transparent;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: #083344;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .gb-fb-cat-btn:hover { background-color: var(--gb-surface-soft); }
+    .gb-fb-cat-btn.is-active {
+      background-color: var(--gb-primary);
+      color: #ffffff;
+    }
+    .gb-fb-cat-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--gb-radius-pill);
+      background-color: var(--gb-surface-soft);
+      color: var(--gb-primary-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .gb-fb-cat-btn.is-active .gb-fb-cat-icon {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .gb-fb-settings-content {
+      padding: 20px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 12px;
+    }
+    .gb-fb-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--gb-radius-md);
+      background-color: var(--gb-surface-muted);
+      border: 1px solid #a5f3fc;
+    }
+    .gb-fb-row-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 440px;
+    }
+    .gb-fb-row-title {
+      font-weight: 800;
+      font-size: 12px;
+      color: #083344;
+    }
+    .gb-fb-row-desc {
+      font-size: 11px;
+      color: var(--gb-text-muted);
+    }
+
     .gb-side-link {
       width: 100%;
       display: flex;
@@ -701,7 +798,7 @@
           <button type="button" data-tab="friends" class="tab-trigger gb-nav-btn">👥 Friends</button>
           <button type="button" data-tab="groups" class="tab-trigger gb-nav-btn">👨‍👩‍👧‍👦 Groups</button>
           <button type="button" data-tab="pages" class="tab-trigger gb-nav-btn">🚩 Pages</button>
-          <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn">👤 Profile</button>
+          <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn">⚙️ Settings</button>
         </nav>
 
         <div style="display:flex;align-items:center;gap:6px;">
@@ -717,7 +814,7 @@
                 <p id="menuFullName" style="margin:0;font-weight:800;font-size:13px;color:#083344;">GREAT BOOK Member</p>
                 <p id="menuEmail" style="margin:2px 0 0;font-size:11px;color:#155e75;">🔒 Only Me</p>
               </div>
-              <button type="button" data-tab="profile" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">🔒 My Profile &amp; Privacy</button>
+              <button type="button" data-tab="profile" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">⚙️ Settings &amp; Privacy</button>
               <button type="button" data-tab="friends" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👥 Friends &amp; Suggestions</button>
               <button type="button" data-tab="groups" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👨‍👩‍👧‍👦 Groups</button>
               <button type="button" data-tab="pages" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">🚩 Pages</button>
@@ -735,7 +832,7 @@
         <button type="button" data-tab="friends" class="tab-trigger gb-mobile-tab-btn">👥 Friends</button>
         <button type="button" data-tab="groups" class="tab-trigger gb-mobile-tab-btn">👨‍👩‍👧‍👦 Groups</button>
         <button type="button" data-tab="pages" class="tab-trigger gb-mobile-tab-btn">🚩 Pages</button>
-        <button type="button" data-tab="profile" class="tab-trigger gb-mobile-tab-btn">👤 Profile</button>
+        <button type="button" data-tab="profile" class="tab-trigger gb-mobile-tab-btn">⚙️ Settings</button>
         <button type="button" id="mobileLogoutBtn" class="gb-mobile-tab-btn" style="color:#dc2626;">🚪 Exit</button>
       </div>
     </header>
@@ -762,7 +859,7 @@
           <button type="button" data-tab="friends" class="tab-trigger gb-side-link"><span>Following</span></button>
           <button type="button" id="leftSeeMoreBtn" class="gb-side-link" style="justify-content:center;background:#ecfeff;color:#0e7490;margin-top:2px;">See more</button>
           <div id="leftExtraLinks" class="hidden" style="display:flex;flex-direction:column;gap:2px;padding-top:4px;">
-            <button type="button" data-tab="profile" class="tab-trigger gb-side-link"><span>👤 <span id="sideName">GREAT BOOK Member</span></span></button>
+            <button type="button" data-tab="profile" class="tab-trigger gb-side-link"><span>⚙️ <span id="sideName">GREAT BOOK Member</span></span></button>
             <button type="button" id="sidebarLogoutBtn" class="gb-side-link" style="color:#dc2626;"><span>🚪 Log Out</span></button>
           </div>
           <hr class="gb-divider" />
@@ -881,162 +978,256 @@
           </div>
         </div>
 
+        <!-- FACEBOOK-STYLE SETTINGS & PRIVACY HUB -->
         <div id="view-profile" class="view-section hidden">
           <div class="gb-card" style="padding:0;overflow:hidden;">
-            <div style="display:flex;gap:4px;padding:12px 16px 0;border-bottom:1px solid #cffafe;overflow-x:auto;font-size:12px;font-weight:700;" class="no-scrollbar">
-              <button type="button" data-subtab="about" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid #0891b2;color:#0e7490;padding:10px 14px;">About</button>
-              <button type="button" data-subtab="media" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">🖼️ Photos &amp; Videos</button>
-              <button type="button" data-subtab="privacy" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">🔒 Privacy</button>
-              <button type="button" data-subtab="fbsettings" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">Settings</button>
-              <button type="button" data-subtab="legal" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">📄 Privacy &amp; Terms</button>
-              <button type="button" data-subtab="security" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">Devices &amp; Delete</button>
-            </div>
+            <div class="gb-fb-settings-shell">
 
-            <div id="prof-panel-about" style="padding:20px;display:flex;flex-direction:column;gap:14px;font-size:12px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;">
-                <h2 style="margin:0;font-size:16px;font-weight:800;">Profile Overview</h2>
-                <button type="button" data-subtab="privacy" class="prof-subtab gb-btn gb-btn-primary">Manage Privacy</button>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <span style="color:#155e75;display:block;">Full Name</span>
-                  <strong id="profName" style="font-size:13px;">GREAT BOOK Member</strong>
+              <!-- Left Facebook-style Settings Navigation -->
+              <div class="gb-fb-settings-sidebar">
+                <div style="padding:4px 8px 10px;border-bottom:1px solid #a5f3fc;margin-bottom:6px;">
+                  <div style="font-size:15px;font-weight:900;color:#083344;">Settings &amp; privacy</div>
+                  <div id="settingsSidebarAccountHint" style="font-size:11px;color:#155e75;margin-top:2px;">GREAT BOOK Member</div>
                 </div>
-                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <span style="color:#155e75;display:block;">Email Address</span>
-                  <strong id="profEmail" style="font-size:13px;">🔒 Only Me</strong>
-                </div>
-                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <span style="color:#155e75;display:block;">Mobile Number</span>
-                  <strong id="profPhone" style="font-size:13px;">🔒 Only Me</strong>
-                </div>
-                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <span style="color:#155e75;display:block;">Location</span>
-                  <strong id="profLocation" style="font-size:13px;">👥 Share Friends</strong>
-                </div>
-                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <span style="color:#155e75;display:block;">Profile Audience</span>
-                  <strong id="profVisibilitySummary" style="font-size:13px;color:#0e7490;">🌐 Public</strong>
-                </div>
-                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <span style="color:#155e75;display:block;">Bio / Info</span>
-                  <strong id="profBio" style="font-size:13px;">Sharing ideas, photos &amp; videos</strong>
-                </div>
-              </div>
-            </div>
 
-            <div id="prof-panel-media" class="hidden" style="padding:20px;display:flex;flex-direction:column;gap:14px;font-size:12px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;">
-                <h2 style="margin:0;font-size:16px;font-weight:800;">My Photos &amp; Videos</h2>
-                <span id="profileMediaCount" class="gb-badge gb-badge-public">0 items</span>
-              </div>
-              <div id="profileMediaGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;"></div>
-            </div>
+                <button type="button" data-subtab="fbsettings" class="prof-subtab gb-fb-cat-btn is-active">
+                  <span class="gb-fb-cat-icon">👤</span>
+                  <span>Account</span>
+                </button>
+                <button type="button" data-subtab="privacy" class="prof-subtab gb-fb-cat-btn">
+                  <span class="gb-fb-cat-icon">🔒</span>
+                  <span>Privacy</span>
+                </button>
+                <button type="button" data-subtab="about" class="prof-subtab gb-fb-cat-btn">
+                  <span class="gb-fb-cat-icon">👁️</span>
+                  <span>Audience &amp; visibility</span>
+                </button>
+                <button type="button" data-subtab="media" class="prof-subtab gb-fb-cat-btn">
+                  <span class="gb-fb-cat-icon">🖼️</span>
+                  <span>Photos &amp; videos</span>
+                </button>
+                <button type="button" data-subtab="security" class="prof-subtab gb-fb-cat-btn">
+                  <span class="gb-fb-cat-icon">🛡️</span>
+                  <span>Security &amp; login</span>
+                </button>
+                <button type="button" data-subtab="legal" class="prof-subtab gb-fb-cat-btn">
+                  <span class="gb-fb-cat-icon">📄</span>
+                  <span>Privacy &amp; terms</span>
+                </button>
 
-            <div id="prof-panel-privacy" class="hidden" style="padding:20px;display:flex;flex-direction:column;gap:14px;font-size:12px;">
-              <h2 style="margin:0;font-size:16px;font-weight:800;">Who Can See My Info, Mobile, Email, Location &amp; Posts?</h2>
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <strong>Profile &amp; Bio Visibility</strong>
-                  <select id="privProfile" class="gb-select" style="width:auto;font-weight:700;">
-                    <option value="public">🌐 Public</option>
-                    <option value="friends">👥 Share Friends</option>
-                    <option value="only_me">🔒 Only Me</option>
-                  </select>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <strong>Email Visibility</strong>
-                  <select id="privEmail" class="gb-select" style="width:auto;font-weight:700;">
-                    <option value="only_me">🔒 Only Me</option>
-                    <option value="friends">👥 Share Friends</option>
-                    <option value="public">🌐 Public</option>
-                  </select>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <strong>Mobile Number Visibility</strong>
-                  <select id="privPhone" class="gb-select" style="width:auto;font-weight:700;">
-                    <option value="only_me">🔒 Only Me</option>
-                    <option value="friends">👥 Share Friends</option>
-                    <option value="public">🌐 Public</option>
-                  </select>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <strong>Location Visibility</strong>
-                  <select id="privLocation" class="gb-select" style="width:auto;font-weight:700;">
-                    <option value="friends">👥 Share Friends</option>
-                    <option value="only_me">🔒 Only Me</option>
-                    <option value="public">🌐 Public</option>
-                  </select>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-                  <strong>Default Posts, Photos &amp; Videos Audience</strong>
-                  <select id="privDefaultPost" class="gb-select" style="width:auto;font-weight:700;">
-                    <option value="public">🌐 Public</option>
-                    <option value="friends">👥 Share Friends</option>
-                    <option value="only_me">🔒 Only Me</option>
-                  </select>
-                </div>
+                <hr class="gb-divider" />
+                <button type="button" id="profileLogoutBtn" class="gb-fb-cat-btn" style="color:#dc2626;">
+                  <span class="gb-fb-cat-icon" style="background:#fee2e2;color:#dc2626;">🚪</span>
+                  <span>Log out</span>
+                </button>
               </div>
-              <button type="button" id="savePrivacyBtn" class="gb-btn gb-btn-primary" style="align-self:flex-start;">Save Privacy Settings</button>
-            </div>
 
-            <div id="prof-panel-fbsettings" class="hidden" style="padding:20px;display:flex;flex-direction:column;gap:12px;font-size:12px;">
-              <h2 style="margin:0;font-size:16px;font-weight:800;">Profile &amp; Account Settings</h2>
+              <!-- Right Facebook-style Detail Panels -->
               <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;">Display Name</label>
-                <input id="setFullName" type="text" class="gb-input" />
-              </div>
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;">Mobile Number</label>
-                <input id="setPhone" type="tel" class="gb-input" />
-              </div>
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;">Bio / Intro</label>
-                <input id="setBio" type="text" class="gb-input" />
-              </div>
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;">City / Country (Location)</label>
-                <input id="setLocation" type="text" class="gb-input" />
-              </div>
-              <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:12px;background:#ecfeff;cursor:pointer;">
-                <span style="font-weight:700;">Security warning when logged in on 2+ devices</span>
-                <input id="setMultiDeviceAlert" type="checkbox" checked style="width:16px;height:16px;accent-color:#0891b2;" />
-              </label>
-              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;">
-                <button type="button" id="saveSettingsBtn" class="gb-btn gb-btn-primary">Save Settings</button>
-                <button type="button" id="profileLogoutBtn" class="gb-btn gb-btn-danger">🚪 Log Out</button>
-              </div>
-            </div>
 
-            <div id="prof-panel-legal" class="hidden" style="padding:20px;display:flex;flex-direction:column;gap:12px;font-size:12px;">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-                <h2 style="margin:0;font-size:16px;font-weight:800;">Privacy Policy &amp; Terms of Use</h2>
-                <div style="display:flex;gap:8px;">
-                  <button type="button" data-open-legal="privacy" class="open-legal-btn gb-btn gb-btn-soft">Full Privacy View</button>
-                  <button type="button" data-open-legal="terms" class="open-legal-btn gb-btn gb-btn-soft">Full Terms View</button>
+                <!-- 1. ACCOUNT (Facebook-style rows) -->
+                <div id="prof-panel-fbsettings" class="gb-fb-settings-content">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #cffafe;">
+                    <div>
+                      <h2 style="margin:0;font-size:16px;font-weight:800;">Account Settings</h2>
+                      <span style="font-size:11px;color:#155e75;">Update your personal details and profile info</span>
+                    </div>
+                    <button type="button" data-subtab="privacy" class="prof-subtab gb-btn gb-btn-soft">Privacy Checkup →</button>
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Name</span>
+                      <span class="gb-fb-row-desc">Shown on your profile and posts</span>
+                    </div>
+                    <input id="setFullName" type="text" class="gb-input" style="max-width:260px;" />
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Mobile Number</span>
+                      <span class="gb-fb-row-desc">Used for account recovery &amp; contact</span>
+                    </div>
+                    <input id="setPhone" type="tel" class="gb-input" style="max-width:260px;" />
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Location (City / Country)</span>
+                      <span class="gb-fb-row-desc">Current city or region</span>
+                    </div>
+                    <input id="setLocation" type="text" class="gb-input" style="max-width:260px;" />
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Bio / Intro</span>
+                      <span class="gb-fb-row-desc">Short description about yourself</span>
+                    </div>
+                    <input id="setBio" type="text" class="gb-input" style="max-width:260px;" />
+                  </div>
+
+                  <label class="gb-fb-row" style="cursor:pointer;">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Login Alerts (2+ Devices)</span>
+                      <span class="gb-fb-row-desc">Notify when your account is active on multiple devices</span>
+                    </div>
+                    <input id="setMultiDeviceAlert" type="checkbox" checked style="width:18px;height:18px;accent-color:#0891b2;" />
+                  </label>
+
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;">
+                    <button type="button" id="saveSettingsBtn" class="gb-btn gb-btn-primary">Save changes</button>
+                    <span id="profVisibilitySummary" class="gb-badge gb-badge-public">🌐 Public</span>
+                  </div>
                 </div>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
-                <div id="profilePrivacySummaryBox" style="padding:14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;line-height:1.6;"></div>
-                <div id="profileTermsSummaryBox" style="padding:14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;line-height:1.6;"></div>
-              </div>
-            </div>
 
-            <div id="prof-panel-security" class="hidden" style="padding:20px;display:flex;flex-direction:column;gap:18px;font-size:12px;">
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;">Active Devices &amp; Warnings</h3>
-                <div id="deviceLogList" style="display:flex;flex-direction:column;gap:8px;"></div>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                  <button type="button" id="testSecondDeviceBtn" class="gb-btn" style="background:#0891b2;color:#fff;">Test 2nd Device Warning</button>
-                  <button type="button" id="resetDevicesBtn" class="gb-btn gb-btn-ghost">Keep Only Primary Device</button>
+                <!-- 2. PRIVACY (Facebook-style privacy controls) -->
+                <div id="prof-panel-privacy" class="gb-fb-settings-content hidden">
+                  <div style="padding-bottom:8px;border-bottom:1px solid #cffafe;">
+                    <h2 style="margin:0;font-size:16px;font-weight:800;">Privacy Settings</h2>
+                    <span style="font-size:11px;color:#155e75;">Control who can see your posts, contact info, location &amp; profile</span>
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Who can see your future posts?</span>
+                      <span class="gb-fb-row-desc">Default audience for new posts, photos &amp; videos</span>
+                    </div>
+                    <select id="privDefaultPost" class="gb-select" style="width:auto;font-weight:700;">
+                      <option value="public">🌐 Public</option>
+                      <option value="friends">👥 Share Friends</option>
+                      <option value="only_me">🔒 Only Me</option>
+                    </select>
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Profile &amp; Bio Visibility</span>
+                      <span class="gb-fb-row-desc">Who can view your profile summary</span>
+                    </div>
+                    <select id="privProfile" class="gb-select" style="width:auto;font-weight:700;">
+                      <option value="public">🌐 Public</option>
+                      <option value="friends">👥 Share Friends</option>
+                      <option value="only_me">🔒 Only Me</option>
+                    </select>
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Email Address Visibility</span>
+                      <span class="gb-fb-row-desc">Control who can see your email</span>
+                    </div>
+                    <select id="privEmail" class="gb-select" style="width:auto;font-weight:700;">
+                      <option value="only_me">🔒 Only Me</option>
+                      <option value="friends">👥 Share Friends</option>
+                      <option value="public">🌐 Public</option>
+                    </select>
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Mobile Number Visibility</span>
+                      <span class="gb-fb-row-desc">Control who can see your mobile number</span>
+                    </div>
+                    <select id="privPhone" class="gb-select" style="width:auto;font-weight:700;">
+                      <option value="only_me">🔒 Only Me</option>
+                      <option value="friends">👥 Share Friends</option>
+                      <option value="public">🌐 Public</option>
+                    </select>
+                  </div>
+
+                  <div class="gb-fb-row">
+                    <div class="gb-fb-row-meta">
+                      <span class="gb-fb-row-title">Location Visibility</span>
+                      <span class="gb-fb-row-desc">Control who can see your city / country</span>
+                    </div>
+                    <select id="privLocation" class="gb-select" style="width:auto;font-weight:700;">
+                      <option value="friends">👥 Share Friends</option>
+                      <option value="only_me">🔒 Only Me</option>
+                      <option value="public">🌐 Public</option>
+                    </select>
+                  </div>
+
+                  <button type="button" id="savePrivacyBtn" class="gb-btn gb-btn-primary" style="align-self:flex-start;">Save privacy settings</button>
                 </div>
-              </div>
 
-              <div style="padding:16px;border-radius:16px;border:1px solid #fecaca;background:#fef2f2;display:flex;flex-direction:column;gap:10px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;color:#b91c1c;">🗑️ Delete My GREAT BOOK Account</h3>
-                <p style="margin:0;color:#7f1d1d;">Type <strong>DELETE</strong> below to remove your profile, posts, and session data.</p>
-                <input id="deleteConfirmInput" type="text" placeholder="Type DELETE to confirm" class="gb-input" style="border-color:#fca5a5;font-weight:700;" />
-                <button type="button" id="deleteAccountBtn" class="gb-btn gb-btn-danger" style="align-self:flex-start;">Permanently Delete My Account</button>
+                <!-- 3. AUDIENCE & VISIBILITY OVERVIEW -->
+                <div id="prof-panel-about" class="gb-fb-settings-content hidden">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #cffafe;">
+                    <div>
+                      <h2 style="margin:0;font-size:16px;font-weight:800;">Audience &amp; Visibility Summary</h2>
+                      <span style="font-size:11px;color:#155e75;">How your profile details currently appear</span>
+                    </div>
+                    <button type="button" data-subtab="privacy" class="prof-subtab gb-btn gb-btn-primary">Edit Privacy</button>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+                    <div class="gb-fb-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                      <span style="color:#155e75;font-size:11px;">Full Name</span>
+                      <strong id="profName" style="font-size:13px;">GREAT BOOK Member</strong>
+                    </div>
+                    <div class="gb-fb-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                      <span style="color:#155e75;font-size:11px;">Email Address</span>
+                      <strong id="profEmail" style="font-size:13px;">🔒 Only Me</strong>
+                    </div>
+                    <div class="gb-fb-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                      <span style="color:#155e75;font-size:11px;">Mobile Number</span>
+                      <strong id="profPhone" style="font-size:13px;">🔒 Only Me</strong>
+                    </div>
+                    <div class="gb-fb-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                      <span style="color:#155e75;font-size:11px;">Location</span>
+                      <strong id="profLocation" style="font-size:13px;">👥 Share Friends</strong>
+                    </div>
+                    <div class="gb-fb-row" style="flex-direction:column;align-items:flex-start;gap:4px;grid-column:1/-1;">
+                      <span style="color:#155e75;font-size:11px;">Bio / Intro</span>
+                      <strong id="profBio" style="font-size:13px;">Sharing ideas, photos &amp; videos</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. PHOTOS & VIDEOS -->
+                <div id="prof-panel-media" class="gb-fb-settings-content hidden">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #cffafe;">
+                    <h2 style="margin:0;font-size:16px;font-weight:800;">Photos &amp; Videos</h2>
+                    <span id="profileMediaCount" class="gb-badge gb-badge-public">0 items</span>
+                  </div>
+                  <div id="profileMediaGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;"></div>
+                </div>
+
+                <!-- 5. PRIVACY & TERMS -->
+                <div id="prof-panel-legal" class="gb-fb-settings-content hidden">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #cffafe;">
+                    <h2 style="margin:0;font-size:16px;font-weight:800;">Privacy Policy &amp; Terms of Use</h2>
+                    <div style="display:flex;gap:8px;">
+                      <button type="button" data-open-legal="privacy" class="open-legal-btn gb-btn gb-btn-soft">Full Privacy View</button>
+                      <button type="button" data-open-legal="terms" class="open-legal-btn gb-btn gb-btn-soft">Full Terms View</button>
+                    </div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+                    <div id="profilePrivacySummaryBox" class="gb-fb-row" style="display:block;line-height:1.6;"></div>
+                    <div id="profileTermsSummaryBox" class="gb-fb-row" style="display:block;line-height:1.6;"></div>
+                  </div>
+                </div>
+
+                <!-- 6. SECURITY, DEVICES & ACCOUNT DELETION -->
+                <div id="prof-panel-security" class="gb-fb-settings-content hidden">
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <h3 style="margin:0;font-size:15px;font-weight:800;">Where You're Logged In</h3>
+                    <div id="deviceLogList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                      <button type="button" id="testSecondDeviceBtn" class="gb-btn" style="background:#0891b2;color:#fff;">Test 2nd Device Warning</button>
+                      <button type="button" id="resetDevicesBtn" class="gb-btn gb-btn-ghost">Keep Only Primary Device</button>
+                    </div>
+                  </div>
+
+                  <div style="padding:16px;border-radius:16px;border:1px solid #fecaca;background:#fef2f2;display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+                    <h3 style="margin:0;font-size:14px;font-weight:800;color:#b91c1c;">🗑️ Delete Account</h3>
+                    <p style="margin:0;color:#7f1d1d;">Type <strong>DELETE</strong> below to permanently remove your profile, posts, and session data.</p>
+                    <input id="deleteConfirmInput" type="text" placeholder="Type DELETE to confirm" class="gb-input" style="border-color:#fca5a5;font-weight:700;" />
+                    <button type="button" id="deleteAccountBtn" class="gb-btn gb-btn-danger" style="align-self:flex-start;">Permanently Delete My Account</button>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -1066,7 +1257,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:16px;font-weight:700;">
           <button type="button" data-open-legal="privacy" class="open-legal-btn gb-btn" style="background:none;color:#0e7490;padding:0;font-size:12px;">Privacy Policy</button>
           <button type="button" data-open-legal="terms" class="open-legal-btn gb-btn" style="background:none;color:#0e7490;padding:0;font-size:12px;">Terms of Use</button>
-          <button type="button" data-tab="profile" class="tab-trigger gb-btn" style="background:none;color:#155e75;padding:0;font-size:12px;">Privacy Settings</button>
+          <button type="button" data-tab="profile" class="tab-trigger gb-btn" style="background:none;color:#155e75;padding:0;font-size:12px;">Settings</button>
         </div>
       </div>
     </footer>
@@ -1614,7 +1805,7 @@
 
       function renderDeviceLog() {
         document.getElementById('deviceLogList').innerHTML = currentUser.activeDevices.map((d, idx) => `
-          <div style="padding:10px 12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;display:flex;align-items:center;justify-content:space-between;">
+          <div class="gb-fb-row">
             <span style="font-weight:700;color:#083344;">${escapeHtml(d)}</span>
             <span style="font-size:11px;font-weight:700;color:${idx >= 1 ? '#b45309' : '#0e7490'};">${idx >= 1 ? '2nd Device Alert' : 'Primary'}</span>
           </div>
@@ -1625,6 +1816,7 @@
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
         switchView('feed');
+        switchProfileSubtab('fbsettings');
         checkMultiDeviceAndWarn(simulateSecondDevice);
         syncUserUI();
         renderFriendsSection();
@@ -1733,7 +1925,7 @@
         });
 
         await enterApp(false);
-        showNotice('🎉 Account Created', `Welcome to GREAT BOOK, ${currentUser.name}! Set your info privacy anytime in Profile.`);
+        showNotice('🎉 Account Created', `Welcome to GREAT BOOK, ${currentUser.name}! Set your info privacy anytime in Settings.`);
       });
 
       document.getElementById('sendForgotBtn').addEventListener('click', async () => {
@@ -1800,6 +1992,7 @@
         document.getElementById('menuFullName').textContent = currentUser.name;
         document.getElementById('menuEmail').textContent = emailDisplay;
         document.getElementById('sideName').textContent = currentUser.name;
+        document.getElementById('settingsSidebarAccountHint').textContent = currentUser.name;
 
         document.getElementById('profName').textContent = currentUser.name;
         document.getElementById('profEmail').textContent = emailDisplay;
@@ -1932,12 +2125,8 @@
           document.getElementById('prof-panel-' + k).classList.toggle('hidden', k !== sub);
         });
         if (sub === 'media') renderProfileMedia();
-        document.querySelectorAll('.prof-subtab').forEach(btn => {
-          if (!btn.classList.contains('gb-btn-primary')) {
-            const active = btn.getAttribute('data-subtab') === sub;
-            btn.style.borderBottomColor = active ? '#0891b2' : 'transparent';
-            btn.style.color = active ? '#0e7490' : '#155e75';
-          }
+        document.querySelectorAll('.gb-fb-cat-btn[data-subtab]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-subtab') === sub);
         });
       }
 
@@ -2463,7 +2652,7 @@
         persistCurrentUserAccount();
         await syncProfileToSupabase();
         syncUserUI();
-        showNotice('✅ Settings Saved', 'Profile updated.');
+        showNotice('✅ Settings Saved', 'Account settings updated.');
         switchProfileSubtab('about');
       });
 
