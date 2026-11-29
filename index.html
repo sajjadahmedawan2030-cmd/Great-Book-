@@ -38,7 +38,7 @@
   <div id="emailAlertBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[60] max-w-lg w-[94%] bg-slate-900 text-white rounded-2xl p-4 shadow-2xl border border-amber-400/60">
     <div class="flex items-start justify-between gap-3 text-xs">
       <div class="space-y-1">
-        <div id="emailAlertTitle" class="font-extrabold text-amber-300 text-sm">📧 GREAT BOOK Alert</div>
+        <div id="emailAlertTitle" class="font-extrabold text-amber-300 text-sm">GREAT BOOK Alert</div>
         <p id="emailAlertBody" class="text-slate-100 leading-relaxed"></p>
       </div>
       <button type="button" id="closeEmailAlertBtn" class="text-slate-300 hover:text-white font-bold px-2">✕</button>
@@ -59,6 +59,17 @@
       <div class="px-5 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
         <button type="button" id="doneLegalModalBtn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Close</button>
       </div>
+    </div>
+  </div>
+
+  <!-- REEL PREVIEW MODAL -->
+  <div id="reelModal" class="hidden fixed inset-0 bg-black/75 z-[70] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <strong id="reelModalTitle" class="text-sm font-extrabold text-slate-900">Reel Preview</strong>
+        <button type="button" id="closeReelModalBtn" class="text-slate-500 hover:text-slate-800 font-bold text-sm px-2">✕</button>
+      </div>
+      <div id="reelModalBody" class="p-4 space-y-3 text-xs text-slate-700"></div>
     </div>
   </div>
 
@@ -209,7 +220,8 @@
                 <p id="menuFullName" class="font-bold text-sm text-slate-800">GREAT BOOK Member</p>
                 <p id="menuEmail" class="text-xs text-slate-500">🔒 Only Me (Protected)</p>
               </div>
-              <button type="button" data-tab="profile" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">🔒 My Profile &amp; Privacy</button>
+              <button type="button" data-tab="profile" data-subtab="about" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">👤 My Profile</button>
+              <button type="button" data-tab="profile" data-subtab="privacy" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">🔒 Privacy &amp; Settings</button>
               <button type="button" data-tab="friends" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">👥 Friends &amp; Suggestions</button>
               <button type="button" data-tab="groups" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">👨‍👩‍👧‍👦 Groups</button>
               <button type="button" data-tab="pages" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">🚩 Pages</button>
@@ -233,61 +245,77 @@
       </div>
     </header>
 
-    <!-- COVER BANNER -->
-    <section id="coverBanner" class="gb-cover-box w-full text-white shadow-md relative min-h-[190px] md:min-h-[240px] flex items-end">
+    <!-- COVER BANNER (CLEAN FACEBOOK-STYLE: ONLY CAMERA BADGE ON AVATAR + CHANGE COVER BUTTON) -->
+    <section id="coverBanner" class="gb-cover-box w-full text-white shadow-md relative min-h-[180px] md:min-h-[225px] flex items-end">
       <div class="w-full bg-gradient-to-t from-black/75 via-black/30 to-transparent">
-        <div class="max-w-7xl mx-auto px-4 py-5 md:py-7 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 py-4 md:py-6 flex items-end justify-between gap-3">
           <div class="flex items-center gap-3.5">
-            <label title="Click to upload your profile picture" class="relative cursor-pointer group flex-shrink-0">
+            <label title="Change Profile Photo (Camera or Gallery)" class="relative cursor-pointer group flex-shrink-0">
               <div id="bannerAvatar" class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white text-teal-700 font-black text-2xl md:text-3xl flex items-center justify-center border-4 border-white shadow-lg overflow-hidden">GB</div>
-              <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-teal-600 text-white text-xs flex items-center justify-center border-2 border-white shadow">📷</span>
-              <input id="avatarPhotoInput" type="file" accept="image/*" class="hidden" />
+              <span class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-slate-800 hover:bg-teal-600 text-white text-sm flex items-center justify-center border-2 border-white shadow transition">📷</span>
+              <input id="avatarPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-black/55 text-[10px] font-bold tracking-widest uppercase mb-1">GREAT BOOK</span>
-              <h1 class="text-2xl md:text-4xl font-black tracking-wide drop-shadow">GREAT BOOK</h1>
+              <h1 id="bannerUserHeading" class="text-xl md:text-3xl font-black tracking-wide drop-shadow">GREAT BOOK</h1>
               <p id="bannerBio" class="text-xs md:text-sm text-slate-100 mt-0.5 drop-shadow">Sharing ideas, photos &amp; videos with the community</p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-black/65 hover:bg-black/80 text-white text-xs font-bold border border-white/30">
-              📷 Change Cover Photo
-              <input id="coverPhotoInput" type="file" accept="image/*" class="hidden" />
-            </label>
-            <button type="button" data-tab="profile" class="tab-trigger px-3.5 py-2 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow">
-              🔒 Privacy &amp; Settings
-            </button>
-          </div>
+          <label class="cursor-pointer px-3 py-2 rounded-xl bg-black/65 hover:bg-black/80 text-white text-xs font-bold border border-white/30 flex-shrink-0">
+            📷 Change Cover
+            <input id="coverPhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
         </div>
       </div>
     </section>
 
-    <!-- 3-COLUMN LAYOUT -->
+    <!-- 3-COLUMN FACEBOOK-STYLE LAYOUT -->
     <main class="max-w-7xl w-full mx-auto px-3 md:px-5 py-5 grid grid-cols-1 md:grid-cols-12 gap-5 flex-1">
 
-      <!-- LEFT SIDEBAR -->
+      <!-- LEFT SIDEBAR (FRIENDS, GROUPS, PAGES, PHOTOS/REELS & PRIVACY/SETTINGS) -->
       <aside class="order-2 md:order-1 md:col-span-3 space-y-4">
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-1">
-          <button type="button" data-tab="profile" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left font-bold text-xs">
+          <button type="button" data-tab="profile" data-subtab="about" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left font-bold text-xs">
             <span id="sideAvatar" class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-xs overflow-hidden flex-shrink-0">GB</span>
             <span id="sideName">GREAT BOOK Member</span>
           </button>
           <button type="button" data-tab="feed" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🏠 News Feed</button>
-          <button type="button" data-tab="friends" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">👥 Friends &amp; Suggestions</button>
+          <button type="button" data-tab="friends" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">👥 Friends</button>
           <button type="button" data-tab="groups" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">👨‍👩‍👧‍👦 Groups</button>
           <button type="button" data-tab="pages" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🚩 Pages</button>
-          <button type="button" data-tab="profile" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🔒 Profile Privacy &amp; Settings</button>
+          <button type="button" id="leftPhotosJumpBtn" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🖼️ Photos &amp; Reels</button>
+          <button type="button" data-tab="profile" data-subtab="privacy" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-bold text-teal-800">🔒 Privacy &amp; Settings</button>
           <hr class="my-1.5 border-slate-100" />
           <button type="button" id="sidebarLogoutBtn" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-red-50 text-left text-xs font-bold text-red-600">🚪 Log Out</button>
         </div>
+
+        <!-- PHOTOS & FRIENDS QUICK CARD IN LEFT COLUMN -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-700">🖼️ Home Photos</h3>
+            <button type="button" data-tab="friends" class="tab-trigger text-[11px] font-bold text-teal-700 hover:underline">Friends</button>
+          </div>
+          <div id="leftPhotosGrid" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
       </aside>
 
-      <!-- CENTER COLUMN -->
+      <!-- CENTER COLUMN (REELS & PHOTOS STRIP + WRITING WINDOW + NEWS FEED) -->
       <section class="order-1 md:order-2 md:col-span-6 space-y-4">
 
         <!-- VIEW 1: NEWS FEED -->
         <div id="view-feed" class="view-section space-y-4">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
+
+          <!-- REELS & PHOTOS SHOWCASE STRIP -->
+          <div id="reelsPhotosSection" class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs md:text-sm font-extrabold text-slate-800">🎬 Reels &amp; Home Photos</h2>
+              <button type="button" id="quickAddReelPhotoBtn" class="text-[11px] font-bold text-teal-700 hover:underline">+ Add Photo / Reel</button>
+            </div>
+            <div id="reelsStrip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <!-- WRITING WINDOW (PRESERVED AS REQUESTED) -->
+          <div id="writingWindowCard" class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
             <div class="space-y-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-teal-100">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
@@ -538,12 +566,21 @@
 
       </section>
 
-      <!-- RIGHT SIDEBAR -->
+      <!-- RIGHT SIDEBAR (SEARCH, FRIENDS QUICK ADD & TRENDING) -->
       <aside class="order-3 md:order-3 md:col-span-3 space-y-4">
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2">
           <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Explore Great Book</h3>
           <input id="sideSearchInput" type="text" placeholder="Search posts, friends, pages..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600" />
         </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-700">👥 Friend Suggestions</h3>
+            <button type="button" data-tab="friends" class="tab-trigger text-[11px] font-bold text-teal-700 hover:underline">See All</button>
+          </div>
+          <div id="rightFriendSuggestions" class="space-y-2 text-xs"></div>
+        </div>
+
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
           <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Trending Now</h3>
           <div class="border-b border-slate-100 pb-1.5">
@@ -552,7 +589,7 @@
           </div>
           <div>
             <p class="text-teal-700 font-bold text-xs">#CreativeMinds</p>
-            <span class="text-[11px] text-slate-400">Photos &amp; Videos</span>
+            <span class="text-[11px] text-slate-400">Photos &amp; Reels</span>
           </div>
         </div>
       </aside>
@@ -566,7 +603,7 @@
         <div class="flex flex-wrap items-center gap-4 font-bold">
           <button type="button" data-open-legal="privacy" class="open-legal-btn text-teal-700 hover:underline">Privacy Policy</button>
           <button type="button" data-open-legal="terms" class="open-legal-btn text-teal-700 hover:underline">Terms of Use</button>
-          <button type="button" data-tab="profile" class="tab-trigger text-slate-700 hover:text-teal-700 hover:underline">Privacy Settings</button>
+          <button type="button" data-tab="profile" data-subtab="privacy" class="tab-trigger text-slate-700 hover:text-teal-700 hover:underline">Privacy Settings</button>
         </div>
       </div>
     </footer>
@@ -574,13 +611,15 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-            const SUPABASE_URL = 'https://iwxxvprwcmvjcqfcgwlm.supabase.co';
+      // =========================================================================
+      // 1. اپنی API URL اور PUBLISHABLE / ANON KEY یہاں ڈالیں (SECRET KEY نہ ڈالیں)
+      // =========================================================================
+      const SUPABASE_URL = 'https://iwxxvprwcmvjcqfcgwlm.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
       const MEDIA_BUCKET = 'posts-media';
 
       const MAX_IMAGE_BYTES = 5 * 1024 * 1024;  // 5 MB
       const MAX_VIDEO_BYTES = 20 * 1024 * 1024; // 20 MB
-
 
       const isSupabaseReady =
         typeof window.supabase !== 'undefined' &&
@@ -658,6 +697,29 @@
         pages: [
           { id: 'p1', name: 'GREAT BOOK Official Page', meta: 'Official Page', liked: true, manage: true },
           { id: 'p2', name: 'Creative Minds & Stories', meta: 'Community Page', liked: false, manage: false }
+        ],
+        reels: [
+          {
+            id: 'r1',
+            title: 'Morning Reel',
+            author: 'Sarah Jones',
+            kind: 'photo',
+            url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=75'
+          },
+          {
+            id: 'r2',
+            title: 'City Moments',
+            author: 'Hamza Ali',
+            kind: 'photo',
+            url: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=600&q=75'
+          },
+          {
+            id: 'r3',
+            title: 'Books & Ideas',
+            author: 'GREAT BOOK',
+            kind: 'photo',
+            url: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=75'
+          }
         ]
       };
 
@@ -694,6 +756,9 @@
         currentUser.privacy || {}
       );
       let socialState = JSON.parse(localStorage.getItem(STORAGE_SOCIAL_KEY)) || JSON.parse(JSON.stringify(defaultSocial));
+      if (!Array.isArray(socialState.reels) || !socialState.reels.length) {
+        socialState.reels = JSON.parse(JSON.stringify(defaultSocial.reels));
+      }
       let posts = [];
       let alertTimer = null;
       let writingStyle = { bg: '#f0fdfa', text: '#0f766e', border: '#5eead4', circleIcon: '●', circleClass: 'bg-teal-600' };
@@ -823,6 +888,7 @@
           storagePath: ''
         }, row));
         renderPosts(getSearchFilter());
+        renderPhotosAndReels();
       }
 
       function validateMediaFile(file, kind) {
@@ -897,6 +963,8 @@
         document.getElementById('mainApp').classList.remove('hidden');
         checkMultiDeviceAndWarn(simulateSecondDevice);
         syncUserUI();
+        renderPhotosAndReels();
+        renderRightFriendSuggestions();
         await loadLivePosts();
       }
 
@@ -989,6 +1057,7 @@
       });
 
       function renderAvatarInto(el, initials) {
+        if (!el) return;
         if (currentUser.avatarPhoto) {
           el.innerHTML = '<img src="' + escapeHtml(currentUser.avatarPhoto) + '" alt="User Photo" class="w-full h-full object-cover" />';
         } else {
@@ -1020,6 +1089,7 @@
         document.getElementById('menuFullName').textContent = currentUser.name;
         document.getElementById('menuEmail').textContent = emailDisplay;
         document.getElementById('sideName').textContent = currentUser.name;
+        document.getElementById('bannerUserHeading').textContent = currentUser.name || 'GREAT BOOK';
         document.getElementById('bannerBio').textContent = currentUser.bio;
 
         document.getElementById('profName').textContent = currentUser.name;
@@ -1040,6 +1110,169 @@
 
         applyCoverPhoto();
         renderDeviceLog();
+      }
+
+      // Sync avatar or cover photo across profile, header, sidebar & storage
+      document.getElementById('avatarPhotoInput').addEventListener('change', async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Photo Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = async ev => {
+          if (ev.target && ev.target.result) {
+            currentUser.avatarPhoto = ev.target.result;
+            saveUserLocal();
+            syncUserUI();
+            if (sb && currentUser.id) {
+              try {
+                const up = await uploadToStorage(file, 'image', currentUser.id);
+                if (up.mediaUrl) {
+                  currentUser.avatarPhoto = up.mediaUrl;
+                  saveUserLocal();
+                  await syncProfileToSupabase();
+                  syncUserUI();
+                }
+              } catch (ex) {}
+            }
+            showNotice('✅ Profile Photo Updated', 'Your profile photo is now synced on Home & Profile.');
+          }
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('coverPhotoInput').addEventListener('change', async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Cover Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = async ev => {
+          if (ev.target && ev.target.result) {
+            currentUser.coverPhoto = ev.target.result;
+            saveUserLocal();
+            applyCoverPhoto();
+            if (sb && currentUser.id) {
+              try {
+                const up = await uploadToStorage(file, 'image', currentUser.id);
+                if (up.mediaUrl) {
+                  currentUser.coverPhoto = up.mediaUrl;
+                  saveUserLocal();
+                  await syncProfileToSupabase();
+                  applyCoverPhoto();
+                }
+              } catch (ex) {}
+            }
+            showNotice('✅ Cover Updated', 'Your cover photo has been updated.');
+          }
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      function renderPhotosAndReels() {
+        const postImages = posts
+          .filter(p => p.media_type === 'image' && p.media_url)
+          .map(p => ({
+            id: 'p-' + p.id,
+            title: (p.body || 'Photo Post').slice(0, 24),
+            author: p.author_name || 'Member',
+            kind: 'photo',
+            url: p.media_url
+          }));
+
+        const postVideos = posts
+          .filter(p => p.media_type === 'video' && p.media_url)
+          .map(p => ({
+            id: 'v-' + p.id,
+            title: (p.body || 'Video Reel').slice(0, 24),
+            author: p.author_name || 'Member',
+            kind: 'video',
+            url: p.media_url
+          }));
+
+        const combinedReels = [...postVideos, ...postImages, ...socialState.reels].slice(0, 6);
+
+        document.getElementById('reelsStrip').innerHTML = combinedReels.map(item => `
+          <button type="button" data-reel-id="${escapeHtml(item.id)}" class="reel-card relative flex-shrink-0 w-28 h-36 rounded-xl overflow-hidden bg-slate-900 text-left shadow border border-teal-100 group">
+            ${item.kind === 'video'
+              ? `<video src="${escapeHtml(item.url)}" muted preload="metadata" class="w-full h-full object-cover opacity-90"></video>`
+              : `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition" />`
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 p-2 flex flex-col justify-between text-white">
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-black/50 self-start">${item.kind === 'video' ? '🎬 Reel' : '🖼️ Photo'}</span>
+              <div>
+                <p class="text-[11px] font-bold leading-tight line-clamp-2">${escapeHtml(item.title)}</p>
+                <span class="text-[10px] text-slate-200">${escapeHtml(item.author)}</span>
+              </div>
+            </div>
+          </button>
+        `).join('');
+
+        const photoThumbs = [...postImages, ...socialState.reels].slice(0, 6);
+        document.getElementById('leftPhotosGrid').innerHTML = photoThumbs.map(ph => `
+          <button type="button" data-reel-id="${escapeHtml(ph.id)}" class="reel-card aspect-square rounded-lg overflow-hidden bg-slate-100 border border-slate-200">
+            <img src="${escapeHtml(ph.url)}" alt="${escapeHtml(ph.title)}" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+
+        window.__gbAllReelsMedia = [...postVideos, ...postImages, ...socialState.reels];
+      }
+
+      function openReelModal(item) {
+        if (!item) return;
+        document.getElementById('reelModalTitle').textContent = `${item.title} • ${item.author}`;
+        document.getElementById('reelModalBody').innerHTML = item.kind === 'video'
+          ? `<video src="${escapeHtml(item.url)}" controls autoplay class="w-full max-h-96 rounded-xl bg-black"></video>`
+          : `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" class="w-full max-h-96 rounded-xl object-cover" />`;
+        document.getElementById('reelModal').classList.remove('hidden');
+      }
+
+      document.getElementById('closeReelModalBtn').addEventListener('click', () => {
+        document.getElementById('reelModal').classList.add('hidden');
+        document.getElementById('reelModalBody').innerHTML = '';
+      });
+
+      document.getElementById('quickAddReelPhotoBtn').addEventListener('click', () => {
+        document.getElementById('postPhotoInput').click();
+      });
+
+      document.getElementById('leftPhotosJumpBtn').addEventListener('click', () => {
+        switchView('feed');
+        const el = document.getElementById('reelsPhotosSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      function renderRightFriendSuggestions() {
+        const isRequested = name => socialState.requestedNames.includes(name);
+        const isFriend = name => socialState.friends.some(f => f.name === name);
+
+        document.getElementById('rightFriendSuggestions').innerHTML = suggestedPeople.slice(0, 3).map(p => {
+          const added = isFriend(p.name);
+          const sent = isRequested(p.name);
+          const lbl = added ? 'Friends' : (sent ? 'Sent' : '+ Add');
+          return `
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0">${escapeHtml(p.initials)}</span>
+                <div class="truncate">
+                  <strong class="block text-slate-800 truncate">${escapeHtml(p.name)}</strong>
+                  <span class="text-[10px] text-slate-400">${escapeHtml(p.mutual)}</span>
+                </div>
+              </div>
+              <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn px-2.5 py-1 rounded-full bg-teal-600 text-white text-[10px] font-bold flex-shrink-0">${lbl}</button>
+            </div>
+          `;
+        }).join('');
       }
 
       function renderFriendsSection() {
@@ -1071,6 +1304,8 @@
             <div><strong>${escapeHtml(f.name)}</strong><span class="block text-slate-400">${escapeHtml(f.note)}</span></div>
           </div>
         `).join('');
+
+        renderRightFriendSuggestions();
       }
 
       function renderGroupsAndPages() {
@@ -1314,9 +1549,9 @@
           input.value = '';
           clearPendingMedia();
           await loadLivePosts();
-          showNotice('✅ Published', 'Your post is now live on GREAT BOOK.');
+          showNotice('Published', 'Your post is now live on GREAT BOOK.');
         } catch (err) {
-          showNotice('❌ Publish Error', err.message || 'Could not publish post.');
+          showNotice('Publish Error', err.message || 'Could not publish post.');
         } finally {
           btn.disabled = false;
           btn.textContent = 'Publish Post';
@@ -1324,6 +1559,14 @@
       });
 
       document.body.addEventListener('click', async e => {
+        const reelCard = e.target.closest('.reel-card');
+        if (reelCard) {
+          const rid = reelCard.getAttribute('data-reel-id');
+          const found = (window.__gbAllReelsMedia || []).find(x => String(x.id) === String(rid));
+          if (found) openReelModal(found);
+          return;
+        }
+
         const legalTrigger = e.target.closest('.open-legal-btn');
         if (legalTrigger) {
           if (legalTrigger.classList.contains('close-menu')) {
@@ -1339,6 +1582,8 @@
         const tabBtn = e.target.closest('.tab-trigger');
         if (tabBtn) {
           switchView(tabBtn.getAttribute('data-tab'));
+          const sub = tabBtn.getAttribute('data-subtab');
+          if (sub) switchProfileSubtab(sub);
           if (tabBtn.classList.contains('close-menu')) document.getElementById('accountDropdown').classList.add('hidden');
           return;
         }
@@ -1378,7 +1623,8 @@
           if (error) { showNotice('Delete Error', error.message); return; }
           posts = posts.filter(p => p.id !== postId);
           renderPosts(getSearchFilter());
-          showNotice('🗑️ Post Deleted', 'Removed from your live feed.');
+          renderPhotosAndReels();
+          showNotice('Post Deleted', 'Removed from your live feed.');
           return;
         }
 
@@ -1454,7 +1700,7 @@
         saveUserLocal();
         await syncProfileToSupabase();
         syncUserUI();
-        showNotice('🔒 Privacy Saved', 'Your privacy settings have been updated.');
+        showNotice('Privacy Saved', 'Your privacy settings have been updated.');
       });
 
       document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
@@ -1465,7 +1711,7 @@
         saveUserLocal();
         await syncProfileToSupabase();
         syncUserUI();
-        showNotice('✅ Settings Saved', 'Profile updated.');
+        showNotice('Settings Saved', 'Profile updated.');
         switchProfileSubtab('about');
       });
 
@@ -1489,11 +1735,12 @@
         syncUserUI();
         renderFriendsSection();
         renderGroupsAndPages();
+        renderPhotosAndReels();
         renderPosts();
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
         switchAuthMode('login');
-        showNotice('🗑️ Account Data Cleared', 'Your profile and posts have been removed.', 0);
+        showNotice('Account Data Cleared', 'Your profile and posts have been removed.', 0);
       });
 
       async function doLogout() {
@@ -1510,7 +1757,7 @@
 
       document.getElementById('refreshFeedBtn').addEventListener('click', async () => {
         await loadLivePosts();
-        showNotice('🔄 Feed Refreshed', 'Loaded latest posts from database.');
+        showNotice('Feed Refreshed', 'Loaded latest posts from database.');
       });
 
       document.getElementById('accountMenuBtn').addEventListener('click', e => {
@@ -1538,6 +1785,7 @@
 
       renderFriendsSection();
       renderGroupsAndPages();
+      renderPhotosAndReels();
       applyTextareaStyle();
       syncUserUI();
 
