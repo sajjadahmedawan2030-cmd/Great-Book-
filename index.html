@@ -45,6 +45,30 @@
     </div>
   </div>
 
+  <!-- SHARE AUDIENCE MODAL (PUBLIC / ONLY ME / SHARE FRIENDS) -->
+  <div id="shareAudienceModal" class="hidden fixed inset-0 bg-black/55 z-[76] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-teal-100 space-y-3">
+      <h3 class="text-sm font-extrabold text-slate-800 text-center">Choose Who Can See This Share</h3>
+      <div class="space-y-2">
+        <button type="button" data-share-audience="public" class="share-audience-option w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold text-left flex items-center justify-between">
+          <span>🌐 Public</span>
+          <span>✓</span>
+        </button>
+        <button type="button" data-share-audience="only_me" class="share-audience-option w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-teal-50 text-slate-800 text-xs font-bold text-left flex items-center justify-between">
+          <span>🔒 Only Me</span>
+          <span>→</span>
+        </button>
+        <button type="button" data-share-audience="friends" class="share-audience-option w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-teal-50 text-slate-800 text-xs font-bold text-left flex items-center justify-between">
+          <span>👥 Share Friends</span>
+          <span>→</span>
+        </button>
+      </div>
+      <button type="button" id="cancelShareAudienceBtn" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+        Cancel
+      </button>
+    </div>
+  </div>
+
   <!-- HEADER AVATAR PHOTO PICKER MODAL (GALLERY OR CAMERA) -->
   <div id="headerAvatarModal" class="hidden fixed inset-0 bg-black/55 z-[75] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-teal-100 space-y-3 text-center">
@@ -204,7 +228,7 @@
             <button type="button" id="brandCircleAvatarBtn" title="User Photo" class="w-9 h-9 rounded-full bg-teal-600 text-white font-extrabold text-xs flex items-center justify-center overflow-hidden shadow border border-teal-200">
               GB
             </button>
-            <button type="button" id="brandCameraOptionBtn" title="Change photo via Gallery or Camera" aria-label="Change photo via Gallery or Camera" class=" -bottom-0.5 -right-0.5 absolute w-5 h-5 rounded-full bg-slate-900 hover:bg-teal-700 text-white text-[10px] flex items-center justify-center border border-white shadow">
+            <button type="button" id="brandCameraOptionBtn" title="Change photo via Gallery or Camera" aria-label="Change photo via Gallery or Camera" class="-bottom-0.5 -right-0.5 absolute w-5 h-5 rounded-full bg-slate-900 hover:bg-teal-700 text-white text-[10px] flex items-center justify-center border border-white shadow">
               📷
             </button>
             <input id="topAvatarGalleryInput" type="file" accept="image/*" class="hidden" />
@@ -304,68 +328,97 @@
         <!-- VIEW 1: NEWS FEED -->
         <div id="view-feed" class="view-section space-y-4">
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
-            <div class="space-y-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-teal-100">
+
+            <!-- HEADER TITLE: Create post -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h2 class="text-sm font-extrabold text-slate-800">Create post</h2>
+              <span id="composerAudienceBadge" class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">🌐 Public</span>
+            </div>
+
+            <!-- TOP RIGHT USER CIRCLE PHOTO + NAME BELOW IT, AND "what's on your mind" + USER NAME BESIDE IT -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 space-y-2">
+                <div class="text-xs font-medium text-slate-600">
+                  <span>what's on your mind </span>
+                  <strong id="composerInlineUserName" class="text-slate-800 font-bold">GREAT BOOK Member</strong>
+                </div>
+                <textarea id="postInput" rows="2" placeholder="what's on your mind..." class="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none text-sm resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-col items-center flex-shrink-0 w-16 text-center">
+                <div id="composerCircleAvatar" class="w-11 h-11 rounded-full bg-teal-600 text-white font-extrabold text-xs flex items-center justify-center overflow-hidden shadow border border-teal-200">
+                  GB
+                </div>
+                <span id="composerBelowAvatarName" class="mt-1 text-[10px] font-bold text-slate-700 leading-tight break-words w-full">
+                  GREAT BOOK Member
+                </span>
+              </div>
+            </div>
+
+            <!-- OPTIONAL FEELING & LOCATION INPUTS -->
+            <div id="feelingLocationRow" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="postFeelingInput" type="text" placeholder="Feeling (e.g., 😊 Happy, 🌟 Blessed)..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600" />
+              <input id="postLocationInput" type="text" placeholder="Location (e.g., Makkah, Lahore)..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600" />
+            </div>
+
+            <!-- STYLE & EMOJI BAR -->
+            <div class="space-y-1.5 px-3 py-2 rounded-xl bg-slate-50 border border-teal-100">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
                   <span class="text-[11px] font-bold text-slate-600">Colors:</span>
-                  <button type="button" data-bg="#ffffff" data-text="#0f172a" data-border="#e2e8f0" class="color-circle w-5 h-5 rounded-full bg-white border-2 border-slate-300"></button>
-                  <button type="button" data-bg="#f0fdfa" data-text="#0f766e" data-border="#5eead4" class="color-circle w-5 h-5 rounded-full bg-teal-200 border-2 border-teal-500"></button>
-                  <button type="button" data-bg="#eff6ff" data-text="#1d4ed8" data-border="#93c5fd" class="color-circle w-5 h-5 rounded-full bg-blue-300 border-2 border-blue-500"></button>
-                  <button type="button" data-bg="#fffbeb" data-text="#b45309" data-border="#fcd34d" class="color-circle w-5 h-5 rounded-full bg-amber-300 border-2 border-amber-500"></button>
-                  <button type="button" data-bg="#fff1f2" data-text="#be123c" data-border="#fda4af" class="color-circle w-5 h-5 rounded-full bg-rose-300 border-2 border-rose-500"></button>
+                  <button type="button" data-bg="#ffffff" data-text="#0f172a" data-border="#e2e8f0" class="color-circle w-4 h-4 rounded-full bg-white border-2 border-slate-300"></button>
+                  <button type="button" data-bg="#f0fdfa" data-text="#0f766e" data-border="#5eead4" class="color-circle w-4 h-4 rounded-full bg-teal-200 border-2 border-teal-500"></button>
+                  <button type="button" data-bg="#eff6ff" data-text="#1d4ed8" data-border="#93c5fd" class="color-circle w-4 h-4 rounded-full bg-blue-300 border-2 border-blue-500"></button>
+                  <button type="button" data-bg="#fffbeb" data-text="#b45309" data-border="#fcd34d" class="color-circle w-4 h-4 rounded-full bg-amber-300 border-2 border-amber-500"></button>
+                  <button type="button" data-bg="#fff1f2" data-text="#be123c" data-border="#fda4af" class="color-circle w-4 h-4 rounded-full bg-rose-300 border-2 border-rose-500"></button>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span class="text-[11px] font-bold text-slate-600">Circles:</span>
-                  <button type="button" data-icon="●" data-cls="bg-teal-600" class="badge-circle w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center">●</button>
-                  <button type="button" data-icon="✦" data-cls="bg-indigo-600" class="badge-circle w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">✦</button>
-                  <button type="button" data-icon="★" data-cls="bg-amber-500" class="badge-circle w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">★</button>
-                  <button type="button" data-icon="♥" data-cls="bg-rose-500" class="badge-circle w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">♥</button>
+                  <button type="button" data-icon="●" data-cls="bg-teal-600" class="badge-circle w-4 h-4 rounded-full bg-teal-600 text-white text-[9px] font-bold flex items-center justify-center">●</button>
+                  <button type="button" data-icon="✦" data-cls="bg-indigo-600" class="badge-circle w-4 h-4 rounded-full bg-indigo-600 text-white text-[9px] font-bold flex items-center justify-center">✦</button>
+                  <button type="button" data-icon="★" data-cls="bg-amber-500" class="badge-circle w-4 h-4 rounded-full bg-amber-500 text-white text-[9px] font-bold flex items-center justify-center">★</button>
+                  <button type="button" data-icon="♥" data-cls="bg-rose-500" class="badge-circle w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">♥</button>
                 </div>
               </div>
-              <div class="flex items-center gap-1 pt-1.5 border-t border-slate-200/70 overflow-x-auto no-scrollbar">
+              <div class="flex items-center gap-1 pt-1 border-t border-slate-200/70 overflow-x-auto no-scrollbar">
                 <span class="text-[11px] font-bold text-slate-600 mr-1 flex-shrink-0">Emojis:</span>
-                <button type="button" data-emoji="😊" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">😊</button>
-                <button type="button" data-emoji="❤️" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">❤️</button>
-                <button type="button" data-emoji="👍" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">👍</button>
-                <button type="button" data-emoji="😂" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">😂</button>
-                <button type="button" data-emoji="🔥" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🔥</button>
-                <button type="button" data-emoji="🌟" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🌟</button>
-                <button type="button" data-emoji="🤲" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🤲</button>
-                <button type="button" data-emoji="🎉" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🎉</button>
-                <button type="button" data-emoji="🌹" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🌹</button>
-                <button type="button" data-emoji="💯" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">💯</button>
+                <button type="button" data-emoji="😊" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">😊</button>
+                <button type="button" data-emoji="❤️" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">❤️</button>
+                <button type="button" data-emoji="👍" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">👍</button>
+                <button type="button" data-emoji="😂" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">😂</button>
+                <button type="button" data-emoji="🔥" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">🔥</button>
+                <button type="button" data-emoji="🌟" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">🌟</button>
+                <button type="button" data-emoji="🤲" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">🤲</button>
+                <button type="button" data-emoji="🎉" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">🎉</button>
+                <button type="button" data-emoji="🌹" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">🌹</button>
+                <button type="button" data-emoji="💯" class="emoji-btn px-1 py-0.5 rounded hover:bg-white text-sm">💯</button>
               </div>
             </div>
 
-            <div class="flex items-start gap-2.5">
-              <div id="activeCircleBadge" class="mt-2 w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-xs flex-shrink-0 flex items-center justify-center shadow">●</div>
-              <textarea id="postInput" rows="3" placeholder="What's on your mind? Share text, photo (max 5 MB) or video (max 20 MB)..." class="w-full p-3 rounded-xl border border-slate-200 focus:outline-none text-sm resize-none"></textarea>
-            </div>
-
+            <!-- MEDIA PREVIEW BOX -->
             <div id="postMediaPreviewBox" class="hidden relative">
               <img id="postImagePreview" alt="Post photo preview" class="hidden max-h-64 rounded-xl w-full object-cover" />
               <video id="postVideoPreview" controls class="hidden max-h-64 rounded-xl w-full bg-black"></video>
               <button type="button" id="clearPostMediaBtn" class="absolute top-2 right-2 bg-black/75 text-white rounded-full w-7 h-7 text-xs font-bold">✕</button>
             </div>
 
+            <!-- SECOND LINE: photo/videos, Feeling, Location, and Teal Share Button -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <label class="cursor-pointer px-3 py-2 rounded-xl border border-slate-200 hover:bg-teal-50 text-xs font-bold text-slate-700 flex items-center gap-1">
-                  🖼️ + Photo
-                  <input id="postPhotoInput" type="file" accept="image/*" class="hidden" />
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <label class="cursor-pointer px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-teal-50 text-slate-700">
+                  photo/videos
+                  <input id="postMediaPickerInput" type="file" accept="image/*,video/*" class="hidden" />
                 </label>
-                <label class="cursor-pointer px-3 py-2 rounded-xl border border-slate-200 hover:bg-teal-50 text-xs font-bold text-slate-700 flex items-center gap-1">
-                  🎬 + Video
-                  <input id="postVideoInput" type="file" accept="video/*" class="hidden" />
-                </label>
-                <select id="newPostPrivacy" aria-label="Who can see this post" class="px-2.5 py-2 rounded-xl border border-teal-200 bg-teal-50/70 text-xs font-bold text-teal-900">
-                  <option value="public">🌐 Public</option>
-                  <option value="friends">👥 Friends Only</option>
-                  <option value="only_me">🔒 Only Me</option>
-                </select>
+                <button type="button" id="toggleFeelingBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-teal-50 text-slate-700">
+                  Feeling
+                </button>
+                <button type="button" id="toggleLocationBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-teal-50 text-slate-700">
+                  Location
+                </button>
               </div>
+
               <button type="button" id="publishPostBtn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs md:text-sm shadow">
-                Post
+                Share
               </button>
             </div>
           </div>
@@ -454,7 +507,7 @@
                   <strong class="text-slate-800">Profile &amp; Bio Visibility</strong>
                   <select id="privProfile" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
                     <option value="public">🌐 Public</option>
-                    <option value="friends">👥 Friends Only</option>
+                    <option value="friends">👥 Share Friends</option>
                     <option value="only_me">🔒 Only Me</option>
                   </select>
                 </div>
@@ -462,14 +515,14 @@
                   <strong class="text-slate-800">Email &amp; Account Info</strong>
                   <select id="privEmail" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
                     <option value="only_me">🔒 Only Me (Private)</option>
-                    <option value="friends">👥 Friends Only</option>
+                    <option value="friends">👥 Share Friends</option>
                     <option value="public">🌐 Public</option>
                   </select>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
                   <strong class="text-slate-800">Location Visibility</strong>
                   <select id="privLocation" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
-                    <option value="friends">👥 Friends Only</option>
+                    <option value="friends">👥 Share Friends</option>
                     <option value="only_me">🔒 Only Me</option>
                     <option value="public">🌐 Public</option>
                   </select>
@@ -478,7 +531,7 @@
                   <strong class="text-slate-800">Default Posts, Photos &amp; Videos Audience</strong>
                   <select id="privDefaultPost" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
                     <option value="public">🌐 Public</option>
-                    <option value="friends">👥 Friends Only</option>
+                    <option value="friends">👥 Share Friends</option>
                     <option value="only_me">🔒 Only Me</option>
                   </select>
                 </div>
@@ -564,22 +617,11 @@
 
       </section>
 
-      <!-- RIGHT SIDEBAR -->
+      <!-- RIGHT SIDEBAR (NO TRENDING NOW) -->
       <aside class="order-3 md:order-3 md:col-span-3 space-y-4">
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2">
           <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Explore Great Book</h3>
           <input id="sideSearchInput" type="text" placeholder="Search posts, friends, pages..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600" />
-        </div>
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
-          <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Trending Now</h3>
-          <div class="border-b border-slate-100 pb-1.5">
-            <p class="text-teal-700 font-bold text-xs">#GreatBookCommunity</p>
-            <span class="text-[11px] text-slate-400">Live Feed</span>
-          </div>
-          <div>
-            <p class="text-teal-700 font-bold text-xs">#CreativeMinds</p>
-            <span class="text-[11px] text-slate-400">Photos &amp; Videos</span>
-          </div>
         </div>
       </aside>
 
@@ -671,6 +713,7 @@
 
       const STORAGE_USER_KEY = 'gb_live_user_v1';
       const STORAGE_SOCIAL_KEY = 'gb_live_social_v1';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v1';
       const REACTION_EMOJIS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
       const defaultSocial = {
@@ -722,10 +765,13 @@
         currentUser.privacy || {}
       );
       let socialState = JSON.parse(localStorage.getItem(STORAGE_SOCIAL_KEY)) || JSON.parse(JSON.stringify(defaultSocial));
-      let posts = [];
+      let posts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
+      if (!Array.isArray(posts)) posts = [];
+
       let alertTimer = null;
       let writingStyle = { bg: '#f0fdfa', text: '#0f766e', border: '#5eead4', circleIcon: '●', circleClass: 'bg-teal-600' };
-      let pendingUpload = { file: null, mediaType: 'none', previewUrl: '' };
+      let pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
+      let selectedShareAudience = currentUser.privacy.defaultPost || 'public';
 
       function escapeHtml(str) {
         return String(str || '')
@@ -738,8 +784,16 @@
 
       function privacyLabel(mode) {
         if (mode === 'only_me') return '🔒 Only Me';
-        if (mode === 'friends') return '👥 Friends Only';
+        if (mode === 'friends') return '👥 Share Friends';
         return '🌐 Public';
+      }
+
+      function formatMediaTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const total = Math.floor(sec);
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return m + ':' + String(s).padStart(2, '0');
       }
 
       function showNotice(title, body, autoHideMs = 6000) {
@@ -762,6 +816,14 @@
 
       function saveSocialLocal() {
         try { localStorage.setItem(STORAGE_SOCIAL_KEY, JSON.stringify(socialState)); } catch (e) {}
+      }
+
+      function savePostsLocal() {
+        try {
+          localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts));
+        } catch (e) {
+          showNotice('Storage Note', 'Media is large for browser cache; keep videos under 20 MB.');
+        }
       }
 
       function readFileAsDataUrl(file) {
@@ -891,6 +953,7 @@
             default_post_privacy: currentUser.privacy.defaultPost
           }], { onConflict: 'id' });
         }
+        selectedShareAudience = currentUser.privacy.defaultPost || 'public';
         saveUserLocal();
       }
 
@@ -914,9 +977,32 @@
         }
       }
 
+      function mergeLocalAndRemotePosts(remoteRows) {
+        const localSaved = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
+        const safeLocal = Array.isArray(localSaved) ? localSaved : [];
+        if (!Array.isArray(remoteRows) || !remoteRows.length) {
+          return safeLocal.length ? safeLocal : posts;
+        }
+        const byId = new Map();
+        remoteRows.forEach(r => {
+          byId.set(String(r.id), Object.assign({ userReaction: '', storagePath: '' }, r));
+        });
+        safeLocal.forEach(lp => {
+          const existing = byId.get(String(lp.id));
+          if (existing) {
+            existing.media_url = existing.media_url || lp.media_url || '';
+            existing.userReaction = lp.userReaction || existing.userReaction || '';
+            existing.feeling = existing.feeling || lp.feeling || '';
+            existing.location_tag = existing.location_tag || lp.location_tag || '';
+          } else {
+            byId.set(String(lp.id), lp);
+          }
+        });
+        return Array.from(byId.values());
+      }
+
       async function loadLivePosts() {
         if (!sb) {
-          posts = [];
           renderPosts(getSearchFilter());
           renderProfileMedia();
           return;
@@ -928,13 +1014,12 @@
           .limit(30);
 
         if (error) {
-          showNotice('⚠️ Feed Error', error.message);
+          renderPosts(getSearchFilter());
+          renderProfileMedia();
           return;
         }
-        posts = (data || []).map(row => Object.assign({
-          userReaction: '',
-          storagePath: ''
-        }, row));
+        posts = mergeLocalAndRemotePosts(data || []);
+        savePostsLocal();
         renderPosts(getSearchFilter());
         renderProfileMedia();
       }
@@ -951,19 +1036,18 @@
         const target = posts.find(p => String(p.id) === String(postId));
         if (!target) return;
 
-        if (sb) {
+        if (sb && typeof postId === 'number') {
           const { error } = await sb.from('posts').delete().eq('id', postId);
-          if (error) {
-            showNotice('Delete Error', error.message);
-            return;
-          }
-          const sPath = target.storagePath || extractStoragePathFromUrl(target.media_url);
-          if (sPath) {
-            await sb.storage.from(MEDIA_BUCKET).remove([sPath]).catch(() => {});
+          if (!error) {
+            const sPath = target.storagePath || extractStoragePathFromUrl(target.media_url);
+            if (sPath) {
+              await sb.storage.from(MEDIA_BUCKET).remove([sPath]).catch(() => {});
+            }
           }
         }
 
         posts = posts.filter(p => String(p.id) !== String(postId));
+        savePostsLocal();
         renderPosts(getSearchFilter());
         renderProfileMedia();
         showNotice('🗑️ Deleted', 'Removed from your feed and profile.');
@@ -977,7 +1061,7 @@
         const mediaItems = posts.filter(p => {
           const hasMedia = (p.media_type === 'image' || p.media_type === 'video') && Boolean(p.media_url);
           if (!hasMedia) return false;
-          return currentUser.id ? p.user_id === currentUser.id : true;
+          return currentUser.id ? (!p.user_id || p.user_id === currentUser.id) : true;
         });
 
         counter.textContent = `${mediaItems.length} item${mediaItems.length === 1 ? '' : 's'}`;
@@ -989,7 +1073,7 @@
 
         grid.innerHTML = mediaItems.map(item => {
           const mediaTag = item.media_type === 'video'
-            ? `<video src="${escapeHtml(item.media_url)}" controls preload="metadata" class="w-full h-44 object-cover rounded-xl bg-black"></video>`
+            ? buildGreatBookPlayer(item.media_url, 'h-44')
             : `<img src="${escapeHtml(item.media_url)}" alt="Profile media" loading="lazy" class="w-full h-44 object-cover rounded-xl bg-slate-100" />`;
 
           return `
@@ -1004,6 +1088,8 @@
             </div>
           `;
         }).join('');
+
+        initGreatBookPlayers();
       }
 
       function validateMediaFile(file, kind) {
@@ -1096,7 +1182,6 @@
           currentUser.email = email;
           saveUserLocal();
           await enterApp(secondDev);
-          showNotice('Demo Mode', 'Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY for live cloud database & storage.');
           return;
         }
 
@@ -1190,6 +1275,11 @@
         renderAvatarInto(document.getElementById('brandCircleAvatarBtn'), initials);
         renderAvatarInto(document.getElementById('headerAvatar'), initials);
         renderAvatarInto(document.getElementById('sideAvatar'), initials);
+        renderAvatarInto(document.getElementById('composerCircleAvatar'), initials);
+
+        document.getElementById('composerBelowAvatarName').textContent = currentUser.name;
+        document.getElementById('composerInlineUserName').textContent = currentUser.name;
+        document.getElementById('composerAudienceBadge').textContent = privacyLabel(selectedShareAudience);
 
         const priv = currentUser.privacy;
         const emailDisplay = priv.email === 'only_me'
@@ -1213,7 +1303,6 @@
         document.getElementById('privEmail').value = priv.email;
         document.getElementById('privLocation').value = priv.location;
         document.getElementById('privDefaultPost').value = priv.defaultPost;
-        document.getElementById('newPostPrivacy').value = priv.defaultPost;
 
         document.getElementById('setFullName').value = currentUser.name;
         document.getElementById('setBio').value = currentUser.bio;
@@ -1288,9 +1377,6 @@
         ta.style.backgroundColor = writingStyle.bg;
         ta.style.color = writingStyle.text;
         ta.style.borderColor = writingStyle.border;
-        const badge = document.getElementById('activeCircleBadge');
-        badge.textContent = writingStyle.circleIcon;
-        badge.className = 'mt-2 w-8 h-8 rounded-full ' + writingStyle.circleClass + ' text-white font-bold text-xs flex-shrink-0 flex items-center justify-center shadow';
       }
 
       function switchView(viewName) {
@@ -1300,6 +1386,8 @@
 
         if (viewName === 'profile') {
           renderProfileMedia();
+        } else if (viewName === 'feed') {
+          renderPosts(getSearchFilter());
         }
 
         document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -1338,12 +1426,109 @@
         return (document.getElementById('topSearchInput').value || document.getElementById('sideSearchInput').value || '').trim();
       }
 
+      // GREAT BOOK BUILT-IN MEDIA PLAYER FOR VIDEOS
+      function buildGreatBookPlayer(url, heightClass = 'max-h-80') {
+        return `
+          <div class="gb-player rounded-xl overflow-hidden bg-slate-950 border border-teal-900/40 shadow-sm">
+            <div class="relative bg-black">
+              <video src="${escapeHtml(url)}" preload="metadata" playsinline class="gb-video-el w-full ${heightClass} object-contain bg-black"></video>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-teal-600/90 text-white text-[10px] font-extrabold tracking-wide">
+                GREAT BOOK PLAYER
+              </span>
+            </div>
+            <div class="px-3 py-2 bg-slate-900 text-white space-y-1.5">
+              <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek video" class="gb-seek w-full h-1.5 accent-teal-500 cursor-pointer" />
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <div class="flex items-center gap-2">
+                  <button type="button" class="gb-play-btn px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white">▶ Play</button>
+                  <span class="gb-time text-slate-300 font-mono">0:00 / 0:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" class="gb-mute-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">🔊</button>
+                  <button type="button" class="gb-fs-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">⛶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function initGreatBookPlayers() {
+        document.querySelectorAll('.gb-player').forEach(player => {
+          if (player.dataset.bound === '1') return;
+          player.dataset.bound = '1';
+
+          const video = player.querySelector('.gb-video-el');
+          const playBtn = player.querySelector('.gb-play-btn');
+          const seek = player.querySelector('.gb-seek');
+          const timeEl = player.querySelector('.gb-time');
+          const muteBtn = player.querySelector('.gb-mute-btn');
+          const fsBtn = player.querySelector('.gb-fs-btn');
+          if (!video || !playBtn || !seek || !timeEl) return;
+
+          playBtn.addEventListener('click', () => {
+            if (video.paused) {
+              document.querySelectorAll('.gb-video-el').forEach(other => {
+                if (other !== video && !other.paused) {
+                  other.pause();
+                }
+              });
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+
+          video.addEventListener('play', () => {
+            playBtn.textContent = '❚❚ Pause';
+          });
+
+          video.addEventListener('pause', () => {
+            playBtn.textContent = '▶ Play';
+          });
+
+          video.addEventListener('loadedmetadata', () => {
+            timeEl.textContent = `0:00 / ${formatMediaTime(video.duration)}`;
+          });
+
+          video.addEventListener('timeupdate', () => {
+            if (video.duration > 0) {
+              seek.value = String((video.currentTime / video.duration) * 100);
+            }
+            timeEl.textContent = `${formatMediaTime(video.currentTime)} / ${formatMediaTime(video.duration)}`;
+          });
+
+          seek.addEventListener('input', () => {
+            if (video.duration > 0) {
+              video.currentTime = (Number(seek.value) / 100) * video.duration;
+            }
+          });
+
+          if (muteBtn) {
+            muteBtn.addEventListener('click', () => {
+              video.muted = !video.muted;
+              muteBtn.textContent = video.muted ? '🔇' : '🔊';
+            });
+          }
+
+          if (fsBtn) {
+            fsBtn.addEventListener('click', () => {
+              if (player.requestFullscreen) {
+                player.requestFullscreen().catch(() => {});
+              } else if (video.webkitEnterFullscreen) {
+                video.webkitEnterFullscreen();
+              }
+            });
+          }
+        });
+      }
+
       function renderMediaElement(p) {
         const type = p.media_type || 'none';
         const url = p.media_url || '';
         if (!url || type === 'none') return '';
         if (type === 'video') {
-          return `<video src="${escapeHtml(url)}" controls preload="metadata" class="rounded-xl w-full max-h-80 bg-black border border-slate-100"></video>`;
+          return buildGreatBookPlayer(url, 'max-h-80');
         }
         return `<img src="${escapeHtml(url)}" alt="Post photo" loading="lazy" class="rounded-xl w-full max-h-80 object-cover border border-slate-100" />`;
       }
@@ -1354,7 +1539,7 @@
         const filtered = posts.filter(p => (p.body || '').toLowerCase().includes(q) || (p.author_name || '').toLowerCase().includes(q));
 
         if (!filtered.length) {
-          list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-teal-100">No live posts to display yet. Publish the first post above!</div>`;
+          list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-teal-100">No posts to display yet. Create a post above and tap Share!</div>`;
           return;
         }
 
@@ -1369,16 +1554,20 @@
 
           const style = p.style_json || {};
           const postPriv = p.privacy || currentUser.privacy.defaultPost;
-          const isOwner = !sb || !currentUser.id || p.user_id === currentUser.id;
+          const isOwner = !sb || !currentUser.id || !p.user_id || p.user_id === currentUser.id;
+          const metaExtras = [
+            p.feeling ? `Feeling: ${escapeHtml(p.feeling)}` : '',
+            p.location_tag ? `📍 ${escapeHtml(p.location_tag)}` : ''
+          ].filter(Boolean).join(' • ');
 
           return `
             <article class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center text-xs">${escapeHtml((p.author_name || 'GB').slice(0, 2).toUpperCase())}</div>
+                  <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center text-xs overflow-hidden">${escapeHtml((p.author_name || 'GB').slice(0, 2).toUpperCase())}</div>
                   <div>
                     <h4 class="font-bold text-xs md:text-sm text-slate-800">${escapeHtml(p.author_name)}</h4>
-                    <span class="text-[11px] text-slate-400">${escapeHtml(privacyLabel(postPriv))}</span>
+                    <span class="text-[11px] text-slate-400">${escapeHtml(privacyLabel(postPriv))}${metaExtras ? ` • ${metaExtras}` : ''}</span>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -1400,105 +1589,98 @@
             </article>
           `;
         }).join('');
+
+        initGreatBookPlayers();
       }
 
       function clearPendingMedia() {
         if (pendingUpload.previewUrl && pendingUpload.previewUrl.startsWith('blob:')) {
           URL.revokeObjectURL(pendingUpload.previewUrl);
         }
-        pendingUpload = { file: null, mediaType: 'none', previewUrl: '' };
+        pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
         document.getElementById('postMediaPreviewBox').classList.add('hidden');
         document.getElementById('postImagePreview').classList.add('hidden');
         document.getElementById('postVideoPreview').classList.add('hidden');
-        document.getElementById('postPhotoInput').value = '';
-        document.getElementById('postVideoInput').value = '';
+        document.getElementById('postMediaPickerInput').value = '';
       }
 
-      document.getElementById('postPhotoInput').addEventListener('change', e => {
-        const file = e.target.files[0];
+      document.getElementById('postMediaPickerInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const err = validateMediaFile(file, 'image');
+        const isVideo = file.type.startsWith('video/');
+        const kind = isVideo ? 'video' : 'image';
+        const err = validateMediaFile(file, kind);
         if (err) {
-          showNotice('Image Limit', err);
+          showNotice('Media Limit', err);
           e.target.value = '';
           return;
         }
-        clearPendingMedia();
-        const url = URL.createObjectURL(file);
-        pendingUpload = { file, mediaType: 'image', previewUrl: url };
-        const img = document.getElementById('postImagePreview');
-        img.src = url;
-        img.classList.remove('hidden');
-        document.getElementById('postMediaPreviewBox').classList.remove('hidden');
-      });
-
-      document.getElementById('postVideoInput').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const err = validateMediaFile(file, 'video');
-        if (err) {
-          showNotice('Video Limit', err);
-          e.target.value = '';
-          return;
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          clearPendingMedia();
+          const blobUrl = URL.createObjectURL(file);
+          pendingUpload = { file, mediaType: kind, previewUrl: blobUrl, dataUrl };
+          const img = document.getElementById('postImagePreview');
+          const vid = document.getElementById('postVideoPreview');
+          if (isVideo) {
+            vid.src = blobUrl;
+            vid.classList.remove('hidden');
+          } else {
+            img.src = blobUrl;
+            img.classList.remove('hidden');
+          }
+          document.getElementById('postMediaPreviewBox').classList.remove('hidden');
+        } catch (ex) {
+          showNotice('Media Error', ex.message || 'Could not load selected file.');
         }
-        clearPendingMedia();
-        const url = URL.createObjectURL(file);
-        pendingUpload = { file, mediaType: 'video', previewUrl: url };
-        const vid = document.getElementById('postVideoPreview');
-        vid.src = url;
-        vid.classList.remove('hidden');
-        document.getElementById('postMediaPreviewBox').classList.remove('hidden');
       });
 
       document.getElementById('clearPostMediaBtn').addEventListener('click', clearPendingMedia);
 
-      document.getElementById('publishPostBtn').addEventListener('click', async () => {
-        const btn = document.getElementById('publishPostBtn');
+      document.getElementById('toggleFeelingBtn').addEventListener('click', () => {
+        const row = document.getElementById('feelingLocationRow');
+        row.classList.remove('hidden');
+        document.getElementById('postFeelingInput').focus();
+      });
+
+      document.getElementById('toggleLocationBtn').addEventListener('click', () => {
+        const row = document.getElementById('feelingLocationRow');
+        row.classList.remove('hidden');
+        document.getElementById('postLocationInput').focus();
+      });
+
+      const shareAudienceModal = document.getElementById('shareAudienceModal');
+
+      function openShareAudienceModal() {
         const input = document.getElementById('postInput');
         const bodyText = input.value.trim();
-        const chosenPrivacy = document.getElementById('newPostPrivacy').value || currentUser.privacy.defaultPost;
-
         if (!bodyText && !pendingUpload.file) {
-          showNotice('Empty Post', 'Please write something or choose a photo or video.');
+          showNotice('Empty Post', 'Please write something or choose photo/videos first.');
           return;
         }
+        shareAudienceModal.classList.remove('hidden');
+      }
 
-        if (!sb) {
-          let localMediaUrl = '';
-          let localMediaType = 'none';
-          if (pendingUpload.file) {
-            localMediaType = pendingUpload.mediaType;
-            localMediaUrl = await readFileAsDataUrl(pendingUpload.file);
-          }
-          posts.unshift({
-            id: Date.now(),
-            user_id: currentUser.id || 'local-user',
-            author_name: currentUser.name,
-            body: bodyText,
-            media_type: localMediaType,
-            media_url: localMediaUrl,
-            privacy: chosenPrivacy,
-            style_json: Object.assign({}, writingStyle),
-            reactions_json: {},
-            userReaction: '',
-            storagePath: ''
-          });
-          input.value = '';
-          clearPendingMedia();
-          renderPosts(getSearchFilter());
-          renderProfileMedia();
-          showNotice('✅ Posted', 'Added to your feed and profile.');
-          return;
-        }
+      document.getElementById('publishPostBtn').addEventListener('click', openShareAudienceModal);
+      document.getElementById('cancelShareAudienceBtn').addEventListener('click', () => {
+        shareAudienceModal.classList.add('hidden');
+      });
 
-        const authUser = await getAuthUser();
-        if (!authUser) {
-          showNotice('Sign In Required', 'Please sign in first to publish live posts and media.');
-          return;
-        }
+      async function executeShareWithAudience(audienceMode) {
+        shareAudienceModal.classList.add('hidden');
+        selectedShareAudience = audienceMode || 'public';
+        document.getElementById('composerAudienceBadge').textContent = privacyLabel(selectedShareAudience);
+
+        const btn = document.getElementById('publishPostBtn');
+        const input = document.getElementById('postInput');
+        const feelingInput = document.getElementById('postFeelingInput');
+        const locationInput = document.getElementById('postLocationInput');
+        const bodyText = input.value.trim();
+        const feelingText = feelingInput.value.trim();
+        const locationText = locationInput.value.trim();
 
         btn.disabled = true;
-        btn.textContent = 'Posting...';
+        btn.textContent = 'Sharing...';
 
         try {
           let mediaType = 'none';
@@ -1506,40 +1688,81 @@
           let storagePath = '';
 
           if (pendingUpload.file) {
-            const uploaded = await uploadToStorage(pendingUpload.file, pendingUpload.mediaType, authUser.id);
             mediaType = pendingUpload.mediaType;
-            mediaUrl = uploaded.mediaUrl;
-            storagePath = uploaded.storagePath;
+            mediaUrl = pendingUpload.dataUrl || pendingUpload.previewUrl;
+            if (sb) {
+              const authUser = await getAuthUser();
+              if (authUser) {
+                const uploaded = await uploadToStorage(pendingUpload.file, pendingUpload.mediaType, authUser.id);
+                storagePath = uploaded.storagePath;
+              }
+            }
           }
 
-          const { error: insErr } = await sb.from('posts').insert([{
-            user_id: authUser.id,
+          let remoteId = null;
+          let ownerId = currentUser.id || 'local-user';
+
+          if (sb) {
+            const authUser = await getAuthUser();
+            if (authUser) {
+              ownerId = authUser.id;
+              const { data: insData, error: insErr } = await sb
+                .from('posts')
+                .insert([{
+                  user_id: authUser.id,
+                  author_name: currentUser.name,
+                  body: bodyText,
+                  media_type: mediaType,
+                  media_url: mediaUrl,
+                  privacy: selectedShareAudience,
+                  style_json: writingStyle
+                }])
+                .select('id')
+                .single();
+              if (!insErr && insData && insData.id) {
+                remoteId = insData.id;
+              }
+            }
+          }
+
+          const newPost = {
+            id: remoteId || Date.now(),
+            user_id: ownerId,
             author_name: currentUser.name,
             body: bodyText,
+            feeling: feelingText,
+            location_tag: locationText,
             media_type: mediaType,
             media_url: mediaUrl,
-            privacy: chosenPrivacy,
-            style_json: writingStyle
-          }]);
+            privacy: selectedShareAudience,
+            style_json: Object.assign({}, writingStyle),
+            reactions_json: {},
+            userReaction: '',
+            storagePath: storagePath
+          };
 
-          if (insErr) {
-            throw new Error(insErr.message);
-          }
+          posts.unshift(newPost);
+          savePostsLocal();
 
           input.value = '';
+          feelingInput.value = '';
+          locationInput.value = '';
           clearPendingMedia();
-          await loadLivePosts();
-          if (storagePath) {
-            const latest = posts.find(p => p.media_url === mediaUrl);
-            if (latest) latest.storagePath = storagePath;
-          }
-          showNotice('✅ Posted', 'Your post is now live on GREAT BOOK.');
+          renderPosts(getSearchFilter());
+          renderProfileMedia();
+          showNotice('✅ Shared', `Shared as ${privacyLabel(selectedShareAudience)}.`);
         } catch (err) {
-          showNotice('❌ Post Error', err.message || 'Could not publish post.');
+          showNotice('❌ Share Error', err.message || 'Could not share post.');
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Post';
+          btn.textContent = 'Share';
         }
+      }
+
+      document.querySelectorAll('.share-audience-option').forEach(opt => {
+        opt.addEventListener('click', async () => {
+          await executeShareWithAudience(opt.getAttribute('data-share-audience'));
+        });
       });
 
       document.body.addEventListener('click', async e => {
@@ -1605,7 +1828,7 @@
           let updatedReactions = null;
 
           posts = posts.map(p => {
-            if (p.id !== id) return p;
+            if (Number(p.id) !== id) return p;
             const r = Object.assign({ '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 }, p.reactions_json || {});
             let nextUserReaction = em;
             if (p.userReaction === em) {
@@ -1621,9 +1844,10 @@
             return Object.assign({}, p, { reactions_json: r, userReaction: nextUserReaction });
           });
 
+          savePostsLocal();
           renderPosts(getSearchFilter());
           if (sb && updatedReactions) {
-            await sb.from('posts').update({ reactions_json: updatedReactions }).eq('id', id);
+            await sb.from('posts').update({ reactions_json: updatedReactions }).eq('id', id).catch(() => {});
           }
           return;
         }
@@ -1683,6 +1907,7 @@
           location: document.getElementById('privLocation').value,
           defaultPost: document.getElementById('privDefaultPost').value
         };
+        selectedShareAudience = currentUser.privacy.defaultPost;
         saveUserLocal();
         await syncProfileToSupabase();
         syncUserUI();
@@ -1714,6 +1939,7 @@
         }
         localStorage.removeItem(STORAGE_USER_KEY);
         localStorage.removeItem(STORAGE_SOCIAL_KEY);
+        localStorage.removeItem(STORAGE_POSTS_KEY);
         currentUser = makeDefaultUser();
         socialState = JSON.parse(JSON.stringify(defaultSocial));
         posts = [];
@@ -1730,6 +1956,8 @@
       });
 
       async function doLogout() {
+        savePostsLocal();
+        saveUserLocal();
         if (sb) await sb.auth.signOut().catch(() => {});
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
@@ -1743,7 +1971,7 @@
 
       document.getElementById('refreshFeedBtn').addEventListener('click', async () => {
         await loadLivePosts();
-        showNotice('🔄 Feed Refreshed', 'Loaded latest posts from database.');
+        showNotice('🔄 Feed Refreshed', 'Loaded latest posts.');
       });
 
       document.getElementById('accountMenuBtn').addEventListener('click', e => {
