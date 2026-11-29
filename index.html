@@ -44,7 +44,7 @@
     </div>
   </div>
 
-  <!-- AUTH SCREEN: SIGN IN / CREATE NEW ID (6-DIGIT CODE) / FORGOT PASSWORD -->
+  <!-- AUTH SCREEN: CLEAN SIGN IN / SIGN UP & CREATE NEW ID / FORGOT PASSWORD -->
   <div id="authScreen" class="min-h-screen flex flex-col">
     <div class="gb-cover-box w-full py-10 px-4 text-center text-white shadow-lg">
       <div class="max-w-4xl mx-auto inline-block bg-black/55 px-6 py-4 rounded-2xl">
@@ -57,14 +57,7 @@
     <div class="flex-1 flex items-center justify-center p-4 -mt-4">
       <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 border border-teal-100 space-y-4">
 
-        <!-- AUTH MODE TABS -->
-        <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-bold">
-          <button type="button" data-authmode="login" class="auth-tab py-2 rounded-lg bg-teal-600 text-white">Sign In</button>
-          <button type="button" data-authmode="signup" class="auth-tab py-2 rounded-lg text-slate-600">Create New ID</button>
-          <button type="button" data-authmode="forgot" class="auth-tab py-2 rounded-lg text-slate-600">Forgot Password</button>
-        </div>
-
-        <!-- 1. SIGN IN FORM -->
+        <!-- 1. SIGN IN FORM (NO REDUNDANT TOP TABS) -->
         <div id="auth-panel-login" class="auth-panel space-y-3">
           <h2 class="text-xl font-bold text-center text-slate-800">Sign In to GREAT BOOK</h2>
           <div>
@@ -80,21 +73,29 @@
               <input id="simulateMultiDevice" type="checkbox" class="rounded accent-teal-600" />
               <span>Simulate 2nd Device Login</span>
             </label>
-            <button type="button" data-authmode="forgot" class="auth-tab text-teal-700 font-bold hover:underline">Forgot Password?</button>
+            <button type="button" data-authmode="forgot" class="auth-mode-btn text-teal-700 font-bold hover:underline">Forgot Password?</button>
           </div>
           <button type="button" id="loginSubmitBtn" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
             Sign In
           </button>
-          <div class="pt-2 border-t border-slate-100 text-center">
-            <button type="button" data-authmode="signup" class="auth-tab w-full py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs border border-teal-200">
+
+          <div class="pt-3 border-t border-slate-100 space-y-2 text-center">
+            <button type="button" data-authmode="signup" class="auth-mode-btn w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow">
+              Sign Up
+            </button>
+            <button type="button" data-authmode="signup" class="auth-mode-btn w-full py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs border border-teal-200">
               + Create New ID (Email 6-Digit Code)
             </button>
           </div>
         </div>
 
-        <!-- 2. CREATE NEW ID (SIGN UP + 6-DIGIT EMAIL CODE) -->
+        <!-- 2. SIGN UP / CREATE NEW ID (6-DIGIT EMAIL CODE) -->
         <div id="auth-panel-signup" class="auth-panel hidden space-y-3">
-          <h2 class="text-xl font-bold text-center text-slate-800">Create New ID</h2>
+          <div class="flex items-center justify-between">
+            <button type="button" data-authmode="login" class="auth-mode-btn text-xs font-bold text-teal-700 hover:underline">← Back to Sign In</button>
+            <span class="text-[11px] font-bold text-slate-400">Sign Up & Create New ID</span>
+          </div>
+          <h2 class="text-xl font-bold text-center text-slate-800">Sign Up & Create New ID</h2>
           <p class="text-xs text-slate-500 text-center">A 6-digit verification code will be sent to your email</p>
 
           <div id="signupStep1" class="space-y-3">
@@ -131,6 +132,10 @@
 
         <!-- 3. FORGOT PASSWORD (6-DIGIT EMAIL CODE) -->
         <div id="auth-panel-forgot" class="auth-panel hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <button type="button" data-authmode="login" class="auth-mode-btn text-xs font-bold text-teal-700 hover:underline">← Back to Sign In</button>
+            <span class="text-[11px] font-bold text-slate-400">Password Recovery</span>
+          </div>
           <h2 class="text-xl font-bold text-center text-slate-800">Forgot Password</h2>
           <p class="text-xs text-slate-500 text-center">Verify your email with a 6-digit code to set a new password</p>
           <div>
@@ -159,7 +164,7 @@
   <!-- MAIN APPLICATION -->
   <div id="mainApp" class="hidden min-h-screen flex flex-col">
 
-    <!-- MULTI-DEVICE SECURITY WARNING BANNER (Shown when active on >= 2 devices) -->
+    <!-- MULTI-DEVICE SECURITY WARNING BANNER -->
     <div id="multiDeviceWarningBox" class="hidden bg-amber-50 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 font-bold">
@@ -266,7 +271,7 @@
       </div>
     </section>
 
-    <!-- 3-COLUMN LAYOUT: CENTER NEWS FEED FIRST ON MOBILE (order-1), LEFT (order-2), RIGHT (order-3) -->
+    <!-- 3-COLUMN LAYOUT -->
     <main class="max-w-7xl w-full mx-auto px-3 md:px-5 py-5 grid grid-cols-1 md:grid-cols-12 gap-5 flex-1">
 
       <!-- LEFT SIDEBAR -->
@@ -630,7 +635,7 @@
         { name: 'Hamza Ali', initials: 'HA', note: 'Friend' }
       ];
 
-      let currentUser = JSON.parse(localStorage.getItem('gb_user_v4')) || {
+      let currentUser = JSON.parse(localStorage.getItem('gb_user_v5')) || {
         name: 'Sajjad Ahmed',
         email: 'sajjad@greatbook.com',
         password: '',
@@ -655,7 +660,7 @@
         circleClass: 'bg-teal-600'
       };
 
-      let posts = JSON.parse(localStorage.getItem('gb_posts_v4')) || [
+      let posts = JSON.parse(localStorage.getItem('gb_posts_v5')) || [
         {
           id: 1,
           author: 'GREAT BOOK Official',
@@ -692,19 +697,8 @@
         ['login', 'signup', 'forgot'].forEach(m => {
           document.getElementById('auth-panel-' + m).classList.toggle('hidden', m !== mode);
         });
-        document.querySelectorAll('.auth-tab').forEach(btn => {
-          if (btn.getAttribute('data-authmode')) {
-            const active = btn.getAttribute('data-authmode') === mode;
-            if (!btn.classList.contains('w-full')) {
-              btn.className = active
-                ? 'auth-tab py-2 rounded-lg bg-teal-600 text-white'
-                : 'auth-tab py-2 rounded-lg text-slate-600';
-            }
-          }
-        });
       }
 
-      // Sign Up: Send 6-Digit Code to Email
       function sendSignupVerification() {
         const name = document.getElementById('signupName').value.trim();
         const email = document.getElementById('signupEmail').value.trim();
@@ -725,7 +719,6 @@
       document.getElementById('sendSignupCodeBtn').addEventListener('click', sendSignupVerification);
       document.getElementById('resendSignupCodeBtn').addEventListener('click', sendSignupVerification);
 
-      // Verify 6-Digit Code & Create New ID
       document.getElementById('verifySignupCodeBtn').addEventListener('click', function () {
         const entered = document.getElementById('signupCodeInput').value.trim();
         if (pendingPurpose !== 'signup' || !pendingCode || entered !== pendingCode) {
@@ -743,7 +736,7 @@
           bio: 'Welcome ' + name + ' • Connected on GREAT BOOK',
           activeDevices: ['Device #1 (Current Browser)']
         });
-        localStorage.setItem('gb_user_v4', JSON.stringify(currentUser));
+        localStorage.setItem('gb_user_v5', JSON.stringify(currentUser));
         pendingCode = '';
         pendingPurpose = '';
         syncUserUI();
@@ -751,7 +744,6 @@
         alert('Your new GREAT BOOK ID has been created!');
       });
 
-      // Forgot Password: Send 6-Digit Code
       document.getElementById('sendForgotCodeBtn').addEventListener('click', function () {
         const email = document.getElementById('forgotEmail').value.trim();
         if (!email) {
@@ -778,7 +770,7 @@
         if (document.getElementById('forgotEmail').value.trim()) {
           currentUser.email = document.getElementById('forgotEmail').value.trim();
         }
-        localStorage.setItem('gb_user_v4', JSON.stringify(currentUser));
+        localStorage.setItem('gb_user_v5', JSON.stringify(currentUser));
         pendingCode = '';
         pendingPurpose = '';
         alert('Password updated! You can now Sign In.');
@@ -830,14 +822,14 @@
         }
         currentUser.email = email;
         const secondDev = document.getElementById('simulateMultiDevice').checked;
-        localStorage.setItem('gb_user_v4', JSON.stringify(currentUser));
+        localStorage.setItem('gb_user_v5', JSON.stringify(currentUser));
         syncUserUI();
         enterMainApp(secondDev);
       });
 
       document.getElementById('testSecondDeviceBtn').addEventListener('click', function () {
         checkMultiDeviceAndWarn(true);
-        localStorage.setItem('gb_user_v4', JSON.stringify(currentUser));
+        localStorage.setItem('gb_user_v5', JSON.stringify(currentUser));
       });
 
       document.getElementById('dismissMultiDeviceBtn').addEventListener('click', function () {
@@ -1007,7 +999,7 @@
       }
 
       document.body.addEventListener('click', function (e) {
-        const authBtn = e.target.closest('.auth-tab');
+        const authBtn = e.target.closest('.auth-mode-btn');
         if (authBtn && authBtn.getAttribute('data-authmode')) {
           switchAuthMode(authBtn.getAttribute('data-authmode'));
           return;
@@ -1068,7 +1060,7 @@
             r[em] = (r[em] || 0) + 1;
             return Object.assign({}, p, { reactions: r, userReaction: em });
           });
-          localStorage.setItem('gb_posts_v4', JSON.stringify(posts));
+          localStorage.setItem('gb_posts_v5', JSON.stringify(posts));
           renderPosts();
           return;
         }
@@ -1098,7 +1090,7 @@
         const reader = new FileReader();
         reader.onload = function () {
           currentUser.avatarPhoto = reader.result;
-          localStorage.setItem('gb_user_v4', JSON.stringify(currentUser));
+          localStorage.setItem('gb_user_v5', JSON.stringify(currentUser));
           syncUserUI();
         };
         reader.readAsDataURL(file);
@@ -1113,7 +1105,7 @@
         const reader = new FileReader();
         reader.onload = function () {
           currentUser.coverPhoto = reader.result;
-          localStorage.setItem('gb_user_v4', JSON.stringify(currentUser));
+          localStorage.setItem('gb_user_v5', JSON.stringify(currentUser));
           applyCoverPhoto();
         };
         reader.readAsDataURL(file);
@@ -1165,7 +1157,7 @@
           reactions: { '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 },
           userReaction: ''
         });
-        localStorage.setItem('gb_posts_v4', JSON.stringify(posts));
+        localStorage.setItem('gb_posts_v5', JSON.stringify(posts));
         input.value = '';
         tempPostImage = '';
         document.getElementById('postImagePreviewBox').classList.add('hidden');
@@ -1179,7 +1171,7 @@
         currentUser.location = document.getElementById('setLocation').value.trim();
         currentUser.privacy = document.getElementById('setPrivacy').value;
         currentUser.multiDeviceAlert = document.getElementById('setMultiDeviceAlert').checked;
-        localStorage.setItem('gb_user_v4', JSON.stringify(currentUser));
+        localStorage.setItem('gb_user_v5', JSON.stringify(currentUser));
         syncUserUI();
         renderPosts();
         alert('Settings saved!');
@@ -1190,6 +1182,7 @@
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
         document.getElementById('accountDropdown').classList.add('hidden');
+        switchAuthMode('login');
       }
 
       ['dropdownLogoutBtn', 'mobileLogoutBtn', 'sidebarLogoutBtn', 'profileLogoutBtn'].forEach(id => {
