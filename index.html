@@ -219,7 +219,6 @@
     }
     .gb-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Small circle back on Home page */
     .gb-home-small-circle {
       width: 32px;
       height: 32px;
@@ -239,7 +238,6 @@
     }
     .gb-home-small-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Camera attached directly to large Profile circle */
     .gb-big-camera-badge {
       position: absolute;
       bottom: 2px;
@@ -408,40 +406,50 @@
       border-bottom: 1px solid var(--gb-accent-border);
     }
 
-    /* Facebook-style quick emojis directly beneath every photo/video + full emoji picker */
+    /* Hold-to-react Facebook emojis */
     .gb-media-fb-reactions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
-      padding: 6px 2px 2px;
+      gap: 6px;
+      padding: 8px 2px 4px;
     }
     .gb-fb-quick-emoji-btn {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 4px 8px;
+      gap: 4px;
+      padding: 5px 10px;
       border-radius: var(--gb-radius-pill);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #cbd5e1;
       background-color: #f8fafc;
-      font-size: 14px;
+      font-size: 16px;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.12s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+      transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
     }
     .gb-fb-quick-emoji-btn:hover {
-      transform: scale(1.15);
+      transform: scale(1.14);
       background-color: var(--gb-surface-soft);
       border-color: var(--gb-primary);
     }
     .gb-fb-quick-emoji-btn.is-selected {
       background-color: var(--gb-surface-soft);
       border-color: var(--gb-primary);
-      transform: scale(1.08);
+    }
+    .gb-fb-quick-emoji-btn.is-holding {
+      transform: scale(1.42) translateY(-4px);
+      background-color: #99f6e4;
+      border-color: var(--gb-primary-dark);
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.35);
+      z-index: 5;
     }
     .gb-fb-quick-count {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--gb-text-muted);
+      color: var(--gb-text);
     }
 
     .gb-post-footer-bar {
@@ -540,14 +548,32 @@
       border-radius: 6px;
       font-size: 18px;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .gb-emoji-item-btn:hover { background-color: var(--gb-surface-soft); transform: scale(1.15); }
     .gb-emoji-item-btn.is-selected { background-color: var(--gb-primary-soft); outline: 2px solid var(--gb-primary); }
+    .gb-emoji-item-btn.is-holding { transform: scale(1.35); background-color: #99f6e4; outline: 2px solid var(--gb-primary-dark); }
 
-    /* Real Facebook User Profile Styles */
+    /* Compact Privacy + Share Window */
+    .gb-compact-share-box {
+      background-color: #ffffff;
+      border-radius: var(--gb-radius-lg);
+      border: 1px solid var(--gb-primary);
+      box-shadow: var(--gb-shadow-md);
+      width: 100%;
+      max-width: 275px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .fb-profile-hero {
       background-color: var(--gb-surface);
       border-radius: var(--gb-radius-lg);
@@ -807,25 +833,19 @@
     </div>
   </div>
 
-  <!-- SHARE AUDIENCE MODAL -->
+  <!-- COMPACT PRIVACY + SHARE WINDOW -->
   <div id="shareAudienceModal" class="gb-modal-backdrop hidden">
-    <div class="gb-modal-box" style="max-width:340px;display:flex;flex-direction:column;gap:12px;">
-      <h3 style="margin:0;font-size:14px;font-weight:800;text-align:center;">Choose Who Can See This Share</h3>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" data-share-audience="public" class="share-audience-option gb-btn gb-btn-primary" style="justify-content:space-between;">
-          <span>🌐 Public</span>
-          <span>✓</span>
-        </button>
-        <button type="button" data-share-audience="friends" class="share-audience-option gb-btn gb-btn-ghost" style="justify-content:space-between;">
-          <span>👥 Friends</span>
-          <span>→</span>
-        </button>
-        <button type="button" data-share-audience="only_me" class="share-audience-option gb-btn gb-btn-ghost" style="justify-content:space-between;">
-          <span>🔒 Only Me</span>
-          <span>→</span>
-        </button>
+    <div class="gb-compact-share-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span style="font-size:12px;font-weight:800;color:var(--gb-text);">Privacy &amp; Share</span>
+        <button type="button" id="cancelShareAudienceBtn" class="gb-btn gb-btn-ghost" style="padding:2px 7px;font-size:11px;">✕</button>
       </div>
-      <button type="button" id="cancelShareAudienceBtn" class="gb-btn gb-btn-ghost" style="width:100%;">Cancel</button>
+      <select id="modalShareAudienceSelect" class="gb-select" style="padding:7px 10px;font-size:12px;font-weight:700;">
+        <option value="public">🌐 Public</option>
+        <option value="friends">👥 Friends</option>
+        <option value="only_me">🔒 Only Me</option>
+      </select>
+      <button type="button" id="confirmShareModalBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:8px 12px;font-size:12px;">↗ Share</button>
     </div>
   </div>
 
@@ -967,7 +987,6 @@
         <div class="gb-brand-row">
           <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
 
-          <!-- Small circle returned to Home header -->
           <button type="button" id="homeSmallCircleBtn" title="User Profile" class="gb-home-small-circle">GB</button>
 
           <div style="display:flex;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;border-radius:9999px;padding:4px 12px;">
@@ -1314,8 +1333,8 @@
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
       const MEDIA_BUCKET = 'posts-media';
 
-      const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-      const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
+      const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+      const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
 
       const isSupabaseReady =
         typeof window.supabase !== 'undefined' &&
@@ -1326,9 +1345,11 @@
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
         : null;
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v10';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v10';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v10';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v11';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v11';
+      const STORAGE_POSTS_META_KEY = 'gb_live_posts_meta_v11';
+      const IDB_DB_NAME = 'GreatBookMediaDB_v1';
+      const IDB_STORE_NAME = 'media_blobs';
 
       const FB_QUICK_EMOJIS = ['👍', '❤️', '🤗', '😂', '😮', '😢'];
 
@@ -1367,8 +1388,126 @@
       let openEmojiPickerPostId = null;
       let activeEmojiCategory = 'smileys';
 
+      // IndexedDB for permanent saving of photos & videos across reloads/sessions
+      let idbInstance = null;
+      const mediaBlobUrlCache = new Map();
+
+      function openMediaDb() {
+        return new Promise((resolve, reject) => {
+          if (idbInstance) {
+            resolve(idbInstance);
+            return;
+          }
+          if (!('indexedDB' in window)) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          const req = window.indexedDB.open(IDB_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE_NAME)) {
+              db.createObjectStore(IDB_STORE_NAME);
+            }
+          };
+          req.onsuccess = () => {
+            idbInstance = req.result;
+            resolve(idbInstance);
+          };
+          req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+        });
+      }
+
+      async function saveMediaToDb(mediaKey, fileOrBlob) {
+        if (!mediaKey || !fileOrBlob) return;
+        try {
+          const db = await openMediaDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+            tx.objectStore(IDB_STORE_NAME).put(fileOrBlob, mediaKey);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          if (mediaBlobUrlCache.has(mediaKey)) {
+            try { URL.revokeObjectURL(mediaBlobUrlCache.get(mediaKey)); } catch (e) {}
+          }
+          const url = URL.createObjectURL(fileOrBlob);
+          mediaBlobUrlCache.set(mediaKey, url);
+        } catch (e) {}
+      }
+
+      async function getMediaUrlFromDb(mediaKey) {
+        if (!mediaKey) return '';
+        if (mediaBlobUrlCache.has(mediaKey)) {
+          return mediaBlobUrlCache.get(mediaKey);
+        }
+        try {
+          const db = await openMediaDb();
+          const blob = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE_NAME, 'readonly');
+            const req = tx.objectStore(IDB_STORE_NAME).get(mediaKey);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          if (blob) {
+            const url = URL.createObjectURL(blob);
+            mediaBlobUrlCache.set(mediaKey, url);
+            return url;
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      async function deleteMediaFromDb(mediaKey) {
+        if (!mediaKey) return;
+        if (mediaBlobUrlCache.has(mediaKey)) {
+          try { URL.revokeObjectURL(mediaBlobUrlCache.get(mediaKey)); } catch (e) {}
+          mediaBlobUrlCache.delete(mediaKey);
+        }
+        try {
+          const db = await openMediaDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+            tx.objectStore(IDB_STORE_NAME).delete(mediaKey);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      async function hydrateAllSavedMedia() {
+        const avatarUrl = await getMediaUrlFromDb('user_avatar_photo');
+        if (avatarUrl) {
+          currentUser.avatarPhoto = avatarUrl;
+        }
+        const coverUrl = await getMediaUrlFromDb('user_cover_photo');
+        if (coverUrl) {
+          currentUser.coverPhoto = coverUrl;
+        }
+
+        let changed = false;
+        for (let i = 0; i < posts.length; i++) {
+          const p = posts[i];
+          if (p && p.localMediaKey) {
+            const resolved = await getMediaUrlFromDb(p.localMediaKey);
+            if (resolved && p.media_url !== resolved) {
+              posts[i] = Object.assign({}, p, { media_url: resolved });
+              changed = true;
+            }
+          }
+          if (p && isOwnPost(p) && currentUser.avatarPhoto && p.author_avatar !== currentUser.avatarPhoto) {
+            posts[i] = Object.assign({}, posts[i], { author_avatar: currentUser.avatarPhoto });
+            changed = true;
+          }
+        }
+        if (changed) savePostsLocal();
+      }
+
+      // Facebook-like hold reaction sound engine
       let fbAudioCtx = null;
-      function playFbReactionSound(isRemoving = false, emoji = '👍') {
+      let holdReactionTimer = null;
+      let activeHoldKey = '';
+
+      function playFbHoldSound(emoji = '👍', pulseStep = 0) {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
@@ -1381,35 +1520,69 @@
           const osc = fbAudioCtx.createOscillator();
           const gain = fbAudioCtx.createGain();
           const code = emoji.codePointAt(0) || 0;
-          const baseFreq = 450 + (code % 280);
+          const baseFreq = 420 + (code % 240) + Math.min(pulseStep * 35, 220);
 
-          if (isRemoving) {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(baseFreq * 0.85, now);
-            osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.52, now + 0.08);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.09, now + 0.01);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.085);
-            osc.connect(gain);
-            gain.connect(fbAudioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.09);
-          } else {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(baseFreq * 0.78, now);
-            osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.28, now + 0.065);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.14, now + 0.012);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.095);
-            osc.connect(gain);
-            gain.connect(fbAudioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.1);
-          }
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(baseFreq * 0.85, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.075);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
+
+          osc.connect(gain);
+          gain.connect(fbAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
         } catch (e) {}
       }
 
-      // Clean initial social state with zero fake friends or fake friend requests
+      function stopHoldReaction() {
+        if (holdReactionTimer) {
+          clearInterval(holdReactionTimer);
+          holdReactionTimer = null;
+        }
+        activeHoldKey = '';
+        document.querySelectorAll('.is-holding').forEach(el => el.classList.remove('is-holding'));
+      }
+
+      function incrementPostReactionOnce(postId, chosenEmoji, pulseStep = 0, targetBtnEl = null) {
+        posts = posts.map(p => {
+          if (String(p.id) !== String(postId)) return p;
+          const r = Object.assign({}, p.reactions_json || {});
+          r[chosenEmoji] = Number(r[chosenEmoji] || 0) + 1;
+          return Object.assign({}, p, { reactions_json: r, userReaction: chosenEmoji });
+        });
+
+        playFbHoldSound(chosenEmoji, pulseStep);
+        savePostsLocal();
+        renderPosts(getSearchFilter(), { keepPickerForPostId: openEmojiPickerPostId, holdEmoji: chosenEmoji, targetBtnEl });
+        renderFbProfileFeed({ holdEmoji: chosenEmoji, targetBtnEl });
+      }
+
+      function startHoldReaction(postId, chosenEmoji, btnEl) {
+        stopHoldReaction();
+        activeHoldKey = `${postId}::${chosenEmoji}`;
+        let step = 0;
+        incrementPostReactionOnce(postId, chosenEmoji, step, btnEl);
+
+        holdReactionTimer = setInterval(() => {
+          if (activeHoldKey !== `${postId}::${chosenEmoji}`) {
+            stopHoldReaction();
+            return;
+          }
+          step += 1;
+          incrementPostReactionOnce(postId, chosenEmoji, step);
+        }, 165);
+      }
+
+      window.addEventListener('pointerup', stopHoldReaction);
+      window.addEventListener('pointercancel', stopHoldReaction);
+      window.addEventListener('mouseup', stopHoldReaction);
+      window.addEventListener('touchend', stopHoldReaction);
+      window.addEventListener('touchcancel', stopHoldReaction);
+      window.addEventListener('blur', stopHoldReaction);
+
       const emptySocial = {
         requestedNames: [],
         friends: [],
@@ -1473,15 +1646,40 @@
         try { localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(reg)); } catch (e) {}
       }
 
+      function loadPostsMetaLocal() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_POSTS_META_KEY) || '[]');
+          return Array.isArray(raw) ? raw : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function savePostsLocal() {
+        try {
+          const compact = posts.map(p => {
+            const copy = Object.assign({}, p);
+            // Avoid writing huge data URLs into localStorage; IndexedDB stores full binary blobs
+            if (copy.localMediaKey && copy.media_url && copy.media_url.startsWith('data:')) {
+              copy.media_url = '';
+            }
+            if (copy.author_avatar && copy.author_avatar.startsWith('data:')) {
+              copy.author_avatar = '';
+            }
+            return copy;
+          });
+          localStorage.setItem(STORAGE_POSTS_META_KEY, JSON.stringify(compact));
+        } catch (e) {}
+      }
+
       let accountsRegistry = loadAccountsRegistry();
       let currentUser = makeUserRecord();
       let socialState = JSON.parse(JSON.stringify(emptySocial));
-      let posts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
-      if (!Array.isArray(posts)) posts = [];
+      let posts = loadPostsMetaLocal();
 
       let alertTimer = null;
       let writingStyle = { bg: '#ffffff', text: '#042f2e', border: '#cbd5e1', circleIcon: '●', circleColor: '#0f766e' };
-      let pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
+      let pendingUpload = { file: null, mediaType: 'none', previewUrl: '' };
       let selectedShareAudience = 'public';
       let sharePostTargetId = null;
 
@@ -1578,25 +1776,13 @@
         if (em) {
           currentUser.email = em;
           currentUser.social = socialState;
-          accountsRegistry[em] = makeUserRecord(currentUser);
+          const recordCopy = makeUserRecord(currentUser);
+          if (recordCopy.avatarPhoto && recordCopy.avatarPhoto.startsWith('blob:')) recordCopy.avatarPhoto = '';
+          if (recordCopy.coverPhoto && recordCopy.coverPhoto.startsWith('blob:')) recordCopy.coverPhoto = '';
+          accountsRegistry[em] = recordCopy;
           saveAccountsRegistry(accountsRegistry);
           try { localStorage.setItem(STORAGE_SESSION_EMAIL_KEY, em); } catch (e) {}
         }
-      }
-
-      function savePostsLocal() {
-        try {
-          localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts));
-        } catch (e) {}
-      }
-
-      function readFileAsDataUrl(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ''));
-          reader.onerror = () => reject(new Error('Could not read file.'));
-          reader.readAsDataURL(file);
-        });
       }
 
       const avatarModal = document.getElementById('headerAvatarModal');
@@ -1622,10 +1808,10 @@
         if (!file) return 'No file selected.';
         if (kind === 'image') {
           if (!file.type.startsWith('image/')) return 'Please choose a valid image file.';
-          if (file.size > MAX_IMAGE_BYTES) return 'Image size must be 5 MB or less.';
+          if (file.size > MAX_IMAGE_BYTES) return 'Image size must be 10 MB or less.';
         } else if (kind === 'video') {
           if (!file.type.startsWith('video/')) return 'Please choose a valid video file.';
-          if (file.size > MAX_VIDEO_BYTES) return 'Video size must be 20 MB or less.';
+          if (file.size > MAX_VIDEO_BYTES) return 'Video size must be 50 MB or less.';
         }
         return '';
       }
@@ -1646,15 +1832,15 @@
           return;
         }
         try {
-          const dataUrl = await readFileAsDataUrl(file);
-          currentUser.avatarPhoto = dataUrl;
-          updateOwnPostsAvatarEverywhere(dataUrl);
+          await saveMediaToDb('user_avatar_photo', file);
+          const savedUrl = await getMediaUrlFromDb('user_avatar_photo');
+          currentUser.avatarPhoto = savedUrl || URL.createObjectURL(file);
+          updateOwnPostsAvatarEverywhere(currentUser.avatarPhoto);
           persistCurrentUserAccount();
           syncUserUI();
           renderPosts(getSearchFilter());
           renderFbProfileFeed();
-          await syncProfileToSupabase();
-          showNotice('✅ Photo Saved', 'Profile photo updated across Profile, Profile Feed, and Home.');
+          showNotice('✅ Photo Saved', 'Profile photo saved across Profile, Profile Feed, and Home.');
         } catch (ex) {
           showNotice('Photo Error', ex.message || 'Could not update photo.');
         } finally {
@@ -1675,12 +1861,12 @@
           return;
         }
         try {
-          const dataUrl = await readFileAsDataUrl(file);
-          currentUser.coverPhoto = dataUrl;
+          await saveMediaToDb('user_cover_photo', file);
+          const savedUrl = await getMediaUrlFromDb('user_cover_photo');
+          currentUser.coverPhoto = savedUrl || URL.createObjectURL(file);
           persistCurrentUserAccount();
           applyCoverPhoto();
           syncUserUI();
-          await syncProfileToSupabase();
           showNotice('✅ Cover Saved', 'Cover photo saved across Profile and Home.');
         } catch (ex) {
           showNotice('Cover Error', ex.message || 'Could not update cover.');
@@ -1714,8 +1900,6 @@
           currentUser.location = data.location || currentUser.location;
           currentUser.dob = data.dob || currentUser.dob;
           currentUser.gender = data.gender || currentUser.gender;
-          currentUser.avatarPhoto = data.avatar_url || currentUser.avatarPhoto;
-          currentUser.coverPhoto = data.cover_url || currentUser.coverPhoto;
           currentUser.multiDeviceAlert = typeof data.multi_device_alert === 'boolean' ? data.multi_device_alert : true;
           currentUser.privacy = {
             profile: data.profile_visibility || 'public',
@@ -1724,23 +1908,6 @@
             location: data.location_visibility || 'friends',
             defaultPost: data.default_post_privacy || 'public'
           };
-        } else {
-          await sb.from('profiles').upsert([{
-            id: authUser.id,
-            full_name: currentUser.name,
-            email: currentUser.email,
-            phone: currentUser.phone,
-            bio: currentUser.bio,
-            location: currentUser.location,
-            dob: currentUser.dob,
-            gender: currentUser.gender,
-            multi_device_alert: currentUser.multiDeviceAlert,
-            profile_visibility: currentUser.privacy.profile,
-            email_visibility: currentUser.privacy.email,
-            phone_visibility: currentUser.privacy.phone,
-            location_visibility: currentUser.privacy.location,
-            default_post_privacy: currentUser.privacy.defaultPost
-          }], { onConflict: 'id' });
         }
 
         socialState = JSON.parse(JSON.stringify(currentUser.social || emptySocial));
@@ -1759,8 +1926,6 @@
           location: currentUser.location,
           dob: currentUser.dob,
           gender: currentUser.gender,
-          avatar_url: currentUser.avatarPhoto || '',
-          cover_url: currentUser.coverPhoto || '',
           multi_device_alert: currentUser.multiDeviceAlert !== false,
           profile_visibility: currentUser.privacy.profile,
           email_visibility: currentUser.privacy.email,
@@ -1787,21 +1952,21 @@
       }
 
       function mergeLocalAndRemotePosts(remoteRows) {
-        const localSaved = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
-        const safeLocal = Array.isArray(localSaved) ? localSaved : [];
-        if (!Array.isArray(remoteRows) || !remoteRows.length) return safeLocal;
+        const localSaved = loadPostsMetaLocal();
+        if (!Array.isArray(remoteRows) || !remoteRows.length) return localSaved;
         const byId = new Map();
         remoteRows.forEach(r => {
-          byId.set(String(r.id), Object.assign({ userReaction: '', storagePath: '', author_avatar: '' }, r));
+          byId.set(String(r.id), Object.assign({ userReaction: '', localMediaKey: '', author_avatar: '' }, r));
         });
-        safeLocal.forEach(lp => {
+        localSaved.forEach(lp => {
           const existing = byId.get(String(lp.id));
           if (existing) {
             existing.media_url = existing.media_url || lp.media_url || '';
+            existing.localMediaKey = lp.localMediaKey || existing.localMediaKey || '';
             existing.userReaction = lp.userReaction || existing.userReaction || '';
-            existing.feeling = existing.feeling || lp.feeling || '';
-            existing.location_tag = existing.location_tag || lp.location_tag || '';
-            existing.author_avatar = existing.author_avatar || lp.author_avatar || '';
+            existing.feeling = lp.feeling || existing.feeling || '';
+            existing.location_tag = lp.location_tag || existing.location_tag || '';
+            existing.author_avatar = lp.author_avatar || existing.author_avatar || '';
           } else {
             byId.set(String(lp.id), lp);
           }
@@ -1810,6 +1975,7 @@
       }
 
       async function loadLivePosts() {
+        await hydrateAllSavedMedia();
         if (!sb) {
           renderPosts(getSearchFilter());
           renderFbProfileFeed();
@@ -1827,28 +1993,20 @@
           return;
         }
         posts = mergeLocalAndRemotePosts(data || []);
+        await hydrateAllSavedMedia();
         savePostsLocal();
         renderPosts(getSearchFilter());
         renderFbProfileFeed();
       }
 
-      function extractStoragePathFromUrl(url) {
-        if (!url || typeof url !== 'string') return '';
-        const marker = `/object/public/${MEDIA_BUCKET}/`;
-        const idx = url.indexOf(marker);
-        if (idx === -1) return '';
-        return decodeURIComponent(url.slice(idx + marker.length).split('?')[0]);
-      }
-
       async function deletePostById(postId) {
         const target = posts.find(p => String(p.id) === String(postId));
         if (!target) return;
+        if (target.localMediaKey) {
+          await deleteMediaFromDb(target.localMediaKey);
+        }
         if (sb && typeof postId === 'number') {
-          const { error } = await sb.from('posts').delete().eq('id', postId);
-          if (!error) {
-            const sPath = target.storagePath || extractStoragePathFromUrl(target.media_url);
-            if (sPath) await sb.storage.from(MEDIA_BUCKET).remove([sPath]).catch(() => {});
-          }
+          await sb.from('posts').delete().eq('id', postId).catch(() => {});
         }
         posts = posts.filter(p => String(p.id) !== String(postId));
         savePostsLocal();
@@ -1900,6 +2058,7 @@
         document.getElementById('mainApp').classList.remove('hidden');
         switchView('feed');
         switchProfileTab('posts');
+        await hydrateAllSavedMedia();
         await checkMultiDeviceAndWarn(simulateSecondDevice);
         syncUserUI();
         renderFriendsSection();
@@ -2061,6 +2220,7 @@
 
         document.getElementById('composerPromptUser').textContent = currentUser.name;
         document.getElementById('composerAudienceSelect').value = selectedShareAudience || 'public';
+        document.getElementById('modalShareAudienceSelect').value = selectedShareAudience || 'public';
 
         const priv = currentUser.privacy;
         const emailDisplay = formatFieldWithPrivacy(currentUser.email, priv.email, 'Not set');
@@ -2136,7 +2296,7 @@
         return `<div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">${escapeHtml(initials)}</div>`;
       }
 
-      function buildFullEmojiPickerHtml(postId, activeReaction) {
+      function buildFullEmojiPickerHtml(postId, activeReaction, holdEmoji = '') {
         if (String(openEmojiPickerPostId) !== String(postId)) return '';
         const cat = EMOJI_CATEGORIES[activeEmojiCategory] || EMOJI_CATEGORIES.smileys;
         const catTabs = Object.keys(EMOJI_CATEGORIES).map(key => {
@@ -2146,7 +2306,8 @@
 
         const gridItems = cat.emojis.map(em => {
           const sel = activeReaction === em;
-          return `<button type="button" data-id="${escapeHtml(String(postId))}" data-em="${escapeHtml(em)}" class="pick-range-emoji gb-emoji-item-btn ${sel ? 'is-selected' : ''}">${em}</button>`;
+          const holding = activeHoldKey === `${postId}::${em}` || holdEmoji === em;
+          return `<button type="button" data-id="${escapeHtml(String(postId))}" data-em="${escapeHtml(em)}" class="hold-react-emoji gb-emoji-item-btn ${sel ? 'is-selected' : ''} ${holding ? 'is-holding' : ''}">${em}</button>`;
         }).join('');
 
         return `
@@ -2160,12 +2321,13 @@
         `;
       }
 
-      function buildMediaReactionsBarHtml(postId, reactions, userReaction) {
+      function buildMediaReactionsBarHtml(postId, reactions, userReaction, holdEmoji = '') {
         const buttons = FB_QUICK_EMOJIS.map(em => {
           const count = Number(reactions[em] || 0);
           const selected = userReaction === em;
+          const holding = activeHoldKey === `${postId}::${em}` || holdEmoji === em;
           return `
-            <button type="button" data-id="${escapeHtml(String(postId))}" data-em="${escapeHtml(em)}" class="pick-range-emoji gb-fb-quick-emoji-btn ${selected ? 'is-selected' : ''}">
+            <button type="button" data-id="${escapeHtml(String(postId))}" data-em="${escapeHtml(em)}" class="hold-react-emoji gb-fb-quick-emoji-btn ${selected ? 'is-selected' : ''} ${holding ? 'is-holding' : ''}">
               <span>${em}</span>
               ${count > 0 ? `<span class="gb-fb-quick-count">${count}</span>` : ''}
             </button>
@@ -2174,7 +2336,7 @@
         return `<div class="gb-media-fb-reactions">${buttons}</div>`;
       }
 
-      function buildPostCardHtml(p) {
+      function buildPostCardHtml(p, holdEmoji = '') {
         const reactions = p.reactions_json && typeof p.reactions_json === 'object' ? p.reactions_json : {};
         const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
         const topEmojis = Object.keys(reactions)
@@ -2210,14 +2372,14 @@
               </div>
             </div>
             ${p.body ? `<div class="gb-post-body-box" style="background:${escapeHtml(style.bg || '#ffffff')};color:${escapeHtml(style.text || '#042f2e')};border-color:${escapeHtml(style.border || '#cbd5e1')};">${escapeHtml(p.body)}</div>` : ''}
-            ${hasMedia ? `<div>${renderMediaElement(p)}${buildMediaReactionsBarHtml(p.id, reactions, p.userReaction)}</div>` : ''}
+            ${hasMedia ? `<div>${renderMediaElement(p)}${buildMediaReactionsBarHtml(p.id, reactions, p.userReaction, holdEmoji)}</div>` : ''}
             <div>
               <div class="gb-fb-post-stats">
                 <span>${topEmojis ? `${topEmojis} ` : ''}${total}</span>
                 <span>${p.userReaction ? `Reacted: ${p.userReaction}` : ''}</span>
               </div>
               <div class="gb-post-footer-bar">
-                ${buildFullEmojiPickerHtml(p.id, p.userReaction)}
+                ${buildFullEmojiPickerHtml(p.id, p.userReaction, holdEmoji)}
                 <button type="button" data-emoji-post-id="${escapeHtml(String(p.id))}" class="toggle-emoji-picker-btn gb-plus-emoji-btn ${p.userReaction ? 'is-active' : ''}">${plusBtnLabel}</button>
                 <button type="button" data-share-post-id="${escapeHtml(String(p.id))}" class="post-share-action-btn gb-post-share-btn">↗ Share</button>
               </div>
@@ -2226,18 +2388,32 @@
         `;
       }
 
-      function renderFbProfileFeed() {
+      function bindHoldReactionEvents() {
+        document.querySelectorAll('.hold-react-emoji').forEach(btn => {
+          if (btn.dataset.holdBound === '1') return;
+          btn.dataset.holdBound = '1';
+          btn.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            const rawId = btn.getAttribute('data-id');
+            const id = Number.isNaN(Number(rawId)) ? rawId : Number(rawId);
+            const em = btn.getAttribute('data-em') || '👍';
+            startHoldReaction(id, em, btn);
+          });
+        });
+      }
+
+      function renderFbProfileFeed(opts = {}) {
         const ownPosts = posts.filter(p => isOwnPost(p));
         document.getElementById('fbIntroPostsCount').textContent = String(ownPosts.length);
         const container = document.getElementById('fbUserSavedPostsList');
         if (!container) return;
         container.innerHTML = ownPosts.length
-          ? ownPosts.map(buildPostCardHtml).join('')
+          ? ownPosts.map(p => buildPostCardHtml(p, opts.holdEmoji || '')).join('')
           : `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">You haven't shared any posts yet.</div>`;
         initGreatBookPlayers();
+        bindHoldReactionEvents();
       }
 
-      // Suggested friends strictly from real registered accounts or real page/group creators on GREAT BOOK
       function getRealSuggestedCandidates() {
         const myEmail = normalizeEmail(currentUser.email);
         const map = new Map();
@@ -2493,39 +2669,7 @@
         return false;
       }
 
-      function applyReactionToPost(postId, chosenEmoji) {
-        let updatedReactions = null;
-        let removedReaction = false;
-
-        posts = posts.map(p => {
-          if (String(p.id) !== String(postId)) return p;
-          const r = Object.assign({}, p.reactions_json || {});
-          let nextUserReaction = chosenEmoji;
-
-          if (p.userReaction === chosenEmoji) {
-            r[chosenEmoji] = Math.max(0, Number(r[chosenEmoji] || 0) - 1);
-            nextUserReaction = '';
-            removedReaction = true;
-          } else {
-            if (p.userReaction && Number(r[p.userReaction] || 0) > 0) {
-              r[p.userReaction] = Number(r[p.userReaction]) - 1;
-            }
-            r[chosenEmoji] = Number(r[chosenEmoji] || 0) + 1;
-            removedReaction = false;
-          }
-          updatedReactions = r;
-          return Object.assign({}, p, { reactions_json: r, userReaction: nextUserReaction });
-        });
-
-        openEmojiPickerPostId = null;
-        playFbReactionSound(removedReaction, chosenEmoji);
-        savePostsLocal();
-        renderPosts(getSearchFilter());
-        renderFbProfileFeed();
-        return updatedReactions;
-      }
-
-      function renderPosts(filter = '') {
+      function renderPosts(filter = '', opts = {}) {
         const list = document.getElementById('postsList');
         const q = filter.toLowerCase();
         const filtered = posts.filter(p =>
@@ -2538,15 +2682,16 @@
           return;
         }
 
-        list.innerHTML = filtered.map(buildPostCardHtml).join('');
+        list.innerHTML = filtered.map(p => buildPostCardHtml(p, opts.holdEmoji || '')).join('');
         initGreatBookPlayers();
+        bindHoldReactionEvents();
       }
 
       function clearPendingMedia() {
         if (pendingUpload.previewUrl && pendingUpload.previewUrl.startsWith('blob:')) {
           URL.revokeObjectURL(pendingUpload.previewUrl);
         }
-        pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
+        pendingUpload = { file: null, mediaType: 'none', previewUrl: '' };
         document.getElementById('postMediaPreviewBox').classList.add('hidden');
         document.getElementById('postImagePreview').classList.add('hidden');
         document.getElementById('postVideoPreview').classList.add('hidden');
@@ -2566,10 +2711,9 @@
         }
         try {
           openMindEditor();
-          const dataUrl = await readFileAsDataUrl(file);
           clearPendingMedia();
           const blobUrl = URL.createObjectURL(file);
-          pendingUpload = { file, mediaType: kind, previewUrl: blobUrl, dataUrl };
+          pendingUpload = { file, mediaType: kind, previewUrl: blobUrl };
           const img = document.getElementById('postImagePreview');
           const vid = document.getElementById('postVideoPreview');
           if (isVideo) {
@@ -2605,6 +2749,7 @@
       });
 
       const shareAudienceModal = document.getElementById('shareAudienceModal');
+      const modalShareSelect = document.getElementById('modalShareAudienceSelect');
 
       function openShareAudienceModal(existingPostId = null) {
         sharePostTargetId = existingPostId;
@@ -2616,6 +2761,7 @@
             return;
           }
         }
+        modalShareSelect.value = selectedShareAudience || document.getElementById('composerAudienceSelect').value || 'public';
         shareAudienceModal.classList.remove('hidden');
       }
 
@@ -2625,17 +2771,37 @@
         shareAudienceModal.classList.add('hidden');
       });
 
+      document.getElementById('confirmShareModalBtn').addEventListener('click', async () => {
+        await executeShareWithAudience(modalShareSelect.value || 'public');
+      });
+
       async function executeShareWithAudience(audienceMode) {
         shareAudienceModal.classList.add('hidden');
-        selectedShareAudience = audienceMode || document.getElementById('composerAudienceSelect').value || 'public';
+        selectedShareAudience = audienceMode || 'public';
+        document.getElementById('composerAudienceSelect').value = selectedShareAudience;
         syncUserUI();
 
         if (sharePostTargetId !== null) {
           const sourcePost = posts.find(item => String(item.id) === String(sharePostTargetId));
           sharePostTargetId = null;
           if (sourcePost) {
+            const newPostId = Date.now();
+            let clonedMediaKey = '';
+            let clonedMediaUrl = sourcePost.media_url || '';
+
+            if (sourcePost.localMediaKey) {
+              const existingBlobUrl = await getMediaUrlFromDb(sourcePost.localMediaKey);
+              if (existingBlobUrl) {
+                const resp = await fetch(existingBlobUrl);
+                const blob = await resp.blob();
+                clonedMediaKey = `post_media_${newPostId}`;
+                await saveMediaToDb(clonedMediaKey, blob);
+                clonedMediaUrl = (await getMediaUrlFromDb(clonedMediaKey)) || clonedMediaUrl;
+              }
+            }
+
             posts.unshift({
-              id: Date.now(),
+              id: newPostId,
               user_id: currentUser.id || 'local-user',
               author_email: currentUser.email,
               author_phone: currentUser.phone,
@@ -2645,19 +2811,18 @@
               feeling: sourcePost.feeling || '',
               location_tag: sourcePost.location_tag || '',
               media_type: sourcePost.media_type || 'none',
-              media_url: sourcePost.media_url || '',
+              media_url: clonedMediaUrl,
+              localMediaKey: clonedMediaKey,
               privacy: selectedShareAudience,
               email_privacy: currentUser.privacy.email,
               phone_privacy: currentUser.privacy.phone,
               style_json: Object.assign({}, sourcePost.style_json || writingStyle),
-              reactions_json: {},
-              userReaction: '',
-              storagePath: ''
+              reactions_json: {}
             });
             savePostsLocal();
             renderPosts(getSearchFilter());
             renderFbProfileFeed();
-            playFbReactionSound(false, '↗');
+            playFbHoldSound('↗', 1);
             showNotice('✅ Post Shared', `Shared as ${privacyLabel(selectedShareAudience)}.`);
           }
           return;
@@ -2675,24 +2840,29 @@
         btn.textContent = 'Sharing...';
 
         try {
+          const postId = Date.now();
           let mediaType = 'none';
           let mediaUrl = '';
-          let storagePath = '';
+          let localMediaKey = '';
 
           if (pendingUpload.file) {
             mediaType = pendingUpload.mediaType;
-            mediaUrl = pendingUpload.dataUrl || pendingUpload.previewUrl;
+            localMediaKey = `post_media_${postId}`;
+            await saveMediaToDb(localMediaKey, pendingUpload.file);
+            mediaUrl = (await getMediaUrlFromDb(localMediaKey)) || pendingUpload.previewUrl;
+
             if (sb) {
               const authUser = await getAuthUser();
               if (authUser) {
-                const uploaded = await uploadToStorage(pendingUpload.file, pendingUpload.mediaType, authUser.id);
-                storagePath = uploaded.storagePath;
-                if (uploaded.mediaUrl) mediaUrl = uploaded.mediaUrl;
+                const uploaded = await uploadToStorage(pendingUpload.file, pendingUpload.mediaType, authUser.id).catch(() => null);
+                if (uploaded && uploaded.mediaUrl) {
+                  mediaUrl = uploaded.mediaUrl;
+                }
               }
             }
           }
 
-          let remoteId = null;
+          let remoteId = postId;
           let ownerId = currentUser.id || 'local-user';
 
           if (sb) {
@@ -2710,7 +2880,7 @@
                   feeling: feelingText,
                   location_tag: locationText,
                   media_type: mediaType,
-                  media_url: mediaUrl,
+                  media_url: mediaUrl && mediaUrl.startsWith('http') ? mediaUrl : '',
                   privacy: selectedShareAudience,
                   email_privacy: currentUser.privacy.email,
                   phone_privacy: currentUser.privacy.phone,
@@ -2723,7 +2893,7 @@
           }
 
           posts.unshift({
-            id: remoteId || Date.now(),
+            id: remoteId,
             user_id: ownerId,
             author_email: currentUser.email,
             author_phone: currentUser.phone,
@@ -2734,13 +2904,12 @@
             location_tag: locationText,
             media_type: mediaType,
             media_url: mediaUrl,
+            localMediaKey: localMediaKey,
             privacy: selectedShareAudience,
             email_privacy: currentUser.privacy.email,
             phone_privacy: currentUser.privacy.phone,
             style_json: Object.assign({}, writingStyle),
-            reactions_json: {},
-            userReaction: '',
-            storagePath: storagePath
+            reactions_json: {}
           });
 
           savePostsLocal();
@@ -2751,7 +2920,7 @@
           document.getElementById('mindPostEditor').classList.add('hidden');
           renderPosts(getSearchFilter());
           renderFbProfileFeed();
-          showNotice('✅ Shared', `Shared as ${privacyLabel(selectedShareAudience)}.`);
+          showNotice('✅ Shared & Saved', `Saved and shared as ${privacyLabel(selectedShareAudience)}.`);
         } catch (err) {
           showNotice('❌ Share Error', err.message || 'Could not share post.');
         } finally {
@@ -2759,12 +2928,6 @@
           btn.textContent = 'Share';
         }
       }
-
-      document.querySelectorAll('.share-audience-option').forEach(opt => {
-        opt.addEventListener('click', async () => {
-          await executeShareWithAudience(opt.getAttribute('data-share-audience'));
-        });
-      });
 
       document.getElementById('rightSettingsBtn').addEventListener('click', () => {
         switchView('profile');
@@ -2832,18 +2995,6 @@
           activeEmojiCategory = catBtn.getAttribute('data-emoji-cat') || 'smileys';
           renderPosts(getSearchFilter());
           renderFbProfileFeed();
-          return;
-        }
-
-        const rangeEmojiBtn = e.target.closest('.pick-range-emoji');
-        if (rangeEmojiBtn) {
-          const rawId = rangeEmojiBtn.getAttribute('data-id');
-          const id = Number.isNaN(Number(rawId)) ? rawId : Number(rawId);
-          const em = rangeEmojiBtn.getAttribute('data-em') || '👍';
-          const updatedReactions = applyReactionToPost(id, em);
-          if (sb && updatedReactions && typeof id === 'number') {
-            await sb.from('posts').update({ reactions_json: updatedReactions }).eq('id', id).catch(() => {});
-          }
           return;
         }
 
@@ -3009,6 +3160,7 @@
       renderPosts();
 
       (async () => {
+        await hydrateAllSavedMedia();
         const savedSessionEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
         if (sb) {
           const existingUser = await getAuthUser();
