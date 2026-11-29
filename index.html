@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d9488" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
-  <title>GREAT BOOK — Connect & Share</title>
+  <title>GREAT BOOK — Facebook-Style Social Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -18,13 +17,12 @@
     body {
       background-color: var(--mint-bg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
       margin: 0;
+      padding-bottom: env(safe-area-inset-bottom);
     }
     .gb-cover-banner {
       background:
-        linear-gradient(135deg, rgba(13, 148, 136, 0.88), rgba(15, 118, 110, 0.92)),
+        linear-gradient(135deg, rgba(13, 148, 136, 0.85), rgba(15, 118, 110, 0.92)),
         url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -33,224 +31,829 @@
 </head>
 <body class="text-slate-800 antialiased">
 
-  <!-- LOGIN / WELCOME SCREEN -->
+  <!-- LOGIN / LOGOUT SCREEN -->
   <div id="authScreen" class="hidden min-h-screen flex flex-col">
-    <div class="gb-cover-banner w-full py-12 px-4 text-center text-white shadow-lg relative overflow-hidden">
+    <div class="gb-cover-banner w-full py-12 px-4 text-center text-white shadow-lg">
       <div class="max-w-4xl mx-auto">
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white text-teal-700 font-extrabold text-2xl shadow-md mb-3">GB</div>
         <h1 class="text-4xl md:text-5xl font-black tracking-wider drop-shadow">GREAT BOOK</h1>
-        <p class="mt-2 text-teal-100 text-base md:text-lg">Connect with friends, share stories & react with emojis on Web, Android & iPhone</p>
+        <p class="mt-2 text-teal-100 text-sm md:text-lg">Connect with friends, groups & pages on Computer, Android & iPhone</p>
       </div>
     </div>
-
     <div class="flex-1 flex items-center justify-center p-4 -mt-6">
-      <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 md:p-8 border border-teal-100">
-        <h2 class="text-2xl font-bold text-slate-800 text-center mb-1">Welcome Back</h2>
-        <p class="text-sm text-slate-500 text-center mb-6">Log in to your GREAT BOOK account</p>
-        <form onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name</label>
-            <input id="loginName" type="text" required value="Sajjad Ahmed" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Email or Phone</label>
-            <input id="loginEmail" type="text" required value="sajjad@greatbook.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
-            <input type="password" required value="12345678" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow transition">
-            Log In to GREAT BOOK
-          </button>
-        </form>
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 border border-teal-100 space-y-4">
+        <h2 class="text-2xl font-bold text-center text-slate-800">Log in to GREAT BOOK</h2>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Full Name</label>
+          <input id="loginName" type="text" value="Sajjad Ahmed" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Email or Phone</label>
+          <input id="loginEmail" type="text" value="sajjad@greatbook.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Password</label>
+          <input type="password" value="12345678" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
+        </div>
+        <button type="button" id="loginBtn" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow">
+          Log In
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- MAIN APP -->
+  <!-- MAIN APPLICATION -->
   <div id="mainApp" class="min-h-screen flex flex-col">
-    <!-- TOP FACEBOOK-STYLE HEADER -->
+
+    <!-- FACEBOOK-STYLE TOP BAR -->
     <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-teal-100">
-      <div class="max-w-7xl mx-auto px-3 md:px-6 h-16 flex items-center justify-between gap-2">
-        <!-- Brand & Search -->
-        <div class="flex items-center gap-2.5">
-          <div onclick="switchTab('feed')" class="cursor-pointer flex items-center gap-2">
-            <div class="w-10 h-10 rounded-full bg-teal-600 text-white font-extrabold flex items-center justify-center text-base shadow-sm">GB</div>
-            <span class="font-black text-teal-700 text-lg md:text-xl tracking-tight">GREAT BOOK</span>
-          </div>
-          <div class="hidden sm:flex items-center bg-slate-100 rounded-full px-3 py-1.5 ml-2">
-            <span class="text-slate-400 mr-2">🔍</span>
-            <input id="topSearchInput" oninput="filterPosts(this.value)" type="text" placeholder="Search Great Book..." class="bg-transparent text-sm focus:outline-none w-40 lg:w-56" />
+      <div class="max-w-7xl mx-auto px-3 md:px-5 h-14 flex items-center justify-between gap-2">
+        <!-- Left: Logo + Search -->
+        <div class="flex items-center gap-2">
+          <button type="button" data-tab="feed" class="tab-trigger flex items-center gap-2 cursor-pointer">
+            <span class="w-9 h-9 rounded-full bg-teal-600 text-white font-extrabold flex items-center justify-center text-sm shadow">GB</span>
+            <span class="font-black text-teal-700 text-base md:text-xl tracking-tight">GREAT BOOK</span>
+          </button>
+          <div class="hidden sm:flex items-center bg-slate-100 rounded-full px-3 py-1 ml-2">
+            <span class="text-slate-400 text-xs mr-1.5">🔍</span>
+            <input id="topSearchInput" type="text" placeholder="Search Great Book..." class="bg-transparent text-xs focus:outline-none w-36 lg:w-52" />
           </div>
         </div>
 
-        <!-- Center Navigation Tabs (Desktop) -->
-        <nav class="hidden md:flex items-center gap-2">
-          <button onclick="switchTab('feed')" id="nav-feed" class="nav-btn px-5 py-2 rounded-xl font-semibold text-sm bg-teal-600 text-white">Home Feed</button>
-          <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn px-5 py-2 rounded-xl font-semibold text-sm text-slate-600 hover:bg-teal-50">My Profile</button>
-          <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn px-5 py-2 rounded-xl font-semibold text-sm text-slate-600 hover:bg-teal-50">Profile Settings</button>
+        <!-- Center: Facebook Navigation Icons -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button type="button" data-tab="feed" class="tab-trigger nav-pill px-5 py-2 rounded-xl font-bold text-xs bg-teal-600 text-white">🏠 Home</button>
+          <button type="button" data-tab="groups" class="tab-trigger nav-pill px-5 py-2 rounded-xl font-bold text-xs text-slate-600 hover:bg-teal-50">👥 Groups</button>
+          <button type="button" data-tab="pages" class="tab-trigger nav-pill px-5 py-2 rounded-xl font-bold text-xs text-slate-600 hover:bg-teal-50">🚩 Pages</button>
+          <button type="button" data-tab="profile" class="tab-trigger nav-pill px-5 py-2 rounded-xl font-bold text-xs text-slate-600 hover:bg-teal-50">👤 Profile & Settings</button>
         </nav>
 
-        <!-- Right Actions: Install, Profile Menu & Logout -->
-        <div class="flex items-center gap-2">
-          <button onclick="openInstallModal()" class="px-3 py-1.5 rounded-full border border-teal-600 text-teal-700 text-xs font-semibold hover:bg-teal-50">
+        <!-- Right: Get App + Profile Menu + Logout -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="openInstallBtn" class="px-2.5 py-1.5 rounded-full border border-teal-600 text-teal-700 text-[11px] font-bold hover:bg-teal-50">
             📲 Get App
           </button>
           <div class="relative">
-            <button onclick="toggleAccountMenu()" class="flex items-center gap-2 bg-teal-50 hover:bg-teal-100 px-2.5 py-1.5 rounded-full border border-teal-200">
-              <div id="headerAvatar" class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center">SA</div>
-              <span id="headerUserName" class="hidden sm:inline text-sm font-semibold text-slate-700">Sajjad</span>
-              <span class="text-xs text-slate-500">▼</span>
+            <button type="button" id="accountMenuBtn" class="flex items-center gap-1.5 bg-teal-50 hover:bg-teal-100 px-2 py-1 rounded-full border border-teal-200">
+              <span id="headerAvatar" class="w-7 h-7 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center">SA</span>
+              <span id="headerUserName" class="hidden sm:inline text-xs font-bold text-slate-700">Sajjad</span>
+              <span class="text-[10px] text-slate-500">▼</span>
             </button>
-            <!-- Dropdown Menu -->
-            <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
+
+            <!-- Dropdown -->
+            <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
               <div class="px-4 py-2 border-b border-slate-100">
                 <p id="menuFullName" class="font-bold text-sm text-slate-800">Sajjad Ahmed</p>
                 <p id="menuEmail" class="text-xs text-slate-500">sajjad@greatbook.com</p>
               </div>
-              <button onclick="switchTab('profile'); toggleAccountMenu()" class="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-2">👤 My Profile</button>
-              <button onclick="switchTab('settings'); toggleAccountMenu()" class="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-2">⚙️ Profile Settings</button>
-              <button onclick="openInstallModal(); toggleAccountMenu()" class="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-2">📱 Android & iPhone App</button>
+              <button type="button" data-tab="profile" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">👤 My Profile & Page Settings</button>
+              <button type="button" data-tab="groups" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">👥 Groups & Communities</button>
+              <button type="button" data-tab="pages" class="tab-trigger close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">🚩 My Pages</button>
+              <button type="button" id="dropdownInstallBtn" class="close-menu w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 flex items-center gap-2">📱 Android, iPhone & PC App</button>
               <div class="border-t border-slate-100 my-1"></div>
-              <button onclick="logoutUser()" class="w-full text-left px-4 py-2.5 text-sm text-red-600 font-bold hover:bg-red-50 flex items-center gap-2">🚪 Log Out</button>
+              <button type="button" id="dropdownLogoutBtn" class="w-full text-left px-4 py-2 text-xs text-red-600 font-bold hover:bg-red-50 flex items-center gap-2">🚪 Log Out</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Mobile Tab Bar -->
-      <div class="flex md:hidden items-center justify-around border-t border-teal-100 bg-white px-2 py-1.5 text-xs font-semibold">
-        <button onclick="switchTab('feed')" id="m-nav-feed" class="flex-1 py-1.5 rounded-lg bg-teal-600 text-white">Home Feed</button>
-        <button onclick="switchTab('profile')" id="m-nav-profile" class="flex-1 py-1.5 rounded-lg text-slate-600">My Profile</button>
-        <button onclick="switchTab('settings')" id="m-nav-settings" class="flex-1 py-1.5 rounded-lg text-slate-600">Settings</button>
-        <button onclick="logoutUser()" class="flex-1 py-1.5 rounded-lg text-red-600">Log Out</button>
+      <!-- Mobile Quick Navigation Bar (Includes Left & Right Sidebar Options on Phone) -->
+      <div class="flex md:hidden items-center justify-between border-t border-teal-100 bg-white px-2 py-1.5 text-[11px] font-bold gap-1">
+        <button type="button" data-tab="feed" class="tab-trigger m-pill flex-1 py-1.5 rounded-lg bg-teal-600 text-white">🏠 Home</button>
+        <button type="button" data-tab="groups" class="tab-trigger m-pill flex-1 py-1.5 rounded-lg text-slate-600">👥 Groups</button>
+        <button type="button" data-tab="pages" class="tab-trigger m-pill flex-1 py-1.5 rounded-lg text-slate-600">🚩 Pages</button>
+        <button type="button" data-tab="profile" class="tab-trigger m-pill flex-1 py-1.5 rounded-lg text-slate-600">👤 Profile</button>
+        <button type="button" id="mobileLogoutBtn" class="flex-1 py-1.5 rounded-lg text-red-600">🚪 Exit</button>
       </div>
     </header>
 
-    <!-- FACEBOOK-STYLE COVER HERO BANNER WITH GREAT BOOK BRANDING -->
-    <section id="coverBanner" class="gb-cover-banner w-full relative text-white shadow-md">
-      <div class="max-w-7xl mx-auto px-4 py-7 md:py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+    <!-- FACEBOOK-STYLE COVER BANNER WITH GREAT BOOK -->
+    <section id="coverBanner" class="gb-cover-banner w-full text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 py-6 md:py-9 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div id="bannerAvatar" class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white text-teal-700 font-black text-2xl md:text-3xl flex items-center justify-center border-4 border-teal-300 shadow-lg">SA</div>
+          <div id="bannerAvatar" class="w-16 h-16 md:w-24 md:h-24 rounded-full bg-white text-teal-700 font-black text-xl md:text-3xl flex items-center justify-center border-4 border-teal-300 shadow-lg flex-shrink-0">SA</div>
           <div>
-            <div class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold tracking-widest uppercase mb-1">GREAT BOOK OFFICIAL</div>
-            <h1 id="bannerTitle" class="text-2xl md:text-4xl font-black tracking-wide drop-shadow">GREAT BOOK</h1>
-            <p id="bannerBio" class="text-sm md:text-base text-teal-100 mt-0.5">Welcome Sajjad Ahmed • Sharing ideas & connecting people</p>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] md:text-xs font-bold tracking-widest uppercase mb-1">GREAT BOOK OFFICIAL</span>
+            <h1 class="text-2xl md:text-4xl font-black tracking-wide drop-shadow">GREAT BOOK</h1>
+            <p id="bannerBio" class="text-xs md:text-sm text-teal-100 mt-0.5">Welcome Sajjad Ahmed • Sharing ideas & connecting people</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <label class="cursor-pointer px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur text-white text-xs md:text-sm font-semibold border border-white/30 transition">
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold border border-white/30">
             📷 Change Cover Photo
-            <input type="file" accept="image/*" onchange="changeCoverImage(event)" class="hidden" />
+            <input id="coverPhotoInput" type="file" accept="image/*" class="hidden" />
           </label>
-          <button onclick="switchTab('settings')" class="px-4 py-2 rounded-xl bg-white text-teal-700 hover:bg-teal-50 text-xs md:text-sm font-bold shadow">
-            ✏️ Edit Profile
+          <button type="button" data-tab="profile" class="tab-trigger px-3.5 py-2 rounded-xl bg-white text-teal-700 hover:bg-teal-50 text-xs font-bold shadow">
+            ⚙️ Profile & Page Settings
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 3-COLUMN FACEBOOK LAYOUT (Desktop) / 1-COLUMN (Mobile) -->
-    <main class="max-w-7xl w-full mx-auto px-3 md:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+    <!-- FACEBOOK 3-COLUMN LAYOUT: LEFT SIDEBAR + CENTER PAGE + RIGHT SIDEBAR -->
+    <main class="max-w-7xl w-full mx-auto px-3 md:px-5 py-5 grid grid-cols-1 md:grid-cols-12 gap-5 flex-1">
 
-      <!-- LEFT SIDEBAR (Computer View) -->
-      <aside class="hidden lg:block lg:col-span-3 space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-1">
-          <button onclick="switchTab('profile')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 font-semibold text-sm">
-            <span class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-xs" id="sideAvatar">SA</span>
+      <!-- LEFT SIDEBAR (Facebook Shortcuts: Profile, Friends, Groups, Pages, Saved, Settings) -->
+      <aside class="md:col-span-3 space-y-4">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-1">
+          <button type="button" data-tab="profile" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left font-bold text-xs">
+            <span id="sideAvatar" class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-xs">SA</span>
             <span id="sideName">Sajjad Ahmed</span>
           </button>
-          <button onclick="switchTab('feed')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">🏠 News Feed</button>
-          <button onclick="switchTab('profile')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">👤 My Profile</button>
-          <button onclick="switchTab('settings')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">⚙️ Account & Privacy Settings</button>
-          <button onclick="openInstallModal()" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">📲 Desktop, Android & iPhone</button>
-          <hr class="my-2 border-slate-100" />
-          <button onclick="logoutUser()" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-red-50 text-red-600 font-bold text-sm">🚪 Log Out</button>
+          <button type="button" data-tab="feed" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🏠 News Feed</button>
+          <button type="button" data-tab="groups" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">👥 Groups (4)</button>
+          <button type="button" data-tab="pages" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🚩 Pages & Brands</button>
+          <button type="button" data-tab="saved" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🔖 Saved Posts</button>
+          <button type="button" data-tab="profile" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">⚙️ Facebook-Style Settings</button>
+          <hr class="my-1.5 border-slate-100" />
+          <button type="button" id="sidebarLogoutBtn" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-red-50 text-left text-xs font-bold text-red-600">🚪 Log Out</button>
+        </div>
+
+        <!-- Shortcuts Card -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2">
+          <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Your Shortcuts</h3>
+          <button type="button" data-tab="groups" class="tab-trigger w-full flex items-center justify-between p-2 rounded-xl bg-teal-50/70 hover:bg-teal-100 text-xs font-bold text-teal-800">
+            <span>📚 Great Book Readers</span>
+            <span class="text-[10px] bg-teal-600 text-white px-2 py-0.5 rounded-full">12 new</span>
+          </button>
+          <button type="button" data-tab="pages" class="tab-trigger w-full flex items-center justify-between p-2 rounded-xl bg-teal-50/70 hover:bg-teal-100 text-xs font-bold text-teal-800">
+            <span>🌟 Official Page</span>
+            <span class="text-[10px] text-teal-600">Manage</span>
+          </button>
         </div>
       </aside>
 
-      <!-- CENTER COLUMN: FEED / PROFILE / SETTINGS -->
-      <section class="lg:col-span-6 space-y-5">
+      <!-- CENTER COLUMN (Main Feed / Profile & Settings / Groups / Pages) -->
+      <section class="md:col-span-6 space-y-4">
 
-        <!-- TAB 1: HOME FEED -->
-        <div id="tab-feed" class="space-y-5">
-          <!-- Stories Row -->
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 flex items-center gap-3 overflow-x-auto no-scrollbar">
-            <div onclick="document.getElementById('postInput').focus()" class="flex-shrink-0 text-center cursor-pointer">
+        <!-- VIEW 1: HOME FEED -->
+        <div id="view-feed" class="view-section space-y-4">
+          <!-- Stories -->
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 flex items-center gap-3 overflow-x-auto no-scrollbar">
+            <button type="button" id="addStoryBtn" class="flex-shrink-0 text-center cursor-pointer">
               <div class="w-14 h-14 rounded-full border-2 border-dashed border-teal-600 flex items-center justify-center text-teal-600 font-bold text-xl mx-auto">+</div>
-              <span class="text-xs font-medium mt-1 block">Your Story</span>
-            </div>
+              <span class="text-[11px] font-semibold mt-1 block">Your Story</span>
+            </button>
             <div class="flex-shrink-0 text-center">
               <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">SJ</div>
-              <span class="text-xs font-medium mt-1 block">Sarah</span>
+              <span class="text-[11px] font-semibold mt-1 block">Sarah</span>
             </div>
             <div class="flex-shrink-0 text-center">
               <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">DC</div>
-              <span class="text-xs font-medium mt-1 block">David</span>
+              <span class="text-[11px] font-semibold mt-1 block">David</span>
             </div>
             <div class="flex-shrink-0 text-center">
               <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">ML</div>
-              <span class="text-xs font-medium mt-1 block">Maya</span>
+              <span class="text-[11px] font-semibold mt-1 block">Maya</span>
             </div>
             <div class="flex-shrink-0 text-center">
               <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">OF</div>
-              <span class="text-xs font-medium mt-1 block">Omar</span>
+              <span class="text-[11px] font-semibold mt-1 block">Omar</span>
             </div>
           </div>
 
-          <!-- CREATE POST BOX WITH MINI WRITING WINDOW (COLORS + CIRCLES + EMOJIS) -->
+          <!-- MINI WRITING WINDOW (Colors + Circles + Emojis) -->
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
-            <!-- Mini Writing Window Toolbar -->
-            <div id="miniWritingWindow" class="space-y-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-teal-100">
+            <div class="space-y-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-teal-100">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <!-- Color Circles -->
                 <div class="flex items-center gap-1.5">
                   <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center">✦</span>
                   <span class="text-[11px] font-bold text-slate-600">Colors:</span>
-                  <button type="button" onclick="setWritingStyle('white','#0f172a','#e2e8f0')" class="w-5 h-5 rounded-full bg-white border-2 border-slate-300 shadow-sm"></button>
-                  <button type="button" onclick="setWritingStyle('#f0fdfa','#0f766e','#5eead4')" class="w-5 h-5 rounded-full bg-teal-200 border-2 border-teal-500 shadow-sm"></button>
-                  <button type="button" onclick="setWritingStyle('#eff6ff','#1d4ed8','#93c5fd')" class="w-5 h-5 rounded-full bg-blue-300 border-2 border-blue-500 shadow-sm"></button>
-                  <button type="button" onclick="setWritingStyle('#fffbeb','#b45309','#fcd34d')" class="w-5 h-5 rounded-full bg-amber-300 border-2 border-amber-500 shadow-sm"></button>
-                  <button type="button" onclick="setWritingStyle('#fff1f2','#be123c','#fda4af')" class="w-5 h-5 rounded-full bg-rose-300 border-2 border-rose-500 shadow-sm"></button>
+                  <button type="button" data-bg="#ffffff" data-text="#0f172a" data-border="#e2e8f0" class="color-circle w-5 h-5 rounded-full bg-white border-2 border-slate-300"></button>
+                  <button type="button" data-bg="#f0fdfa" data-text="#0f766e" data-border="#5eead4" class="color-circle w-5 h-5 rounded-full bg-teal-200 border-2 border-teal-500"></button>
+                  <button type="button" data-bg="#eff6ff" data-text="#1d4ed8" data-border="#93c5fd" class="color-circle w-5 h-5 rounded-full bg-blue-300 border-2 border-blue-500"></button>
+                  <button type="button" data-bg="#fffbeb" data-text="#b45309" data-border="#fcd34d" class="color-circle w-5 h-5 rounded-full bg-amber-300 border-2 border-amber-500"></button>
+                  <button type="button" data-bg="#fff1f2" data-text="#be123c" data-border="#fda4af" class="color-circle w-5 h-5 rounded-full bg-rose-300 border-2 border-rose-500"></button>
                 </div>
 
                 <!-- Circle Badges -->
                 <div class="flex items-center gap-1.5">
                   <span class="text-[11px] font-bold text-slate-600">Circles:</span>
-                  <button type="button" onclick="setCircleBadge('●','bg-teal-600')" class="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center">●</button>
-                  <button type="button" onclick="setCircleBadge('✦','bg-indigo-600')" class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">✦</button>
-                  <button type="button" onclick="setCircleBadge('★','bg-amber-500')" class="w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">★</button>
-                  <button type="button" onclick="setCircleBadge('♥','bg-rose-500')" class="w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">♥</button>
+                  <button type="button" data-icon="●" data-cls="bg-teal-600" class="badge-circle w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center">●</button>
+                  <button type="button" data-icon="✦" data-cls="bg-indigo-600" class="badge-circle w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">✦</button>
+                  <button type="button" data-icon="★" data-cls="bg-amber-500" class="badge-circle w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">★</button>
+                  <button type="button" data-icon="♥" data-cls="bg-rose-500" class="badge-circle w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">♥</button>
                 </div>
               </div>
 
-              <!-- Quick Emoji Bar inside Mini Writing Window -->
+              <!-- Emojis Strip -->
               <div class="flex items-center gap-1 pt-1.5 border-t border-slate-200/70 overflow-x-auto no-scrollbar">
                 <span class="text-[11px] font-bold text-slate-600 mr-1 flex-shrink-0">Emojis:</span>
-                <button type="button" onclick="insertEmoji('😊')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">😊</button>
-                <button type="button" onclick="insertEmoji('❤️')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">❤️</button>
-                <button type="button" onclick="insertEmoji('👍')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">👍</button>
-                <button type="button" onclick="insertEmoji('😂')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">😂</button>
-                <button type="button" onclick="insertEmoji('🔥')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🔥</button>
-                <button type="button" onclick="insertEmoji('🌟')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🌟</button>
-                <button type="button" onclick="insertEmoji('🤲')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🤲</button>
-                <button type="button" onclick="insertEmoji('🎉')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🎉</button>
-                <button type="button" onclick="insertEmoji('🌹')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🌹</button>
-                <button type="button" onclick="insertEmoji('💡')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">💡</button>
-                <button type="button" onclick="toggleMoreEmojis()" class="ml-auto px-2 py-0.5 rounded-full bg-teal-600 text-white text-[11px] font-bold flex-shrink-0">+ More</button>
+                <button type="button" data-emoji="😊" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">😊</button>
+                <button type="button" data-emoji="❤️" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">❤️</button>
+                <button type="button" data-emoji="👍" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">👍</button>
+                <button type="button" data-emoji="😂" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">😂</button>
+                <button type="button" data-emoji="🔥" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🔥</button>
+                <button type="button" data-emoji="🌟" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🌟</button>
+                <button type="button" data-emoji="🤲" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🤲</button>
+                <button type="button" data-emoji="🎉" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🎉</button>
+                <button type="button" data-emoji="🌹" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">🌹</button>
+                <button type="button" data-emoji="💯" class="emoji-btn px-1.5 py-0.5 rounded hover:bg-white text-base">💯</button>
               </div>
+            </div>
 
-              <!-- Expanded Emoji Drawer -->
-              <div id="moreEmojisDrawer" class="hidden grid grid-cols-10 gap-1 pt-1.5 border-t border-slate-200 text-lg text-center">
-                <button type="button" onclick="insertEmoji('😍')" class="hover:bg-white rounded p-1">😍</button>
-                <button type="button" onclick="insertEmoji('🥳')" class="hover:bg-white rounded p-1">🥳</button>
-                <button type="button" onclick="insertEmoji('😎')" class="hover:bg-white rounded p-1">😎</button>
-                <button type="button" onclick="insertEmoji('🤔')" class="hover:bg-white rounded p-1">🤔</button>
-                <button type="button" onclick="insertEmoji('😮')" class="hover:bg-white rounded p-1">😮</button>
-                <button type="button" onclick="insertEmoji('😢')" class="hover:bg-white rounded p-1">😢</button>
-                <button type="button" onclick="insertEmoji('🙏')" class="hover:bg-white rounded p-1">🙏</button>
-                <button type="button" onclick="insertEmoji('👏')" class="hover:bg-white rounded p-1">👏</button>
-                <button type="button" onclick="insertEmoji('💯')" class="hover:bg-white rounded p-1">💯</button>
-                <button type="button" onclick="insertEmoji('✨')" class="hover:bg-white rounded p-1">✨</button>
-                <button type="button" onclick="insertEmoji('
+            <!-- Textarea -->
+            <div class="flex items-start gap-2.5">
+              <div id="activeCircleBadge" class="mt-2 w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-xs flex-shrink-0 flex items-center justify-center shadow">●</div>
+              <textarea id="postInput" rows="3" placeholder="What's on your mind? Write with colors, circles & emojis..." class="w-full p-3 rounded-xl border border-slate-200 focus:outline-none text-sm resize-none"></textarea>
+            </div>
+
+            <!-- Image Preview -->
+            <div id="postImagePreviewBox" class="hidden relative">
+              <img id="postImagePreview" class="max-h-60 rounded-xl w-full object-cover" />
+              <button type="button" id="clearPostImgBtn" class="absolute top-2 right-2 bg-black/70 text-white rounded-full w-7 h-7 text-xs">✕</button>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center justify-between pt-1">
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-teal-50 text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                🖼️ + Photo
+                <input id="postPhotoInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" id="publishPostBtn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs md:text-sm shadow">
+                Publish Post
+              </button>
+            </div>
+          </div>
+
+          <!-- Feed Posts -->
+          <div id="postsList" class="space-y-4"></div>
+        </div>
+
+        <!-- VIEW 2: FACEBOOK-STYLE PROFILE PAGE & INTERNAL SETTINGS -->
+        <div id="view-profile" class="view-section hidden space-y-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden">
+            <!-- Profile Sub-Navigation Tabs (Just like Facebook Profile) -->
+            <div class="flex items-center gap-1 px-4 pt-3 border-b border-slate-100 overflow-x-auto no-scrollbar text-xs font-bold">
+              <button type="button" data-subtab="about" class="prof-subtab px-4 py-2.5 border-b-2 border-teal-600 text-teal-700">About & Info</button>
+              <button type="button" data-subtab="fbsettings" class="prof-subtab px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-teal-700">Page & Privacy Settings</button>
+              <button type="button" data-subtab="friends" class="prof-subtab px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-teal-700">Friends (148)</button>
+            </div>
+
+            <!-- Sub-tab 1: About -->
+            <div id="prof-panel-about" class="p-5 space-y-4 text-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-slate-800">Profile & Page Overview</h2>
+                <button type="button" data-subtab="fbsettings" class="prof-subtab px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">Edit Settings</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-teal-50/70">
+                  <span class="text-slate-500 block">Full Name</span>
+                  <strong id="profName" class="text-sm text-slate-800">Sajjad Ahmed</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-teal-50/70">
+                  <span class="text-slate-500 block">Page Category</span>
+                  <strong id="profCategory" class="text-sm text-slate-800">Community & Digital Creator</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-teal-50/70">
+                  <span class="text-slate-500 block">Location</span>
+                  <strong id="profLocation" class="text-sm text-slate-800">Makkah / Pakistan</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-teal-50/70">
+                  <span class="text-slate-500 block">Default Post Privacy</span>
+                  <strong id="profPrivacy" class="text-sm text-teal-700">Public (Everyone)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tab 2: Facebook-Style Page & Profile Settings inside Profile -->
+            <div id="prof-panel-fbsettings" class="hidden p-5 space-y-4 text-xs">
+              <h2 class="text-base font-extrabold text-slate-800">Facebook-Style Profile & Page Settings</h2>
+              <div class="space-y-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Profile / Page Name</label>
+                  <input id="setFullName" type="text" value="Sajjad Ahmed" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Bio / Intro</label>
+                  <input id="setBio" type="text" value="Welcome Sajjad Ahmed • Sharing ideas & connecting people" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Page Category</label>
+                    <select id="setCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                      <option value="Community & Digital Creator">Community & Digital Creator</option>
+                      <option value="Personal Blog">Personal Blog</option>
+                      <option value="Education & Books">Education & Books</option>
+                      <option value="Public Figure">Public Figure</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">City / Country</label>
+                    <input id="setLocation" type="text" value="Makkah / Pakistan" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                  </div>
+                </div>
+
+                <!-- Toggles like Facebook Settings -->
+                <div class="space-y-2 pt-2 border-t border-slate-100">
+                  <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                    <span class="font-bold text-slate-700">Who can see your future posts?</span>
+                    <select id="setPrivacy" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white">
+                      <option value="Public (Everyone)">Public</option>
+                      <option value="Friends Only">Friends</option>
+                      <option value="Only Me">Only Me</option>
+                    </select>
+                  </label>
+                  <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                    <span class="font-bold text-slate-700">Allow emoji reactions on photos & posts</span>
+                    <input id="setReactionsToggle" type="checkbox" checked class="w-4 h-4 accent-teal-600" />
+                  </label>
+                  <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                    <span class="font-bold text-slate-700">Review tags before they appear on profile</span>
+                    <input id="setTagReviewToggle" type="checkbox" checked class="w-4 h-4 accent-teal-600" />
+                  </label>
+                  <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                    <span class="font-bold text-slate-700">Show Active Status (Green Dot)</span>
+                    <input id="setActiveToggle" type="checkbox" checked class="w-4 h-4 accent-teal-600" />
+                  </label>
+                </div>
+
+                <div class="flex items-center justify-between pt-3">
+                  <button type="button" id="saveSettingsBtn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold shadow">
+                    Save All Settings
+                  </button>
+                  <button type="button" id="profileLogoutBtn" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold">
+                    🚪 Log Out
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tab 3: Friends -->
+            <div id="prof-panel-friends" class="hidden p-5 grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl border border-slate-100 flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center">SJ</span>
+                <div><strong>Sarah Jones</strong><span class="block text-slate-400">Mutual friend</span></div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-100 flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center">HA</span>
+                <div><strong>Hamza Ali</strong><span class="block text-slate-400">Makkah</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: GROUPS -->
+        <div id="view-groups" class="view-section hidden space-y-3">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-teal-100 space-y-3">
+            <h2 class="text-base font-extrabold text-slate-800">👥 Great Book Groups</h2>
+            <div class="p-3 rounded-xl bg-teal-50/70 flex items-center justify-between">
+              <div>
+                <strong class="text-sm text-teal-800 block">Great Book Official Community</strong>
+                <span class="text-xs text-slate-500">45.2K Members • 120 posts today</span>
+              </div>
+              <button type="button" class="join-toggle px-3.5 py-1.5 rounded-full bg-teal-600 text-white text-xs font-bold">Joined</button>
+            </div>
+            <div class="p-3 rounded-xl bg-teal-50/70 flex items-center justify-between">
+              <div>
+                <strong class="text-sm text-teal-800 block">Islamic & World Literature</strong>
+                <span class="text-xs text-slate-500">18.9K Members • Active</span>
+              </div>
+              <button type="button" class="join-toggle px-3.5 py-1.5 rounded-full bg-white border border-teal-600 text-teal-700 text-xs font-bold">Join Group</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: PAGES -->
+        <div id="view-pages" class="view-section hidden space-y-3">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-teal-100 space-y-3">
+            <h2 class="text-base font-extrabold text-slate-800">🚩 Your Pages & Liked Pages</h2>
+            <div class="p-3 rounded-xl bg-teal-50/70 flex items-center justify-between">
+              <div>
+                <strong class="text-sm text-teal-800 block">GREAT BOOK Official Page</strong>
+                <span class="text-xs text-slate-500">Admin: Sajjad Ahmed • 10.4K Followers</span>
+              </div>
+              <button type="button" data-tab="profile" class="tab-trigger px-3.5 py-1.5 rounded-full bg-teal-600 text-white text-xs font-bold">Page Settings</button>
+            </div>
+            <div class="p-3 rounded-xl bg-teal-50/70 flex items-center justify-between">
+              <div>
+                <strong class="text-sm text-teal-800 block">Creative Minds Network</strong>
+                <span class="text-xs text-slate-500">Digital Creator • 8.2K Followers</span>
+              </div>
+              <button type="button" class="join-toggle px-3.5 py-1.5 rounded-full bg-white border border-teal-600 text-teal-700 text-xs font-bold">Like Page</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 5: SAVED POSTS -->
+        <div id="view-saved" class="view-section hidden">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-teal-100 text-center space-y-2">
+            <h2 class="text-base font-extrabold text-slate-800">🔖 Saved Items</h2>
+            <p class="text-xs text-slate-500">Posts you bookmark on GREAT BOOK appear here for quick access on PC, Android & iPhone.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT SIDEBAR (Facebook Style: Your Pages, Sponsored/Trending, Contacts & Suggestions) -->
+      <aside class="md:col-span-3 space-y-4">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2">
+          <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Explore Great Book</h3>
+          <input id="sideSearchInput" type="text" placeholder="Search posts, groups, people..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600" />
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Your Pages & Profiles</h3>
+            <button type="button" data-tab="pages" class="tab-trigger text-[11px] font-bold text-teal-600">See all</button>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded-xl bg-teal-50/60">
+            <span class="text-xs font-bold text-slate-800">🚩 GREAT BOOK Page</span>
+            <button type="button" data-tab="profile" class="tab-trigger text-[11px] font-bold text-teal-700 underline">Settings</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
+          <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Trending Now</h3>
+          <div class="border-b border-slate-100 pb-1.5">
+            <p class="text-teal-700 font-bold text-xs">#GreatBookCommunity</p>
+            <span class="text-[11px] text-slate-400">12.4K posts</span>
+          </div>
+          <div>
+            <p class="text-teal-700 font-bold text-xs">#CreativeMinds</p>
+            <span class="text-[11px] text-slate-400">8.1K posts</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2.5">
+          <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Contacts & Suggestions</h3>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-500"></span> Amelia Stone</span>
+            <button type="button" class="follow-btn px-2.5 py-1 rounded-full bg-teal-600 text-white text-[11px] font-bold">Follow</button>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-500"></span> Hamza Ali</span>
+            <button type="button" class="follow-btn px-2.5 py-1 rounded-full bg-teal-600 text-white text-[11px] font-bold">Follow</button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- INSTALL MODAL (PC, ANDROID, IPHONE) -->
+  <div id="installModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-teal-700">Install GREAT BOOK App</h3>
+        <button type="button" id="closeInstallBtn" class="text-slate-500 font-bold text-sm">✕</button>
+      </div>
+      <div class="p-3 rounded-xl bg-teal-50"><strong>📱 Android (Chrome):</strong> Tap <strong>⋮ (3 dots)</strong> → <strong>Add to Home screen / Install app</strong>.</div>
+      <div class="p-3 rounded-xl bg-teal-50"><strong>🍎 iPhone / iPad (Safari):</strong> Tap <strong>Share (↑)</strong> → <strong>Add to Home Screen</strong>.</div>
+      <div class="p-3 rounded-xl bg-teal-50"><strong>💻 Windows / Mac Computer:</strong> Click the <strong>Install icon</strong> in the address bar.</div>
+      <button type="button" id="okInstallBtn" class="w-full py-2.5 rounded-xl bg-teal-600 text-white font-bold">Got It</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const REACTION_EMOJIS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+
+      let currentUser = JSON.parse(localStorage.getItem('gb_user_v2')) || {
+        name: 'Sajjad Ahmed',
+        email: 'sajjad@greatbook.com',
+        bio: 'Welcome Sajjad Ahmed • Sharing ideas & connecting people',
+        category: 'Community & Digital Creator',
+        location: 'Makkah / Pakistan',
+        privacy: 'Public (Everyone)'
+      };
+
+      let writingStyle = {
+        bg: '#f0fdfa',
+        text: '#0f766e',
+        border: '#5eead4',
+        circleIcon: '●',
+        circleClass: 'bg-teal-600'
+      };
+
+      let posts = JSON.parse(localStorage.getItem('gb_posts_v2')) || [
+        {
+          id: 1,
+          author: 'GREAT BOOK Official',
+          time: 'Just now',
+          text: 'Welcome to GREAT BOOK! 😊 Facebook-style layout with Groups, Pages, Profile Settings, Colors, Circles & Emoji Reactions on posts and photos! ❤️🔥',
+          image: '',
+          bg: '#f0fdfa',
+          textColor: '#0f766e',
+          borderColor: '#5eead4',
+          circleIcon: '✦',
+          circleClass: 'bg-teal-600',
+          reactions: { '👍': 14, '❤️': 9, '😂': 2, '😮': 1, '😢': 0, '🙏': 5 },
+          userReaction: ''
+        }
+      ];
+
+      let tempPostImage = '';
+
+      function syncUserUI() {
+        const initials = currentUser.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'GB';
+        document.getElementById('headerAvatar').textContent = initials;
+        document.getElementById('bannerAvatar').textContent = initials;
+        document.getElementById('sideAvatar').textContent = initials;
+        document.getElementById('headerUserName').textContent = currentUser.name.split(' ')[0];
+        document.getElementById('menuFullName').textContent = currentUser.name;
+        document.getElementById('menuEmail').textContent = currentUser.email;
+        document.getElementById('sideName').textContent = currentUser.name;
+        document.getElementById('bannerBio').textContent = currentUser.bio;
+        document.getElementById('profName').textContent = currentUser.name;
+        document.getElementById('profCategory').textContent = currentUser.category;
+        document.getElementById('profLocation').textContent = currentUser.location;
+        document.getElementById('profPrivacy').textContent = currentUser.privacy;
+        document.getElementById('setFullName').value = currentUser.name;
+        document.getElementById('setBio').value = currentUser.bio;
+        document.getElementById('setCategory').value = currentUser.category;
+        document.getElementById('setLocation').value = currentUser.location;
+        document.getElementById('setPrivacy').value = currentUser.privacy;
+      }
+
+      function applyTextareaStyle() {
+        const ta = document.getElementById('postInput');
+        ta.style.backgroundColor = writingStyle.bg;
+        ta.style.color = writingStyle.text;
+        ta.style.borderColor = writingStyle.border;
+        const badge = document.getElementById('activeCircleBadge');
+        badge.textContent = writingStyle.circleIcon;
+        badge.className = 'mt-2 w-8 h-8 rounded-full ' + writingStyle.circleClass + ' text-white font-bold text-xs flex-shrink-0 flex items-center justify-center shadow';
+      }
+
+      function switchView(viewName) {
+        document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === viewName;
+          btn.className = active
+            ? 'tab-trigger nav-pill px-5 py-2 rounded-xl font-bold text-xs bg-teal-600 text-white'
+            : 'tab-trigger nav-pill px-5 py-2 rounded-xl font-bold text-xs text-slate-600 hover:bg-teal-50';
+        });
+
+        document.querySelectorAll('.m-pill').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === viewName;
+          btn.className = active
+            ? 'tab-trigger m-pill flex-1 py-1.5 rounded-lg bg-teal-600 text-white'
+            : 'tab-trigger m-pill flex-1 py-1.5 rounded-lg text-slate-600';
+        });
+      }
+
+      function switchProfileSubtab(sub) {
+        ['about', 'fbsettings', 'friends'].forEach(k => {
+          document.getElementById('prof-panel-' + k).classList.toggle('hidden', k !== sub);
+        });
+        document.querySelectorAll('.prof-subtab').forEach(btn => {
+          if (!btn.classList.contains('bg-teal-600')) {
+            const active = btn.getAttribute('data-subtab') === sub;
+            btn.className = active
+              ? 'prof-subtab px-4 py-2.5 border-b-2 border-teal-600 text-teal-700'
+              : 'prof-subtab px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-teal-700';
+          }
+        });
+      }
+
+      function renderPosts(filter = '') {
+        const list = document.getElementById('postsList');
+        const q = filter.toLowerCase();
+        const filtered = posts.filter(p => (p.text || '').toLowerCase().includes(q) || p.author.toLowerCase().includes(q));
+        list.innerHTML = filtered.map(p => {
+          const reactions = Object.assign({ '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 }, p.reactions || {});
+          const total = Object.values(reactions).reduce((a, b) => a + b, 0);
+          const btns = REACTION_EMOJIS.map(em => {
+            const active = p.userReaction === em;
+            const count = reactions[em] || 0;
+            return `<button type="button" data-id="${p.id}" data-em="${em}" class="react-btn px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 ${active ? 'bg-teal-600 text-white shadow' : 'bg-slate-100 hover:bg-teal-50 text-slate-700'}"><span>${em}</span>${count > 0 ? `<span>${count}</span>` : ''}</button>`;
+          }).join('');
+
+          return `
+            <article class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center text-xs">${p.author.slice(0,2).toUpperCase()}</div>
+                  <div>
+                    <h4 class="font-bold text-xs md:text-sm text-slate-800">${p.author}</h4>
+                    <span class="text-[11px] text-slate-400">${p.time} • 🌐 ${currentUser.privacy}</span>
+                  </div>
+                </div>
+                <span class="w-7 h-7 rounded-full ${p.circleClass || 'bg-teal-600'} text-white text-xs font-bold flex items-center justify-center">${p.circleIcon || '●'}</span>
+              </div>
+              ${p.text ? `<div style="background:${p.bg || '#fff'}; color:${p.textColor || '#1e293b'}; border-color:${p.borderColor || '#e2e8f0'};" class="p-3.5 rounded-xl border text-xs md:text-sm leading-relaxed whitespace-pre-line font-medium">${p.text}</div>` : ''}
+              ${p.image ? `<img src="${p.image}" class="rounded-xl w-full max-h-80 object-cover border border-slate-100" />` : ''}
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>React to post or photo:</span>
+                  <span>${total} Reactions</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${btns}
+                  <button type="button" class="share-btn ml-auto px-3 py-1 rounded-full bg-slate-100 hover:bg-teal-50 text-xs font-bold text-slate-600">↗️ Share</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Event Delegation for All Buttons
+      document.body.addEventListener('click', function (e) {
+        const tabBtn = e.target.closest('.tab-trigger');
+        if (tabBtn) {
+          switchView(tabBtn.getAttribute('data-tab'));
+          if (tabBtn.classList.contains('close-menu')) {
+            document.getElementById('accountDropdown').classList.add('hidden');
+          }
+          return;
+        }
+
+        const subBtn = e.target.closest('.prof-subtab');
+        if (subBtn) {
+          switchProfileSubtab(subBtn.getAttribute('data-subtab'));
+          return;
+        }
+
+        const colorBtn = e.target.closest('.color-circle');
+        if (colorBtn) {
+          writingStyle.bg = colorBtn.getAttribute('data-bg');
+          writingStyle.text = colorBtn.getAttribute('data-text');
+          writingStyle.border = colorBtn.getAttribute('data-border');
+          applyTextareaStyle();
+          return;
+        }
+
+        const badgeBtn = e.target.closest('.badge-circle');
+        if (badgeBtn) {
+          writingStyle.circleIcon = badgeBtn.getAttribute('data-icon');
+          writingStyle.circleClass = badgeBtn.getAttribute('data-cls');
+          applyTextareaStyle();
+          return;
+        }
+
+        const emojiBtn = e.target.closest('.emoji-btn');
+        if (emojiBtn) {
+          const em = emojiBtn.getAttribute('data-emoji');
+          const ta = document.getElementById('postInput');
+          ta.value += em;
+          ta.focus();
+          return;
+        }
+
+        const reactBtn = e.target.closest('.react-btn');
+        if (reactBtn) {
+          const id = Number(reactBtn.getAttribute('data-id'));
+          const em = reactBtn.getAttribute('data-em');
+          posts = posts.map(p => {
+            if (p.id !== id) return p;
+            const r = Object.assign({ '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 }, p.reactions || {});
+            if (p.userReaction === em) {
+              r[em] = Math.max(0, r[em] - 1);
+              return Object.assign({}, p, { reactions: r, userReaction: '' });
+            }
+            if (p.userReaction && r[p.userReaction] > 0) r[p.userReaction] -= 1;
+            r[em] = (r[em] || 0) + 1;
+            return Object.assign({}, p, { reactions: r, userReaction: em });
+          });
+          localStorage.setItem('gb_posts_v2', JSON.stringify(posts));
+          renderPosts();
+          return;
+        }
+
+        if (e.target.closest('.share-btn')) {
+          if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+          alert('GREAT BOOK link copied!');
+          return;
+        }
+
+        if (e.target.closest('.join-toggle')) {
+          const b = e.target.closest('.join-toggle');
+          b.textContent = (b.textContent === 'Joined' || b.textContent === 'Liked') ? 'Join' : 'Joined';
+          return;
+        }
+
+        if (e.target.closest('.follow-btn')) {
+          const b = e.target.closest('.follow-btn');
+          b.textContent = b.textContent === 'Follow' ? 'Following' : 'Follow';
+          return;
+        }
+      });
+
+      document.getElementById('accountMenuBtn').addEventListener('click', function () {
+        document.getElementById('accountDropdown').classList.toggle('hidden');
+      });
+
+      document.getElementById('addStoryBtn').addEventListener('click', function () {
+        document.getElementById('postInput').focus();
+      });
+
+      document.getElementById('postPhotoInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          tempPostImage = reader.result;
+          document.getElementById('postImagePreview').src = tempPostImage;
+          document.getElementById('postImagePreviewBox').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('clearPostImgBtn').addEventListener('click', function () {
+        tempPostImage = '';
+        document.getElementById('postImagePreviewBox').classList.add('hidden');
+      });
+
+      document.getElementById('publishPostBtn').addEventListener('click', function () {
+        const input = document.getElementById('postInput');
+        const text = input.value.trim();
+        if (!text && !tempPostImage) {
+          alert('Please write something or select a photo first!');
+          return;
+        }
+        posts.unshift({
+          id: Date.now(),
+          author: currentUser.name,
+          time: 'Just now',
+          text: text,
+          image: tempPostImage,
+          bg: writingStyle.bg,
+          textColor: writingStyle.text,
+          borderColor: writingStyle.border,
+          circleIcon: writingStyle.circleIcon,
+          circleClass: writingStyle.circleClass,
+          reactions: { '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 },
+          userReaction: ''
+        });
+        localStorage.setItem('gb_posts_v2', JSON.stringify(posts));
+        input.value = '';
+        tempPostImage = '';
+        document.getElementById('postImagePreviewBox').classList.add('hidden');
+        renderPosts();
+      });
+
+      document.getElementById('coverPhotoInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          document.getElementById('coverBanner').style.background =
+            'linear-gradient(135deg, rgba(13,148,136,0.72), rgba(15,118,110,0.82)), url("' + reader.result + '") center/cover no-repeat';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', function () {
+        currentUser.name = document.getElementById('setFullName').value.trim() || 'Sajjad Ahmed';
+        currentUser.bio = document.getElementById('setBio').value.trim();
+        currentUser.category = document.getElementById('setCategory').value;
+        currentUser.location = document.getElementById('setLocation').value.trim();
+        currentUser.privacy = document.getElementById('setPrivacy').value;
+        localStorage.setItem('gb_user_v2', JSON.stringify(currentUser));
+        syncUserUI();
+        renderPosts();
+        alert('All Profile & Page Settings saved!');
+        switchProfileSubtab('about');
+      });
+
+      function doLogout() {
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('accountDropdown').classList.add('hidden');
+      }
+
+      ['dropdownLogoutBtn', 'mobileLogoutBtn', 'sidebarLogoutBtn', 'profileLogoutBtn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', doLogout);
+      });
+
+      document.getElementById('loginBtn').addEventListener('click', function () {
+        currentUser.name = document.getElementById('loginName').value.trim() || 'Sajjad Ahmed';
+        currentUser.email = document.getElementById('loginEmail').value.trim() || 'sajjad@greatbook.com';
+        localStorage.setItem('gb_user_v2', JSON.stringify(currentUser));
+        syncUserUI();
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+      });
+
+      ['openInstallBtn', 'dropdownInstallBtn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', function () {
+          document.getElementById('installModal').classList.remove('hidden');
+        });
+      });
+
+      ['closeInstallBtn', 'okInstallBtn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', function () {
+          document.getElementById('installModal').classList.add('hidden');
+        });
+      });
+
+      document.getElementById('topSearchInput').addEventListener('input', function (e) {
+        renderPosts(e.target.value);
+      });
+      document.getElementById('sideSearchInput').addEventListener('input', function (e) {
+        renderPosts(e.target.value);
+      });
+
+      syncUserUI();
+      applyTextareaStyle();
+      renderPosts();
+    });
+  </script>
+</body>
+</html>
