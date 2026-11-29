@@ -6,13 +6,20 @@
   <title>Great Book</title>
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --card-bg: rgba(18, 24, 38, 0.9);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border-subtle: rgba(255, 255, 255, 0.1);
+      --bg-dark: #090d16;
+      --turquoise-bg: rgba(5, 44, 46, 0.88);
+      --turquoise-surface: rgba(13, 148, 136, 0.14);
+      --turquoise-border: rgba(45, 212, 191, 0.35);
+      --turquoise-accent: #2dd4bf;
+      --turquoise-bright: #5eead4;
+      --text-main: #f0fdfa;
+      --text-muted: #99f6e4;
+      --neutral-card: rgba(17, 24, 39, 0.88);
+      --neutral-border: rgba(255, 255, 255, 0.12);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background-color: var(--bg-dark);
@@ -22,95 +29,188 @@
       position: relative;
       overflow-x: hidden;
     }
-    .gemini-ambient-bg {
+
+    /* Gemini-Style Window Theme Background */
+    .gemini-window-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      opacity: 0.25;
-      transition: opacity 0.5s ease;
+      opacity: 0.45;
+      transition: opacity 0.4s ease, filter 0.4s ease;
       background:
-        radial-gradient(circle at 20% 20%, #4285f4 0%, transparent 45%),
-        radial-gradient(circle at 80% 30%, #9b72cb 0%, transparent 45%),
+        radial-gradient(circle at 18% 22%, #4285f4 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, #9b72cb 0%, transparent 45%),
         radial-gradient(circle at 50% 80%, #d96570 0%, transparent 45%),
-        radial-gradient(circle at 75% 75%, #38bdf8 0%, transparent 40%);
+        radial-gradient(circle at 75% 75%, #38bdf8 0%, transparent 42%);
       filter: blur(70px);
-      animation: geminiAmbientShift 10s ease-in-out infinite alternate;
+      animation: geminiWindowShift 9s ease-in-out infinite alternate;
     }
-    body.gemini-active .gemini-ambient-bg {
-      opacity: 0.75;
-      animation-duration: 4.5s;
+
+    body.commenting-mode .gemini-window-bg {
+      opacity: 0.85;
+      animation-duration: 4s;
+      filter: blur(65px) saturate(1.35);
     }
-    @keyframes geminiAmbientShift {
-      0% { transform: scale(1) rotate(0deg); filter: blur(65px) hue-rotate(0deg); }
-      50% { transform: scale(1.12) rotate(8deg); filter: blur(75px) hue-rotate(25deg); }
-      100% { transform: scale(1.05) rotate(-6deg); filter: blur(65px) hue-rotate(-20deg); }
+
+    @keyframes geminiWindowShift {
+      0% { transform: scale(1) rotate(0deg); filter: blur(68px) hue-rotate(0deg); }
+      50% { transform: scale(1.12) rotate(8deg); filter: blur(76px) hue-rotate(24deg); }
+      100% { transform: scale(1.05) rotate(-6deg); filter: blur(68px) hue-rotate(-18deg); }
     }
-    @keyframes geminiBorderFlow {
+
+    @keyframes geminiFlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-    @keyframes geminiTextFlow {
+
+    @keyframes geminiTitleFlow {
       to { background-position: 200% center; }
     }
-    .container { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-    .brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .brand-title {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
       background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6, #38bdf8);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: geminiTextFlow 6s linear infinite;
+      animation: geminiTitleFlow 6s linear infinite;
     }
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .tab-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+      border: 1px solid var(--neutral-border);
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .tab-btn.active {
+
+    .tab-btn[data-tab="home"].active,
+    .tab-btn[data-tab="profile"].active {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: #032424;
+      border-color: transparent;
+    }
+
+    .tab-btn[data-tab="settings"].active,
+    .tab-btn[data-tab="contacts"].active {
       background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
       color: #fff;
       border-color: transparent;
     }
-    .gemini-glow-box {
-      border-radius: 18px;
-      padding: 2px;
-      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570, #38bdf8, #4285f4);
-      background-size: 300% 300%;
-      animation: geminiBorderFlow 6s ease infinite;
-      box-shadow: 0 0 24px rgba(155, 114, 203, 0.25);
+
+    .page-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
     }
-    .gemini-glow-box:focus-within {
-      box-shadow: 0 0 36px rgba(66, 133, 244, 0.45), 0 0 60px rgba(217, 101, 112, 0.35);
-      animation-duration: 3s;
+
+    .page-view.active {
+      display: flex;
     }
-    .card {
-      background: var(--card-bg);
+
+    /* Turquoise Theme for Main Page (Home) & User Profile Page */
+    .turquoise-page .card {
+      background: var(--turquoise-bg);
+      border: 1px solid var(--turquoise-border);
+      color: var(--text-main);
       backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(2, 29, 29, 0.45);
+    }
+
+    .turquoise-page label {
+      color: var(--text-muted);
+    }
+
+    .turquoise-page input[type="text"],
+    .turquoise-page textarea {
+      background: rgba(2, 29, 29, 0.82);
+      color: var(--text-main);
+      border: 1px solid var(--turquoise-border);
+    }
+
+    .turquoise-page .btn-ghost {
+      background: var(--turquoise-surface);
+      color: var(--text-main);
+      border: 1px solid var(--turquoise-border);
+    }
+
+    .turquoise-page .btn-primary {
+      background: linear-gradient(135deg, #14b8a6, #2dd4bf);
+      color: #032424;
+    }
+
+    .turquoise-page .post-item {
+      border-top: 1px solid var(--turquoise-border);
+    }
+
+    .turquoise-page .post-meta {
+      color: var(--text-muted);
+    }
+
+    .turquoise-page .action-btn {
+      background: var(--turquoise-surface);
+      color: var(--text-main);
+      border: 1px solid var(--turquoise-border);
+    }
+
+    .turquoise-page .action-btn.liked {
+      background: rgba(45, 212, 191, 0.28);
+      border-color: var(--turquoise-bright);
+      color: var(--turquoise-bright);
+    }
+
+    .turquoise-page .comment-pill {
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      color: var(--text-main);
+    }
+
+    /* Neutral Card for Settings & Contacts */
+    .card {
+      background: var(--neutral-card);
+      border: 1px solid var(--neutral-border);
       border-radius: 16px;
       padding: 18px;
-      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
     }
-    .gemini-glow-box .card { border: none; }
-    .section-view { display: none; flex-direction: column; gap: 16px; }
-    .section-view.active { display: flex; }
+
     .cover-banner {
       height: 115px;
       border-radius: 12px;
-      background: linear-gradient(120deg, #1d4ed8, #6d28d9, #be185d);
+      background: linear-gradient(120deg, #0f766e, #0d9488, #0891b2);
       background-size: cover;
       background-position: center;
       margin-bottom: -40px;
     }
+
     .profile-header-row {
       display: flex;
       justify-content: space-between;
@@ -119,114 +219,202 @@
       flex-wrap: wrap;
       padding: 0 8px;
     }
+
     .avatar-box {
       width: 80px;
       height: 80px;
       border-radius: 50%;
-      border: 3px solid var(--bg-dark);
-      background: #1e293b;
+      border: 3px solid #042f2e;
+      background: #0f766e;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.4rem;
       font-weight: 700;
+      color: #fff;
     }
+
     .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
     .profile-meta { margin-top: 10px; }
     .profile-name { font-size: 1.15rem; font-weight: 700; }
     .profile-handle { font-size: 0.86rem; color: var(--text-muted); }
     .profile-bio { margin-top: 8px; font-size: 0.9rem; line-height: 1.45; }
+
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
-    label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 5px; }
+    label { display: block; font-size: 0.82rem; color: #9ca3af; margin-bottom: 5px; }
+
     input[type="text"], input[type="tel"], select, textarea {
       width: 100%;
-      background: rgba(11, 15, 25, 0.8);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 25, 0.85);
+      color: #f9fafb;
+      border: 1px solid var(--neutral-border);
       border-radius: 11px;
       padding: 10px 12px;
       font-size: 0.92rem;
       font-family: inherit;
       outline: none;
     }
-    textarea { min-height: 84px; resize: vertical; }
+
+    textarea { min-height: 82px; resize: vertical; }
+
     .switch-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 10px 12px;
       border-radius: 11px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--neutral-border);
       font-size: 0.9rem;
     }
+
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     button { border: none; border-radius: 10px; padding: 9px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text-main); }
-    .btn-gemini {
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: #f9fafb; }
+    .btn-primary {
       background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
-      background-size: 200% 200%;
       color: #fff;
-      animation: geminiBorderFlow 5s ease infinite;
     }
     .btn-small { padding: 6px 12px; font-size: 0.82rem; }
-    .status-banner { margin-top: 10px; font-size: 0.84rem; color: #4ade80; min-height: 18px; }
+    .status-banner { margin-top: 10px; font-size: 0.84rem; color: #5eead4; min-height: 18px; }
+
     .preview-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .preview-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-subtle); background: #000; }
+    .preview-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--turquoise-border); background: #000; }
     .preview-item img, .preview-item video { max-width: 150px; max-height: 120px; display: block; }
     .remove-media {
       position: absolute; top: 4px; right: 4px; width: 22px; height: 22px;
       border-radius: 50%; background: rgba(0, 0, 0, 0.75); color: #fff; padding: 0; font-size: 11px;
     }
-    .post-item { padding: 14px 0; border-top: 1px solid var(--border-subtle); }
+
+    .post-item { padding: 14px 0; border-top: 1px solid var(--neutral-border); }
     .post-item:first-child { border-top: none; padding-top: 0; }
-    .post-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+    .post-meta { font-size: 0.78rem; color: #9ca3af; margin-bottom: 6px; }
     .post-text { font-size: 0.94rem; line-height: 1.45; margin-bottom: 10px; }
     .post-media { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .post-media img, .post-media video { max-width: 100%; max-height: 340px; border-radius: 12px; }
+    .post-media img, .post-media video { max-width: 100%; max-height: 360px; border-radius: 12px; }
+
+    .post-actions { display: flex; gap: 10px; margin: 10px 0; }
+    .action-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f9fafb;
+      border: 1px solid var(--neutral-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Gemini Colors When Commenting */
     .comment-box-wrapper {
-      margin-top: 8px; border-radius: 12px; padding: 1.5px;
-      background: rgba(255, 255, 255, 0.08); transition: background 0.3s ease, box-shadow 0.3s ease;
+      margin-top: 8px;
+      border-radius: 12px;
+      padding: 2px;
+      background: var(--turquoise-border);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
+
     .comment-box-wrapper:focus-within {
-      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570, #38bdf8);
+      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570, #38bdf8, #4285f4);
       background-size: 300% 300%;
-      animation: geminiBorderFlow 3s ease infinite;
-      box-shadow: 0 0 22px rgba(155, 114, 203, 0.45);
+      animation: geminiFlow 3s ease infinite;
+      box-shadow: 0 0 24px rgba(155, 114, 203, 0.55);
     }
-    .comment-input-row { display: flex; gap: 6px; background: #0f1524; border-radius: 11px; padding: 6px; }
-    .comment-input-row input { border: none; background: transparent; padding: 6px 8px; }
+
+    .comment-input-row {
+      display: flex;
+      gap: 6px;
+      background: #042424;
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    .comment-input-row input {
+      border: none !important;
+      background: transparent !important;
+      padding: 6px 8px;
+    }
+
+    .comment-submit-btn {
+      background: linear-gradient(135deg, #14b8a6, #2dd4bf);
+      color: #032424;
+    }
+
+    .comment-box-wrapper:focus-within .comment-submit-btn {
+      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
+      background-size: 200% 200%;
+      animation: geminiFlow 3s ease infinite;
+      color: #fff;
+    }
+
     .comments-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .comment-pill { background: rgba(255, 255, 255, 0.05); padding: 7px 11px; border-radius: 9px; font-size: 0.86rem; }
+    .comment-pill {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+    }
+
     .contact-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 0; border-top: 1px solid var(--border-subtle);
+      padding: 11px 0; border-top: 1px solid var(--neutral-border);
     }
     .contact-row:first-child { border-top: none; padding-top: 0; }
     .contact-name { font-size: 0.92rem; font-weight: 600; }
-    .contact-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .contact-sub { font-size: 0.8rem; color: #9ca3af; }
     .badge-joined {
-      font-size: 0.75rem; color: #38bdf8; background: rgba(56, 189, 248, 0.12);
+      font-size: 0.75rem; color: #5eead4; background: rgba(20, 184, 166, 0.18);
       padding: 3px 8px; border-radius: 999px; margin-left: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="gemini-ambient-bg"></div>
+  <div class="gemini-window-bg"></div>
 
   <div class="container">
     <div class="brand-bar">
       <div class="brand-title">Great Book</div>
       <div class="nav-tabs">
-        <button type="button" class="tab-btn active" id="tab-profile" onclick="switchTab('profile')">Profile & Posts</button>
-        <button type="button" class="tab-btn" id="tab-settings" onclick="switchTab('settings')">Settings</button>
-        <button type="button" class="tab-btn" id="tab-contacts" onclick="switchTab('contacts')">Contacts</button>
+        <button type="button" class="tab-btn active" data-tab="home" id="tab-home" onclick="switchTab('home')">Home</button>
+        <button type="button" class="tab-btn" data-tab="profile" id="tab-profile" onclick="switchTab('profile')">Profile</button>
+        <button type="button" class="tab-btn" data-tab="settings" id="tab-settings" onclick="switchTab('settings')">Settings</button>
+        <button type="button" class="tab-btn" data-tab="contacts" id="tab-contacts" onclick="switchTab('contacts')">Contacts</button>
       </div>
     </div>
 
-    <div id="view-profile" class="section-view active">
+    <!-- MAIN PAGE (HOME) - TURQUOISE THEME -->
+    <div id="view-home" class="page-view turquoise-page active">
+      <div class="card">
+        <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Great Book Feed</h3>
+        <textarea id="homePostInput" placeholder="What's happening on Great Book?"></textarea>
+        <input type="file" id="homeImagePicker" accept="image/*" multiple hidden />
+        <input type="file" id="homeVideoPicker" accept="video/*" multiple hidden />
+        <div id="homePreviewGrid" class="preview-grid"></div>
+        <div class="toolbar">
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" onclick="document.getElementById('homeImagePicker').click()">+ Photo</button>
+            <button type="button" class="btn-ghost" onclick="document.getElementById('homeVideoPicker').click()">+ Video</button>
+          </div>
+          <button type="button" class="btn-primary" onclick="publishFrom('home')">Publish Post</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1rem; margin-bottom: 10px;">Recent Posts</h3>
+        <div id="homeFeed">
+          <p id="emptyHomeMsg" style="color: var(--text-muted); font-size: 0.88rem;">No posts yet. Create one above.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER PROFILE PAGE - TURQUOISE THEME -->
+    <div id="view-profile" class="page-view turquoise-page">
       <div class="card">
         <div class="cover-banner" id="profileCoverDisplay"></div>
         <div class="profile-header-row">
@@ -240,36 +428,30 @@
         </div>
       </div>
 
-      <div class="gemini-glow-box">
-        <div class="card">
-          <textarea
-            id="postInput"
-            placeholder="Share a post, photo, or video..."
-            onfocus="activateGeminiWindow(true)"
-            onblur="activateGeminiWindow(false)"
-          ></textarea>
-          <input type="file" id="imagePicker" accept="image/*" multiple hidden />
-          <input type="file" id="videoPicker" accept="video/*" multiple hidden />
-          <div id="previewGrid" class="preview-grid"></div>
-          <div class="toolbar">
-            <div class="btn-row">
-              <button type="button" class="btn-ghost" onclick="document.getElementById('imagePicker').click()">+ Photo</button>
-              <button type="button" class="btn-ghost" onclick="document.getElementById('videoPicker').click()">+ Video</button>
-            </div>
-            <button type="button" class="btn-gemini" onclick="createPost()">Publish Post</button>
+      <div class="card">
+        <textarea id="profilePostInput" placeholder="Post directly to your profile..."></textarea>
+        <input type="file" id="profileImagePicker" accept="image/*" multiple hidden />
+        <input type="file" id="profileVideoPicker" accept="video/*" multiple hidden />
+        <div id="profilePreviewGrid" class="preview-grid"></div>
+        <div class="toolbar">
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" onclick="document.getElementById('profileImagePicker').click()">+ Photo</button>
+            <button type="button" class="btn-ghost" onclick="document.getElementById('profileVideoPicker').click()">+ Video</button>
           </div>
+          <button type="button" class="btn-primary" onclick="publishFrom('profile')">Save to Profile</button>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="font-size: 1rem; margin-bottom: 10px;">Saved Posts</h3>
+        <h3 style="font-size: 1rem; margin-bottom: 10px;">My Saved Posts</h3>
         <div id="profileFeed">
-          <p id="emptyPostsMsg" style="color: var(--text-muted); font-size: 0.88rem;">No posts saved on profile yet.</p>
+          <p id="emptyProfileMsg" style="color: var(--text-muted); font-size: 0.88rem;">Posts you publish appear here automatically.</p>
         </div>
       </div>
     </div>
 
-    <div id="view-settings" class="section-view">
+    <!-- SETTINGS PAGE -->
+    <div id="view-settings" class="page-view">
       <div class="card">
         <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Profile Settings</h3>
         <div class="form-grid">
@@ -311,23 +493,24 @@
           </div>
         </div>
         <div class="toolbar">
-          <button type="button" class="btn-gemini" onclick="saveProfileSettings()">Save Settings</button>
+          <button type="button" class="btn-primary" onclick="saveProfileSettings()">Save Settings</button>
         </div>
         <div class="status-banner" id="settingsStatus"></div>
       </div>
     </div>
 
-    <div id="view-contacts" class="section-view">
+    <!-- CONTACTS PAGE -->
+    <div id="view-contacts" class="page-view">
       <div class="card">
         <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Contact Scanning & Invites</h3>
-        <p style="font-size: 0.84rem; color: var(--text-muted);">Scan contacts to find members on Great Book or invite friends.</p>
+        <p style="font-size: 0.84rem; color: #9ca3af;">Scan contacts to find members on Great Book or invite friends.</p>
         <div class="toolbar">
           <div class="btn-row">
-            <button type="button" class="btn-gemini" onclick="scanDeviceContacts()">Scan Contacts</button>
+            <button type="button" class="btn-primary" onclick="scanDeviceContacts()">Scan Contacts</button>
             <button type="button" class="btn-ghost" onclick="copyInviteLink()">Copy Invite Link</button>
           </div>
         </div>
-        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--neutral-border);">
           <label for="manualContactName">Add Contact</label>
           <div class="btn-row" style="margin-top: 6px;">
             <input type="text" id="manualContactName" placeholder="Name" style="flex: 1; min-width: 130px;" />
@@ -347,7 +530,8 @@
 
   <script>
     const REFERRAL_LINK = 'https://greatbook.app/join?ref=alex_morgan';
-    let stagedMedia = [];
+    let stagedHomeMedia = [];
+    let stagedProfileMedia = [];
     let uploadedAvatarDataUrl = '';
     let uploadedCoverDataUrl = '';
 
@@ -358,12 +542,12 @@
       { id: 4, name: 'Omar Farooq', phone: '+1 555 0192', onGreatBook: false, connected: false, invited: false }
     ];
 
-    function activateGeminiWindow(active) {
-      document.body.classList.toggle('gemini-active', active);
+    function setCommentingMode(active) {
+      document.body.classList.toggle('commenting-mode', active);
     }
 
     function switchTab(tabName) {
-      ['profile', 'settings', 'contacts'].forEach((name) => {
+      ['home', 'profile', 'settings', 'contacts'].forEach((name) => {
         document.getElementById('view-' + name).classList.toggle('active', name === tabName);
         document.getElementById('tab-' + name).classList.toggle('active', name === tabName);
       });
@@ -411,60 +595,64 @@
       setTimeout(() => { status.textContent = ''; }, 2500);
     }
 
-    function handleMediaSelect(files, type) {
+    function getStagedArray(scope) {
+      return scope === 'home' ? stagedHomeMedia : stagedProfileMedia;
+    }
+
+    function handleMediaSelect(files, type, scope) {
+      const arr = getStagedArray(scope);
       Array.from(files).forEach((file) => {
         const maxMB = type === 'image' ? 10 : 50;
         if (file.size > maxMB * 1024 * 1024) {
           alert(`"${file.name}" exceeds ${maxMB}MB limit.`);
           return;
         }
-        stagedMedia.push({ type, url: URL.createObjectURL(file) });
+        arr.push({ type, url: URL.createObjectURL(file) });
       });
-      renderPreviews();
+      renderPreviews(scope);
     }
 
-    document.getElementById('imagePicker').addEventListener('change', (e) => {
-      handleMediaSelect(e.target.files, 'image');
+    document.getElementById('homeImagePicker').addEventListener('change', (e) => {
+      handleMediaSelect(e.target.files, 'image', 'home');
+      e.target.value = '';
+    });
+    document.getElementById('homeVideoPicker').addEventListener('change', (e) => {
+      handleMediaSelect(e.target.files, 'video', 'home');
+      e.target.value = '';
+    });
+    document.getElementById('profileImagePicker').addEventListener('change', (e) => {
+      handleMediaSelect(e.target.files, 'image', 'profile');
+      e.target.value = '';
+    });
+    document.getElementById('profileVideoPicker').addEventListener('change', (e) => {
+      handleMediaSelect(e.target.files, 'video', 'profile');
       e.target.value = '';
     });
 
-    document.getElementById('videoPicker').addEventListener('change', (e) => {
-      handleMediaSelect(e.target.files, 'video');
-      e.target.value = '';
-    });
-
-    function removeStagedMedia(index) {
-      URL.revokeObjectURL(stagedMedia[index].url);
-      stagedMedia.splice(index, 1);
-      renderPreviews();
+    function removeStagedMedia(index, scope) {
+      const arr = getStagedArray(scope);
+      URL.revokeObjectURL(arr[index].url);
+      arr.splice(index, 1);
+      renderPreviews(scope);
     }
 
-    function renderPreviews() {
-      const grid = document.getElementById('previewGrid');
+    function renderPreviews(scope) {
+      const arr = getStagedArray(scope);
+      const gridId = scope === 'home' ? 'homePreviewGrid' : 'profilePreviewGrid';
+      const grid = document.getElementById(gridId);
       grid.innerHTML = '';
-      stagedMedia.forEach((item, idx) => {
+      arr.forEach((item, idx) => {
         const div = document.createElement('div');
         div.className = 'preview-item';
         div.innerHTML = item.type === 'image'
-          ? `<img src="${item.url}" alt="Preview" /><button type="button" class="remove-media" onclick="removeStagedMedia(${idx})">✕</button>`
-          : `<video src="${item.url}" controls></video><button type="button" class="remove-media" onclick="removeStagedMedia(${idx})">✕</button>`;
+          ? `<img src="${item.url}" alt="Preview" /><button type="button" class="remove-media" onclick="removeStagedMedia(${idx}, '${scope}')">✕</button>`
+          : `<video src="${item.url}" controls></video><button type="button" class="remove-media" onclick="removeStagedMedia(${idx}, '${scope}')">✕</button>`;
         grid.appendChild(div);
       });
     }
 
-    function createPost() {
-      const input = document.getElementById('postInput');
-      const text = input.value.trim();
-      if (!text && stagedMedia.length === 0) return;
-
-      const emptyMsg = document.getElementById('emptyPostsMsg');
-      if (emptyMsg) emptyMsg.remove();
-
-      const allowComments = document.getElementById('toggleAllowComments').checked;
-      const postId = 'post-' + Date.now();
-      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-      const mediaHTML = stagedMedia.map((m) =>
+    function buildPostElement(postId, text, mediaList, timeStr, allowComments) {
+      const mediaHTML = mediaList.map((m) =>
         m.type === 'image'
           ? `<img src="${m.url}" alt="Post image" />`
           : `<video src="${m.url}" controls></video>`
@@ -476,41 +664,107 @@
             <input
               type="text"
               placeholder="Write a comment..."
-              onfocus="activateGeminiWindow(true)"
-              onblur="activateGeminiWindow(false)"
-              onkeydown="if(event.key === 'Enter') addComment('${postId}', this)"
+              onfocus="setCommentingMode(true)"
+              onblur="setCommentingMode(false)"
+              onkeydown="if(event.key === 'Enter') addCommentByUid('${postId}', this)"
             />
-            <button type="button" class="btn-gemini btn-small" onclick="addComment('${postId}', this.previousElementSibling)">Comment</button>
+            <button type="button" class="btn-small comment-submit-btn" onclick="addCommentByUid('${postId}', this.previousElementSibling)">Comment</button>
           </div>
         </div>
         <div class="comments-list"></div>
       ` : `<div class="post-meta">Comments disabled.</div>`;
 
-      const postEl = document.createElement('div');
-      postEl.className = 'post-item';
-      postEl.id = postId;
-      postEl.innerHTML = `
+      const el = document.createElement('div');
+      el.className = 'post-item';
+      el.dataset.postUid = postId;
+      el.dataset.postText = text;
+      el.innerHTML = `
         <div class="post-meta">Saved to Profile • ${timeStr}</div>
         ${text ? `<div class="post-text">${escapeHTML(text)}</div>` : ''}
         ${mediaHTML ? `<div class="post-media">${mediaHTML}</div>` : ''}
+        <div class="post-actions">
+          <button type="button" class="action-btn" data-liked="false" data-count="0" onclick="toggleLike(this)">♡ Like (0)</button>
+          <button type="button" class="action-btn" onclick="sharePost('${postId}', this)">↗ Share</button>
+        </div>
         ${commentHTML}
       `;
-
-      document.getElementById('profileFeed').prepend(postEl);
-      input.value = '';
-      stagedMedia = [];
-      renderPreviews();
+      return el;
     }
 
-    function addComment(postId, inputEl) {
+    function publishFrom(scope) {
+      const inputId = scope === 'home' ? 'homePostInput' : 'profilePostInput';
+      const input = document.getElementById(inputId);
+      const text = input.value.trim();
+      const mediaCopy = [...getStagedArray(scope)];
+
+      if (!text && mediaCopy.length === 0) return;
+
+      const emptyHome = document.getElementById('emptyHomeMsg');
+      if (emptyHome) emptyHome.remove();
+      const emptyProfile = document.getElementById('emptyProfileMsg');
+      if (emptyProfile) emptyProfile.remove();
+
+      const allowComments = document.getElementById('toggleAllowComments').checked;
+      const postId = 'post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      // Save to both Home feed and User Profile feed
+      document.getElementById('homeFeed').prepend(buildPostElement(postId, text, mediaCopy, timeStr, allowComments));
+      document.getElementById('profileFeed').prepend(buildPostElement(postId, text, mediaCopy, timeStr, allowComments));
+
+      input.value = '';
+      if (scope === 'home') {
+        stagedHomeMedia = [];
+      } else {
+        stagedProfileMedia = [];
+      }
+      renderPreviews(scope);
+    }
+
+    function toggleLike(btn) {
+      const isLiked = btn.dataset.liked === 'true';
+      let count = parseInt(btn.dataset.count, 10) || 0;
+      if (isLiked) {
+        count = Math.max(0, count - 1);
+        btn.dataset.liked = 'false';
+        btn.classList.remove('liked');
+        btn.innerHTML = `♡ Like (${count})`;
+      } else {
+        count += 1;
+        btn.dataset.liked = 'true';
+        btn.classList.add('liked');
+        btn.innerHTML = `♥ Liked (${count})`;
+      }
+      btn.dataset.count = String(count);
+    }
+
+    function sharePost(postId, btn) {
+      const postEl = document.querySelector(`[data-post-uid="${postId}"]`);
+      const text = (postEl && postEl.dataset.postText) || 'Check out this post on Great Book!';
+      const shareUrl = `${window.location.href.split('#')[0]}#${postId}`;
+
+      if (navigator.share) {
+        navigator.share({ title: 'Great Book Post', text, url: shareUrl }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(`${text} - ${shareUrl}`).catch(() => {});
+      }
+
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓ Shared';
+      setTimeout(() => { btn.innerHTML = orig; }, 2000);
+    }
+
+    function addCommentByUid(postId, inputEl) {
       const val = inputEl.value.trim();
       if (!val) return;
       const handle = document.getElementById('profileHandleDisplay').textContent;
-      const list = document.querySelector(`#${postId} .comments-list`);
-      const item = document.createElement('div');
-      item.className = 'comment-pill';
-      item.innerHTML = `<strong>${escapeHTML(handle)}:</strong> ${escapeHTML(val)}`;
-      list.appendChild(item);
+      const matchingPosts = document.querySelectorAll(`[data-post-uid="${postId}"] .comments-list`);
+      matchingPosts.forEach((list) => {
+        const pill = document.createElement('div');
+        pill.className = 'comment-pill';
+        pill.innerHTML = `<strong>${escapeHTML(handle)}:</strong> ${escapeHTML(val)}`;
+        list.appendChild(pill);
+      });
       inputEl.value = '';
     }
 
@@ -593,11 +847,11 @@
         if (c.onGreatBook) {
           btn = c.connected
             ? `<button type="button" class="btn-ghost btn-small" disabled>Connected</button>`
-            : `<button type="button" class="btn-gemini btn-small" onclick="connectContact(${c.id})">Connect</button>`;
+            : `<button type="button" class="btn-primary btn-small" onclick="connectContact(${c.id})">Connect</button>`;
         } else {
           btn = c.invited
             ? `<button type="button" class="btn-ghost btn-small" onclick="inviteContact(${c.id})">Invited ✓</button>`
-            : `<button type="button" class="btn-gemini btn-small" onclick="inviteContact(${c.id})">Invite</button>`;
+            : `<button type="button" class="btn-primary btn-small" onclick="inviteContact(${c.id})">Invite</button>`;
         }
         row.innerHTML = `
           <div>
