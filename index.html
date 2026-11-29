@@ -3,40 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d9488" />
+  <meta name="theme-color" content="#0891b2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
   <title>GREAT BOOK — Live Social &amp; Privacy Platform</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    /* =====================================================================
-       GREAT BOOK — FULL CUSTOM CSS THEME & LAYOUT SYSTEM
-       ===================================================================== */
     :root {
-      --gb-bg: #e6f7f4;
+      --gb-bg: #a5f3fc;
       --gb-surface: #ffffff;
-      --gb-surface-soft: #f0fdfa;
-      --gb-surface-muted: #f8fafc;
-      --gb-text: #0f172a;
-      --gb-text-muted: #64748b;
-      --gb-border: #cbd5e1;
-      --gb-accent-border: #99f6e4;
-      --gb-primary: #0d9488;
-      --gb-primary-hover: #0f766e;
-      --gb-primary-soft: #ccfbf1;
+      --gb-surface-soft: #cffafe;
+      --gb-surface-muted: #ecfeff;
+      --gb-text: #083344;
+      --gb-text-muted: #155e75;
+      --gb-border: #22d3ee;
+      --gb-accent-border: #06b6d4;
+      --gb-primary: #0891b2;
+      --gb-primary-hover: #0e7490;
+      --gb-primary-soft: #67e8f9;
       --gb-danger: #dc2626;
       --gb-danger-hover: #b91c1c;
-      --gb-danger-soft: #fef2f2;
       --gb-radius-lg: 18px;
       --gb-radius-md: 12px;
       --gb-radius-pill: 9999px;
-      --gb-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --gb-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --gb-shadow-sm: 0 2px 10px rgba(8, 145, 178, 0.14);
+      --gb-shadow-md: 0 10px 26px rgba(14, 116, 144, 0.20);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -48,19 +42,11 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Buttons & Inputs */
     .gb-btn {
       display: inline-flex;
       align-items: center;
@@ -70,21 +56,16 @@
       border-radius: var(--gb-radius-md);
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
-      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
-    .gb-btn:active {
-      transform: scale(0.99);
-    }
+    .gb-btn:active { transform: scale(0.99); }
     .gb-btn-primary {
       background-color: var(--gb-primary);
       color: #ffffff;
       padding: 9px 16px;
       font-size: 13px;
     }
-    .gb-btn-primary:hover {
-      background-color: var(--gb-primary-hover);
-    }
+    .gb-btn-primary:hover { background-color: var(--gb-primary-hover); }
     .gb-btn-soft {
       background-color: var(--gb-surface-soft);
       color: var(--gb-primary-hover);
@@ -92,28 +73,22 @@
       padding: 8px 12px;
       font-size: 12px;
     }
-    .gb-btn-soft:hover {
-      background-color: var(--gb-primary-soft);
-    }
+    .gb-btn-soft:hover { background-color: var(--gb-primary-soft); }
     .gb-btn-ghost {
       background-color: var(--gb-surface-muted);
-      color: #334155;
-      border: 1px solid #e2e8f0;
+      color: #0e7490;
+      border: 1px solid #67e8f9;
       padding: 8px 12px;
       font-size: 12px;
     }
-    .gb-btn-ghost:hover {
-      background-color: #e2e8f0;
-    }
+    .gb-btn-ghost:hover { background-color: #cffafe; }
     .gb-btn-danger {
       background-color: var(--gb-danger);
       color: #ffffff;
       padding: 8px 14px;
       font-size: 12px;
     }
-    .gb-btn-danger:hover {
-      background-color: var(--gb-danger-hover);
-    }
+    .gb-btn-danger:hover { background-color: var(--gb-danger-hover); }
 
     .gb-input, .gb-select, .gb-textarea {
       width: 100%;
@@ -124,14 +99,12 @@
       color: var(--gb-text);
       background-color: #ffffff;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .gb-input:focus, .gb-select:focus, .gb-textarea:focus {
       border-color: var(--gb-primary);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.22);
     }
 
-    /* Privacy Badges */
     .gb-badge {
       display: inline-flex;
       align-items: center;
@@ -143,43 +116,25 @@
       border: 1px solid transparent;
       line-height: 1.4;
     }
-    .gb-badge-public {
-      background-color: #f0fdfa;
-      color: #0f766e;
-      border-color: #99f6e4;
-    }
-    .gb-badge-friends {
-      background-color: #f0f9ff;
-      color: #0369a1;
-      border-color: #bae6fd;
-    }
-    .gb-badge-only_me {
-      background-color: #fffbeb;
-      color: #92400e;
-      border-color: #fde68a;
-    }
-    .gb-badge-meta {
-      background-color: #f1f5f9;
-      color: #334155;
-      border-color: #e2e8f0;
-    }
+    .gb-badge-public { background-color: #cffafe; color: #0e7490; border-color: #22d3ee; }
+    .gb-badge-friends { background-color: #e0f2fe; color: #0369a1; border-color: #38bdf8; }
+    .gb-badge-only_me { background-color: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .gb-badge-meta { background-color: #ecfeff; color: #155e75; border-color: #67e8f9; }
 
-    /* Cards & Surfaces */
     .gb-card {
       background-color: var(--gb-surface);
       border-radius: var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-accent-border);
       box-shadow: var(--gb-shadow-sm);
       padding: 16px;
     }
 
-    /* Top Header */
     .gb-header {
       position: sticky;
       top: 0;
       z-index: 40;
       background-color: var(--gb-surface);
-      border-bottom: 1px solid var(--gb-accent-border);
+      border-bottom: 2px solid var(--gb-accent-border);
       box-shadow: var(--gb-shadow-sm);
     }
     .gb-header-inner {
@@ -190,11 +145,7 @@
       height: 56px;
       padding: 0 16px;
     }
-    .gb-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .gb-brand-row { display: flex; align-items: center; gap: 8px; }
     .gb-logo-text {
       font-size: 18px;
       font-weight: 900;
@@ -203,30 +154,21 @@
       border: none;
       cursor: pointer;
       padding: 0;
-      letter-spacing: -0.02em;
     }
-    .gb-nav-desktop {
-      display: none;
-      align-items: center;
-      gap: 4px;
-    }
+    .gb-nav-desktop { display: none; align-items: center; gap: 4px; }
     .gb-nav-btn {
       padding: 8px 14px;
       border-radius: var(--gb-radius-md);
       font-size: 12px;
       font-weight: 700;
       background: transparent;
-      color: #475569;
+      color: #155e75;
       border: none;
       cursor: pointer;
     }
-    .gb-nav-btn:hover {
-      background-color: var(--gb-surface-soft);
-    }
-    .gb-nav-btn.is-active {
-      background-color: var(--gb-primary);
-      color: #ffffff;
-    }
+    .gb-nav-btn:hover { background-color: var(--gb-surface-soft); }
+    .gb-nav-btn.is-active { background-color: var(--gb-primary); color: #ffffff; }
+
     .gb-mobile-tabs {
       display: flex;
       align-items: center;
@@ -244,21 +186,14 @@
       font-size: 10px;
       font-weight: 700;
       background: transparent;
-      color: #475569;
+      color: #155e75;
       border: none;
       cursor: pointer;
       white-space: nowrap;
     }
-    .gb-mobile-tab-btn.is-active {
-      background-color: var(--gb-primary);
-      color: #ffffff;
-    }
+    .gb-mobile-tab-btn.is-active { background-color: var(--gb-primary); color: #ffffff; }
 
-    /* Avatar & Camera Badge */
-    .gb-avatar-wrap {
-      position: relative;
-      flex-shrink: 0;
-    }
+    .gb-avatar-wrap { position: relative; flex-shrink: 0; }
     .gb-avatar-circle {
       width: 36px;
       height: 36px;
@@ -271,14 +206,10 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-accent-border);
       cursor: pointer;
     }
-    .gb-avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .gb-avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
     .gb-camera-badge {
       position: absolute;
       bottom: -2px;
@@ -286,7 +217,7 @@
       width: 20px;
       height: 20px;
       border-radius: var(--gb-radius-pill);
-      background-color: #0f172a;
+      background-color: #0e7490;
       color: #ffffff;
       font-size: 10px;
       border: 1px solid #ffffff;
@@ -296,11 +227,10 @@
       cursor: pointer;
     }
 
-    /* Cover Banner */
     .gb-cover {
       width: 100%;
       min-height: 175px;
-      background-color: #1e293b;
+      background-color: #0e7490;
       background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80');
       background-size: cover;
       background-position: center;
@@ -309,32 +239,19 @@
       align-items: flex-end;
       box-shadow: var(--gb-shadow-sm);
     }
-    .gb-cover-inner {
-      width: 100%;
-      padding: 16px;
-      display: flex;
-      justify-content: flex-end;
-    }
+    .gb-cover-inner { width: 100%; padding: 16px; display: flex; justify-content: flex-end; }
     .gb-cover-btn {
       cursor: pointer;
       padding: 8px 14px;
       border-radius: var(--gb-radius-md);
-      background-color: rgba(15, 23, 42, 0.72);
+      background-color: rgba(14, 116, 144, 0.85);
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-    .gb-cover-btn:hover {
-      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid #67e8f9;
     }
 
-    /* 3-Column Edge-to-Edge Grid */
-    .gb-app-shell {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
+    .gb-app-shell { display: flex; flex-direction: column; min-height: 100vh; }
     .gb-main-grid {
       flex: 1;
       width: 100%;
@@ -343,25 +260,14 @@
       gap: 16px;
       padding: 16px 0;
     }
-    .gb-left-col {
-      order: 2;
-      padding-right: 8px;
-    }
-    .gb-center-col {
-      order: 1;
-      padding: 0 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .gb-right-col {
-      order: 3;
-      padding-left: 8px;
-    }
+    .gb-left-col { order: 2; padding-right: 8px; }
+    .gb-center-col { order: 1; padding: 0 12px; display: flex; flex-direction: column; gap: 16px; }
+    .gb-right-col { order: 3; padding-left: 8px; }
+
     .gb-left-panel {
       background-color: var(--gb-surface);
       border-radius: 0 var(--gb-radius-lg) var(--gb-radius-lg) 0;
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-accent-border);
       border-left: none;
       padding: 12px;
       box-shadow: var(--gb-shadow-sm);
@@ -369,42 +275,26 @@
     .gb-right-panel {
       background-color: var(--gb-surface);
       border-radius: var(--gb-radius-lg) 0 0 var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-accent-border);
       border-right: none;
       padding: 12px;
       box-shadow: var(--gb-shadow-sm);
     }
 
     @media (min-width: 768px) {
-      .gb-nav-desktop {
-        display: flex;
-      }
-      .gb-mobile-tabs {
-        display: none;
-      }
-      .gb-cover {
-        min-height: 215px;
-      }
+      .gb-nav-desktop { display: flex; }
+      .gb-mobile-tabs { display: none; }
+      .gb-cover { min-height: 215px; }
       .gb-main-grid {
         grid-template-columns: 240px minmax(0, 1fr) 250px;
         gap: 16px;
         padding: 20px 0;
       }
-      .gb-left-col {
-        order: 1;
-        padding-right: 0;
-      }
-      .gb-center-col {
-        order: 2;
-        padding: 0;
-      }
-      .gb-right-col {
-        order: 3;
-        padding-left: 0;
-      }
+      .gb-left-col { order: 1; padding-right: 0; }
+      .gb-center-col { order: 2; padding: 0; }
+      .gb-right-col { order: 3; padding-left: 0; }
     }
 
-    /* Sidebar Links */
     .gb-side-link {
       width: 100%;
       display: flex;
@@ -416,26 +306,14 @@
       border: none;
       font-size: 12px;
       font-weight: 700;
-      color: #1e293b;
+      color: #083344;
       text-align: left;
       cursor: pointer;
     }
-    .gb-side-link:hover {
-      background-color: var(--gb-surface-soft);
-    }
-    .gb-divider {
-      border: none;
-      border-top: 1px solid #e2e8f0;
-      margin: 8px 0;
-    }
+    .gb-side-link:hover { background-color: var(--gb-surface-soft); }
+    .gb-divider { border: none; border-top: 1px solid #cffafe; margin: 8px 0; }
 
-    /* Composer & Post Card */
-    .gb-composer-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .gb-composer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .gb-composer-author-box {
       width: 68px;
       flex-shrink: 0;
@@ -464,7 +342,7 @@
       width: 16px;
       height: 16px;
       border-radius: var(--gb-radius-pill);
-      border: 2px solid #cbd5e1;
+      border: 2px solid #22d3ee;
       cursor: pointer;
       padding: 0;
     }
@@ -489,32 +367,15 @@
       font-size: 14px;
       cursor: pointer;
     }
-    .gb-emoji-btn:hover {
-      background-color: #ffffff;
-    }
+    .gb-emoji-btn:hover { background-color: #ffffff; }
 
-    .gb-post-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .gb-post-author-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .gb-post-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      margin-top: 3px;
-    }
+    .gb-post-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gb-post-author-info { display: flex; align-items: center; gap: 10px; }
+    .gb-post-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; }
     .gb-post-body-box {
       padding: 12px 14px;
       border-radius: var(--gb-radius-md);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #a5f3fc;
       font-size: 13px;
       line-height: 1.55;
       white-space: pre-line;
@@ -526,7 +387,7 @@
       align-items: center;
       gap: 6px;
       padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #ecfeff;
     }
     .gb-react-btn {
       display: inline-flex;
@@ -538,25 +399,18 @@
       font-weight: 700;
       border: none;
       cursor: pointer;
-      background-color: #f1f5f9;
-      color: #334155;
+      background-color: #ecfeff;
+      color: #0e7490;
     }
-    .gb-react-btn.is-reacted {
-      background-color: var(--gb-primary);
-      color: #ffffff;
-    }
+    .gb-react-btn.is-reacted { background-color: var(--gb-primary); color: #ffffff; }
 
-    /* Custom Video Player */
     .gb-player {
       border-radius: var(--gb-radius-md);
       overflow: hidden;
-      background-color: #020617;
-      border: 1px solid rgba(13, 148, 136, 0.35);
+      background-color: #083344;
+      border: 1px solid var(--gb-accent-border);
     }
-    .gb-player-stage {
-      position: relative;
-      background-color: #000000;
-    }
+    .gb-player-stage { position: relative; background-color: #000000; }
     .gb-video-el {
       width: 100%;
       max-height: 320px;
@@ -570,25 +424,20 @@
       left: 8px;
       padding: 2px 8px;
       border-radius: 6px;
-      background-color: rgba(13, 148, 136, 0.92);
+      background-color: rgba(8, 145, 178, 0.95);
       color: #ffffff;
       font-size: 10px;
       font-weight: 800;
     }
     .gb-player-controls {
       padding: 8px 12px;
-      background-color: #0f172a;
+      background-color: #083344;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .gb-seek {
-      width: 100%;
-      height: 6px;
-      accent-color: var(--gb-primary);
-      cursor: pointer;
-    }
+    .gb-seek { width: 100%; height: 6px; accent-color: #22d3ee; cursor: pointer; }
     .gb-player-row {
       display: flex;
       align-items: center;
@@ -598,11 +447,10 @@
       font-weight: 700;
     }
 
-    /* Modals & Alerts */
     .gb-modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(15, 23, 42, 0.58);
+      background-color: rgba(8, 51, 68, 0.62);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -612,7 +460,7 @@
     .gb-modal-box {
       background-color: #ffffff;
       border-radius: var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-accent-border);
       box-shadow: var(--gb-shadow-md);
       width: 100%;
       padding: 20px;
@@ -625,9 +473,9 @@
       z-index: 80;
       width: 94%;
       max-width: 520px;
-      background-color: #0f172a;
+      background-color: #0e7490;
       color: #ffffff;
-      border: 1px solid #fbbf24;
+      border: 1.5px solid #67e8f9;
       border-radius: var(--gb-radius-lg);
       padding: 14px 16px;
       box-shadow: var(--gb-shadow-md);
@@ -635,10 +483,10 @@
     }
     .gb-footer {
       background-color: #ffffff;
-      border-top: 1px solid var(--gb-accent-border);
+      border-top: 2px solid var(--gb-accent-border);
       padding: 14px 16px;
       font-size: 12px;
-      color: #475569;
+      color: #155e75;
     }
   </style>
 </head>
@@ -648,10 +496,10 @@
   <div id="emailAlertBanner" class="gb-toast hidden">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div id="emailAlertTitle" style="font-weight:800;color:#fcd34d;font-size:13px;">GREAT BOOK Alert</div>
-        <p id="emailAlertBody" style="margin:0;color:#f8fafc;line-height:1.5;"></p>
+        <div id="emailAlertTitle" style="font-weight:800;color:#cffafe;font-size:13px;">GREAT BOOK Alert</div>
+        <p id="emailAlertBody" style="margin:0;color:#ffffff;line-height:1.5;"></p>
       </div>
-      <button type="button" id="closeEmailAlertBtn" class="gb-btn" style="background:transparent;color:#cbd5e1;padding:2px 6px;">✕</button>
+      <button type="button" id="closeEmailAlertBtn" class="gb-btn" style="background:transparent;color:#cffafe;padding:2px 6px;">✕</button>
     </div>
   </div>
 
@@ -684,7 +532,7 @@
       <p style="margin:0;font-size:11px;color:var(--gb-text-muted);">Choose how you want to add your photo</p>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button type="button" id="pickAvatarGalleryBtn" class="gb-btn gb-btn-primary" style="width:100%;">🖼️ Upload from Gallery</button>
-        <button type="button" id="pickAvatarCameraBtn" class="gb-btn gb-btn-ghost" style="width:100%;background:#0f172a;color:#fff;border-color:#0f172a;">📷 Take Photo with Camera</button>
+        <button type="button" id="pickAvatarCameraBtn" class="gb-btn gb-btn-ghost" style="width:100%;background:#0e7490;color:#fff;border-color:#0e7490;">📷 Take Photo with Camera</button>
       </div>
       <button type="button" id="closeAvatarModalBtn" class="gb-btn gb-btn-ghost" style="width:100%;">Cancel</button>
     </div>
@@ -693,15 +541,15 @@
   <!-- LEGAL MODAL -->
   <div id="legalModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:660px;max-height:85vh;display:flex;flex-direction:column;padding:0;overflow:hidden;">
-      <div style="padding:14px 20px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="padding:14px 20px;border-bottom:1px solid #cffafe;display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <div style="display:flex;gap:8px;">
           <button type="button" data-legaldoc="privacy" class="legal-doc-tab gb-btn gb-btn-primary">Privacy Policy</button>
           <button type="button" data-legaldoc="terms" class="legal-doc-tab gb-btn gb-btn-ghost">Terms of Use</button>
         </div>
         <button type="button" id="closeLegalModalBtn" class="gb-btn gb-btn-ghost">✕</button>
       </div>
-      <div id="legalModalBody" style="padding:20px;overflow-y:auto;font-size:12px;line-height:1.65;color:#334155;"></div>
-      <div style="padding:12px 20px;border-top:1px solid #e2e8f0;background:#f8fafc;display:flex;justify-content:flex-end;">
+      <div id="legalModalBody" style="padding:20px;overflow-y:auto;font-size:12px;line-height:1.65;color:#083344;"></div>
+      <div style="padding:12px 20px;border-top:1px solid #cffafe;background:#ecfeff;display:flex;justify-content:flex-end;">
         <button type="button" id="doneLegalModalBtn" class="gb-btn gb-btn-primary">Close</button>
       </div>
     </div>
@@ -710,10 +558,10 @@
   <!-- AUTH SCREEN -->
   <div id="authScreen" class="gb-app-shell">
     <div class="gb-cover" style="justify-content:center;align-items:center;min-height:190px;padding:32px 16px;text-align:center;color:#fff;">
-      <div style="background:rgba(0,0,0,0.58);padding:18px 24px;border-radius:18px;">
-        <div class="gb-avatar-circle" style="width:48px;height:48px;margin:0 auto 8px;background:#ffffff;color:#0f766e;font-size:18px;cursor:default;">GB</div>
+      <div style="background:rgba(14,116,144,0.78);padding:18px 24px;border-radius:18px;border:1px solid #67e8f9;">
+        <div class="gb-avatar-circle" style="width:48px;height:48px;margin:0 auto 8px;background:#ffffff;color:#0e7490;font-size:18px;cursor:default;">GB</div>
         <h1 style="margin:0;font-size:32px;font-weight:900;letter-spacing:0.04em;">GREAT BOOK</h1>
-        <p style="margin:6px 0 0;font-size:13px;color:#e2e8f0;">Connect with friends, groups &amp; pages on Computer, Android &amp; iPhone</p>
+        <p style="margin:6px 0 0;font-size:13px;color:#cffafe;">Connect with friends, groups &amp; pages on Computer, Android &amp; iPhone</p>
       </div>
     </div>
 
@@ -724,22 +572,22 @@
         <div id="auth-panel-login" class="auth-panel" style="display:flex;flex-direction:column;gap:12px;">
           <h2 style="margin:0;font-size:20px;font-weight:800;text-align:center;">Sign In to GREAT BOOK</h2>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">Email Address</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:4px;">Email Address</label>
             <input id="loginEmail" type="email" placeholder="name@example.com" class="gb-input" />
           </div>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">Password</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:4px;">Password</label>
             <input id="loginPass" type="password" placeholder="Enter password" class="gb-input" />
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
-            <label style="display:flex;align-items:center;gap:6px;color:#475569;cursor:pointer;">
-              <input id="simulateMultiDevice" type="checkbox" style="accent-color:#0d9488;" />
+            <label style="display:flex;align-items:center;gap:6px;color:#155e75;cursor:pointer;">
+              <input id="simulateMultiDevice" type="checkbox" style="accent-color:#0891b2;" />
               <span>Simulate 2nd Device Login</span>
             </label>
-            <button type="button" data-authmode="forgot" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">Forgot Password?</button>
+            <button type="button" data-authmode="forgot" class="auth-mode-btn gb-btn" style="background:none;color:#0e7490;padding:2px 4px;font-size:12px;">Forgot Password?</button>
           </div>
           <button type="button" id="loginSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;font-size:14px;">Sign In</button>
-          <div style="padding-top:10px;border-top:1px solid #f1f5f9;">
+          <div style="padding-top:10px;border-top:1px solid #cffafe;">
             <button type="button" data-authmode="signup" class="auth-mode-btn gb-btn gb-btn-soft" style="width:100%;padding:10px;">+ Create New ID</button>
           </div>
         </div>
@@ -747,33 +595,33 @@
         <!-- 2. FULL SIGN UP FORM -->
         <div id="auth-panel-signup" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">← Back to Sign In</button>
-            <span style="font-size:11px;font-weight:700;color:#94a3b8;">Step 1 of 2: Details</span>
+            <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0e7490;padding:2px 4px;font-size:12px;">← Back to Sign In</button>
+            <span style="font-size:11px;font-weight:700;color:#0891b2;">Create Account</span>
           </div>
           <h2 style="margin:0;font-size:19px;font-weight:800;text-align:center;">Create Your GREAT BOOK Account</h2>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:3px;">Full Name *</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:3px;">Full Name *</label>
             <input id="signupName" type="text" placeholder="Enter your full name" class="gb-input" />
           </div>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:3px;">Email Address (6-digit code will be sent here) *</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:3px;">Email Address *</label>
             <input id="signupEmail" type="email" placeholder="name@example.com" class="gb-input" />
           </div>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:3px;">Mobile Number *</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:3px;">Mobile Number *</label>
             <input id="signupPhone" type="tel" placeholder="+92 300 0000000 / +966 50 0000000" class="gb-input" />
           </div>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:3px;">Location (City / Country) *</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:3px;">Location (City / Country) *</label>
             <input id="signupLocation" type="text" placeholder="e.g., Makkah / Lahore" class="gb-input" />
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <div>
-              <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:3px;">Date of Birth</label>
+              <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:3px;">Date of Birth</label>
               <input id="signupDob" type="date" class="gb-input" />
             </div>
             <div>
-              <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:3px;">Gender</label>
+              <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:3px;">Gender</label>
               <select id="signupGender" class="gb-select">
                 <option value="Prefer not to say">Prefer not to say</option>
                 <option value="Male">Male</option>
@@ -782,43 +630,25 @@
             </div>
           </div>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:3px;">Create Password *</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:3px;">Create Password *</label>
             <input id="signupPass" type="password" placeholder="Minimum 6 characters" class="gb-input" />
           </div>
-          <button type="button" id="signupSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;margin-top:4px;">Send 6-Digit Verification Code</button>
-        </div>
-
-        <!-- 2B. 6-DIGIT EMAIL CODE VERIFICATION -->
-        <div id="auth-panel-verify" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <button type="button" id="backToSignupBtn" class="gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">← Edit Details</button>
-            <span style="font-size:11px;font-weight:700;color:#0f766e;">Step 2 of 2: Verify Code</span>
-          </div>
-          <h2 style="margin:0;font-size:18px;font-weight:800;text-align:center;">Enter 6-Digit Code</h2>
-          <p style="margin:0;font-size:12px;color:#64748b;text-align:center;">
-            A 6-digit verification code was sent to <strong id="verifyTargetEmail" style="color:#0f172a;"></strong>.
-          </p>
-          <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;text-align:center;">6-Digit Verification Code</label>
-            <input id="signupOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" class="gb-input" style="text-align:center;font-size:18px;font-weight:900;letter-spacing:0.4em;padding:12px;" />
-          </div>
-          <button type="button" id="verifyOtpBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;">Verify &amp; Create Account</button>
-          <button type="button" id="resendOtpBtn" class="gb-btn gb-btn-ghost" style="width:100%;">Resend 6-Digit Code</button>
+          <button type="button" id="signupSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;margin-top:4px;">Create Account</button>
         </div>
 
         <!-- 3. FORGOT PASSWORD -->
         <div id="auth-panel-forgot" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">← Back to Sign In</button>
-            <span style="font-size:11px;font-weight:700;color:#94a3b8;">Password Recovery</span>
+            <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0e7490;padding:2px 4px;font-size:12px;">← Back to Sign In</button>
+            <span style="font-size:11px;font-weight:700;color:#0891b2;">Password Recovery</span>
           </div>
           <h2 style="margin:0;font-size:20px;font-weight:800;text-align:center;">Forgot Password</h2>
-          <p style="margin:0;font-size:12px;color:#64748b;text-align:center;">We will send a password reset link to your registered email</p>
+          <p style="margin:0;font-size:12px;color:#155e75;text-align:center;">Recover your account access using your registered email</p>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">Registered Email</label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#155e75;margin-bottom:4px;">Registered Email</label>
             <input id="forgotEmail" type="email" placeholder="name@example.com" class="gb-input" />
           </div>
-          <button type="button" id="sendForgotBtn" class="gb-btn gb-btn-ghost" style="width:100%;padding:11px;background:#0f172a;color:#fff;border-color:#0f172a;">Send Reset Email</button>
+          <button type="button" id="sendForgotBtn" class="gb-btn gb-btn-ghost" style="width:100%;padding:11px;background:#0e7490;color:#fff;border-color:#0e7490;">Recover Account</button>
         </div>
 
       </div>
@@ -828,8 +658,8 @@
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
         <span>© GREAT BOOK</span>
         <div style="display:flex;gap:16px;font-weight:700;">
-          <button type="button" data-open-legal="privacy" class="open-legal-btn gb-btn" style="background:none;color:#0f766e;padding:0;font-size:12px;">Privacy Policy</button>
-          <button type="button" data-open-legal="terms" class="open-legal-btn gb-btn" style="background:none;color:#0f766e;padding:0;font-size:12px;">Terms of Use</button>
+          <button type="button" data-open-legal="privacy" class="open-legal-btn gb-btn" style="background:none;color:#0e7490;padding:0;font-size:12px;">Privacy Policy</button>
+          <button type="button" data-open-legal="terms" class="open-legal-btn gb-btn" style="background:none;color:#0e7490;padding:0;font-size:12px;">Terms of Use</button>
         </div>
       </div>
     </footer>
@@ -838,18 +668,16 @@
   <!-- MAIN APPLICATION -->
   <div id="mainApp" class="gb-app-shell hidden">
 
-    <!-- MULTI-DEVICE SECURITY WARNING BANNER -->
-    <div id="multiDeviceWarningBox" class="hidden" style="background:#fffbeb;border-bottom:1px solid #fcd34d;color:#451a03;padding:10px 16px;font-size:12px;">
+    <div id="multiDeviceWarningBox" class="hidden" style="background:#fef3c7;border-bottom:1px solid #f59e0b;color:#78350f;padding:10px 16px;font-size:12px;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
         <div style="display:flex;align-items:center;gap:8px;font-weight:700;">
           <span>⚠️ Security Alert:</span>
           <span id="multiDeviceText">Your ID is active on 2 or more devices.</span>
         </div>
-        <button type="button" id="dismissMultiDeviceBtn" class="gb-btn" style="background:#fde68a;color:#451a03;padding:4px 10px;font-size:11px;">Dismiss</button>
+        <button type="button" id="dismissMultiDeviceBtn" class="gb-btn" style="background:#fde68a;color:#78350f;padding:4px 10px;font-size:11px;">Dismiss</button>
       </div>
     </div>
 
-    <!-- TOP BAR -->
     <header class="gb-header">
       <div class="gb-header-inner">
         <div class="gb-brand-row">
@@ -862,9 +690,9 @@
             <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
           </div>
 
-          <div style="display:flex;align-items:center;background:#f1f5f9;border-radius:9999px;padding:4px 12px;">
-            <span style="font-size:12px;margin-right:6px;color:#94a3b8;">🔍</span>
-            <input id="topSearchInput" type="text" placeholder="Search Great Book..." style="border:none;background:transparent;font-size:12px;outline:none;width:140px;" />
+          <div style="display:flex;align-items:center;background:#ecfeff;border:1px solid #67e8f9;border-radius:9999px;padding:4px 12px;">
+            <span style="font-size:12px;margin-right:6px;color:#0891b2;">🔍</span>
+            <input id="topSearchInput" type="text" placeholder="Search Great Book..." style="border:none;background:transparent;font-size:12px;outline:none;width:140px;color:#083344;" />
           </div>
         </div>
 
@@ -881,13 +709,13 @@
           <div style="position:relative;" id="accountMenuContainer">
             <button type="button" id="accountMenuBtn" class="gb-btn gb-btn-soft" style="border-radius:9999px;padding:4px 8px;">
               <span id="headerAvatar" class="gb-avatar-circle" style="width:26px;height:26px;font-size:11px;cursor:pointer;">GB</span>
-              <span id="headerUserName" style="font-size:12px;font-weight:700;color:#334155;">Member</span>
-              <span style="font-size:10px;color:#64748b;">▼</span>
+              <span id="headerUserName" style="font-size:12px;font-weight:700;color:#083344;">Member</span>
+              <span style="font-size:10px;color:#0e7490;">▼</span>
             </button>
-            <div id="accountDropdown" class="hidden" style="position:absolute;right:0;margin-top:8px;width:240px;background:#ffffff;border-radius:16px;box-shadow:var(--gb-shadow-md);border:1px solid #e2e8f0;padding:8px 0;z-index:50;">
-              <div style="padding:8px 14px;border-bottom:1px solid #f1f5f9;">
-                <p id="menuFullName" style="margin:0;font-weight:800;font-size:13px;color:#0f172a;">GREAT BOOK Member</p>
-                <p id="menuEmail" style="margin:2px 0 0;font-size:11px;color:#64748b;">🔒 Only Me</p>
+            <div id="accountDropdown" class="hidden" style="position:absolute;right:0;margin-top:8px;width:240px;background:#ffffff;border-radius:16px;box-shadow:var(--gb-shadow-md);border:1.5px solid var(--gb-accent-border);padding:8px 0;z-index:50;">
+              <div style="padding:8px 14px;border-bottom:1px solid #cffafe;">
+                <p id="menuFullName" style="margin:0;font-weight:800;font-size:13px;color:#083344;">GREAT BOOK Member</p>
+                <p id="menuEmail" style="margin:2px 0 0;font-size:11px;color:#155e75;">🔒 Only Me</p>
               </div>
               <button type="button" data-tab="profile" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">🔒 My Profile &amp; Privacy</button>
               <button type="button" data-tab="friends" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👥 Friends &amp; Suggestions</button>
@@ -912,7 +740,6 @@
       </div>
     </header>
 
-    <!-- COVER BANNER -->
     <section id="coverBanner" class="gb-cover">
       <div class="gb-cover-inner">
         <label class="gb-cover-btn">
@@ -922,7 +749,6 @@
       </div>
     </section>
 
-    <!-- 3-COLUMN LAYOUT -->
     <main class="gb-main-grid">
 
       <!-- LEFT SIDEBAR -->
@@ -934,7 +760,7 @@
           <button type="button" data-tab="groups" class="tab-trigger gb-side-link"><span>Groups 🫂</span></button>
           <button type="button" data-tab="pages" class="tab-trigger gb-side-link"><span>Pages 📄</span></button>
           <button type="button" data-tab="friends" class="tab-trigger gb-side-link"><span>Following</span></button>
-          <button type="button" id="leftSeeMoreBtn" class="gb-side-link" style="justify-content:center;background:#f8fafc;color:#0f766e;margin-top:2px;">See more</button>
+          <button type="button" id="leftSeeMoreBtn" class="gb-side-link" style="justify-content:center;background:#ecfeff;color:#0e7490;margin-top:2px;">See more</button>
           <div id="leftExtraLinks" class="hidden" style="display:flex;flex-direction:column;gap:2px;padding-top:4px;">
             <button type="button" data-tab="profile" class="tab-trigger gb-side-link"><span>👤 <span id="sideName">GREAT BOOK Member</span></span></button>
             <button type="button" id="sidebarLogoutBtn" class="gb-side-link" style="color:#dc2626;"><span>🚪 Log Out</span></button>
@@ -948,26 +774,25 @@
       <!-- CENTER COLUMN -->
       <section class="gb-center-col">
 
-        <!-- VIEW 1: NEWS FEED -->
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:16px;">
           <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #f1f5f9;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #cffafe;">
               <h2 style="margin:0;font-size:14px;font-weight:800;">Create post</h2>
               <span id="composerAudienceBadge" class="gb-badge gb-badge-public">🌐 Public</span>
             </div>
 
             <div class="gb-composer-top">
               <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
-                <div style="font-size:12px;color:#475569;">
+                <div style="font-size:12px;color:#155e75;">
                   <span>what's on your mind </span>
-                  <strong id="composerInlineUserName" style="color:#0f172a;">GREAT BOOK Member</strong>
+                  <strong id="composerInlineUserName" style="color:#083344;">GREAT BOOK Member</strong>
                 </div>
                 <textarea id="postInput" rows="2" placeholder="what's on your mind..." class="gb-textarea" style="resize:none;"></textarea>
               </div>
 
               <div class="gb-composer-author-box">
                 <div id="composerCircleAvatar" class="gb-avatar-circle" style="width:44px;height:44px;cursor:default;">GB</div>
-                <span id="composerBelowAvatarName" style="margin-top:4px;font-size:10px;font-weight:700;color:#334155;line-height:1.25;word-break:break-word;width:100%;">GREAT BOOK Member</span>
+                <span id="composerBelowAvatarName" style="margin-top:4px;font-size:10px;font-weight:700;color:#0e7490;line-height:1.25;word-break:break-word;width:100%;">GREAT BOOK Member</span>
               </div>
             </div>
 
@@ -976,27 +801,26 @@
               <input id="postLocationInput" type="text" placeholder="Location (e.g., Makkah, Lahore)..." class="gb-input" />
             </div>
 
-            <!-- STYLE & EMOJI BAR -->
             <div class="gb-style-toolbar">
               <div class="gb-style-row">
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span style="font-size:11px;font-weight:700;color:#475569;">Colors:</span>
-                  <button type="button" data-bg="#ffffff" data-text="#0f172a" data-border="#e2e8f0" class="color-circle gb-color-dot" style="background:#ffffff;"></button>
-                  <button type="button" data-bg="#f0fdfa" data-text="#0f766e" data-border="#5eead4" class="color-circle gb-color-dot" style="background:#5eead4;border-color:#14b8a6;"></button>
-                  <button type="button" data-bg="#eff6ff" data-text="#1d4ed8" data-border="#93c5fd" class="color-circle gb-color-dot" style="background:#93c5fd;border-color:#3b82f6;"></button>
-                  <button type="button" data-bg="#fffbeb" data-text="#b45309" data-border="#fcd34d" class="color-circle gb-color-dot" style="background:#fcd34d;border-color:#f59e0b;"></button>
-                  <button type="button" data-bg="#fff1f2" data-text="#be123c" data-border="#fda4af" class="color-circle gb-color-dot" style="background:#fda4af;border-color:#f43f5e;"></button>
+                  <span style="font-size:11px;font-weight:700;color:#155e75;">Colors:</span>
+                  <button type="button" data-bg="#ffffff" data-text="#083344" data-border="#67e8f9" class="color-circle gb-color-dot" style="background:#ffffff;"></button>
+                  <button type="button" data-bg="#cffafe" data-text="#0e7490" data-border="#06b6d4" class="color-circle gb-color-dot" style="background:#06b6d4;border-color:#0e7490;"></button>
+                  <button type="button" data-bg="#e0f2fe" data-text="#0369a1" data-border="#38bdf8" class="color-circle gb-color-dot" style="background:#38bdf8;border-color:#0284c7;"></button>
+                  <button type="button" data-bg="#fef3c7" data-text="#92400e" data-border="#f59e0b" class="color-circle gb-color-dot" style="background:#f59e0b;border-color:#d97706;"></button>
+                  <button type="button" data-bg="#ffe4e6" data-text="#be123c" data-border="#fb7185" class="color-circle gb-color-dot" style="background:#fb7185;border-color:#e11d48;"></button>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span style="font-size:11px;font-weight:700;color:#475569;">Circles:</span>
-                  <button type="button" data-icon="●" data-cls="#0d9488" class="badge-circle gb-badge-dot" style="background:#0d9488;">●</button>
-                  <button type="button" data-icon="✦" data-cls="#4f46e5" class="badge-circle gb-badge-dot" style="background:#4f46e5;">✦</button>
-                  <button type="button" data-icon="★" data-cls="#f59e0b" class="badge-circle gb-badge-dot" style="background:#f59e0b;">★</button>
-                  <button type="button" data-icon="♥" data-cls="#f43f5e" class="badge-circle gb-badge-dot" style="background:#f43f5e;">♥</button>
+                  <span style="font-size:11px;font-weight:700;color:#155e75;">Circles:</span>
+                  <button type="button" data-icon="●" data-cls="#0891b2" class="badge-circle gb-badge-dot" style="background:#0891b2;">●</button>
+                  <button type="button" data-icon="✦" data-cls="#0284c7" class="badge-circle gb-badge-dot" style="background:#0284c7;">✦</button>
+                  <button type="button" data-icon="★" data-cls="#0e7490" class="badge-circle gb-badge-dot" style="background:#0e7490;">★</button>
+                  <button type="button" data-icon="♥" data-cls="#e11d48" class="badge-circle gb-badge-dot" style="background:#e11d48;">♥</button>
                 </div>
               </div>
-              <div style="display:flex;align-items:center;gap:4px;padding-top:6px;border-top:1px solid #e2e8f0;overflow-x:auto;" class="no-scrollbar">
-                <span style="font-size:11px;font-weight:700;color:#475569;margin-right:4px;flex-shrink:0;">Emojis:</span>
+              <div style="display:flex;align-items:center;gap:4px;padding-top:6px;border-top:1px solid #cffafe;overflow-x:auto;" class="no-scrollbar">
+                <span style="font-size:11px;font-weight:700;color:#155e75;margin-right:4px;flex-shrink:0;">Emojis:</span>
                 <button type="button" data-emoji="😊" class="emoji-btn">😊</button>
                 <button type="button" data-emoji="❤️" class="emoji-btn">❤️</button>
                 <button type="button" data-emoji="👍" class="emoji-btn">👍</button>
@@ -1010,14 +834,12 @@
               </div>
             </div>
 
-            <!-- MEDIA PREVIEW BOX -->
             <div id="postMediaPreviewBox" class="hidden" style="position:relative;">
               <img id="postImagePreview" alt="Post photo preview" class="hidden" style="max-height:260px;width:100%;object-fit:cover;border-radius:12px;" />
               <video id="postVideoPreview" controls class="hidden" style="max-height:260px;width:100%;background:#000;border-radius:12px;"></video>
-              <button type="button" id="clearPostMediaBtn" class="gb-btn" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:9999px;background:rgba(0,0,0,0.75);color:#fff;padding:0;font-size:12px;">✕</button>
+              <button type="button" id="clearPostMediaBtn" class="gb-btn" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:9999px;background:rgba(8,51,68,0.82);color:#fff;padding:0;font-size:12px;">✕</button>
             </div>
 
-            <!-- COMPOSER ACTIONS -->
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;">
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <label class="gb-btn gb-btn-ghost" style="cursor:pointer;">
@@ -1034,7 +856,6 @@
           <div id="postsList" style="display:flex;flex-direction:column;gap:16px;"></div>
         </div>
 
-        <!-- VIEW 2: FRIENDS -->
         <div id="view-friends" class="view-section hidden" style="display:flex;flex-direction:column;gap:16px;">
           <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <h2 style="margin:0;font-size:16px;font-weight:800;">👥 Suggested Friends</h2>
@@ -1046,7 +867,6 @@
           </div>
         </div>
 
-        <!-- VIEW 3: GROUPS -->
         <div id="view-groups" class="view-section hidden">
           <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <h2 style="margin:0;font-size:16px;font-weight:800;">👨‍👩‍👧‍👦 Great Book Groups</h2>
@@ -1054,7 +874,6 @@
           </div>
         </div>
 
-        <!-- VIEW 4: PAGES -->
         <div id="view-pages" class="view-section hidden">
           <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <h2 style="margin:0;font-size:16px;font-weight:800;">🚩 Pages</h2>
@@ -1062,16 +881,15 @@
           </div>
         </div>
 
-        <!-- VIEW 5: PROFILE, MEDIA, PRIVACY, LEGAL & ACCOUNT DELETION -->
         <div id="view-profile" class="view-section hidden">
           <div class="gb-card" style="padding:0;overflow:hidden;">
-            <div style="display:flex;gap:4px;padding:12px 16px 0;border-bottom:1px solid #f1f5f9;overflow-x:auto;font-size:12px;font-weight:700;" class="no-scrollbar">
-              <button type="button" data-subtab="about" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid #0d9488;color:#0f766e;padding:10px 14px;">About</button>
-              <button type="button" data-subtab="media" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#64748b;padding:10px 14px;">🖼️ Photos &amp; Videos</button>
-              <button type="button" data-subtab="privacy" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#64748b;padding:10px 14px;">🔒 Privacy</button>
-              <button type="button" data-subtab="fbsettings" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#64748b;padding:10px 14px;">Settings</button>
-              <button type="button" data-subtab="legal" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#64748b;padding:10px 14px;">📄 Privacy &amp; Terms</button>
-              <button type="button" data-subtab="security" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#64748b;padding:10px 14px;">Devices &amp; Delete</button>
+            <div style="display:flex;gap:4px;padding:12px 16px 0;border-bottom:1px solid #cffafe;overflow-x:auto;font-size:12px;font-weight:700;" class="no-scrollbar">
+              <button type="button" data-subtab="about" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid #0891b2;color:#0e7490;padding:10px 14px;">About</button>
+              <button type="button" data-subtab="media" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">🖼️ Photos &amp; Videos</button>
+              <button type="button" data-subtab="privacy" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">🔒 Privacy</button>
+              <button type="button" data-subtab="fbsettings" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">Settings</button>
+              <button type="button" data-subtab="legal" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">📄 Privacy &amp; Terms</button>
+              <button type="button" data-subtab="security" class="prof-subtab gb-btn" style="background:none;border-radius:0;border-bottom:2px solid transparent;color:#155e75;padding:10px 14px;">Devices &amp; Delete</button>
             </div>
 
             <div id="prof-panel-about" style="padding:20px;display:flex;flex-direction:column;gap:14px;font-size:12px;">
@@ -1080,28 +898,28 @@
                 <button type="button" data-subtab="privacy" class="prof-subtab gb-btn gb-btn-primary">Manage Privacy</button>
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-                <div style="padding:12px;border-radius:12px;background:#f0fdfa;">
-                  <span style="color:#64748b;display:block;">Full Name</span>
+                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
+                  <span style="color:#155e75;display:block;">Full Name</span>
                   <strong id="profName" style="font-size:13px;">GREAT BOOK Member</strong>
                 </div>
-                <div style="padding:12px;border-radius:12px;background:#f0fdfa;">
-                  <span style="color:#64748b;display:block;">Email Address</span>
+                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
+                  <span style="color:#155e75;display:block;">Email Address</span>
                   <strong id="profEmail" style="font-size:13px;">🔒 Only Me</strong>
                 </div>
-                <div style="padding:12px;border-radius:12px;background:#f0fdfa;">
-                  <span style="color:#64748b;display:block;">Mobile Number</span>
+                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
+                  <span style="color:#155e75;display:block;">Mobile Number</span>
                   <strong id="profPhone" style="font-size:13px;">🔒 Only Me</strong>
                 </div>
-                <div style="padding:12px;border-radius:12px;background:#f0fdfa;">
-                  <span style="color:#64748b;display:block;">Location</span>
+                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
+                  <span style="color:#155e75;display:block;">Location</span>
                   <strong id="profLocation" style="font-size:13px;">👥 Share Friends</strong>
                 </div>
-                <div style="padding:12px;border-radius:12px;background:#f0fdfa;">
-                  <span style="color:#64748b;display:block;">Profile Audience</span>
-                  <strong id="profVisibilitySummary" style="font-size:13px;color:#0f766e;">🌐 Public</strong>
+                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
+                  <span style="color:#155e75;display:block;">Profile Audience</span>
+                  <strong id="profVisibilitySummary" style="font-size:13px;color:#0e7490;">🌐 Public</strong>
                 </div>
-                <div style="padding:12px;border-radius:12px;background:#f0fdfa;">
-                  <span style="color:#64748b;display:block;">Bio / Info</span>
+                <div style="padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
+                  <span style="color:#155e75;display:block;">Bio / Info</span>
                   <strong id="profBio" style="font-size:13px;">Sharing ideas, photos &amp; videos</strong>
                 </div>
               </div>
@@ -1118,7 +936,7 @@
             <div id="prof-panel-privacy" class="hidden" style="padding:20px;display:flex;flex-direction:column;gap:14px;font-size:12px;">
               <h2 style="margin:0;font-size:16px;font-weight:800;">Who Can See My Info, Mobile, Email, Location &amp; Posts?</h2>
               <div style="display:flex;flex-direction:column;gap:10px;">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
                   <strong>Profile &amp; Bio Visibility</strong>
                   <select id="privProfile" class="gb-select" style="width:auto;font-weight:700;">
                     <option value="public">🌐 Public</option>
@@ -1126,7 +944,7 @@
                     <option value="only_me">🔒 Only Me</option>
                   </select>
                 </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
                   <strong>Email Visibility</strong>
                   <select id="privEmail" class="gb-select" style="width:auto;font-weight:700;">
                     <option value="only_me">🔒 Only Me</option>
@@ -1134,7 +952,7 @@
                     <option value="public">🌐 Public</option>
                   </select>
                 </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
                   <strong>Mobile Number Visibility</strong>
                   <select id="privPhone" class="gb-select" style="width:auto;font-weight:700;">
                     <option value="only_me">🔒 Only Me</option>
@@ -1142,7 +960,7 @@
                     <option value="public">🌐 Public</option>
                   </select>
                 </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
                   <strong>Location Visibility</strong>
                   <select id="privLocation" class="gb-select" style="width:auto;font-weight:700;">
                     <option value="friends">👥 Share Friends</option>
@@ -1150,7 +968,7 @@
                     <option value="public">🌐 Public</option>
                   </select>
                 </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
                   <strong>Default Posts, Photos &amp; Videos Audience</strong>
                   <select id="privDefaultPost" class="gb-select" style="width:auto;font-weight:700;">
                     <option value="public">🌐 Public</option>
@@ -1180,9 +998,9 @@
                 <label style="display:block;font-weight:700;margin-bottom:4px;">City / Country (Location)</label>
                 <input id="setLocation" type="text" class="gb-input" />
               </div>
-              <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:12px;background:#f8fafc;cursor:pointer;">
-                <span style="font-weight:700;">Email warning when logged in on 2+ devices</span>
-                <input id="setMultiDeviceAlert" type="checkbox" checked style="width:16px;height:16px;accent-color:#0d9488;" />
+              <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:12px;background:#ecfeff;cursor:pointer;">
+                <span style="font-weight:700;">Security warning when logged in on 2+ devices</span>
+                <input id="setMultiDeviceAlert" type="checkbox" checked style="width:16px;height:16px;accent-color:#0891b2;" />
               </label>
               <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;">
                 <button type="button" id="saveSettingsBtn" class="gb-btn gb-btn-primary">Save Settings</button>
@@ -1199,17 +1017,17 @@
                 </div>
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
-                <div id="profilePrivacySummaryBox" style="padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;line-height:1.6;"></div>
-                <div id="profileTermsSummaryBox" style="padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;line-height:1.6;"></div>
+                <div id="profilePrivacySummaryBox" style="padding:14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;line-height:1.6;"></div>
+                <div id="profileTermsSummaryBox" style="padding:14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;line-height:1.6;"></div>
               </div>
             </div>
 
             <div id="prof-panel-security" class="hidden" style="padding:20px;display:flex;flex-direction:column;gap:18px;font-size:12px;">
               <div style="display:flex;flex-direction:column;gap:10px;">
-                <h3 style="margin:0;font-size:14px;font-weight:800;">Active Devices &amp; Email Warnings</h3>
+                <h3 style="margin:0;font-size:14px;font-weight:800;">Active Devices &amp; Warnings</h3>
                 <div id="deviceLogList" style="display:flex;flex-direction:column;gap:8px;"></div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                  <button type="button" id="testSecondDeviceBtn" class="gb-btn" style="background:#f59e0b;color:#fff;">Test 2nd Device Warning</button>
+                  <button type="button" id="testSecondDeviceBtn" class="gb-btn" style="background:#0891b2;color:#fff;">Test 2nd Device Warning</button>
                   <button type="button" id="resetDevicesBtn" class="gb-btn gb-btn-ghost">Keep Only Primary Device</button>
                 </div>
               </div>
@@ -1230,13 +1048,13 @@
       <aside class="gb-right-col">
         <div class="gb-right-panel" style="display:flex;flex-direction:column;gap:10px;">
           <button type="button" id="rightSettingsBtn" class="gb-side-link"><span>⚙️ Settings</span></button>
-          <div style="padding:0 4px;"><h3 style="margin:0;font-size:12px;font-weight:800;color:#334155;">Explore</h3></div>
+          <div style="padding:0 4px;"><h3 style="margin:0;font-size:12px;font-weight:800;color:#083344;">Explore</h3></div>
           <div><input id="sideSearchInput" type="text" placeholder="Search..." class="gb-input" style="padding:8px 10px;font-size:12px;" /></div>
           <div style="display:flex;flex-direction:column;gap:6px;padding-top:4px;">
-            <h4 style="margin:0;padding:0 4px;font-size:11px;font-weight:800;color:#475569;">Suggested Friends</h4>
+            <h4 style="margin:0;padding:0 4px;font-size:11px;font-weight:800;color:#0e7490;">Suggested Friends</h4>
             <div id="rightSuggestedFriends" style="display:flex;flex-direction:column;gap:6px;"></div>
           </div>
-          <button type="button" id="rightSeeMoreBtn" class="gb-side-link" style="justify-content:center;background:#f8fafc;color:#0f766e;">See more</button>
+          <button type="button" id="rightSeeMoreBtn" class="gb-side-link" style="justify-content:center;background:#ecfeff;color:#0e7490;">See more</button>
         </div>
       </aside>
 
@@ -1246,9 +1064,9 @@
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <span>© GREAT BOOK — Live Social &amp; Privacy Platform</span>
         <div style="display:flex;flex-wrap:wrap;gap:16px;font-weight:700;">
-          <button type="button" data-open-legal="privacy" class="open-legal-btn gb-btn" style="background:none;color:#0f766e;padding:0;font-size:12px;">Privacy Policy</button>
-          <button type="button" data-open-legal="terms" class="open-legal-btn gb-btn" style="background:none;color:#0f766e;padding:0;font-size:12px;">Terms of Use</button>
-          <button type="button" data-tab="profile" class="tab-trigger gb-btn" style="background:none;color:#334155;padding:0;font-size:12px;">Privacy Settings</button>
+          <button type="button" data-open-legal="privacy" class="open-legal-btn gb-btn" style="background:none;color:#0e7490;padding:0;font-size:12px;">Privacy Policy</button>
+          <button type="button" data-open-legal="terms" class="open-legal-btn gb-btn" style="background:none;color:#0e7490;padding:0;font-size:12px;">Terms of Use</button>
+          <button type="button" data-tab="profile" class="tab-trigger gb-btn" style="background:none;color:#155e75;padding:0;font-size:12px;">Privacy Settings</button>
         </div>
       </div>
     </footer>
@@ -1278,18 +1096,18 @@
         privacy: {
           title: 'GREAT BOOK — Privacy Policy',
           html: `
-            <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;color:#0f172a;">GREAT BOOK — Privacy Policy</h3>
+            <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;color:#083344;">GREAT BOOK — Privacy Policy</h3>
             <p><strong>1. Information We Collect:</strong> Full name, email, mobile number, location, date of birth, gender, privacy selections, and shared posts.</p>
-            <p><strong>2. How We Use Information:</strong> Account verification via 6-digit code, applying your selected visibility (Public, Share Friends, or Only Me), and feed delivery.</p>
+            <p><strong>2. How We Use Information:</strong> Account creation, applying your selected visibility (Public, Share Friends, or Only Me), and feed delivery.</p>
             <p><strong>3. Control &amp; Deletion:</strong> Each account stores its own profile and data separately. You can edit privacy settings or delete your account anytime.</p>
           `
         },
         terms: {
           title: 'GREAT BOOK — Terms of Use',
           html: `
-            <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;color:#0f172a;">GREAT BOOK — Terms of Use</h3>
+            <h3 style="margin:0 0 8px;font-size:14px;font-weight:800;color:#083344;">GREAT BOOK — Terms of Use</h3>
             <p><strong>1. Acceptance of Terms:</strong> By using GREAT BOOK, you agree to these Terms of Use.</p>
-            <p><strong>2. Account Responsibility:</strong> Provide accurate details, verify your email with the 6-digit code, and keep your password safe.</p>
+            <p><strong>2. Account Responsibility:</strong> Provide accurate details and keep your password safe.</p>
             <p><strong>3. Content Rules:</strong> Unlawful, abusive, hateful, or infringing content is prohibited.</p>
           `
         }
@@ -1318,9 +1136,9 @@
         btn.addEventListener('click', () => openLegalModal(btn.getAttribute('data-legaldoc')));
       });
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v2';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v2';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v2';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v4';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v4';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v4';
       const REACTION_EMOJIS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
       const defaultSocial = {
@@ -1404,9 +1222,8 @@
       let posts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
       if (!Array.isArray(posts)) posts = [];
 
-      let pendingSignup = null;
       let alertTimer = null;
-      let writingStyle = { bg: '#f0fdfa', text: '#0f766e', border: '#5eead4', circleIcon: '●', circleColor: '#0d9488' };
+      let writingStyle = { bg: '#cffafe', text: '#0e7490', border: '#06b6d4', circleIcon: '●', circleColor: '#0891b2' };
       let pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
       let selectedShareAudience = 'public';
       let rightSuggestedExpanded = false;
@@ -1445,7 +1262,7 @@
         return m + ':' + String(s).padStart(2, '0');
       }
 
-      function showNotice(title, body, autoHideMs = 7000) {
+      function showNotice(title, body, autoHideMs = 6000) {
         document.getElementById('emailAlertTitle').textContent = title;
         document.getElementById('emailAlertBody').textContent = body;
         document.getElementById('emailAlertBanner').classList.remove('hidden');
@@ -1484,10 +1301,6 @@
           reader.onerror = () => reject(new Error('Could not read file.'));
           reader.readAsDataURL(file);
         });
-      }
-
-      function generateSixDigitCode() {
-        return String(Math.floor(100000 + Math.random() * 900000));
       }
 
       const avatarModal = document.getElementById('headerAvatarModal');
@@ -1726,20 +1539,20 @@
         counter.textContent = `${mediaItems.length} item${mediaItems.length === 1 ? '' : 's'}`;
 
         if (!mediaItems.length) {
-          grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;color:#64748b;">No photos or videos in your profile yet.</div>`;
+          grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;text-align:center;color:#155e75;">No photos or videos in your profile yet.</div>`;
           return;
         }
 
         grid.innerHTML = mediaItems.map(item => {
           const mediaTag = item.media_type === 'video'
             ? buildGreatBookPlayer(item.media_url)
-            : `<img src="${escapeHtml(item.media_url)}" alt="Profile media" loading="lazy" style="width:100%;height:176px;object-fit:cover;border-radius:12px;background:#f1f5f9;" />`;
+            : `<img src="${escapeHtml(item.media_url)}" alt="Profile media" loading="lazy" style="width:100%;height:176px;object-fit:cover;border-radius:12px;background:#cffafe;" />`;
 
           return `
-            <div style="padding:12px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;display:flex;flex-direction:column;gap:8px;">
+            <div style="padding:12px;border-radius:12px;border:1px solid #a5f3fc;background:#ecfeff;display:flex;flex-direction:column;gap:8px;">
               ${mediaTag}
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:#64748b;">${escapeHtml(item.media_type)}</span>
+                <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:#0e7490;">${escapeHtml(item.media_type)}</span>
                 <button type="button" data-delete-post-id="${escapeHtml(String(item.id))}" class="delete-post-btn gb-btn gb-btn-danger" style="padding:4px 10px;font-size:11px;">Delete</button>
               </div>
             </div>
@@ -1778,7 +1591,7 @@
       }
 
       function switchAuthMode(mode) {
-        ['login', 'signup', 'verify', 'forgot'].forEach(m => {
+        ['login', 'signup', 'forgot'].forEach(m => {
           document.getElementById('auth-panel-' + m).classList.toggle('hidden', m !== mode);
         });
       }
@@ -1801,9 +1614,9 @@
 
       function renderDeviceLog() {
         document.getElementById('deviceLogList').innerHTML = currentUser.activeDevices.map((d, idx) => `
-          <div style="padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-weight:700;color:#334155;">${escapeHtml(d)}</span>
-            <span style="font-size:11px;font-weight:700;color:${idx >= 1 ? '#b45309' : '#0f766e'};">${idx >= 1 ? '2nd Device Alert' : 'Primary'}</span>
+          <div style="padding:10px 12px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-weight:700;color:#083344;">${escapeHtml(d)}</span>
+            <span style="font-size:11px;font-weight:700;color:${idx >= 1 ? '#b45309' : '#0e7490'};">${idx >= 1 ? '2nd Device Alert' : 'Primary'}</span>
           </div>
         `).join('');
       }
@@ -1820,6 +1633,7 @@
       }
 
       document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+        accountsRegistry = loadAccountsRegistry();
         const email = normalizeEmail(document.getElementById('loginEmail').value);
         const password = document.getElementById('loginPass').value.trim();
         const secondDev = document.getElementById('simulateMultiDevice').checked;
@@ -1832,7 +1646,7 @@
         if (!sb) {
           const savedAcc = accountsRegistry[email];
           if (!savedAcc) {
-            showNotice('Account Not Found', 'No local account found for ' + email + '. Please sign up first.');
+            showNotice('Account Not Found', 'No account found for ' + email + '. Please sign up first.');
             return;
           }
           if (savedAcc.password && savedAcc.password !== password) {
@@ -1844,6 +1658,7 @@
           selectedShareAudience = currentUser.privacy.defaultPost || 'public';
           persistCurrentUserAccount();
           await enterApp(secondDev);
+          showNotice('✅ Signed In', `Welcome back, ${currentUser.name}!`);
           return;
         }
 
@@ -1855,35 +1670,6 @@
         await loadProfileFromSupabase(data.user);
         await enterApp(secondDev);
       });
-
-      async function sendSixDigitVerificationCode(targetEmail, fullName) {
-        const code = generateSixDigitCode();
-        pendingSignup = Object.assign({}, pendingSignup, {
-          email: targetEmail,
-          name: fullName,
-          otpCode: code,
-          expiresAt: Date.now() + 10 * 60 * 1000
-        });
-
-        document.getElementById('verifyTargetEmail').textContent = targetEmail;
-        document.getElementById('signupOtpInput').value = '';
-        switchAuthMode('verify');
-
-        if (sb) {
-          try {
-            await sb.auth.signInWithOtp({
-              email: targetEmail,
-              options: { shouldCreateUser: true, data: { full_name: fullName } }
-            });
-          } catch (e) {}
-        }
-
-        showNotice(
-          '📧 6-Digit Verification Code Sent',
-          `Sent to ${targetEmail}. Code: ${code} (Enter this 6-digit code to verify your account).`,
-          0
-        );
-      }
 
       document.getElementById('signupSubmitBtn').addEventListener('click', async () => {
         const fullName = document.getElementById('signupName').value.trim();
@@ -1899,49 +1685,16 @@
           return;
         }
 
-        pendingSignup = { name: fullName, email, phone, location, dob, gender, password };
-        await sendSixDigitVerificationCode(email, fullName);
-      });
-
-      document.getElementById('resendOtpBtn').addEventListener('click', async () => {
-        if (!pendingSignup || !pendingSignup.email) {
-          switchAuthMode('signup');
-          return;
-        }
-        await sendSixDigitVerificationCode(pendingSignup.email, pendingSignup.name);
-      });
-
-      document.getElementById('backToSignupBtn').addEventListener('click', () => switchAuthMode('signup'));
-
-      document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
-        const enteredCode = document.getElementById('signupOtpInput').value.trim();
-        if (!pendingSignup) {
-          switchAuthMode('signup');
-          return;
-        }
-        if (!/^\d{6}$/.test(enteredCode)) {
-          showNotice('Invalid Code', 'Please enter the 6-digit numeric code.');
-          return;
-        }
-        if (Date.now() > pendingSignup.expiresAt) {
-          showNotice('Code Expired', 'Your 6-digit code expired. Tap Resend 6-Digit Code.');
-          return;
-        }
-        if (enteredCode !== pendingSignup.otpCode) {
-          showNotice('Incorrect Code', 'The 6-digit code does not match. Please check and try again.');
-          return;
-        }
-
         const freshUser = makeUserRecord({
           id: 'user-' + Date.now(),
-          name: pendingSignup.name,
-          email: pendingSignup.email,
-          password: pendingSignup.password,
-          phone: pendingSignup.phone,
-          location: pendingSignup.location,
-          dob: pendingSignup.dob,
-          gender: pendingSignup.gender,
-          bio: `Member from ${pendingSignup.location}`,
+          name: fullName,
+          email: email,
+          password: password,
+          phone: phone,
+          location: location,
+          dob: dob,
+          gender: gender,
+          bio: `Member from ${location}`,
           avatarPhoto: '',
           coverPhoto: '',
           activeDevices: ['Device #1 (Current Browser)'],
@@ -1958,10 +1711,6 @@
         currentUser = freshUser;
         socialState = JSON.parse(JSON.stringify(currentUser.social));
         selectedShareAudience = currentUser.privacy.defaultPost;
-        pendingSignup = null;
-
-        posts = [];
-        savePostsLocal();
         persistCurrentUserAccount();
 
         if (sb) {
@@ -1970,7 +1719,9 @@
             password: currentUser.password,
             options: { data: { full_name: currentUser.name, phone: currentUser.phone, location: currentUser.location } }
           });
-          if (!error && data && data.user) {
+          if (error) {
+            showNotice('Sign Up Notice', error.message);
+          } else if (data && data.user) {
             currentUser.id = data.user.id;
             persistCurrentUserAccount();
             await syncProfileToSupabase();
@@ -1982,10 +1733,11 @@
         });
 
         await enterApp(false);
-        showNotice('🎉 Account Verified', `Welcome to GREAT BOOK, ${currentUser.name}! Set your info privacy anytime in Profile.`);
+        showNotice('🎉 Account Created', `Welcome to GREAT BOOK, ${currentUser.name}! Set your info privacy anytime in Profile.`);
       });
 
       document.getElementById('sendForgotBtn').addEventListener('click', async () => {
+        accountsRegistry = loadAccountsRegistry();
         const email = normalizeEmail(document.getElementById('forgotEmail').value);
         if (!email) {
           showNotice('Missing Email', 'Please enter your registered email.');
@@ -1997,7 +1749,7 @@
             showNotice('Not Registered', 'No account found with ' + email + '.');
             return;
           }
-          showNotice('🔑 Account Recovery', `Account found for ${acc.name}. Password: ${acc.password || 'Set during signup'}.`, 0);
+          showNotice('🔑 Account Info', `Name: ${acc.name} • Password: ${acc.password || 'Set during signup'}`, 0);
           return;
         }
         const { error } = await sb.auth.resetPasswordForEmail(email);
@@ -2082,10 +1834,10 @@
           const sent = socialState.requestedNames.includes(p.name);
           const label = added ? 'Friends ✓' : (sent ? 'Sent' : '+ Add');
           return `
-            <div style="padding:8px;border-radius:12px;background:#f0fdfa;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <div style="padding:8px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;display:flex;align-items:center;justify-content:space-between;gap:6px;">
               <div style="min-width:0;">
-                <div style="font-size:11px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
-                <div style="font-size:10px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.mutual)}</div>
+                <div style="font-size:11px;font-weight:700;color:#083344;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
+                <div style="font-size:10px;color:#155e75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.mutual)}</div>
               </div>
               <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:4px 8px;font-size:10px;flex-shrink:0;">${label}</button>
             </div>
@@ -2102,12 +1854,12 @@
           const sent = isRequested(p.name);
           const btnLabel = added ? 'Friends ✓' : (sent ? 'Request Sent' : 'Add Friend');
           return `
-            <div style="padding:12px;border-radius:12px;border:1px solid #e2e8f0;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="padding:12px;border-radius:12px;border:1px solid #a5f3fc;background:#ecfeff;display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span class="gb-avatar-circle" style="width:38px;height:38px;cursor:default;">${escapeHtml(p.initials)}</span>
                 <div>
                   <strong style="font-size:12px;display:block;">${escapeHtml(p.name)}</strong>
-                  <span style="font-size:11px;color:#64748b;">${escapeHtml(p.mutual)}</span>
+                  <span style="font-size:11px;color:#155e75;">${escapeHtml(p.mutual)}</span>
                 </div>
               </div>
               <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="border-radius:9999px;padding:6px 12px;font-size:11px;">${btnLabel}</button>
@@ -2116,9 +1868,9 @@
         }).join('');
 
         document.getElementById('myFriendsList').innerHTML = socialState.friends.map(f => `
-          <div style="padding:12px;border-radius:12px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
+          <div style="padding:12px;border-radius:12px;border:1px solid #a5f3fc;background:#ecfeff;display:flex;align-items:center;gap:10px;">
             <span class="gb-avatar-circle" style="width:34px;height:34px;cursor:default;">${escapeHtml(f.initials)}</span>
-            <div><strong>${escapeHtml(f.name)}</strong><span style="display:block;color:#94a3b8;">${escapeHtml(f.note)}</span></div>
+            <div><strong>${escapeHtml(f.name)}</strong><span style="display:block;color:#155e75;">${escapeHtml(f.note)}</span></div>
           </div>
         `).join('');
 
@@ -2127,10 +1879,10 @@
 
       function renderGroupsAndPages() {
         document.getElementById('groupsList').innerHTML = socialState.groups.map(g => `
-          <div style="padding:14px;border-radius:12px;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="padding:14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <div>
-              <strong style="font-size:13px;color:#134e4a;display:block;">${escapeHtml(g.name)}</strong>
-              <span style="font-size:12px;color:#64748b;">${escapeHtml(g.meta)}</span>
+              <strong style="font-size:13px;color:#0e7490;display:block;">${escapeHtml(g.name)}</strong>
+              <span style="font-size:12px;color:#155e75;">${escapeHtml(g.meta)}</span>
             </div>
             <button type="button" data-group-id="${escapeHtml(g.id)}" class="group-toggle gb-btn ${g.joined ? 'gb-btn-primary' : 'gb-btn-soft'}" style="border-radius:9999px;">${g.joined ? 'Joined' : 'Join Group'}</button>
           </div>
@@ -2141,10 +1893,10 @@
             ? `<button type="button" data-tab="profile" class="tab-trigger gb-btn gb-btn-primary" style="border-radius:9999px;">Manage Page</button>`
             : `<button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-toggle gb-btn ${pg.liked ? 'gb-btn-primary' : 'gb-btn-soft'}" style="border-radius:9999px;">${pg.liked ? 'Liked' : 'Like Page'}</button>`;
           return `
-            <div style="padding:14px;border-radius:12px;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="padding:14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div>
-                <strong style="font-size:13px;color:#134e4a;display:block;">${escapeHtml(pg.name)}</strong>
-                <span style="font-size:12px;color:#64748b;">${escapeHtml(pg.meta)}</span>
+                <strong style="font-size:13px;color:#0e7490;display:block;">${escapeHtml(pg.name)}</strong>
+                <span style="font-size:12px;color:#155e75;">${escapeHtml(pg.meta)}</span>
               </div>
               ${actionBtn}
             </div>
@@ -2164,11 +1916,8 @@
         const target = document.getElementById('view-' + viewName);
         if (target) target.classList.remove('hidden');
 
-        if (viewName === 'profile') {
-          renderProfileMedia();
-        } else if (viewName === 'feed') {
-          renderPosts(getSearchFilter());
-        }
+        if (viewName === 'profile') renderProfileMedia();
+        else if (viewName === 'feed') renderPosts(getSearchFilter());
 
         document.querySelectorAll('.gb-nav-btn').forEach(btn => {
           btn.classList.toggle('is-active', btn.getAttribute('data-tab') === viewName);
@@ -2186,8 +1935,8 @@
         document.querySelectorAll('.prof-subtab').forEach(btn => {
           if (!btn.classList.contains('gb-btn-primary')) {
             const active = btn.getAttribute('data-subtab') === sub;
-            btn.style.borderBottomColor = active ? '#0d9488' : 'transparent';
-            btn.style.color = active ? '#0f766e' : '#64748b';
+            btn.style.borderBottomColor = active ? '#0891b2' : 'transparent';
+            btn.style.color = active ? '#0e7490' : '#155e75';
           }
         });
       }
@@ -2208,11 +1957,11 @@
               <div class="gb-player-row">
                 <div style="display:flex;align-items:center;gap:8px;">
                   <button type="button" class="gb-play-btn gb-btn gb-btn-primary" style="padding:4px 10px;font-size:11px;">▶ Play</button>
-                  <span class="gb-time" style="color:#cbd5e1;font-family:monospace;">0:00 / 0:00</span>
+                  <span class="gb-time" style="color:#cffafe;font-family:monospace;">0:00 / 0:00</span>
                 </div>
                 <div style="display:flex;gap:6px;">
-                  <button type="button" class="gb-mute-btn gb-btn" style="background:#1e293b;color:#e2e8f0;padding:4px 8px;font-size:11px;">🔊</button>
-                  <button type="button" class="gb-fs-btn gb-btn" style="background:#1e293b;color:#e2e8f0;padding:4px 8px;font-size:11px;">⛶</button>
+                  <button type="button" class="gb-mute-btn gb-btn" style="background:#0e7490;color:#ffffff;padding:4px 8px;font-size:11px;">🔊</button>
+                  <button type="button" class="gb-fs-btn gb-btn" style="background:#0e7490;color:#ffffff;padding:4px 8px;font-size:11px;">⛶</button>
                 </div>
               </div>
             </div>
@@ -2275,7 +2024,7 @@
         const url = p.media_url || '';
         if (!url || type === 'none') return '';
         if (type === 'video') return buildGreatBookPlayer(url);
-        return `<img src="${escapeHtml(url)}" alt="Post photo" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;border:1px solid #f1f5f9;" />`;
+        return `<img src="${escapeHtml(url)}" alt="Post photo" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;border:1px solid #cffafe;" />`;
       }
 
       function canCurrentUserSeePost(p) {
@@ -2301,7 +2050,7 @@
         );
 
         if (!filtered.length) {
-          list.innerHTML = `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">No posts to display yet. Create a post above and tap Share!</div>`;
+          list.innerHTML = `<div class="gb-card" style="text-align:center;font-size:12px;color:#155e75;">No posts to display yet. Create a post above and tap Share!</div>`;
           return;
         }
 
@@ -2336,19 +2085,19 @@
                 <div class="gb-post-author-info">
                   <div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">${escapeHtml((p.author_name || 'GB').slice(0, 2).toUpperCase())}</div>
                   <div>
-                    <h4 style="margin:0;font-size:13px;font-weight:800;color:#0f172a;">${escapeHtml(p.author_name)}</h4>
+                    <h4 style="margin:0;font-size:13px;font-weight:800;color:#083344;">${escapeHtml(p.author_name)}</h4>
                     <div class="gb-post-badges">${metaExtras}</div>
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
                   ${isOwner ? `<button type="button" data-delete-post-id="${escapeHtml(String(p.id))}" class="delete-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:4px 10px;font-size:11px;">Delete</button>` : ''}
-                  <span style="width:28px;height:28px;border-radius:9999px;background:${escapeHtml(style.circleColor || '#0d9488')};color:#ffffff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${escapeHtml(style.circleIcon || '●')}</span>
+                  <span style="width:28px;height:28px;border-radius:9999px;background:${escapeHtml(style.circleColor || '#0891b2')};color:#ffffff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${escapeHtml(style.circleIcon || '●')}</span>
                 </div>
               </div>
-              ${p.body ? `<div class="gb-post-body-box" style="background:${escapeHtml(style.bg || '#ffffff')};color:${escapeHtml(style.text || '#1e293b')};border-color:${escapeHtml(style.border || '#e2e8f0')};">${escapeHtml(p.body)}</div>` : ''}
+              ${p.body ? `<div class="gb-post-body-box" style="background:${escapeHtml(style.bg || '#ffffff')};color:${escapeHtml(style.text || '#083344')};border-color:${escapeHtml(style.border || '#67e8f9')};">${escapeHtml(p.body)}</div>` : ''}
               ${renderMediaElement(p)}
               <div class="gb-reactions-bar" style="flex-direction:column;align-items:stretch;">
-                <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748b;">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#155e75;">
                   <span>React to post, photo or video:</span>
                   <span>${total} Reactions</span>
                 </div>
@@ -2763,8 +2512,10 @@
         selectedShareAudience = 'public';
         document.getElementById('loginEmail').value = '';
         document.getElementById('loginPass').value = '';
+        document.getElementById('simulateMultiDevice').checked = false;
         document.getElementById('multiDeviceWarningBox').classList.add('hidden');
 
+        syncUserUI();
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
         document.getElementById('accountDropdown').classList.add('hidden');
