@@ -2,1263 +2,255 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Great Book — Connect • Discover • Create</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
+  <title>GREAT BOOK — Connect & Share</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-page: #ecfdf5;
-      --bg-gradient: linear-gradient(135deg, #e6fffa 0%, #ccfbf1 50%, #f0fdfa 100%);
-      --card-bg: #ffffff;
-      --turquoise-primary: #0d9488;
-      --turquoise-bright: #14b8a6;
-      --turquoise-soft: #ccfbf1;
-      --turquoise-tint: #f0fdfa;
-      --turquoise-border: #99f6e4;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
+      --mint-bg: #e6f7f4;
+      --teal-main: #0d9488;
+      --teal-dark: #0f766e;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      background: var(--bg-gradient);
-      color: var(--text-dark);
-      min-height: 100vh;
+      background-color: var(--mint-bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      margin: 0;
     }
-
-    /* Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--turquoise-border);
-      padding: 10px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .gb-cover-banner {
+      background:
+        linear-gradient(135deg, rgba(13, 148, 136, 0.88), rgba(15, 118, 110, 0.92)),
+        url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0d9488, #2dd4bf);
-      color: #fff;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    .brand-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--turquoise-primary);
-      letter-spacing: 0.4px;
-    }
-
-    .brand-tagline {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .brand-tagline { display: inline; }
-    }
-
-    /* 3-Column Social Network Layout */
-    .app-shell {
-      max-width: 1180px;
-      margin: 18px auto;
-      padding: 0 14px 48px;
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr) 270px;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--turquoise-border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 4px 18px rgba(13, 148, 136, 0.08);
-    }
-
-    /* Left Sidebar Navigation */
-    .sidebar-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    @media (max-width: 960px) {
-      .sidebar-nav {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 4px;
-      }
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .nav-item:hover {
-      background: var(--turquoise-tint);
-      color: var(--turquoise-primary);
-    }
-
-    .nav-item.active {
-      background: linear-gradient(135deg, #0d9488, #14b8a6);
-      color: #ffffff;
-    }
-
-    .mini-profile-card {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--turquoise-border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    @media (max-width: 960px) {
-      .mini-profile-card { display: none; }
-    }
-
-    .avatar-sm {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0d9488, #2dd4bf);
-      color: #fff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Stories Row */
-    .stories-bar {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .story-pill {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 64px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .story-ring {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(135deg, #0d9488, #2dd4bf, #06b6d4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .story-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--turquoise-tint);
-      color: var(--turquoise-primary);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #fff;
-    }
-
-    /* Views */
-    .main-column {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .view-panel {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .view-panel.active {
-      display: flex;
-    }
-
-    textarea, input[type="text"], input[type="tel"], select {
-      width: 100%;
-      background: var(--turquoise-tint);
-      color: var(--text-dark);
-      border: 1px solid var(--turquoise-border);
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    textarea { min-height: 82px; resize: vertical; }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-turquoise {
-      background: linear-gradient(135deg, #0d9488, #14b8a6);
-      color: #ffffff;
-    }
-
-    .btn-soft {
-      background: var(--turquoise-tint);
-      color: var(--turquoise-primary);
-      border: 1px solid var(--turquoise-border);
-    }
-
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
-
-    .preview-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .preview-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--turquoise-border); }
-    .preview-item img, .preview-item video { max-width: 150px; max-height: 115px; display: block; }
-    .remove-media {
-      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px;
-      border-radius: 50%; background: rgba(15, 23, 42, 0.8); color: #fff; padding: 0; font-size: 11px;
-    }
-
-    /* Post Item */
-    .post-card {
-      background: #fff;
-      border: 1px solid var(--turquoise-border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 4px 16px rgba(13, 148, 136, 0.06);
-    }
-
-    .post-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .post-author { font-weight: 700; font-size: 0.95rem; color: var(--text-dark); }
-    .post-time { font-size: 0.78rem; color: var(--text-muted); }
-    .post-body { font-size: 0.94rem; line-height: 1.5; margin-bottom: 10px; }
-
-    .post-media { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .post-media img, .post-media video { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; }
-
-    .post-actions { display: flex; gap: 10px; margin: 10px 0; }
-    .action-btn {
-      flex: 1;
-      background: var(--turquoise-tint);
-      color: var(--turquoise-primary);
-      border: 1px solid var(--turquoise-border);
-      border-radius: 10px;
-      padding: 8px;
-      font-weight: 600;
-    }
-    .action-btn.liked {
-      background: var(--turquoise-soft);
-      border-color: var(--turquoise-primary);
-    }
-
-    /* GEMINI COLOR-SHIFTING COMMENT WINDOW (Green / Purple / Blue / Cyan) */
-    @keyframes geminiCommentShift {
-      0% {
-        background-position: 0% 50%;
-        box-shadow: 0 0 18px rgba(16, 185, 129, 0.38);
-      }
-      33% {
-        background-position: 50% 50%;
-        box-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
-      }
-      66% {
-        background-position: 100% 50%;
-        box-shadow: 0 0 22px rgba(59, 130, 246, 0.42);
-      }
-      100% {
-        background-position: 0% 50%;
-        box-shadow: 0 0 18px rgba(16, 185, 129, 0.38);
-      }
-    }
-
-    .comment-window {
-      margin-top: 8px;
-      border-radius: 14px;
-      padding: 2px;
-      background: var(--turquoise-border);
-      transition: all 0.3s ease;
-    }
-
-    .comment-window:focus-within {
-      background: linear-gradient(120deg, #10b981, #8b5cf6, #3b82f6, #a855f7, #14b8a6);
-      background-size: 300% 300%;
-      animation: geminiCommentShift 3.5s ease infinite;
-    }
-
-    .comment-inner {
-      display: flex;
-      gap: 6px;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 6px;
-      transition: background 0.4s ease;
-    }
-
-    .comment-window:focus-within .comment-inner {
-      background: linear-gradient(120deg, rgba(16, 185, 129, 0.08), rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.08));
-    }
-
-    .comment-inner input {
-      border: none;
-      background: transparent;
-      padding: 6px 8px;
-    }
-
-    .comment-send-btn {
-      background: var(--turquoise-primary);
-      color: #fff;
-    }
-
-    .comment-window:focus-within .comment-send-btn {
-      background: linear-gradient(120deg, #10b981, #8b5cf6, #3b82f6);
-      background-size: 200% 200%;
-      animation: geminiCommentShift 3s ease infinite;
-    }
-
-    .comments-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .comment-item {
-      background: var(--turquoise-tint);
-      border: 1px solid var(--turquoise-border);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-    }
-
-    /* Right Sidebar: Search + 9-Ball Gemini Loader + Trending + Suggested */
-    .right-column {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .search-box-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    /* 9 Small Balls Gemini Loader (Wave -> Circle -> Triangle in Circle -> Wave) */
-    .gemini-9balls-container {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--turquoise-tint);
-      border: 1px solid var(--turquoise-border);
-    }
-
-    .gemini-9balls-container.active {
-      display: flex;
-    }
-
-    .gemini-9balls-stage {
-      position: relative;
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .g-ball {
-      position: absolute;
-      width: 4.5px;
-      height: 4.5px;
-      border-radius: 50%;
-      left: 50%;
-      top: 50%;
-      margin-left: -2.25px;
-      margin-top: -2.25px;
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.55s ease;
-    }
-
-    .search-status-text {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--turquoise-primary);
-    }
-
-    .search-results-box {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .widget-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 10px;
-    }
-
-    .trend-item {
-      padding: 8px 0;
-      border-top: 1px solid var(--turquoise-border);
-      font-size: 0.85rem;
-    }
-
-    .trend-item:first-of-type { border-top: none; padding-top: 0; }
-    .trend-tag { font-weight: 700; color: var(--turquoise-primary); }
-    .trend-sub { font-size: 0.76rem; color: var(--text-muted); }
-
-    .suggest-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      border-top: 1px solid var(--turquoise-border);
-    }
-
-    .suggest-row:first-of-type { border-top: none; padding-top: 0; }
-
-    /* Profile Header */
-    .cover-banner {
-      height: 120px;
-      border-radius: 12px;
-      background: linear-gradient(120deg, #0f766e, #14b8a6, #2dd4bf);
-      background-size: cover;
-      background-position: center;
-      margin-bottom: -38px;
-    }
-
-    .profile-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding: 0 8px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .avatar-lg {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      background: var(--turquoise-primary);
-      color: #fff;
-      font-size: 1.4rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
-
-    .form-stack { display: flex; flex-direction: column; gap: 11px; margin-top: 10px; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
-    .switch-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border-radius: 12px; background: var(--turquoise-tint);
-      border: 1px solid var(--turquoise-border); font-size: 0.88rem;
-    }
-    .status-note { margin-top: 8px; font-size: 0.84rem; color: var(--turquoise-primary); font-weight: 600; }
-
-    .contact-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 0; border-top: 1px solid var(--turquoise-border);
-    }
-    .contact-row:first-child { border-top: none; padding-top: 0; }
-    .badge-member {
-      font-size: 0.72rem; background: var(--turquoise-soft); color: var(--turquoise-primary);
-      padding: 2px 8px; border-radius: 999px; margin-left: 6px; font-weight: 700;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
+<body class="text-slate-800 antialiased">
 
-  <!-- Top Navigation Header -->
-  <header class="topbar">
-    <div class="brand-group">
-      <div class="brand-logo">GB</div>
-      <div class="brand-name">GREAT BOOK</div>
-      <span class="brand-tagline">Connect • Discover • Create • Learn • Enjoy</span>
+  <!-- LOGIN / WELCOME SCREEN -->
+  <div id="authScreen" class="hidden min-h-screen flex flex-col">
+    <div class="gb-cover-banner w-full py-12 px-4 text-center text-white shadow-lg relative overflow-hidden">
+      <div class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white text-teal-700 font-extrabold text-2xl shadow-md mb-3">GB</div>
+        <h1 class="text-4xl md:text-5xl font-black tracking-wider drop-shadow">GREAT BOOK</h1>
+        <p class="mt-2 text-teal-100 text-base md:text-lg">Connect with friends, share stories & react with emojis on Web, Android & iPhone</p>
+      </div>
     </div>
-    <button type="button" class="btn-soft btn-sm" onclick="switchView('contacts')">+ Invite Friends</button>
-  </header>
 
-  <div class="app-shell">
-    <!-- Left Navigation Sidebar -->
-    <aside class="card">
-      <nav class="sidebar-nav">
-        <button type="button" class="nav-item active" id="nav-home" onclick="switchView('home')">Home Feed</button>
-        <button type="button" class="nav-item" id="nav-profile" onclick="switchView('profile')">My Profile</button>
-        <button type="button" class="nav-item" id="nav-settings" onclick="switchView('settings')">Profile Settings</button>
-        <button type="button" class="nav-item" id="nav-contacts" onclick="switchView('contacts')">Scan Contacts</button>
-      </nav>
-
-      <div class="mini-profile-card">
-        <div class="avatar-sm" id="sideAvatar">AM</div>
-        <div>
-          <div style="font-weight: 700; font-size: 0.9rem;" id="sideName">Alex Morgan</div>
-          <div style="font-size: 0.78rem; color: var(--text-muted);" id="sideHandle">@alex_morgan</div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Center Main Feed / Profile / Settings / Contacts -->
-    <main class="main-column">
-
-      <!-- HOME VIEW -->
-      <section id="view-home" class="view-panel active">
-        <div class="card">
-          <div class="stories-bar">
-            <div class="story-pill"><div class="story-ring"><div class="story-inner">+</div></div><span>Your Story</span></div>
-            <div class="story-pill"><div class="story-ring"><div class="story-inner">SJ</div></div><span>Sarah</span></div>
-            <div class="story-pill"><div class="story-ring"><div class="story-inner">DC</div></div><span>David</span></div>
-            <div class="story-pill"><div class="story-ring"><div class="story-inner">ML</div></div><span>Maya</span></div>
-            <div class="story-pill"><div class="story-ring"><div class="story-inner">OF</div></div><span>Omar</span></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <textarea id="homePostInput" placeholder="Share a post, photo, or video on Great Book..."></textarea>
-          <input type="file" id="homeImagePicker" accept="image/*" multiple hidden />
-          <input type="file" id="homeVideoPicker" accept="video/*" multiple hidden />
-          <div id="homePreviewGrid" class="preview-grid"></div>
-          <div class="toolbar">
-            <div class="btn-row">
-              <button type="button" class="btn-soft" onclick="document.getElementById('homeImagePicker').click()">+ Photo</button>
-              <button type="button" class="btn-soft" onclick="document.getElementById('homeVideoPicker').click()">+ Video</button>
-            </div>
-            <button type="button" class="btn-turquoise" onclick="publishPost('home')">Publish Post</button>
-          </div>
-        </div>
-
-        <div id="homeFeedList" style="display: flex; flex-direction: column; gap: 14px;">
-          <div class="card" id="emptyHomeNote" style="color: var(--text-muted); font-size: 0.9rem;">
-            Welcome to Great Book! Publish your first post above.
-          </div>
-        </div>
-      </section>
-
-      <!-- PROFILE VIEW -->
-      <section id="view-profile" class="view-panel">
-        <div class="card">
-          <div class="cover-banner" id="profileCoverDisplay"></div>
-          <div class="profile-top">
-            <div class="avatar-lg" id="profileAvatarDisplay">AM</div>
-            <button type="button" class="btn-soft btn-sm" onclick="switchView('settings')">Edit Profile</button>
-          </div>
-          <div style="margin-top: 10px;">
-            <div style="font-size: 1.15rem; font-weight: 700;" id="profileNameDisplay">Alex Morgan</div>
-            <div style="font-size: 0.85rem; color: var(--text-muted);" id="profileHandleDisplay">@alex_morgan</div>
-            <p style="margin-top: 8px; font-size: 0.9rem; line-height: 1.45;" id="profileBioDisplay">
-              Building community spaces on Great Book.
-            </p>
-          </div>
-        </div>
-
-        <div class="card">
-          <textarea id="profilePostInput" placeholder="Save a new post directly to your profile..."></textarea>
-          <input type="file" id="profileImagePicker" accept="image/*" multiple hidden />
-          <input type="file" id="profileVideoPicker" accept="video/*" multiple hidden />
-          <div id="profilePreviewGrid" class="preview-grid"></div>
-          <div class="toolbar">
-            <div class="btn-row">
-              <button type="button" class="btn-soft" onclick="document.getElementById('profileImagePicker').click()">+ Photo</button>
-              <button type="button" class="btn-soft" onclick="document.getElementById('profileVideoPicker').click()">+ Video</button>
-            </div>
-            <button type="button" class="btn-turquoise" onclick="publishPost('profile')">Save to Profile</button>
-          </div>
-        </div>
-
-        <div id="profileFeedList" style="display: flex; flex-direction: column; gap: 14px;">
-          <div class="card" id="emptyProfileNote" style="color: var(--text-muted); font-size: 0.9rem;">
-            All posts you publish are saved automatically here.
-          </div>
-        </div>
-      </section>
-
-      <!-- SETTINGS VIEW -->
-      <section id="view-settings" class="view-panel">
-        <div class="card">
-          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Profile Settings</h3>
-          <div class="form-stack">
-            <div>
-              <label for="inputDisplayName">Display Name</label>
-              <input type="text" id="inputDisplayName" value="Alex Morgan" />
-            </div>
-            <div>
-              <label for="inputUsername">Username</label>
-              <input type="text" id="inputUsername" value="@alex_morgan" />
-            </div>
-            <div>
-              <label for="inputBio">Bio</label>
-              <textarea id="inputBio">Building community spaces on Great Book.</textarea>
-            </div>
-            <div>
-              <label for="avatarFilePicker">Profile Photo</label>
-              <input type="file" id="avatarFilePicker" accept="image/*" />
-            </div>
-            <div>
-              <label for="coverFilePicker">Cover Photo</label>
-              <input type="file" id="coverFilePicker" accept="image/*" />
-            </div>
-            <div>
-              <label for="selectPostVisibility">Post Visibility</label>
-              <select id="selectPostVisibility">
-                <option value="public">Everyone</option>
-                <option value="connections">Connections Only</option>
-                <option value="private">Only Me</option>
-              </select>
-            </div>
-            <div class="switch-row">
-              <span>Allow Comments</span>
-              <input type="checkbox" id="toggleAllowComments" checked />
-            </div>
-            <div class="switch-row">
-              <span>Allow Contact Matching</span>
-              <input type="checkbox" id="toggleContactMatch" checked />
-            </div>
-          </div>
-          <div class="toolbar">
-            <button type="button" class="btn-turquoise" onclick="saveProfileSettings()">Save Settings</button>
-          </div>
-          <div class="status-note" id="settingsStatus"></div>
-        </div>
-      </section>
-
-      <!-- CONTACTS & INVITE VIEW -->
-      <section id="view-contacts" class="view-panel">
-        <div class="card">
-          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Contact Scanning & Invites</h3>
-          <p style="font-size: 0.84rem; color: var(--text-muted);">
-            Scan your contacts to find people already on Great Book or send invite links to grow your community.
-          </p>
-          <div class="toolbar">
-            <div class="btn-row">
-              <button type="button" class="btn-turquoise" onclick="scanDeviceContacts()">Scan Contacts</button>
-              <button type="button" class="btn-soft" onclick="copyInviteLink()">Copy Invite Link</button>
-            </div>
-          </div>
-          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--turquoise-border);">
-            <label for="manualContactName">Add Contact</label>
-            <div class="btn-row" style="margin-top: 6px;">
-              <input type="text" id="manualContactName" placeholder="Name" style="flex: 1; min-width: 120px;" />
-              <input type="tel" id="manualContactPhone" placeholder="+1 555 0199" style="flex: 1; min-width: 120px;" />
-              <button type="button" class="btn-soft" onclick="addManualContact()">Add</button>
-            </div>
-          </div>
-          <div class="status-note" id="contactStatus"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="font-size: 1rem; margin-bottom: 10px;">Contacts List</h3>
-          <div id="contactsList"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Right Sidebar: Explore Search (9-Ball Gemini Loader), Trending & Suggested -->
-    <aside class="right-column">
-      <div class="card">
-        <div class="widget-title">Explore Great Book</div>
-        <div class="search-box-row">
-          <input
-            type="text"
-            id="exploreSearchInput"
-            placeholder="Search posts, people..."
-            onkeydown="if(event.key === 'Enter') runExploreSearch()"
-          />
-          <button type="button" class="btn-turquoise btn-sm" onclick="runExploreSearch()">Search</button>
-        </div>
-
-        <!-- 9 Small Balls Gemini Loader (Wave -> Circle -> Triangle in Circle -> Wave) -->
-        <div class="gemini-9balls-container" id="geminiSearchLoader">
-          <div class="gemini-9balls-stage" id="gemini9BallsStage"></div>
-          <span class="search-status-text">Searching Great Book...</span>
-        </div>
-
-        <div class="search-results-box" id="searchResultsBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="widget-title">Trending Now</div>
-        <div class="trend-item">
-          <div class="trend-tag">#GreatBookCommunity</div>
-          <div class="trend-sub">12.4K posts</div>
-        </div>
-        <div class="trend-item">
-          <div class="trend-tag">#CreativeMinds</div>
-          <div class="trend-sub">8.1K posts</div>
-        </div>
-        <div class="trend-item">
-          <div class="trend-tag">#TechAndDesign</div>
-          <div class="trend-sub">5.7K posts</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="widget-title">Suggested for You</div>
-        <div class="suggest-row">
+    <div class="flex-1 flex items-center justify-center p-4 -mt-6">
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 md:p-8 border border-teal-100">
+        <h2 class="text-2xl font-bold text-slate-800 text-center mb-1">Welcome Back</h2>
+        <p class="text-sm text-slate-500 text-center mb-6">Log in to your GREAT BOOK account</p>
+        <form onsubmit="handleLogin(event)" class="space-y-4">
           <div>
-            <div style="font-weight: 700; font-size: 0.86rem;">Amelia Stone</div>
-            <div style="font-size: 0.76rem; color: var(--text-muted);">@amelia_s</div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name</label>
+            <input id="loginName" type="text" required value="Sajjad Ahmed" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
           </div>
-          <button type="button" class="btn-turquoise btn-sm" onclick="toggleFollow(this)">Follow</button>
-        </div>
-        <div class="suggest-row">
           <div>
-            <div style="font-weight: 700; font-size: 0.86rem;">James Martin</div>
-            <div style="font-size: 0.76rem; color: var(--text-muted);">@jmartin</div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Email or Phone</label>
+            <input id="loginEmail" type="text" required value="sajjad@greatbook.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
           </div>
-          <button type="button" class="btn-turquoise btn-sm" onclick="toggleFollow(this)">Follow</button>
-        </div>
-        <div class="suggest-row">
           <div>
-            <div style="font-weight: 700; font-size: 0.86rem;">Olivia Wang</div>
-            <div style="font-size: 0.76rem; color: var(--text-muted);">@olivia_w</div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
+            <input type="password" required value="12345678" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600" />
           </div>
-          <button type="button" class="btn-turquoise btn-sm" onclick="toggleFollow(this)">Follow</button>
-        </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow transition">
+            Log In to GREAT BOOK
+          </button>
+        </form>
       </div>
-    </aside>
+    </div>
   </div>
 
-  <script>
-    const REFERRAL_LINK = 'https://greatbook.app/join?ref=alex_morgan';
-    let stagedHomeMedia = [];
-    let stagedProfileMedia = [];
-    let uploadedAvatarUrl = '';
-    let uploadedCoverUrl = '';
-    let savedPostsStore = [];
-
-    let contactsData = [
-      { id: 1, name: 'Sarah Jenkins', phone: '+1 555 0121', onGreatBook: true, connected: false, invited: false },
-      { id: 2, name: 'David Chen', phone: '+1 555 0144', onGreatBook: true, connected: false, invited: false },
-      { id: 3, name: 'Maya Lin', phone: '+1 555 0178', onGreatBook: false, connected: false, invited: false },
-      { id: 4, name: 'Omar Farooq', phone: '+1 555 0192', onGreatBook: false, connected: false, invited: false }
-    ];
-
-    // Navigation
-    function switchView(name) {
-      ['home', 'profile', 'settings', 'contacts'].forEach((v) => {
-        document.getElementById('view-' + v).classList.toggle('active', v === name);
-        document.getElementById('nav-' + v).classList.toggle('active', v === name);
-      });
-    }
-
-    function toggleFollow(btn) {
-      if (btn.textContent === 'Follow') {
-        btn.textContent = 'Following';
-        btn.className = 'btn-soft btn-sm';
-      } else {
-        btn.textContent = 'Follow';
-        btn.className = 'btn-turquoise btn-sm';
-      }
-    }
-
-    // 9 Small Balls Gemini Loader (Wave -> Circle -> Triangle in Circle -> Wave)
-    const BALL_COUNT = 9;
-    const BALL_COLORS = ['#10b981', '#14b8a6', '#3b82f6', '#8b5cf6', '#a855f7', '#06b6d4', '#10b981', '#8b5cf6', '#3b82f6'];
-    let ballElements = [];
-    let loaderInterval = null;
-    let loaderPhase = 0;
-
-    function initGemini9Balls() {
-      const stage = document.getElementById('gemini9BallsStage');
-      stage.innerHTML = '';
-      ballElements = [];
-      for (let i = 0; i < BALL_COUNT; i++) {
-        const b = document.createElement('span');
-        b.className = 'g-ball';
-        b.style.backgroundColor = BALL_COLORS[i % BALL_COLORS.length];
-        stage.appendChild(b);
-        ballElements.push(b);
-      }
-      apply9BallsShape(0);
-    }
-
-    function apply9BallsShape(phase) {
-      // Phase 0: Wave (9 dots in a sine wave)
-      // Phase 1: Circle (9 dots around a compact Gemini-sized circle)
-      // Phase 2: Triangle inside Circle (6 dots outer circle + 3 dots inner triangle)
-      const radius = 12;
-      for (let i = 0; i < BALL_COUNT; i++) {
-        let x = 0;
-        let y = 0;
-        if (phase === 0) {
-          // Wave
-          x = (i - 4) * 3.6;
-          y = Math.sin(i * 0.9) * 5.5;
-        } else if (phase === 1) {
-          // Circle
-          const angle = (i / BALL_COUNT) * Math.PI * 2 - Math.PI / 2;
-          x = Math.cos(angle) * radius;
-          y = Math.sin(angle) * radius;
-        } else {
-          // Triangle inside Circle
-          if (i < 6) {
-            const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
-            x = Math.cos(angle) * (radius + 1);
-            y = Math.sin(angle) * (radius + 1);
-          } else {
-            const triIdx = i - 6;
-            const triAngle = (triIdx / 3) * Math.PI * 2 - Math.PI / 2;
-            x = Math.cos(triAngle) * 5.5;
-            y = Math.sin(triAngle) * 5.5;
-          }
-        }
-        ballElements[i].style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      }
-    }
-
-    function start9BallsLoader() {
-      const container = document.getElementById('geminiSearchLoader');
-      container.classList.add('active');
-      loaderPhase = 0;
-      apply9BallsShape(loaderPhase);
-      clearInterval(loaderInterval);
-      loaderInterval = setInterval(() => {
-        loaderPhase = (loaderPhase + 1) % 3;
-        apply9BallsShape(loaderPhase);
-      }, 650);
-    }
-
-    function stop9BallsLoader() {
-      clearInterval(loaderInterval);
-      loaderInterval = null;
-      document.getElementById('geminiSearchLoader').classList.remove('active');
-    }
-
-    function runExploreSearch() {
-      const query = document.getElementById('exploreSearchInput').value.trim();
-      const resultsBox = document.getElementById('searchResultsBox');
-      if (!query) return;
-
-      resultsBox.innerHTML = '';
-      start9BallsLoader();
-
-      // Simulate search processing until results arrive
-      setTimeout(() => {
-        stop9BallsLoader();
-        const qLower = query.toLowerCase();
-        const matchedPosts = savedPostsStore.filter((p) => p.text.toLowerCase().includes(qLower));
-        const matchedPeople = contactsData.filter((c) => c.name.toLowerCase().includes(qLower));
-
-        if (matchedPosts.length === 0 && matchedPeople.length === 0) {
-          resultsBox.innerHTML = `<div style="font-size:0.82rem;color:var(--text-muted);">No matches found for "${escapeHTML(query)}".</div>`;
-          return;
-        }
-
-        matchedPeople.forEach((person) => {
-          const item = document.createElement('div');
-          item.className = 'comment-item';
-          item.innerHTML = `<strong>Member:</strong> ${escapeHTML(person.name)} (${escapeHTML(person.phone)})`;
-          resultsBox.appendChild(item);
-        });
-
-        matchedPosts.forEach((post) => {
-          const item = document.createElement('div');
-          item.className = 'comment-item';
-          item.innerHTML = `<strong>Post:</strong> ${escapeHTML(post.text.slice(0, 80))}`;
-          resultsBox.appendChild(item);
-        });
-      }, 2400);
-    }
-
-    // Profile Settings
-    document.getElementById('avatarFilePicker').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { uploadedAvatarUrl = reader.result; };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('coverFilePicker').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { uploadedCoverUrl = reader.result; };
-      reader.readAsDataURL(file);
-    });
-
-    function saveProfileSettings() {
-      const name = document.getElementById('inputDisplayName').value.trim() || 'Great Book User';
-      let handle = document.getElementById('inputUsername').value.trim() || '@user';
-      if (!handle.startsWith('@')) handle = '@' + handle;
-      const bio = document.getElementById('inputBio').value.trim();
-
-      document.getElementById('profileNameDisplay').textContent = name;
-      document.getElementById('profileHandleDisplay').textContent = handle;
-      document.getElementById('profileBioDisplay').textContent = bio;
-      document.getElementById('sideName').textContent = name;
-      document.getElementById('sideHandle').textContent = handle;
-
-      const initials = name.slice(0, 2).toUpperCase();
-      const lgAv = document.getElementById('profileAvatarDisplay');
-      const smAv = document.getElementById('sideAvatar');
-
-      if (uploadedAvatarUrl) {
-        lgAv.innerHTML = `<img src="${uploadedAvatarUrl}" alt="Avatar" />`;
-        smAv.innerHTML = `<img src="${uploadedAvatarUrl}" alt="Avatar" />`;
-      } else {
-        lgAv.textContent = initials;
-        smAv.textContent = initials;
-      }
-
-      if (uploadedCoverUrl) {
-        document.getElementById('profileCoverDisplay').style.backgroundImage = `url('${uploadedCoverUrl}')`;
-      }
-
-      const status = document.getElementById('settingsStatus');
-      status.textContent = 'Settings saved.';
-      setTimeout(() => { status.textContent = ''; }, 2500);
-    }
-
-    // Media Selection
-    function getStagedMedia(scope) {
-      return scope === 'home' ? stagedHomeMedia : stagedProfileMedia;
-    }
-
-    function handleMediaFiles(files, type, scope) {
-      const list = getStagedMedia(scope);
-      Array.from(files).forEach((file) => {
-        const maxMB = type === 'image' ? 10 : 50;
-        if (file.size > maxMB * 1024 * 1024) {
-          alert(`"${file.name}" exceeds ${maxMB}MB limit.`);
-          return;
-        }
-        list.push({ type, url: URL.createObjectURL(file) });
-      });
-      renderMediaPreviews(scope);
-    }
-
-    document.getElementById('homeImagePicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'image', 'home'); e.target.value = ''; });
-    document.getElementById('homeVideoPicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'video', 'home'); e.target.value = ''; });
-    document.getElementById('profileImagePicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'image', 'profile'); e.target.value = ''; });
-    document.getElementById('profileVideoPicker').addEventListener('change', (e) => { handleMediaFiles(e.target.files, 'video', 'profile'); e.target.value = ''; });
-
-    function removeMedia(idx, scope) {
-      const list = getStagedMedia(scope);
-      URL.revokeObjectURL(list[idx].url);
-      list.splice(idx, 1);
-      renderMediaPreviews(scope);
-    }
-
-    function renderMediaPreviews(scope) {
-      const list = getStagedMedia(scope);
-      const grid = document.getElementById(scope === 'home' ? 'homePreviewGrid' : 'profilePreviewGrid');
-      grid.innerHTML = '';
-      list.forEach((item, idx) => {
-        const div = document.createElement('div');
-        div.className = 'preview-item';
-        div.innerHTML = item.type === 'image'
-          ? `<img src="${item.url}" alt="Preview" /><button type="button" class="remove-media" onclick="removeMedia(${idx}, '${scope}')">✕</button>`
-          : `<video src="${item.url}" controls></video><button type="button" class="remove-media" onclick="removeMedia(${idx}, '${scope}')">✕</button>`;
-        grid.appendChild(div);
-      });
-    }
-
-    // Create Post & Auto-Save to Profile
-    function createPostCard(postId, authorName, authorHandle, text, mediaList, timeStr, allowComments) {
-      const mediaHTML = mediaList.map((m) =>
-        m.type === 'image'
-          ? `<img src="${m.url}" alt="Post media" />`
-          : `<video src="${m.url}" controls></video>`
-      ).join('');
-
-      const commentSection = allowComments ? `
-        <div class="comment-window">
-          <div class="comment-inner">
-            <input
-              type="text"
-              placeholder="Write a comment..."
-              onkeydown="if(event.key === 'Enter') submitComment('${postId}', this)"
-            />
-            <button type="button" class="btn-sm comment-send-btn" onclick="submitComment('${postId}', this.previousElementSibling)">Comment</button>
+  <!-- MAIN APP -->
+  <div id="mainApp" class="min-h-screen flex flex-col">
+    <!-- TOP FACEBOOK-STYLE HEADER -->
+    <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-teal-100">
+      <div class="max-w-7xl mx-auto px-3 md:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Brand & Search -->
+        <div class="flex items-center gap-2.5">
+          <div onclick="switchTab('feed')" class="cursor-pointer flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full bg-teal-600 text-white font-extrabold flex items-center justify-center text-base shadow-sm">GB</div>
+            <span class="font-black text-teal-700 text-lg md:text-xl tracking-tight">GREAT BOOK</span>
+          </div>
+          <div class="hidden sm:flex items-center bg-slate-100 rounded-full px-3 py-1.5 ml-2">
+            <span class="text-slate-400 mr-2">🔍</span>
+            <input id="topSearchInput" oninput="filterPosts(this.value)" type="text" placeholder="Search Great Book..." class="bg-transparent text-sm focus:outline-none w-40 lg:w-56" />
           </div>
         </div>
-        <div class="comments-list"></div>
-      ` : `<div class="post-time">Comments are disabled.</div>`;
 
-      const card = document.createElement('article');
-      card.className = 'post-card';
-      card.dataset.postUid = postId;
-      card.dataset.postText = text;
-      card.innerHTML = `
-        <div class="post-header">
+        <!-- Center Navigation Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center gap-2">
+          <button onclick="switchTab('feed')" id="nav-feed" class="nav-btn px-5 py-2 rounded-xl font-semibold text-sm bg-teal-600 text-white">Home Feed</button>
+          <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn px-5 py-2 rounded-xl font-semibold text-sm text-slate-600 hover:bg-teal-50">My Profile</button>
+          <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn px-5 py-2 rounded-xl font-semibold text-sm text-slate-600 hover:bg-teal-50">Profile Settings</button>
+        </nav>
+
+        <!-- Right Actions: Install, Profile Menu & Logout -->
+        <div class="flex items-center gap-2">
+          <button onclick="openInstallModal()" class="px-3 py-1.5 rounded-full border border-teal-600 text-teal-700 text-xs font-semibold hover:bg-teal-50">
+            📲 Get App
+          </button>
+          <div class="relative">
+            <button onclick="toggleAccountMenu()" class="flex items-center gap-2 bg-teal-50 hover:bg-teal-100 px-2.5 py-1.5 rounded-full border border-teal-200">
+              <div id="headerAvatar" class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center">SA</div>
+              <span id="headerUserName" class="hidden sm:inline text-sm font-semibold text-slate-700">Sajjad</span>
+              <span class="text-xs text-slate-500">▼</span>
+            </button>
+            <!-- Dropdown Menu -->
+            <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
+              <div class="px-4 py-2 border-b border-slate-100">
+                <p id="menuFullName" class="font-bold text-sm text-slate-800">Sajjad Ahmed</p>
+                <p id="menuEmail" class="text-xs text-slate-500">sajjad@greatbook.com</p>
+              </div>
+              <button onclick="switchTab('profile'); toggleAccountMenu()" class="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-2">👤 My Profile</button>
+              <button onclick="switchTab('settings'); toggleAccountMenu()" class="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-2">⚙️ Profile Settings</button>
+              <button onclick="openInstallModal(); toggleAccountMenu()" class="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-2">📱 Android & iPhone App</button>
+              <div class="border-t border-slate-100 my-1"></div>
+              <button onclick="logoutUser()" class="w-full text-left px-4 py-2.5 text-sm text-red-600 font-bold hover:bg-red-50 flex items-center gap-2">🚪 Log Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Bar -->
+      <div class="flex md:hidden items-center justify-around border-t border-teal-100 bg-white px-2 py-1.5 text-xs font-semibold">
+        <button onclick="switchTab('feed')" id="m-nav-feed" class="flex-1 py-1.5 rounded-lg bg-teal-600 text-white">Home Feed</button>
+        <button onclick="switchTab('profile')" id="m-nav-profile" class="flex-1 py-1.5 rounded-lg text-slate-600">My Profile</button>
+        <button onclick="switchTab('settings')" id="m-nav-settings" class="flex-1 py-1.5 rounded-lg text-slate-600">Settings</button>
+        <button onclick="logoutUser()" class="flex-1 py-1.5 rounded-lg text-red-600">Log Out</button>
+      </div>
+    </header>
+
+    <!-- FACEBOOK-STYLE COVER HERO BANNER WITH GREAT BOOK BRANDING -->
+    <section id="coverBanner" class="gb-cover-banner w-full relative text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 py-7 md:py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="bannerAvatar" class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white text-teal-700 font-black text-2xl md:text-3xl flex items-center justify-center border-4 border-teal-300 shadow-lg">SA</div>
           <div>
-            <div class="post-author">${escapeHTML(authorName)} <span style="font-weight:400;color:var(--text-muted);font-size:0.82rem;">${escapeHTML(authorHandle)}</span></div>
-            <div class="post-time">Saved to Profile • ${timeStr}</div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold tracking-widest uppercase mb-1">GREAT BOOK OFFICIAL</div>
+            <h1 id="bannerTitle" class="text-2xl md:text-4xl font-black tracking-wide drop-shadow">GREAT BOOK</h1>
+            <p id="bannerBio" class="text-sm md:text-base text-teal-100 mt-0.5">Welcome Sajjad Ahmed • Sharing ideas & connecting people</p>
           </div>
         </div>
-        ${text ? `<div class="post-body">${escapeHTML(text)}</div>` : ''}
-        ${mediaHTML ? `<div class="post-media">${mediaHTML}</div>` : ''}
-        <div class="post-actions">
-          <button type="button" class="action-btn" data-liked="false" data-count="0" onclick="toggleLike(this)">♡ Like (0)</button>
-          <button type="button" class="action-btn" onclick="sharePost('${postId}', this)">↗ Share</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="cursor-pointer px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur text-white text-xs md:text-sm font-semibold border border-white/30 transition">
+            📷 Change Cover Photo
+            <input type="file" accept="image/*" onchange="changeCoverImage(event)" class="hidden" />
+          </label>
+          <button onclick="switchTab('settings')" class="px-4 py-2 rounded-xl bg-white text-teal-700 hover:bg-teal-50 text-xs md:text-sm font-bold shadow">
+            ✏️ Edit Profile
+          </button>
         </div>
-        ${commentSection}
-      `;
-      return card;
-    }
+      </div>
+    </section>
 
-    function publishPost(scope) {
-      const input = document.getElementById(scope === 'home' ? 'homePostInput' : 'profilePostInput');
-      const text = input.value.trim();
-      const mediaCopy = [...getStagedMedia(scope)];
-      if (!text && mediaCopy.length === 0) return;
+    <!-- 3-COLUMN FACEBOOK LAYOUT (Desktop) / 1-COLUMN (Mobile) -->
+    <main class="max-w-7xl w-full mx-auto px-3 md:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
 
-      const emptyHome = document.getElementById('emptyHomeNote');
-      if (emptyHome) emptyHome.remove();
-      const emptyProfile = document.getElementById('emptyProfileNote');
-      if (emptyProfile) emptyProfile.remove();
+      <!-- LEFT SIDEBAR (Computer View) -->
+      <aside class="hidden lg:block lg:col-span-3 space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-1">
+          <button onclick="switchTab('profile')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 font-semibold text-sm">
+            <span class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-xs" id="sideAvatar">SA</span>
+            <span id="sideName">Sajjad Ahmed</span>
+          </button>
+          <button onclick="switchTab('feed')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">🏠 News Feed</button>
+          <button onclick="switchTab('profile')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">👤 My Profile</button>
+          <button onclick="switchTab('settings')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">⚙️ Account & Privacy Settings</button>
+          <button onclick="openInstallModal()" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50 text-sm font-medium">📲 Desktop, Android & iPhone</button>
+          <hr class="my-2 border-slate-100" />
+          <button onclick="logoutUser()" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-red-50 text-red-600 font-bold text-sm">🚪 Log Out</button>
+        </div>
+      </aside>
 
-      const authorName = document.getElementById('profileNameDisplay').textContent;
-      const authorHandle = document.getElementById('profileHandleDisplay').textContent;
-      const allowComments = document.getElementById('toggleAllowComments').checked;
-      const postId = 'gb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      <!-- CENTER COLUMN: FEED / PROFILE / SETTINGS -->
+      <section class="lg:col-span-6 space-y-5">
 
-      savedPostsStore.unshift({ id: postId, text, authorName, authorHandle });
-
-      document.getElementById('homeFeedList').prepend(
-        createPostCard(postId, authorName, authorHandle, text, mediaCopy, timeStr, allowComments)
-      );
-      document.getElementById('profileFeedList').prepend(
-        createPostCard(postId, authorName, authorHandle, text, mediaCopy, timeStr, allowComments)
-      );
-
-      input.value = '';
-      if (scope === 'home') stagedHomeMedia = [];
-      else stagedProfileMedia = [];
-      renderMediaPreviews(scope);
-    }
-
-    function toggleLike(btn) {
-      const liked = btn.dataset.liked === 'true';
-      let count = parseInt(btn.dataset.count, 10) || 0;
-      if (liked) {
-        count = Math.max(0, count - 1);
-        btn.dataset.liked = 'false';
-        btn.classList.remove('liked');
-        btn.innerHTML = `♡ Like (${count})`;
-      } else {
-        count += 1;
-        btn.dataset.liked = 'true';
-        btn.classList.add('liked');
-        btn.innerHTML = `♥ Liked (${count})`;
-      }
-      btn.dataset.count = String(count);
-    }
-
-    function sharePost(postId, btn) {
-      const postEl = document.querySelector(`[data-post-uid="${postId}"]`);
-      const text = (postEl && postEl.dataset.postText) || 'Check out this post on Great Book!';
-      const shareUrl = `${window.location.href.split('#')[0]}#${postId}`;
-
-      if (navigator.share) {
-        navigator.share({ title: 'Great Book', text, url: shareUrl }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(`${text} - ${shareUrl}`).catch(() => {});
-      }
-      const orig = btn.innerHTML;
-      btn.innerHTML = '✓ Shared';
-      setTimeout(() => { btn.innerHTML = orig; }, 2000);
-    }
-
-    function submitComment(postId, inputEl) {
-      const val = inputEl.value.trim();
-      if (!val) return;
-      const handle = document.getElementById('profileHandleDisplay').textContent;
-      document.querySelectorAll(`[data-post-uid="${postId}"] .comments-list`).forEach((list) => {
-        const item = document.createElement('div');
-        item.className = 'comment-item';
-        item.innerHTML = `<strong>${escapeHTML(handle)}:</strong> ${escapeHTML(val)}`;
-        list.appendChild(item);
-      });
-      inputEl.value = '';
-    }
-
-    // Contacts & Invites
-    async function scanDeviceContacts() {
-      const statusEl = document.getElementById('contactStatus');
-      if ('contacts' in navigator && typeof navigator.contacts.select === 'function') {
-        try {
-          const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
-          if (picked && picked.length > 0) {
-            picked.forEach((c, i) => {
-              const phone = (c.tel && c.tel[0]) || 'No phone';
-              const name = (c.name && c.name[0]) || `Contact ${i + 1}`;
-              contactsData.unshift({
-                id: Date.now() + i,
-                name,
-                phone,
-                onGreatBook: phone.endsWith('1') || phone.endsWith('2'),
-                connected: false,
-                invited: false
-              });
-            });
-            statusEl.textContent = `Scanned ${picked.length} contact(s).`;
-          }
-        } catch (e) {
-          statusEl.textContent = 'Showing scanned contacts.';
-        }
-      } else {
-        statusEl.textContent = `Scanned ${contactsData.length} contacts.`;
-      }
-      renderContacts();
-    }
-
-    function addManualContact() {
-      const nameInput = document.getElementById('manualContactName');
-      const phoneInput = document.getElementById('manualContactPhone');
-      const name = nameInput.value.trim();
-      const phone = phoneInput.value.trim() || '+1 555 0000';
-      if (!name) return;
-      contactsData.unshift({ id: Date.now(), name, phone, onGreatBook: false, connected: false, invited: false });
-      nameInput.value = '';
-      phoneInput.value = '';
-      renderContacts();
-    }
-
-    function connectContact(id) {
-      const target = contactsData.find((c) => c.id === id);
-      if (target) target.connected = true;
-      renderContacts();
-    }
-
-    function inviteContact(id) {
-      const target = contactsData.find((c) => c.id === id);
-      if (!target) return;
-      target.invited = true;
-      renderContacts();
-      const msg = `Join me on Great Book: ${REFERRAL_LINK}`;
-      if (navigator.share) {
-        navigator.share({ title: 'Great Book Invite', text: msg, url: REFERRAL_LINK }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg).catch(() => {});
-      }
-      document.getElementById('contactStatus').textContent = `Invite sent for ${target.name}.`;
-    }
-
-    function copyInviteLink() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(REFERRAL_LINK).catch(() => {});
-      }
-      document.getElementById('contactStatus').textContent = `Copied: ${REFERRAL_LINK}`;
-    }
-
-    function renderContacts() {
-      const container = document.getElementById('contactsList');
-      container.innerHTML = '';
-      contactsData.forEach((c) => {
-        const row = document.createElement('div');
-        row.className = 'contact-row';
-        const badge = c.onGreatBook ? `<span class="badge-member">On Great Book</span>` : '';
-        let btn = '';
-        if (c.onGreatBook) {
-          btn = c.connected
-            ? `<button type="button" class="btn-soft btn-sm" disabled>Connected</button>`
-            : `<button type="button" class="btn-turquoise btn-sm" onclick="connectContact(${c.id})">Connect</button>`;
-        } else {
-          btn = c.invited
-            ? `<button type="button" class="btn-soft btn-sm" onclick="inviteContact(${c.id})">Invited ✓</button>`
-            : `<button type="button" class="btn-turquoise btn-sm" onclick="inviteContact(${c.id})">Invite</button>`;
-        }
-        row.innerHTML = `
-          <div>
-            <div style="font-weight:700;font-size:0.9rem;">${escapeHTML(c.name)}${badge}</div>
-            <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHTML(c.phone)}</div>
+        <!-- TAB 1: HOME FEED -->
+        <div id="tab-feed" class="space-y-5">
+          <!-- Stories Row -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 flex items-center gap-3 overflow-x-auto no-scrollbar">
+            <div onclick="document.getElementById('postInput').focus()" class="flex-shrink-0 text-center cursor-pointer">
+              <div class="w-14 h-14 rounded-full border-2 border-dashed border-teal-600 flex items-center justify-center text-teal-600 font-bold text-xl mx-auto">+</div>
+              <span class="text-xs font-medium mt-1 block">Your Story</span>
+            </div>
+            <div class="flex-shrink-0 text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">SJ</div>
+              <span class="text-xs font-medium mt-1 block">Sarah</span>
+            </div>
+            <div class="flex-shrink-0 text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">DC</div>
+              <span class="text-xs font-medium mt-1 block">David</span>
+            </div>
+            <div class="flex-shrink-0 text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">ML</div>
+              <span class="text-xs font-medium mt-1 block">Maya</span>
+            </div>
+            <div class="flex-shrink-0 text-center">
+              <div class="w-14 h-14 rounded-full border-2 border-teal-600 bg-teal-50 flex items-center justify-center font-bold text-teal-700 mx-auto">OF</div>
+              <span class="text-xs font-medium mt-1 block">Omar</span>
+            </div>
           </div>
-          <div>${btn}</div>
-        `;
-        container.appendChild(row);
-      });
-    }
 
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+          <!-- CREATE POST BOX WITH MINI WRITING WINDOW (COLORS + CIRCLES + EMOJIS) -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
+            <!-- Mini Writing Window Toolbar -->
+            <div id="miniWritingWindow" class="space-y-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-teal-100">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Color Circles -->
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center">✦</span>
+                  <span class="text-[11px] font-bold text-slate-600">Colors:</span>
+                  <button type="button" onclick="setWritingStyle('white','#0f172a','#e2e8f0')" class="w-5 h-5 rounded-full bg-white border-2 border-slate-300 shadow-sm"></button>
+                  <button type="button" onclick="setWritingStyle('#f0fdfa','#0f766e','#5eead4')" class="w-5 h-5 rounded-full bg-teal-200 border-2 border-teal-500 shadow-sm"></button>
+                  <button type="button" onclick="setWritingStyle('#eff6ff','#1d4ed8','#93c5fd')" class="w-5 h-5 rounded-full bg-blue-300 border-2 border-blue-500 shadow-sm"></button>
+                  <button type="button" onclick="setWritingStyle('#fffbeb','#b45309','#fcd34d')" class="w-5 h-5 rounded-full bg-amber-300 border-2 border-amber-500 shadow-sm"></button>
+                  <button type="button" onclick="setWritingStyle('#fff1f2','#be123c','#fda4af')" class="w-5 h-5 rounded-full bg-rose-300 border-2 border-rose-500 shadow-sm"></button>
+                </div>
 
-    initGemini9Balls();
-    renderContacts();
-  </script>
-</body>
-</html>
+                <!-- Circle Badges -->
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-600">Circles:</span>
+                  <button type="button" onclick="setCircleBadge('●','bg-teal-600')" class="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center">●</button>
+                  <button type="button" onclick="setCircleBadge('✦','bg-indigo-600')" class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">✦</button>
+                  <button type="button" onclick="setCircleBadge('★','bg-amber-500')" class="w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">★</button>
+                  <button type="button" onclick="setCircleBadge('♥','bg-rose-500')" class="w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">♥</button>
+                </div>
+              </div>
+
+              <!-- Quick Emoji Bar inside Mini Writing Window -->
+              <div class="flex items-center gap-1 pt-1.5 border-t border-slate-200/70 overflow-x-auto no-scrollbar">
+                <span class="text-[11px] font-bold text-slate-600 mr-1 flex-shrink-0">Emojis:</span>
+                <button type="button" onclick="insertEmoji('😊')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">😊</button>
+                <button type="button" onclick="insertEmoji('❤️')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">❤️</button>
+                <button type="button" onclick="insertEmoji('👍')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">👍</button>
+                <button type="button" onclick="insertEmoji('😂')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">😂</button>
+                <button type="button" onclick="insertEmoji('🔥')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🔥</button>
+                <button type="button" onclick="insertEmoji('🌟')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🌟</button>
+                <button type="button" onclick="insertEmoji('🤲')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🤲</button>
+                <button type="button" onclick="insertEmoji('🎉')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🎉</button>
+                <button type="button" onclick="insertEmoji('🌹')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">🌹</button>
+                <button type="button" onclick="insertEmoji('💡')" class="px-1.5 py-0.5 rounded-lg hover:bg-white text-base">💡</button>
+                <button type="button" onclick="toggleMoreEmojis()" class="ml-auto px-2 py-0.5 rounded-full bg-teal-600 text-white text-[11px] font-bold flex-shrink-0">+ More</button>
+              </div>
+
+              <!-- Expanded Emoji Drawer -->
+              <div id="moreEmojisDrawer" class="hidden grid grid-cols-10 gap-1 pt-1.5 border-t border-slate-200 text-lg text-center">
+                <button type="button" onclick="insertEmoji('😍')" class="hover:bg-white rounded p-1">😍</button>
+                <button type="button" onclick="insertEmoji('🥳')" class="hover:bg-white rounded p-1">🥳</button>
+                <button type="button" onclick="insertEmoji('😎')" class="hover:bg-white rounded p-1">😎</button>
+                <button type="button" onclick="insertEmoji('🤔')" class="hover:bg-white rounded p-1">🤔</button>
+                <button type="button" onclick="insertEmoji('😮')" class="hover:bg-white rounded p-1">😮</button>
+                <button type="button" onclick="insertEmoji('😢')" class="hover:bg-white rounded p-1">😢</button>
+                <button type="button" onclick="insertEmoji('🙏')" class="hover:bg-white rounded p-1">🙏</button>
+                <button type="button" onclick="insertEmoji('👏')" class="hover:bg-white rounded p-1">👏</button>
+                <button type="button" onclick="insertEmoji('💯')" class="hover:bg-white rounded p-1">💯</button>
+                <button type="button" onclick="insertEmoji('✨')" class="hover:bg-white rounded p-1">✨</button>
+                <button type="button" onclick="insertEmoji('
