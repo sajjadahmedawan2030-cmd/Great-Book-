@@ -313,11 +313,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .gb-fb-composer-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .gb-fb-composer-top { display: flex; align-items: center; gap: 10px; }
     .gb-fb-mind-trigger {
       flex: 1;
       text-align: left;
@@ -373,10 +369,7 @@
       color: var(--gb-text-muted);
       cursor: pointer;
     }
-    .gb-fb-action-btn:hover {
-      background-color: var(--gb-surface-muted);
-      color: var(--gb-primary-dark);
-    }
+    .gb-fb-action-btn:hover { background-color: var(--gb-surface-muted); color: var(--gb-primary-dark); }
 
     .gb-fb-post-stats {
       display: flex;
@@ -387,12 +380,7 @@
       padding: 6px 2px 8px;
       border-bottom: 1px solid var(--gb-accent-border);
     }
-    .gb-fb-reaction-bar {
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding-top: 4px;
-    }
+    .gb-fb-reaction-bar { position: relative; display: flex; align-items: center; padding-top: 4px; }
     .gb-fb-like-btn {
       width: 100%;
       display: inline-flex;
@@ -409,10 +397,7 @@
       cursor: pointer;
     }
     .gb-fb-like-btn:hover { background-color: var(--gb-surface-muted); color: var(--gb-primary-dark); }
-    .gb-fb-like-btn.is-active {
-      color: var(--gb-primary-dark);
-      background-color: var(--gb-surface-soft);
-    }
+    .gb-fb-like-btn.is-active { color: var(--gb-primary-dark); background-color: var(--gb-surface-soft); }
     .gb-fb-reaction-popup {
       position: absolute;
       bottom: 42px;
@@ -428,81 +413,103 @@
       box-shadow: var(--gb-shadow-md);
     }
     .gb-fb-reaction-bar:hover .gb-fb-reaction-popup,
-    .gb-fb-reaction-popup.is-open {
-      display: flex;
-    }
+    .gb-fb-reaction-popup.is-open { display: flex; }
     .gb-fb-popup-emoji {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: var(--gb-radius-pill);
       border: none;
       background: transparent;
-      font-size: 18px;
+      font-size: 20px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: transform 0.14s ease, background-color 0.14s ease;
     }
-    .gb-fb-popup-emoji:hover {
-      transform: scale(1.28) translateY(-2px);
-      background-color: var(--gb-surface-muted);
-    }
-    .gb-fb-popup-emoji.is-selected {
-      background-color: var(--gb-surface-soft);
-      transform: scale(1.15);
-    }
+    .gb-fb-popup-emoji:hover { transform: scale(1.3) translateY(-3px); background-color: var(--gb-surface-muted); }
+    .gb-fb-popup-emoji.is-selected { background-color: var(--gb-surface-soft); transform: scale(1.16); }
 
-    /* Clean Facebook Profile Tabs & Rows */
-    .gb-fb-profile-tab-btn {
-      padding: 8px 14px;
-      border-radius: var(--gb-radius-md);
-      border: none;
+    /* Real Facebook User Profile Styles */
+    .fb-profile-hero {
+      background-color: var(--gb-surface);
+      border-radius: var(--gb-radius-lg);
+      border: 1px solid var(--gb-accent-border);
+      box-shadow: var(--gb-shadow-sm);
+      overflow: hidden;
+    }
+    .fb-profile-cover {
+      height: 155px;
+      background-color: var(--gb-primary-dark);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .fb-profile-identity-bar {
+      padding: 0 18px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fb-profile-avatar-lg {
+      width: 112px;
+      height: 112px;
+      margin-top: -56px;
+      border-radius: var(--gb-radius-pill);
+      border: 4px solid #ffffff;
+      background-color: var(--gb-primary);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: var(--gb-shadow-sm);
+      flex-shrink: 0;
+    }
+    .fb-profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+    .fb-profile-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 18px;
+      border-top: 1px solid var(--gb-accent-border);
+    }
+    .fb-profile-nav-btn {
+      padding: 12px 16px;
       background: transparent;
-      font-size: 12px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 13px;
       font-weight: 700;
       color: var(--gb-text-muted);
       cursor: pointer;
-      white-space: nowrap;
     }
-    .gb-fb-profile-tab-btn:hover { background-color: var(--gb-surface-muted); color: var(--gb-primary); }
-    .gb-fb-profile-tab-btn.is-active {
-      background-color: var(--gb-surface-soft);
+    .fb-profile-nav-btn.is-active {
       color: var(--gb-primary-dark);
+      border-bottom-color: var(--gb-primary);
     }
-    .gb-fb-settings-content {
-      padding: 16px;
-      background-color: var(--gb-surface);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 12px;
+    .fb-profile-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
-    .gb-fb-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: var(--gb-radius-md);
-      background-color: var(--gb-surface-muted);
-      border: 1px solid var(--gb-accent-border);
+    @media (min-width: 820px) {
+      .fb-profile-grid { grid-template-columns: 280px minmax(0, 1fr); }
     }
-    .gb-fb-row-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .gb-fb-row-title {
-      font-weight: 800;
+    .fb-info-line {
       font-size: 12px;
       color: var(--gb-text);
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .gb-fb-row-desc {
-      font-size: 11px;
-      color: var(--gb-text-muted);
-    }
+    .fb-info-line:last-child { border-bottom: none; }
 
     .gb-side-link {
       width: 100%;
@@ -531,13 +538,7 @@
       flex-direction: column;
       gap: 6px;
     }
-    .gb-style-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .gb-style-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .gb-color-dot {
       width: 16px;
       height: 16px;
@@ -866,7 +867,7 @@
                 <p id="menuFullName" style="margin:0;font-weight:800;font-size:13px;color:#042f2e;">GREAT BOOK Member</p>
                 <p id="menuEmail" style="margin:2px 0 0;font-size:11px;color:#475569;">🔒 Only Me</p>
               </div>
-              <button type="button" data-tab="profile" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👤 Profile &amp; Settings</button>
+              <button type="button" data-tab="profile" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👤 Profile</button>
               <button type="button" data-tab="friends" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👥 Friends</button>
               <button type="button" data-tab="groups" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👨‍👩‍👧‍👦 Groups</button>
               <button type="button" data-tab="pages" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">🚩 Pages</button>
@@ -940,7 +941,7 @@
               <textarea id="postInput" rows="3" placeholder="What's on your mind..." class="gb-textarea" style="resize:none;"></textarea>
 
               <div id="feelingLocationRow" class="hidden" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <input id="postFeelingInput" type="text" placeholder="Feeling (e.g., 😊 Happy)..." class="gb-input" />
+                <input id="postFeelingInput" type="text" placeholder="Feeling (e.g., 🤗 Care)..." class="gb-input" />
                 <input id="postLocationInput" type="text" placeholder="Location (e.g., Makkah)..." class="gb-input" />
               </div>
 
@@ -977,7 +978,7 @@
                   📷 Photo/Video
                   <input id="postMediaPickerInput" type="file" accept="image/*,video/*" class="hidden" />
                 </label>
-                <button type="button" id="toggleFeelingBtn" class="gb-fb-action-btn">😊 Feeling</button>
+                <button type="button" id="toggleFeelingBtn" class="gb-fb-action-btn">🤗 Feeling</button>
                 <button type="button" id="toggleLocationBtn" class="gb-fb-action-btn">📍 Location</button>
                 <button type="button" id="toggleStyleDrawerBtn" class="gb-fb-action-btn">🎨 Post Settings</button>
               </div>
@@ -1013,181 +1014,133 @@
           </div>
         </div>
 
-        <!-- CLEAN FACEBOOK-STYLE USER PROFILE & SETTINGS -->
-        <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="gb-card" style="padding:0;overflow:hidden;">
-            <div style="padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <button type="button" id="backToHomeFromProfileBtn" class="gb-btn gb-btn-ghost">← Back</button>
-                <div id="profileHeaderAvatar" class="gb-avatar-circle" style="width:54px;height:54px;font-size:16px;cursor:default;">GB</div>
-                <div>
-                  <h2 id="profileBannerName" style="margin:0;font-size:18px;font-weight:800;color:var(--gb-text);">GREAT BOOK Member</h2>
-                  <div id="profileBannerMeta" style="font-size:12px;color:var(--gb-text-muted);margin-top:2px;">Sharing ideas, photos &amp; videos with the community</div>
+        <!-- REAL FACEBOOK USER PROFILE PAGE -->
+        <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:14px;">
+
+          <div class="fb-profile-hero">
+            <div id="fbProfileCover" class="fb-profile-cover"></div>
+            <div class="fb-profile-identity-bar">
+              <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;">
+                <div id="fbProfileAvatar" class="fb-profile-avatar-lg">GB</div>
+                <div style="padding-bottom:4px;">
+                  <h2 id="fbProfileName" style="margin:0;font-size:22px;font-weight:900;color:var(--gb-text);">GREAT BOOK Member</h2>
+                  <p id="fbProfileBio" style="margin:2px 0 4px;font-size:13px;color:var(--gb-text-muted);"></p>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--gb-text-muted);">
+                    <span id="fbProfileFriendsCount">0 Friends</span>
+                    <span>•</span>
+                    <span id="fbProfileLocationText"></span>
+                    <span id="fbProfileAudienceBadge" class="gb-badge gb-badge-public">🌐 Public</span>
+                  </div>
                 </div>
               </div>
-              <span id="profVisibilitySummary" class="gb-badge gb-badge-public">🌐 Public</span>
-            </div>
-
-            <div style="display:flex;gap:4px;padding:0 16px 10px;border-bottom:1px solid var(--gb-accent-border);overflow-x:auto;" class="no-scrollbar">
-              <button type="button" data-subtab="fbsettings" class="prof-subtab gb-fb-profile-tab-btn is-active">General</button>
-              <button type="button" data-subtab="privacy" class="prof-subtab gb-fb-profile-tab-btn">Privacy</button>
-              <button type="button" data-subtab="about" class="prof-subtab gb-fb-profile-tab-btn">About</button>
-              <button type="button" data-subtab="security" class="prof-subtab gb-fb-profile-tab-btn">Security</button>
-            </div>
-
-            <!-- 1. GENERAL SETTINGS -->
-            <div id="prof-panel-fbsettings" class="gb-fb-settings-content">
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Name</span>
-                  <span class="gb-fb-row-desc">Shown on your profile and posts</span>
-                </div>
-                <input id="setFullName" type="text" class="gb-input" style="max-width:260px;" />
-              </div>
-
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Bio</span>
-                  <span class="gb-fb-row-desc">Short intro about you</span>
-                </div>
-                <input id="setBio" type="text" class="gb-input" style="max-width:260px;" />
-              </div>
-
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Mobile Number</span>
-                  <span class="gb-fb-row-desc">Contact &amp; recovery number</span>
-                </div>
-                <input id="setPhone" type="tel" class="gb-input" style="max-width:260px;" />
-              </div>
-
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Location</span>
-                  <span class="gb-fb-row-desc">City or country</span>
-                </div>
-                <input id="setLocation" type="text" class="gb-input" style="max-width:260px;" />
-              </div>
-
-              <label class="gb-fb-row" style="cursor:pointer;">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Login Alerts (2+ Devices)</span>
-                  <span class="gb-fb-row-desc">Alert when logged in on another device</span>
-                </div>
-                <input id="setMultiDeviceAlert" type="checkbox" checked style="width:18px;height:18px;accent-color:#0f766e;" />
-              </label>
-
-              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px;">
-                <button type="button" id="saveSettingsBtn" class="gb-btn gb-btn-primary">Save Changes</button>
-                <button type="button" id="profileLogoutBtn" class="gb-btn gb-btn-ghost" style="color:#dc2626;">Log Out</button>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="fbToggleEditBtn" class="gb-btn gb-btn-primary">✏️ Edit Profile</button>
+                <button type="button" id="fbProfileLogoutBtn" class="gb-btn gb-btn-ghost" style="color:#dc2626;">Log Out</button>
               </div>
             </div>
 
-            <!-- 2. PRIVACY SETTINGS -->
-            <div id="prof-panel-privacy" class="gb-fb-settings-content hidden">
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Who can see your future posts?</span>
-                  <span class="gb-fb-row-desc">Default post audience</span>
-                </div>
-                <select id="privDefaultPost" class="gb-select" style="width:auto;font-weight:700;">
-                  <option value="public">🌐 Public</option>
-                  <option value="friends">👥 Friends</option>
-                  <option value="only_me">🔒 Only Me</option>
-                </select>
-              </div>
-
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Who can see your profile?</span>
-                  <span class="gb-fb-row-desc">Profile visibility</span>
-                </div>
-                <select id="privProfile" class="gb-select" style="width:auto;font-weight:700;">
-                  <option value="public">🌐 Public</option>
-                  <option value="friends">👥 Friends</option>
-                  <option value="only_me">🔒 Only Me</option>
-                </select>
-              </div>
-
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Email visibility</span>
-                  <span class="gb-fb-row-desc">Who can see your email address</span>
-                </div>
-                <select id="privEmail" class="gb-select" style="width:auto;font-weight:700;">
-                  <option value="only_me">🔒 Only Me</option>
-                  <option value="friends">👥 Friends</option>
-                  <option value="public">🌐 Public</option>
-                </select>
-              </div>
-
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Mobile number visibility</span>
-                  <span class="gb-fb-row-desc">Who can see your phone number</span>
-                </div>
-                <select id="privPhone" class="gb-select" style="width:auto;font-weight:700;">
-                  <option value="only_me">🔒 Only Me</option>
-                  <option value="friends">👥 Friends</option>
-                  <option value="public">🌐 Public</option>
-                </select>
-              </div>
-
-              <div class="gb-fb-row">
-                <div class="gb-fb-row-meta">
-                  <span class="gb-fb-row-title">Location visibility</span>
-                  <span class="gb-fb-row-desc">Who can see your city / country</span>
-                </div>
-                <select id="privLocation" class="gb-select" style="width:auto;font-weight:700;">
-                  <option value="friends">👥 Friends</option>
-                  <option value="only_me">🔒 Only Me</option>
-                  <option value="public">🌐 Public</option>
-                </select>
-              </div>
-
-              <button type="button" id="savePrivacyBtn" class="gb-btn gb-btn-primary" style="align-self:flex-start;">Save Privacy</button>
-            </div>
-
-            <!-- 3. ABOUT SUMMARY -->
-            <div id="prof-panel-about" class="gb-fb-settings-content hidden">
-              <div class="gb-fb-row">
-                <span class="gb-fb-row-title">Name</span>
-                <strong id="profName">GREAT BOOK Member</strong>
-              </div>
-              <div class="gb-fb-row">
-                <span class="gb-fb-row-title">Bio</span>
-                <strong id="profBio">Sharing ideas, photos &amp; videos</strong>
-              </div>
-              <div class="gb-fb-row">
-                <span class="gb-fb-row-title">Email</span>
-                <strong id="profEmail">🔒 Only Me</strong>
-              </div>
-              <div class="gb-fb-row">
-                <span class="gb-fb-row-title">Mobile</span>
-                <strong id="profPhone">🔒 Only Me</strong>
-              </div>
-              <div class="gb-fb-row">
-                <span class="gb-fb-row-title">Location</span>
-                <strong id="profLocation">👥 Friends</strong>
-              </div>
-            </div>
-
-            <!-- 4. SECURITY & DELETE ACCOUNT -->
-            <div id="prof-panel-security" class="gb-fb-settings-content hidden">
-              <div id="deviceLogList" style="display:flex;flex-direction:column;gap:8px;"></div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button type="button" id="testSecondDeviceBtn" class="gb-btn gb-btn-soft">Test 2nd Device Alert</button>
-                <button type="button" id="resetDevicesBtn" class="gb-btn gb-btn-ghost">Keep Primary Device Only</button>
-              </div>
-
-              <div style="padding:12px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;display:flex;flex-direction:column;gap:8px;margin-top:4px;">
-                <strong style="color:#b91c1c;">Delete Account</strong>
-                <span style="font-size:11px;color:#7f1d1d;">Type <strong>DELETE</strong> to permanently remove your account.</span>
-                <input id="deleteConfirmInput" type="text" placeholder="Type DELETE" class="gb-input" style="max-width:220px;border-color:#fca5a5;" />
-                <button type="button" id="deleteAccountBtn" class="gb-btn gb-btn-danger" style="align-self:flex-start;">Delete Account</button>
-              </div>
+            <div class="fb-profile-nav">
+              <button type="button" data-ptab="posts" class="fb-ptab fb-profile-nav-btn is-active">Posts</button>
+              <button type="button" data-ptab="about" class="fb-ptab fb-profile-nav-btn">About</button>
+              <button type="button" data-ptab="friends" class="fb-ptab fb-profile-nav-btn">Friends</button>
             </div>
           </div>
+
+          <div id="fbEditProfileCard" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:13px;">Edit Profile &amp; Privacy</strong>
+              <button type="button" id="fbCancelEditBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">Close</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Name</label>
+                <input id="setFullName" type="text" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Bio</label>
+                <input id="setBio" type="text" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Mobile</label>
+                <input id="setPhone" type="tel" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Location</label>
+                <input id="setLocation" type="text" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Default Post Audience</label>
+                <select id="privDefaultPost" class="gb-select">
+                  <option value="public">🌐 Public</option>
+                  <option value="friends">👥 Friends</option>
+                  <option value="only_me">🔒 Only Me</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Profile Privacy</label>
+                <select id="privProfile" class="gb-select">
+                  <option value="public">🌐 Public</option>
+                  <option value="friends">👥 Friends</option>
+                  <option value="only_me">🔒 Only Me</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px;">
+              <button type="button" id="saveSettingsBtn" class="gb-btn gb-btn-primary">Save Profile</button>
+              <button type="button" id="fbDeleteAccountTriggerBtn" class="gb-btn gb-btn-ghost" style="color:#dc2626;font-size:11px;">Delete Account</button>
+            </div>
+            <div id="fbDeleteConfirmBox" class="hidden" style="padding:10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <input id="deleteConfirmInput" type="text" placeholder="Type DELETE to confirm" class="gb-input" style="max-width:200px;" />
+              <button type="button" id="deleteAccountBtn" class="gb-btn gb-btn-danger">Confirm Delete</button>
+            </div>
+          </div>
+
+          <div id="fb-panel-posts" class="fb-profile-grid">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="gb-card" style="display:flex;flex-direction:column;gap:6px;">
+                <strong style="font-size:13px;">Intro</strong>
+                <div class="fb-info-line"><span>Location</span><strong id="fbIntroLocation">Not set</strong></div>
+                <div class="fb-info-line"><span>Friends</span><strong id="fbIntroFriendsCount">0</strong></div>
+                <div class="fb-info-line"><span>Posts Shared</span><strong id="fbIntroPostsCount">0</strong></div>
+              </div>
+
+              <div class="gb-card" style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <strong style="font-size:13px;">Friends</strong>
+                  <button type="button" id="fbSeeAllFriendsBtn" class="gb-btn" style="background:none;color:var(--gb-primary);padding:0;font-size:11px;">See All</button>
+                </div>
+                <div id="fbSidebarFriendsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="gb-fb-composer-card">
+                <div class="gb-fb-composer-top">
+                  <div id="fbWallAvatar" class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">GB</div>
+                  <button type="button" id="fbWallCreatePostBtn" class="gb-fb-mind-trigger">Share a post to your profile...</button>
+                </div>
+              </div>
+              <div id="fbUserSavedPostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+          </div>
+
+          <div id="fb-panel-about" class="gb-card hidden" style="display:flex;flex-direction:column;gap:6px;">
+            <strong style="font-size:14px;margin-bottom:4px;">About</strong>
+            <div class="fb-info-line"><span>Name</span><strong id="profName">GREAT BOOK Member</strong></div>
+            <div class="fb-info-line"><span>Bio</span><strong id="profBio">Not set</strong></div>
+            <div class="fb-info-line"><span>Email</span><strong id="profEmail">🔒 Only Me</strong></div>
+            <div class="fb-info-line"><span>Mobile</span><strong id="profPhone">🔒 Only Me</strong></div>
+            <div class="fb-info-line"><span>Location</span><strong id="profLocation">👥 Friends</strong></div>
+          </div>
+
+          <div id="fb-panel-friends" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:14px;">Friends</strong>
+              <button type="button" data-tab="friends" class="tab-trigger gb-btn gb-btn-soft" style="font-size:11px;">+ Find Friends</button>
+            </div>
+            <div id="fbProfileFriendsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;"></div>
+          </div>
+
         </div>
 
       </section>
@@ -1195,7 +1148,7 @@
       <!-- RIGHT COLUMN -->
       <aside class="gb-right-col">
         <div class="gb-right-panel" style="display:flex;flex-direction:column;gap:10px;">
-          <button type="button" id="rightSettingsBtn" class="gb-side-link"><span>⚙️ Profile Settings</span></button>
+          <button type="button" id="rightSettingsBtn" class="gb-side-link"><span>👤 My Profile</span></button>
           <div><input id="sideSearchInput" type="text" placeholder="Search..." class="gb-input" style="padding:7px 10px;font-size:12px;" /></div>
           <div style="display:flex;flex-direction:column;gap:6px;">
             <h4 style="margin:0;padding:0 4px;font-size:11px;font-weight:800;color:var(--gb-text-muted);">Suggested Friends</h4>
@@ -1209,7 +1162,7 @@
     <footer class="gb-footer">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <span>© GREAT BOOK — Live Social &amp; Privacy Platform</span>
-        <button type="button" data-tab="profile" class="tab-trigger gb-btn" style="background:none;color:#0f766e;padding:0;font-size:12px;">Profile Settings</button>
+        <button type="button" data-tab="profile" class="tab-trigger gb-btn" style="background:none;color:#0f766e;padding:0;font-size:12px;">Profile</button>
       </div>
     </footer>
   </div>
@@ -1235,14 +1188,68 @@
       const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v8';
       const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v8';
       const STORAGE_POSTS_KEY = 'gb_live_posts_v8';
+
+      // Exact Facebook 6 reactions
       const REACTION_CHOICES = [
         { emoji: '👍', label: 'Like' },
         { emoji: '❤️', label: 'Love' },
+        { emoji: '🤗', label: 'Care' },
         { emoji: '😂', label: 'Haha' },
         { emoji: '😮', label: 'Wow' },
-        { emoji: '😢', label: 'Sad' },
-        { emoji: '🙏', label: 'Care' }
+        { emoji: '😢', label: 'Sad' }
       ];
+
+      function emptyReactionsMap() {
+        return { '👍': 0, '❤️': 0, '🤗': 0, '😂': 0, '😮': 0, '😢': 0 };
+      }
+
+      // Facebook-like reaction sound synthesized cleanly via Web Audio API
+      let fbAudioCtx = null;
+      function playFbReactionSound(isRemoving = false, emoji = '👍') {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!fbAudioCtx) fbAudioCtx = new AudioCtx();
+          if (fbAudioCtx.state === 'suspended') {
+            fbAudioCtx.resume().catch(() => {});
+          }
+
+          const now = fbAudioCtx.currentTime;
+          const osc = fbAudioCtx.createOscillator();
+          const gain = fbAudioCtx.createGain();
+
+          let baseFreq = 540;
+          if (emoji === '❤️') baseFreq = 620;
+          else if (emoji === '🤗') baseFreq = 580;
+          else if (emoji === '😂') baseFreq = 680;
+          else if (emoji === '😮') baseFreq = 740;
+          else if (emoji === '😢') baseFreq = 440;
+
+          if (isRemoving) {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseFreq * 0.85, now);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.52, now + 0.08);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.085);
+            osc.connect(gain);
+            gain.connect(fbAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(baseFreq * 0.78, now);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.28, now + 0.065);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.095);
+            osc.connect(gain);
+            gain.connect(fbAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          }
+        } catch (e) {}
+      }
 
       const defaultSocial = {
         requestedNames: [],
@@ -1342,8 +1349,23 @@
       document.getElementById('composerAudienceSelect').addEventListener('change', e => {
         selectedShareAudience = e.target.value || 'public';
       });
-      document.getElementById('backToHomeFromProfileBtn').addEventListener('click', () => {
+
+      document.getElementById('fbWallCreatePostBtn').addEventListener('click', () => {
         switchView('feed');
+        openMindEditor();
+      });
+
+      document.getElementById('fbToggleEditBtn').addEventListener('click', () => {
+        document.getElementById('fbEditProfileCard').classList.toggle('hidden');
+      });
+      document.getElementById('fbCancelEditBtn').addEventListener('click', () => {
+        document.getElementById('fbEditProfileCard').classList.add('hidden');
+      });
+      document.getElementById('fbDeleteAccountTriggerBtn').addEventListener('click', () => {
+        document.getElementById('fbDeleteConfirmBox').classList.toggle('hidden');
+      });
+      document.getElementById('fbSeeAllFriendsBtn').addEventListener('click', () => {
+        switchProfileTab('friends');
       });
 
       function escapeHtml(str) {
@@ -1621,6 +1643,7 @@
       async function loadLivePosts() {
         if (!sb) {
           renderPosts(getSearchFilter());
+          renderFbProfileFeed();
           return;
         }
         const { data, error } = await sb
@@ -1631,11 +1654,13 @@
 
         if (error) {
           renderPosts(getSearchFilter());
+          renderFbProfileFeed();
           return;
         }
         posts = mergeLocalAndRemotePosts(data || []);
         savePostsLocal();
         renderPosts(getSearchFilter());
+        renderFbProfileFeed();
       }
 
       function extractStoragePathFromUrl(url) {
@@ -1659,6 +1684,7 @@
         posts = posts.filter(p => String(p.id) !== String(postId));
         savePostsLocal();
         renderPosts(getSearchFilter());
+        renderFbProfileFeed();
         showNotice('🗑️ Deleted', 'Post removed.');
       }
 
@@ -1698,23 +1724,13 @@
         }
         persistCurrentUserAccount();
         await syncDevicesToSupabase();
-        renderDeviceLog();
-      }
-
-      function renderDeviceLog() {
-        document.getElementById('deviceLogList').innerHTML = currentUser.activeDevices.map((d, idx) => `
-          <div class="gb-fb-row">
-            <span style="font-weight:700;color:#042f2e;">${escapeHtml(d)}</span>
-            <span style="font-size:11px;font-weight:700;color:${idx >= 1 ? '#b45309' : '#0f766e'};">${idx >= 1 ? '2nd Device' : 'Primary'}</span>
-          </div>
-        `).join('');
       }
 
       async function enterApp(simulateSecondDevice) {
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
         switchView('feed');
-        switchProfileSubtab('fbsettings');
+        switchProfileTab('posts');
         await checkMultiDeviceAndWarn(simulateSecondDevice);
         syncUserUI();
         renderFriendsSection();
@@ -1857,12 +1873,12 @@
       }
 
       function applyCoverPhoto() {
-        const banner = document.getElementById('coverBanner');
-        if (currentUser.coverPhoto) {
-          banner.style.backgroundImage = 'url("' + currentUser.coverPhoto.replace(/"/g, '%22') + '")';
-        } else {
-          banner.style.backgroundImage = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
-        }
+        const defaultCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
+        const bgVal = currentUser.coverPhoto
+          ? 'url("' + currentUser.coverPhoto.replace(/"/g, '%22') + '")'
+          : defaultCover;
+        document.getElementById('coverBanner').style.backgroundImage = bgVal;
+        document.getElementById('fbProfileCover').style.backgroundImage = bgVal;
       }
 
       function syncUserUI() {
@@ -1870,7 +1886,8 @@
         renderAvatarInto(document.getElementById('brandCircleAvatarBtn'), initials);
         renderAvatarInto(document.getElementById('headerAvatar'), initials);
         renderAvatarInto(document.getElementById('composerCircleAvatar'), initials);
-        renderAvatarInto(document.getElementById('profileHeaderAvatar'), initials);
+        renderAvatarInto(document.getElementById('fbProfileAvatar'), initials);
+        renderAvatarInto(document.getElementById('fbWallAvatar'), initials);
 
         document.getElementById('composerPromptUser').textContent = currentUser.name;
         document.getElementById('composerAudienceSelect').value = selectedShareAudience || 'public';
@@ -1884,30 +1901,128 @@
         document.getElementById('menuFullName').textContent = currentUser.name;
         document.getElementById('menuEmail').textContent = emailDisplay;
         document.getElementById('sideName').textContent = currentUser.name;
-        document.getElementById('profileBannerName').textContent = currentUser.name;
-        document.getElementById('profileBannerMeta').textContent = (currentUser.bio || 'GREAT BOOK Member') + (currentUser.location ? ' • ' + currentUser.location : '');
+
+        document.getElementById('fbProfileName').textContent = currentUser.name;
+        document.getElementById('fbProfileBio').textContent = currentUser.bio || '';
+        document.getElementById('fbProfileLocationText').textContent = currentUser.location ? `📍 ${currentUser.location}` : '';
+        document.getElementById('fbProfileAudienceBadge').textContent = privacyLabel(priv.profile);
+        document.getElementById('fbIntroLocation').textContent = currentUser.location || 'Not set';
 
         document.getElementById('profName').textContent = currentUser.name;
         document.getElementById('profEmail').textContent = emailDisplay;
         document.getElementById('profPhone').textContent = phoneDisplay;
         document.getElementById('profLocation').textContent = locationDisplay;
-        document.getElementById('profVisibilitySummary').textContent = privacyLabel(priv.profile);
         document.getElementById('profBio').textContent = currentUser.bio || 'Not set';
 
         document.getElementById('privProfile').value = priv.profile;
-        document.getElementById('privEmail').value = priv.email;
-        document.getElementById('privPhone').value = priv.phone;
-        document.getElementById('privLocation').value = priv.location;
         document.getElementById('privDefaultPost').value = priv.defaultPost;
 
         document.getElementById('setFullName').value = currentUser.name;
         document.getElementById('setPhone').value = currentUser.phone || '';
         document.getElementById('setBio').value = currentUser.bio || '';
         document.getElementById('setLocation').value = currentUser.location || '';
-        document.getElementById('setMultiDeviceAlert').checked = currentUser.multiDeviceAlert !== false;
 
         applyCoverPhoto();
-        renderDeviceLog();
+        renderFbProfileFriends();
+        renderFbProfileFeed();
+      }
+
+      function renderFbProfileFriends() {
+        const friends = socialState.friends || [];
+        document.getElementById('fbProfileFriendsCount').textContent = `${friends.length} Friends`;
+        document.getElementById('fbIntroFriendsCount').textContent = String(friends.length);
+
+        document.getElementById('fbSidebarFriendsGrid').innerHTML = friends.slice(0, 6).map(f => `
+          <div style="text-align:center;">
+            <div class="gb-avatar-circle" style="width:100%;height:64px;border-radius:8px;cursor:default;">${escapeHtml(f.initials)}</div>
+            <div style="font-size:11px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.name)}</div>
+          </div>
+        `).join('') || `<div style="font-size:11px;color:#64748b;">No friends yet</div>`;
+
+        document.getElementById('fbProfileFriendsList').innerHTML = friends.map(f => `
+          <div style="padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;display:flex;align-items:center;gap:10px;">
+            <span class="gb-avatar-circle" style="width:42px;height:42px;cursor:default;">${escapeHtml(f.initials)}</span>
+            <div>
+              <strong style="font-size:13px;display:block;">${escapeHtml(f.name)}</strong>
+              <span style="font-size:11px;color:#64748b;">${escapeHtml(f.note)}</span>
+            </div>
+          </div>
+        `).join('') || `<div style="font-size:12px;color:#64748b;">No friends added yet.</div>`;
+      }
+
+      function isOwnPost(p) {
+        const myEmail = normalizeEmail(currentUser.email);
+        const ownerEmail = normalizeEmail(p.author_email);
+        return Boolean((currentUser.id && p.user_id && p.user_id === currentUser.id) || (myEmail && ownerEmail && myEmail === ownerEmail));
+      }
+
+      function buildPostCardHtml(p) {
+        const reactions = Object.assign(emptyReactionsMap(), p.reactions_json || {});
+        const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
+        const activeChoice = REACTION_CHOICES.find(c => c.emoji === p.userReaction);
+        const likeText = activeChoice ? `${activeChoice.emoji} ${activeChoice.label}` : '👍 Like';
+
+        const topEmojis = REACTION_CHOICES
+          .filter(c => Number(reactions[c.emoji] || 0) > 0)
+          .slice(0, 3)
+          .map(c => c.emoji)
+          .join('');
+
+        const popupButtons = REACTION_CHOICES.map(c => {
+          const selected = p.userReaction === c.emoji;
+          return `<button type="button" title="${c.label}" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(c.emoji)}" class="fb-popup-emoji gb-fb-popup-emoji ${selected ? 'is-selected' : ''}">${c.emoji}</button>`;
+        }).join('');
+
+        const style = p.style_json || {};
+        const postPriv = p.privacy || currentUser.privacy.defaultPost || 'public';
+        const owner = isOwnPost(p);
+
+        const metaExtras = [
+          p.feeling ? `<span class="gb-badge gb-badge-meta">Feeling: ${escapeHtml(p.feeling)}</span>` : '',
+          p.location_tag ? `<span class="gb-badge gb-badge-meta">📍 ${escapeHtml(p.location_tag)}</span>` : '',
+          renderPrivacyBadge(postPriv)
+        ].filter(Boolean).join('');
+
+        return `
+          <article class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="gb-post-header">
+              <div class="gb-post-author-info">
+                <div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">${escapeHtml((p.author_name || 'GB').slice(0, 2).toUpperCase())}</div>
+                <div>
+                  <h4 style="margin:0;font-size:13px;font-weight:800;color:#042f2e;">${escapeHtml(p.author_name)}</h4>
+                  <div class="gb-post-badges">${metaExtras}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                ${owner ? `<button type="button" data-delete-post-id="${escapeHtml(String(p.id))}" class="delete-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:4px 10px;font-size:11px;">Delete</button>` : ''}
+                <span style="width:26px;height:26px;border-radius:9999px;background:${escapeHtml(style.circleColor || '#0f766e')};color:#ffffff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${escapeHtml(style.circleIcon || '●')}</span>
+              </div>
+            </div>
+            ${p.body ? `<div class="gb-post-body-box" style="background:${escapeHtml(style.bg || '#ffffff')};color:${escapeHtml(style.text || '#042f2e')};border-color:${escapeHtml(style.border || '#cbd5e1')};">${escapeHtml(p.body)}</div>` : ''}
+            ${renderMediaElement(p)}
+            <div>
+              <div class="gb-fb-post-stats">
+                <span>${topEmojis ? `${topEmojis} ` : ''}${total}</span>
+                <span>${p.userReaction ? `${p.userReaction} ${activeChoice ? activeChoice.label : ''}` : ''}</span>
+              </div>
+              <div class="gb-fb-reaction-bar">
+                <div class="gb-fb-reaction-popup">${popupButtons}</div>
+                <button type="button" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(p.userReaction || '👍')}" class="fb-like-action-btn gb-fb-like-btn ${p.userReaction ? 'is-active' : ''}">${likeText}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderFbProfileFeed() {
+        const ownPosts = posts.filter(p => isOwnPost(p));
+        document.getElementById('fbIntroPostsCount').textContent = String(ownPosts.length);
+        const container = document.getElementById('fbUserSavedPostsList');
+        if (!container) return;
+        container.innerHTML = ownPosts.length
+          ? ownPosts.map(buildPostCardHtml).join('')
+          : `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">You haven't shared any posts yet.</div>`;
+        initGreatBookPlayers();
       }
 
       function renderFriendsSection() {
@@ -1953,6 +2068,8 @@
             </div>
           `;
         }).join('');
+
+        renderFbProfileFriends();
       }
 
       function renderGroupsAndPages() {
@@ -1995,6 +2112,10 @@
         if (target) target.classList.remove('hidden');
 
         if (viewName === 'feed') renderPosts(getSearchFilter());
+        if (viewName === 'profile') {
+          syncUserUI();
+          renderFbProfileFeed();
+        }
 
         document.querySelectorAll('.gb-nav-btn').forEach(btn => {
           btn.classList.toggle('is-active', btn.getAttribute('data-tab') === viewName);
@@ -2004,13 +2125,15 @@
         });
       }
 
-      function switchProfileSubtab(sub) {
-        ['about', 'privacy', 'fbsettings', 'security'].forEach(k => {
-          document.getElementById('prof-panel-' + k).classList.toggle('hidden', k !== sub);
+      function switchProfileTab(tabKey) {
+        ['posts', 'about', 'friends'].forEach(k => {
+          document.getElementById('fb-panel-' + k).classList.toggle('hidden', k !== tabKey);
         });
-        document.querySelectorAll('.gb-fb-profile-tab-btn[data-subtab]').forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-subtab') === sub);
+        document.querySelectorAll('.fb-ptab').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-ptab') === tabKey);
         });
+        if (tabKey === 'posts') renderFbProfileFeed();
+        if (tabKey === 'friends') renderFbProfileFriends();
       }
 
       function getSearchFilter() {
@@ -2102,10 +2225,7 @@
       function canCurrentUserSeePost(p) {
         const mode = p.privacy || 'public';
         if (mode === 'public') return true;
-        const myEmail = normalizeEmail(currentUser.email);
-        const ownerEmail = normalizeEmail(p.author_email);
-        const isSelf = (currentUser.id && p.user_id && p.user_id === currentUser.id) || (myEmail && ownerEmail && myEmail === ownerEmail);
-        if (isSelf) return true;
+        if (isOwnPost(p)) return true;
         if (mode === 'friends') {
           const friendNames = new Set((socialState.friends || []).map(f => f.name));
           return friendNames.has(p.author_name);
@@ -2115,24 +2235,32 @@
 
       function applyReactionToPost(postId, chosenEmoji) {
         let updatedReactions = null;
+        let removedReaction = false;
+
         posts = posts.map(p => {
           if (String(p.id) !== String(postId)) return p;
-          const r = Object.assign({ '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 }, p.reactions_json || {});
+          const r = Object.assign(emptyReactionsMap(), p.reactions_json || {});
           let nextUserReaction = chosenEmoji;
+
           if (p.userReaction === chosenEmoji) {
             r[chosenEmoji] = Math.max(0, Number(r[chosenEmoji] || 0) - 1);
             nextUserReaction = '';
+            removedReaction = true;
           } else {
             if (p.userReaction && Number(r[p.userReaction] || 0) > 0) {
               r[p.userReaction] = Number(r[p.userReaction]) - 1;
             }
             r[chosenEmoji] = Number(r[chosenEmoji] || 0) + 1;
+            removedReaction = false;
           }
           updatedReactions = r;
           return Object.assign({}, p, { reactions_json: r, userReaction: nextUserReaction });
         });
+
+        playFbReactionSound(removedReaction, chosenEmoji);
         savePostsLocal();
         renderPosts(getSearchFilter());
+        renderFbProfileFeed();
         return updatedReactions;
       }
 
@@ -2149,66 +2277,7 @@
           return;
         }
 
-        const myEmail = normalizeEmail(currentUser.email);
-
-        list.innerHTML = filtered.map(p => {
-          const reactions = Object.assign({ '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 }, p.reactions_json || {});
-          const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
-          const activeChoice = REACTION_CHOICES.find(c => c.emoji === p.userReaction);
-          const likeText = activeChoice ? `${activeChoice.emoji} ${activeChoice.label}` : '👍 Like';
-
-          const topEmojis = REACTION_CHOICES
-            .filter(c => Number(reactions[c.emoji] || 0) > 0)
-            .slice(0, 3)
-            .map(c => c.emoji)
-            .join('');
-
-          const popupButtons = REACTION_CHOICES.map(c => {
-            const selected = p.userReaction === c.emoji;
-            return `<button type="button" title="${c.label}" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(c.emoji)}" class="fb-popup-emoji gb-fb-popup-emoji ${selected ? 'is-selected' : ''}">${c.emoji}</button>`;
-          }).join('');
-
-          const style = p.style_json || {};
-          const postPriv = p.privacy || currentUser.privacy.defaultPost || 'public';
-          const isOwner = (currentUser.id && p.user_id && p.user_id === currentUser.id) || (myEmail && p.author_email && normalizeEmail(p.author_email) === myEmail);
-
-          const metaExtras = [
-            p.feeling ? `<span class="gb-badge gb-badge-meta">Feeling: ${escapeHtml(p.feeling)}</span>` : '',
-            p.location_tag ? `<span class="gb-badge gb-badge-meta">📍 ${escapeHtml(p.location_tag)}</span>` : '',
-            renderPrivacyBadge(postPriv)
-          ].filter(Boolean).join('');
-
-          return `
-            <article class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
-              <div class="gb-post-header">
-                <div class="gb-post-author-info">
-                  <div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">${escapeHtml((p.author_name || 'GB').slice(0, 2).toUpperCase())}</div>
-                  <div>
-                    <h4 style="margin:0;font-size:13px;font-weight:800;color:#042f2e;">${escapeHtml(p.author_name)}</h4>
-                    <div class="gb-post-badges">${metaExtras}</div>
-                  </div>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  ${isOwner ? `<button type="button" data-delete-post-id="${escapeHtml(String(p.id))}" class="delete-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:4px 10px;font-size:11px;">Delete</button>` : ''}
-                  <span style="width:26px;height:26px;border-radius:9999px;background:${escapeHtml(style.circleColor || '#0f766e')};color:#ffffff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${escapeHtml(style.circleIcon || '●')}</span>
-                </div>
-              </div>
-              ${p.body ? `<div class="gb-post-body-box" style="background:${escapeHtml(style.bg || '#ffffff')};color:${escapeHtml(style.text || '#042f2e')};border-color:${escapeHtml(style.border || '#cbd5e1')};">${escapeHtml(p.body)}</div>` : ''}
-              ${renderMediaElement(p)}
-              <div>
-                <div class="gb-fb-post-stats">
-                  <span>${topEmojis ? `${topEmojis} ` : ''}${total}</span>
-                  <span>${p.userReaction ? `${p.userReaction} ${activeChoice ? activeChoice.label : ''}` : ''}</span>
-                </div>
-                <div class="gb-fb-reaction-bar">
-                  <div class="gb-fb-reaction-popup">${popupButtons}</div>
-                  <button type="button" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(p.userReaction || '👍')}" class="fb-like-action-btn gb-fb-like-btn ${p.userReaction ? 'is-active' : ''}">${likeText}</button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
+        list.innerHTML = filtered.map(buildPostCardHtml).join('');
         initGreatBookPlayers();
       }
 
@@ -2370,7 +2439,7 @@
             email_privacy: currentUser.privacy.email,
             phone_privacy: currentUser.privacy.phone,
             style_json: Object.assign({}, writingStyle),
-            reactions_json: {},
+            reactions_json: emptyReactionsMap(),
             userReaction: '',
             storagePath: storagePath
           });
@@ -2382,6 +2451,7 @@
           clearPendingMedia();
           document.getElementById('mindPostEditor').classList.add('hidden');
           renderPosts(getSearchFilter());
+          renderFbProfileFeed();
           showNotice('✅ Shared', `Shared as ${privacyLabel(selectedShareAudience)}.`);
         } catch (err) {
           showNotice('❌ Share Error', err.message || 'Could not share post.');
@@ -2399,7 +2469,7 @@
 
       document.getElementById('rightSettingsBtn').addEventListener('click', () => {
         switchView('profile');
-        switchProfileSubtab('fbsettings');
+        switchProfileTab('posts');
       });
 
       document.body.addEventListener('click', async e => {
@@ -2413,8 +2483,8 @@
           return;
         }
 
-        const subBtn = e.target.closest('.prof-subtab');
-        if (subBtn) { switchProfileSubtab(subBtn.getAttribute('data-subtab')); return; }
+        const pTabBtn = e.target.closest('.fb-ptab');
+        if (pTabBtn) { switchProfileTab(pTabBtn.getAttribute('data-ptab')); return; }
 
         const colorBtn = e.target.closest('.color-circle');
         if (colorBtn) {
@@ -2479,41 +2549,18 @@
             socialState.requestedNames = socialState.requestedNames.filter(n => n !== fname);
           } else {
             socialState.requestedNames.push(fname);
+            const found = suggestedPeople.find(s => s.name === fname);
+            if (found && !socialState.friends.some(fr => fr.name === fname)) {
+              socialState.friends.push({ name: found.name, initials: found.initials, note: 'Friend' });
+            }
           }
           persistCurrentUserAccount();
           renderFriendsSection();
         }
       });
 
-      document.getElementById('testSecondDeviceBtn').addEventListener('click', () => checkMultiDeviceAndWarn(true));
-
-      document.getElementById('resetDevicesBtn').addEventListener('click', async () => {
-        currentUser.activeDevices = ['Device #1 (Current Browser)'];
-        document.getElementById('multiDeviceWarningBox').classList.add('hidden');
-        persistCurrentUserAccount();
-        await syncDevicesToSupabase();
-        renderDeviceLog();
-        showNotice('✅ Devices Updated', 'Kept only primary device.');
-      });
-
       document.getElementById('dismissMultiDeviceBtn').addEventListener('click', () => {
         document.getElementById('multiDeviceWarningBox').classList.add('hidden');
-      });
-
-      document.getElementById('savePrivacyBtn').addEventListener('click', async () => {
-        currentUser.privacy = {
-          profile: document.getElementById('privProfile').value,
-          email: document.getElementById('privEmail').value,
-          phone: document.getElementById('privPhone').value,
-          location: document.getElementById('privLocation').value,
-          defaultPost: document.getElementById('privDefaultPost').value
-        };
-        selectedShareAudience = currentUser.privacy.defaultPost;
-        persistCurrentUserAccount();
-        await syncProfileToSupabase();
-        syncUserUI();
-        renderPosts(getSearchFilter());
-        showNotice('🔒 Privacy Saved', 'Privacy settings updated.');
       });
 
       document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
@@ -2521,11 +2568,17 @@
         currentUser.bio = document.getElementById('setBio').value.trim();
         currentUser.phone = document.getElementById('setPhone').value.trim();
         currentUser.location = document.getElementById('setLocation').value.trim();
-        currentUser.multiDeviceAlert = document.getElementById('setMultiDeviceAlert').checked;
+        currentUser.privacy.profile = document.getElementById('privProfile').value;
+        currentUser.privacy.defaultPost = document.getElementById('privDefaultPost').value;
+        selectedShareAudience = currentUser.privacy.defaultPost;
+
         persistCurrentUserAccount();
         await syncProfileToSupabase();
         syncUserUI();
-        showNotice('✅ Settings Saved', 'Profile settings updated.');
+        renderPosts(getSearchFilter());
+        renderFbProfileFeed();
+        document.getElementById('fbEditProfileCard').classList.add('hidden');
+        showNotice('✅ Profile Saved', 'Your profile has been updated.');
       });
 
       document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
@@ -2552,6 +2605,7 @@
         currentUser = makeUserRecord();
         socialState = JSON.parse(JSON.stringify(defaultSocial));
         document.getElementById('deleteConfirmInput').value = '';
+        document.getElementById('fbDeleteConfirmBox').classList.add('hidden');
         syncUserUI();
         renderFriendsSection();
         renderGroupsAndPages();
@@ -2584,7 +2638,7 @@
         showNotice('🚪 Logged Out', 'You have been signed out safely.');
       }
 
-      ['dropdownLogoutBtn', 'mobileLogoutBtn', 'sidebarLogoutBtn', 'profileLogoutBtn'].forEach(id => {
+      ['dropdownLogoutBtn', 'mobileLogoutBtn', 'sidebarLogoutBtn', 'fbProfileLogoutBtn'].forEach(id => {
         document.getElementById(id).addEventListener('click', doLogout);
       });
 
