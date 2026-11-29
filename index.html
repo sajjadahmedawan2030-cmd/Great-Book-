@@ -191,7 +191,7 @@
     </div>
 
     <footer class="bg-white/90 border-t border-teal-100 py-3 px-4 text-xs text-slate-600">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="max-w-full mx-auto flex flex-wrap items-center justify-between gap-2">
         <span>© GREAT BOOK</span>
         <div class="flex items-center gap-4 font-bold">
           <button type="button" data-open-legal="privacy" class="open-legal-btn text-teal-700 hover:underline">Privacy Policy</button>
@@ -206,7 +206,7 @@
 
     <!-- MULTI-DEVICE SECURITY WARNING BANNER -->
     <div id="multiDeviceWarningBox" class="hidden bg-amber-50 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="max-w-full mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 font-bold">
           <span>⚠️ Security Alert:</span>
           <span id="multiDeviceText">Your ID is active on 2 or more devices.</span>
@@ -217,7 +217,7 @@
 
     <!-- TOP BAR -->
     <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-teal-100">
-      <div class="max-w-7xl mx-auto px-3 md:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="max-w-full mx-auto px-3 md:px-4 h-14 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <button type="button" data-tab="feed" class="tab-trigger flex items-center gap-2 cursor-pointer">
             <span class="font-black text-teal-700 text-base md:text-xl tracking-tight">GREAT BOOK</span>
@@ -289,9 +289,9 @@
     </header>
 
     <!-- COVER BANNER (CLEAN COVER PHOTO WITH "Add Cover" BUTTON ONLY) -->
-    <section id="coverBanner" class="gb-cover-box w-full text-white shadow-md relative min-h-[190px] md:min-h-[240px] flex items-end">
+    <section id="coverBanner" class="gb-cover-box w-full text-white shadow-md relative min-h-[170px] md:min-h-[210px] flex items-end">
       <div class="w-full">
-        <div class="max-w-7xl mx-auto px-4 py-5 md:py-7 flex items-end justify-end">
+        <div class="max-w-full mx-auto px-4 py-4 md:py-6 flex items-end justify-end">
           <div class="flex flex-wrap items-center gap-2">
             <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-black/65 hover:bg-black/80 text-white text-xs font-bold border border-white/30">
               Add Cover
@@ -302,28 +302,55 @@
       </div>
     </section>
 
-    <!-- 3-COLUMN LAYOUT -->
-    <main class="max-w-7xl w-full mx-auto px-3 md:px-5 py-5 grid grid-cols-1 md:grid-cols-12 gap-5 flex-1">
+    <!-- 3-COLUMN EDGE-TO-EDGE LAYOUT (WIDE CENTER md:col-span-8, SIDEBARS TOUCHING OUTER CORNERS md:col-span-2) -->
+    <main class="w-full max-w-none mx-auto px-0 md:px-0 py-4 md:py-5 grid grid-cols-1 md:grid-cols-12 gap-4 flex-1">
 
-      <!-- LEFT SIDEBAR -->
-      <aside class="order-2 md:order-1 md:col-span-3 space-y-4">
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-1">
-          <button type="button" data-tab="profile" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left font-bold text-xs">
-            <span id="sideAvatar" class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-xs overflow-hidden flex-shrink-0">GB</span>
-            <span id="sideName">GREAT BOOK Member</span>
+      <!-- LEFT SIDEBAR (TOUCHES LEFT EDGE) -->
+      <aside class="order-2 md:order-1 md:col-span-2 pl-0 pr-2 md:pr-0">
+        <div class="bg-white rounded-r-2xl md:rounded-l-none md:rounded-r-2xl p-3 shadow-sm border-y border-r border-teal-100 space-y-1">
+          <button type="button" data-tab="feed" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-bold text-slate-800">
+            <span>Home 🏠</span>
           </button>
-          <button type="button" data-tab="feed" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🏠 News Feed</button>
-          <button type="button" data-tab="friends" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">👥 Friends &amp; Suggestions</button>
-          <button type="button" data-tab="groups" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">👨‍👩‍👧‍👦 Groups</button>
-          <button type="button" data-tab="pages" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🚩 Pages</button>
-          <button type="button" data-tab="profile" class="tab-trigger w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold">🔒 Profile Privacy &amp; Settings</button>
-          <hr class="my-1.5 border-slate-100" />
-          <button type="button" id="sidebarLogoutBtn" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-red-50 text-left text-xs font-bold text-red-600">🚪 Log Out</button>
+          <button type="button" data-tab="friends" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold text-slate-700">
+            <span>Friends 👥</span>
+          </button>
+          <button type="button" data-tab="feed" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold text-slate-700">
+            <span>Top stories ❤️‍🔥</span>
+          </button>
+          <button type="button" data-tab="groups" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold text-slate-700">
+            <span>Groups 🫂</span>
+          </button>
+          <button type="button" data-tab="pages" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold text-slate-700">
+            <span>Pages 📄</span>
+          </button>
+          <button type="button" data-tab="friends" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold text-slate-700">
+            <span>Following</span>
+          </button>
+          <button type="button" id="leftSeeMoreBtn" class="w-full flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-teal-50 text-teal-700 text-[11px] font-extrabold">
+            See more
+          </button>
+          <div id="leftExtraLinks" class="hidden space-y-1 pt-1">
+            <button type="button" data-tab="profile" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-teal-50 text-left text-[11px] font-semibold text-slate-600">
+              <span>👤 <span id="sideName">GREAT BOOK Member</span></span>
+            </button>
+            <button type="button" id="sidebarLogoutBtn" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-red-50 text-left text-[11px] font-bold text-red-600">
+              <span>🚪 Log Out</span>
+            </button>
+          </div>
+
+          <hr class="my-2 border-slate-200" />
+
+          <button type="button" data-tab="feed" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold text-slate-700">
+            <span>Videos &amp; Reels 🎥</span>
+          </button>
+          <button type="button" data-tab="feed" class="tab-trigger w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-semibold text-slate-700">
+            <span>Top Reels 🎞️</span>
+          </button>
         </div>
       </aside>
 
-      <!-- CENTER COLUMN -->
-      <section class="order-1 md:order-2 md:col-span-6 space-y-4">
+      <!-- CENTER COLUMN (EXPANDED WIDTH) -->
+      <section class="order-1 md:order-2 md:col-span-8 px-3 md:px-0 space-y-4">
 
         <!-- VIEW 1: NEWS FEED -->
         <div id="view-feed" class="view-section space-y-4">
@@ -617,11 +644,29 @@
 
       </section>
 
-      <!-- RIGHT SIDEBAR (NO TRENDING NOW) -->
-      <aside class="order-3 md:order-3 md:col-span-3 space-y-4">
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-teal-100 space-y-2">
-          <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Explore Great Book</h3>
-          <input id="sideSearchInput" type="text" placeholder="Search posts, friends, pages..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600" />
+      <!-- RIGHT SIDEBAR (TOUCHES RIGHT EDGE: Settings -> Explore -> Search -> Suggested Friends -> See more) -->
+      <aside class="order-3 md:order-3 md:col-span-2 pl-2 pr-0 md:pl-0">
+        <div class="bg-white rounded-l-2xl md:rounded-r-none md:rounded-l-2xl p-3 shadow-sm border-y border-l border-teal-100 space-y-2.5">
+          <button type="button" id="rightSettingsBtn" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-left text-xs font-bold text-slate-800">
+            <span>⚙️ Settings</span>
+          </button>
+
+          <div class="px-1">
+            <h3 class="text-xs font-extrabold text-slate-700">Explore</h3>
+          </div>
+
+          <div>
+            <input id="sideSearchInput" type="text" placeholder="Search..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600" />
+          </div>
+
+          <div class="space-y-1.5 pt-1">
+            <h4 class="text-[11px] font-extrabold text-slate-600 px-1">Suggested Friends</h4>
+            <div id="rightSuggestedFriends" class="space-y-1.5"></div>
+          </div>
+
+          <button type="button" id="rightSeeMoreBtn" class="w-full flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-teal-50 text-teal-700 text-[11px] font-extrabold">
+            See more
+          </button>
         </div>
       </aside>
 
@@ -629,7 +674,7 @@
 
     <!-- FOOTER WITH PRIVACY POLICY & TERMS OF USE -->
     <footer class="bg-white border-t border-teal-100 py-3.5 px-4 text-xs text-slate-600">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="max-w-full mx-auto flex flex-wrap items-center justify-between gap-3">
         <span>© GREAT BOOK — Live Social &amp; Privacy Platform</span>
         <div class="flex flex-wrap items-center gap-4 font-bold">
           <button type="button" data-open-legal="privacy" class="open-legal-btn text-teal-700 hover:underline">Privacy Policy</button>
@@ -772,6 +817,7 @@
       let writingStyle = { bg: '#f0fdfa', text: '#0f766e', border: '#5eead4', circleIcon: '●', circleClass: 'bg-teal-600' };
       let pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
       let selectedShareAudience = currentUser.privacy.defaultPost || 'public';
+      let rightSuggestedExpanded = false;
 
       function escapeHtml(str) {
         return String(str || '')
@@ -1009,7 +1055,7 @@
         }
         const { data, error } = await sb
           .from('posts')
-          .select('id, user_id, author_name, body, media_type, media_url, privacy, style_json, reactions_json, created_at')
+          .select('id, user_id, author_name, body, feeling, location_tag, media_type, media_url, privacy, style_json, reactions_json, created_at')
           .order('created_at', { ascending: false })
           .limit(30);
 
@@ -1165,6 +1211,7 @@
         document.getElementById('mainApp').classList.remove('hidden');
         checkMultiDeviceAndWarn(simulateSecondDevice);
         syncUserUI();
+        renderRightSuggestedFriends();
         await loadLivePosts();
       }
 
@@ -1274,7 +1321,6 @@
         const initials = (currentUser.name || 'GB').split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'GB';
         renderAvatarInto(document.getElementById('brandCircleAvatarBtn'), initials);
         renderAvatarInto(document.getElementById('headerAvatar'), initials);
-        renderAvatarInto(document.getElementById('sideAvatar'), initials);
         renderAvatarInto(document.getElementById('composerCircleAvatar'), initials);
 
         document.getElementById('composerBelowAvatarName').textContent = currentUser.name;
@@ -1314,6 +1360,26 @@
         renderProfileMedia();
       }
 
+      function renderRightSuggestedFriends() {
+        const container = document.getElementById('rightSuggestedFriends');
+        if (!container) return;
+        const list = rightSuggestedExpanded ? suggestedPeople : suggestedPeople.slice(0, 2);
+        container.innerHTML = list.map(p => {
+          const added = socialState.friends.some(f => f.name === p.name);
+          const sent = socialState.requestedNames.includes(p.name);
+          const label = added ? 'Friends ✓' : (sent ? 'Sent' : '+ Add');
+          return `
+            <div class="p-2 rounded-xl bg-teal-50/60 border border-slate-100 flex items-center justify-between gap-1.5">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-slate-800 truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[10px] text-slate-500 truncate">${escapeHtml(p.mutual)}</div>
+              </div>
+              <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn px-2 py-1 rounded-lg ${added ? 'bg-slate-200 text-slate-700' : 'bg-teal-600 text-white'} text-[10px] font-bold flex-shrink-0">${label}</button>
+            </div>
+          `;
+        }).join('');
+      }
+
       function renderFriendsSection() {
         const isRequested = name => socialState.requestedNames.includes(name);
         const isFriend = name => socialState.friends.some(f => f.name === name);
@@ -1343,6 +1409,8 @@
             <div><strong>${escapeHtml(f.name)}</strong><span class="block text-slate-400">${escapeHtml(f.note)}</span></div>
           </div>
         `).join('');
+
+        renderRightSuggestedFriends();
       }
 
       function renderGroupsAndPages() {
@@ -1549,7 +1617,7 @@
           const btns = REACTION_EMOJIS.map(em => {
             const active = p.userReaction === em;
             const count = Number(reactions[em] || 0);
-            return `<button type="button" data-id="${p.id}" data-em="${em}" class="react-btn px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 ${active ? 'bg-teal-600 text-white shadow' : 'bg-slate-100 hover:bg-teal-50 text-slate-700'}"><span>${em}</span>${count > 0 ? `<span>${count}</span>` : ''}</button>`;
+            return `<button type="button" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(em)}" class="react-btn px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 ${active ? 'bg-teal-600 text-white shadow' : 'bg-slate-100 hover:bg-teal-50 text-slate-700'}"><span>${em}</span>${count > 0 ? `<span>${count}</span>` : ''}</button>`;
           }).join('');
 
           const style = p.style_json || {};
@@ -1695,6 +1763,7 @@
               if (authUser) {
                 const uploaded = await uploadToStorage(pendingUpload.file, pendingUpload.mediaType, authUser.id);
                 storagePath = uploaded.storagePath;
+                if (uploaded.mediaUrl) mediaUrl = uploaded.mediaUrl;
               }
             }
           }
@@ -1712,6 +1781,8 @@
                   user_id: authUser.id,
                   author_name: currentUser.name,
                   body: bodyText,
+                  feeling: feelingText,
+                  location_tag: locationText,
                   media_type: mediaType,
                   media_url: mediaUrl,
                   privacy: selectedShareAudience,
@@ -1763,6 +1834,24 @@
         opt.addEventListener('click', async () => {
           await executeShareWithAudience(opt.getAttribute('data-share-audience'));
         });
+      });
+
+      document.getElementById('leftSeeMoreBtn').addEventListener('click', () => {
+        const extra = document.getElementById('leftExtraLinks');
+        const btn = document.getElementById('leftSeeMoreBtn');
+        const hidden = extra.classList.toggle('hidden');
+        btn.textContent = hidden ? 'See more' : 'See less';
+      });
+
+      document.getElementById('rightSettingsBtn').addEventListener('click', () => {
+        switchView('profile');
+        switchProfileSubtab('fbsettings');
+      });
+
+      document.getElementById('rightSeeMoreBtn').addEventListener('click', () => {
+        rightSuggestedExpanded = !rightSuggestedExpanded;
+        document.getElementById('rightSeeMoreBtn').textContent = rightSuggestedExpanded ? 'See less' : 'See more';
+        renderRightSuggestedFriends();
       });
 
       document.body.addEventListener('click', async e => {
@@ -1823,12 +1912,13 @@
 
         const reactBtn = e.target.closest('.react-btn');
         if (reactBtn) {
-          const id = Number(reactBtn.getAttribute('data-id'));
+          const rawId = reactBtn.getAttribute('data-id');
+          const id = Number.isNaN(Number(rawId)) ? rawId : Number(rawId);
           const em = reactBtn.getAttribute('data-em');
           let updatedReactions = null;
 
           posts = posts.map(p => {
-            if (Number(p.id) !== id) return p;
+            if (String(p.id) !== String(id)) return p;
             const r = Object.assign({ '👍': 0, '❤️': 0, '😂': 0, '😮': 0, '😢': 0, '🙏': 0 }, p.reactions_json || {});
             let nextUserReaction = em;
             if (p.userReaction === em) {
@@ -1846,7 +1936,7 @@
 
           savePostsLocal();
           renderPosts(getSearchFilter());
-          if (sb && updatedReactions) {
+          if (sb && updatedReactions && typeof id === 'number') {
             await sb.from('posts').update({ reactions_json: updatedReactions }).eq('id', id).catch(() => {});
           }
           return;
