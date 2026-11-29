@@ -1,1801 +1,622 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Great Book</title>
-
-<style>
-:root {
-  --gb-primary: #0d9488;
-  --gb-primary-hover: #0f766e;
-  --gb-accent: #14b8a6;
-  --gb-bg: #f0fdfa;
-  --gb-card: #ffffff;
-  --gb-text: #042f2e;
-  --gb-muted: #475569;
-  --gb-border: #ccfbf1;
-  --gb-soft: #e6fffa;
-  --gb-danger: #dc2626;
-  --gb-danger-hover: #b91c1c;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: linear-gradient(135deg, #e6fffa, #f0fdfa);
-  color: var(--gb-text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  padding-bottom: 40px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.appHeader {
-  background: linear-gradient(135deg, var(--gb-primary), var(--gb-accent));
-  color: #ffffff;
-  text-align: center;
-  padding: 22px 14px;
-  font-size: 30px;
-  font-weight: bold;
-  letter-spacing: 0.8px;
-  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.22);
-}
-
-.container {
-  width: 100%;
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 14px;
-}
-
-button {
-  background: var(--gb-primary);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 18px;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s ease, opacity 0.2s ease;
-}
-
-button:hover {
-  background: var(--gb-primary-hover);
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-input,
-textarea,
-select {
-  width: 100%;
-  background: var(--gb-card);
-  color: var(--gb-text);
-  border: 1px solid #99f6e4;
-  border-radius: 10px;
-  padding: 12px;
-  font-family: Arial, sans-serif;
-  font-size: 15px;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: 2px solid var(--gb-accent);
-  border-color: var(--gb-accent);
-}
-
-a {
-  color: var(--gb-primary);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-::selection {
-  background: #ccfbf1;
-  color: var(--gb-text);
-}
-
-/* AUTH & OTP & RESET CARDS */
-#authForm,
-#otpForm,
-#resetPasswordForm {
-  background: var(--gb-card);
-  max-width: 460px;
-  margin: 28px auto;
-  padding: 26px 22px;
-  border-radius: 18px;
-  box-shadow: 0 8px 26px rgba(13, 148, 136, 0.12);
-  border: 1px solid var(--gb-border);
-}
-
-#authForm h2,
-#otpForm h2,
-#resetPasswordForm h2 {
-  text-align: center;
-  color: var(--gb-primary);
-  margin-top: 0;
-  margin-bottom: 12px;
-}
-
-#authForm input,
-#otpForm input,
-#resetPasswordForm input {
-  margin: 9px 0;
-}
-
-#submitBtn,
-#verifyOtpBtn,
-#updatePasswordBtn,
-#saveProfileBtn {
-  width: 100%;
-  padding: 13px;
-  font-size: 16px;
-  margin-top: 8px;
-}
-
-#resendOtpBtn,
-#backToLoginBtn,
-#logoutBtn,
-.secondaryBtn {
-  width: 100%;
-  margin-top: 8px;
-  background: var(--gb-soft);
-  color: var(--gb-primary);
-  border: 1px solid #99f6e4;
-}
-
-#resendOtpBtn:hover,
-#backToLoginBtn:hover,
-#logoutBtn:hover,
-.secondaryBtn:hover {
-  background: #ccfbf1;
-}
-
-.switch {
-  text-align: center;
-  margin-top: 14px;
-  font-size: 14px;
-}
-
-/* SEARCH BAR */
-.greatBookSearch {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  margin: 14px auto;
-  max-width: 780px;
-  background: var(--gb-card);
-  border: 1px solid var(--gb-border);
-  border-radius: 16px;
-  box-shadow: 0 3px 12px rgba(13, 148, 136, 0.08);
-}
-
-.greatBookSearch input {
-  flex: 1;
-  min-width: 0;
-}
-
-/* NAVIGATION */
-#mainNavigation {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  overflow-x: auto;
-  white-space: nowrap;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  gap: 8px;
-  padding: 10px 14px;
-  background: var(--gb-card);
-  border-bottom: 1px solid var(--gb-border);
-  border-radius: 14px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 10px rgba(13, 148, 136, 0.07);
-}
-
-#mainNavigation button {
-  flex: 0 0 auto;
-  padding: 10px 16px;
-  border-radius: 20px;
-  background: var(--gb-soft);
-  color: var(--gb-primary);
-}
-
-#mainNavigation button:hover,
-#mainNavigation button.activeNav {
-  background: var(--gb-primary);
-  color: #ffffff;
-}
-
-/* HOME WELCOME & STATS */
-.homeBanner {
-  background: linear-gradient(135deg, var(--gb-primary), var(--gb-accent));
-  color: #ffffff;
-  padding: 22px;
-  border-radius: 18px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.2);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-}
-
-.homeBanner h2 {
-  margin: 0 0 6px 0;
-  font-size: 24px;
-}
-
-.homeBanner p {
-  margin: 0;
-  opacity: 0.95;
-  font-size: 14px;
-}
-
-.homeStats {
-  display: flex;
-  gap: 10px;
-}
-
-.statPill {
-  background: rgba(255, 255, 255, 0.18);
-  padding: 10px 14px;
-  border-radius: 12px;
-  text-align: center;
-  min-width: 96px;
-}
-
-.statPill strong {
-  display: block;
-  font-size: 18px;
-}
-
-.statPill span {
-  font-size: 12px;
-  opacity: 0.9;
-}
-
-/* SECTIONS & CARDS */
-.postBox,
-.feedBox,
-#friendsSection,
-.infoSection,
-#profile {
-  background: var(--gb-card);
-  padding: 20px;
-  border-radius: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.08);
-  border: 1px solid var(--gb-border);
-}
-
-#profile {
-  max-width: 720px;
-  margin: 20px auto;
-}
-
-.profileHeaderCard {
-  background: var(--gb-soft);
-  border: 1px solid #99f6e4;
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.profileHeaderCard h3 {
-  margin: 0 0 4px 0;
-  color: var(--gb-primary);
-  font-size: 20px;
-}
-
-.profileHeaderCard p {
-  margin: 4px 0;
-  color: var(--gb-muted);
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.profileMyPosts {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--gb-border);
-}
-
-.profileMyPosts h3 {
-  margin-top: 0;
-  color: var(--gb-primary);
-}
-
-.postBox h2,
-.feedBox h2,
-#friendsSection h2,
-.infoSection h2,
-#profile h2 {
-  margin-top: 0;
-  color: var(--gb-primary);
-}
-
-#postText {
-  min-height: 115px;
-  resize: vertical;
-}
-
-#createPostBtn {
-  margin-top: 12px;
-  padding: 12px 22px;
-  font-size: 15px;
-}
-
-#newsFeed {
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-
-.postCard {
-  padding: 16px;
-  margin-bottom: 14px;
-  border: 1px solid var(--gb-border);
-  border-radius: 14px;
-  background: #fafffe;
-}
-
-.postTopRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.postAuthor {
-  font-weight: bold;
-  color: var(--gb-primary);
-  margin-bottom: 2px;
-  font-size: 15px;
-}
-
-.postTime {
-  color: var(--gb-muted);
-  font-size: 12px;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.deletePostBtn {
-  background: #fef2f2;
-  color: var(--gb-danger);
-  border: 1px solid #fecaca;
-  padding: 6px 12px;
-  font-size: 12px;
-  border-radius: 8px;
-}
-
-.deletePostBtn:hover {
-  background: var(--gb-danger);
-  color: #ffffff;
-}
-
-.postBody {
-  margin: 0 0 12px 0;
-  white-space: pre-wrap;
-  font-size: 15px;
-}
-
-.postStats {
-  display: flex;
-  gap: 14px;
-  font-size: 13px;
-  color: var(--gb-muted);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gb-border);
-}
-
-.postActions {
-  display: flex;
-  gap: 10px;
-  padding-top: 10px;
-}
-
-.actionBtn {
-  flex: 1;
-  background: var(--gb-soft);
-  color: var(--gb-primary);
-  padding: 9px 12px;
-  border-radius: 8px;
-}
-
-.actionBtn:hover {
-  background: #ccfbf1;
-}
-
-.actionBtn.liked {
-  background: var(--gb-primary);
-  color: #ffffff;
-}
-
-/* COMMENTS SECTION */
-.commentsBox {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--gb-border);
-}
-
-.commentList {
-  margin-bottom: 10px;
-}
-
-.commentItem {
-  background: #ffffff;
-  border: 1px solid var(--gb-border);
-  border-radius: 10px;
-  padding: 9px 12px;
-  margin-bottom: 8px;
-  font-size: 14px;
-}
-
-.commentAuthor {
-  font-weight: bold;
-  color: var(--gb-text);
-  margin-right: 6px;
-}
-
-.commentTime {
-  font-size: 11px;
-  color: var(--gb-muted);
-  display: block;
-  margin-top: 3px;
-}
-
-.commentForm {
-  display: flex;
-  gap: 8px;
-}
-
-.commentForm input {
-  flex: 1;
-  padding: 9px 12px;
-  font-size: 14px;
-}
-
-.commentForm button {
-  padding: 9px 14px;
-  white-space: nowrap;
-}
-
-/* FRIENDS SECTION */
-.friendsSearch,
-.friendsTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.friendsSearch input {
-  flex: 1;
-  min-width: 180px;
-}
-
-.friendRow {
-  padding: 12px;
-  margin: 8px 0;
-  background: #fafffe;
-  border: 1px solid var(--gb-border);
-  border-radius: 10px;
-}
-
-.friendRow p {
-  margin: 4px 0 8px 0;
-  color: var(--gb-muted);
-}
-
-.friendRow button {
-  margin-right: 8px;
-  margin-top: 4px;
-}
-
-#message {
-  text-align: center;
-  font-weight: 600;
-  margin-top: 12px;
-}
-
-@media (max-width: 600px) {
-  .appHeader {
-    font-size: 25px;
-    padding: 18px 10px;
-  }
-
-  .postBox,
-  .feedBox,
-  #friendsSection,
-  .infoSection,
-  #profile {
-    padding: 15px;
-  }
-
-  .commentForm {
-    flex-direction: column;
-  }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great Book</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --card-bg: rgba(18, 24, 38, 0.9);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .gemini-ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.25;
+      transition: opacity 0.5s ease;
+      background:
+        radial-gradient(circle at 20% 20%, #4285f4 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, #9b72cb 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, #d96570 0%, transparent 45%),
+        radial-gradient(circle at 75% 75%, #38bdf8 0%, transparent 40%);
+      filter: blur(70px);
+      animation: geminiAmbientShift 10s ease-in-out infinite alternate;
+    }
+    body.gemini-active .gemini-ambient-bg {
+      opacity: 0.75;
+      animation-duration: 4.5s;
+    }
+    @keyframes geminiAmbientShift {
+      0% { transform: scale(1) rotate(0deg); filter: blur(65px) hue-rotate(0deg); }
+      50% { transform: scale(1.12) rotate(8deg); filter: blur(75px) hue-rotate(25deg); }
+      100% { transform: scale(1.05) rotate(-6deg); filter: blur(65px) hue-rotate(-20deg); }
+    }
+    @keyframes geminiBorderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes geminiTextFlow {
+      to { background-position: 200% center; }
+    }
+    .container { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: geminiTextFlow 6s linear infinite;
+    }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
+      color: #fff;
+      border-color: transparent;
+    }
+    .gemini-glow-box {
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570, #38bdf8, #4285f4);
+      background-size: 300% 300%;
+      animation: geminiBorderFlow 6s ease infinite;
+      box-shadow: 0 0 24px rgba(155, 114, 203, 0.25);
+    }
+    .gemini-glow-box:focus-within {
+      box-shadow: 0 0 36px rgba(66, 133, 244, 0.45), 0 0 60px rgba(217, 101, 112, 0.35);
+      animation-duration: 3s;
+    }
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border-subtle);
+    }
+    .gemini-glow-box .card { border: none; }
+    .section-view { display: none; flex-direction: column; gap: 16px; }
+    .section-view.active { display: flex; }
+    .cover-banner {
+      height: 115px;
+      border-radius: 12px;
+      background: linear-gradient(120deg, #1d4ed8, #6d28d9, #be185d);
+      background-size: cover;
+      background-position: center;
+      margin-bottom: -40px;
+    }
+    .profile-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 8px;
+    }
+    .avatar-box {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--bg-dark);
+      background: #1e293b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-meta { margin-top: 10px; }
+    .profile-name { font-size: 1.15rem; font-weight: 700; }
+    .profile-handle { font-size: 0.86rem; color: var(--text-muted); }
+    .profile-bio { margin-top: 8px; font-size: 0.9rem; line-height: 1.45; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 5px; }
+    input[type="text"], input[type="tel"], select, textarea {
+      width: 100%;
+      background: rgba(11, 15, 25, 0.8);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { border: none; border-radius: 10px; padding: 9px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text-main); }
+    .btn-gemini {
+      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570);
+      background-size: 200% 200%;
+      color: #fff;
+      animation: geminiBorderFlow 5s ease infinite;
+    }
+    .btn-small { padding: 6px 12px; font-size: 0.82rem; }
+    .status-banner { margin-top: 10px; font-size: 0.84rem; color: #4ade80; min-height: 18px; }
+    .preview-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .preview-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-subtle); background: #000; }
+    .preview-item img, .preview-item video { max-width: 150px; max-height: 120px; display: block; }
+    .remove-media {
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px;
+      border-radius: 50%; background: rgba(0, 0, 0, 0.75); color: #fff; padding: 0; font-size: 11px;
+    }
+    .post-item { padding: 14px 0; border-top: 1px solid var(--border-subtle); }
+    .post-item:first-child { border-top: none; padding-top: 0; }
+    .post-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+    .post-text { font-size: 0.94rem; line-height: 1.45; margin-bottom: 10px; }
+    .post-media { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .post-media img, .post-media video { max-width: 100%; max-height: 340px; border-radius: 12px; }
+    .comment-box-wrapper {
+      margin-top: 8px; border-radius: 12px; padding: 1.5px;
+      background: rgba(255, 255, 255, 0.08); transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .comment-box-wrapper:focus-within {
+      background: linear-gradient(120deg, #4285f4, #9b72cb, #d96570, #38bdf8);
+      background-size: 300% 300%;
+      animation: geminiBorderFlow 3s ease infinite;
+      box-shadow: 0 0 22px rgba(155, 114, 203, 0.45);
+    }
+    .comment-input-row { display: flex; gap: 6px; background: #0f1524; border-radius: 11px; padding: 6px; }
+    .comment-input-row input { border: none; background: transparent; padding: 6px 8px; }
+    .comments-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .comment-pill { background: rgba(255, 255, 255, 0.05); padding: 7px 11px; border-radius: 9px; font-size: 0.86rem; }
+    .contact-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 0; border-top: 1px solid var(--border-subtle);
+    }
+    .contact-row:first-child { border-top: none; padding-top: 0; }
+    .contact-name { font-size: 0.92rem; font-weight: 600; }
+    .contact-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .badge-joined {
+      font-size: 0.75rem; color: #38bdf8; background: rgba(56, 189, 248, 0.12);
+      padding: 3px 8px; border-radius: 999px; margin-left: 6px;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="gemini-ambient-bg"></div>
 
-<header class="appHeader">Great Book</header>
-
-<div class="container">
-
-  <!-- LOGIN AND SIGNUP -->
-  <div id="authForm">
-    <h2 id="heading">Welcome Back!</h2>
-    <p style="text-align:center" id="description">Login to your Great Book account</p>
-
-    <input id="email" type="email" placeholder="Email Address" required>
-    <input id="password" type="password" placeholder="Password (minimum 6 characters)" required>
-
-    <button id="submitBtn" type="button">Log In</button>
-
-    <div style="text-align:center; margin:14px 0 6px;">
-      <a id="forgotPassword" href="#">Forgot Password?</a>
-    </div>
-
-    <div class="switch">
-      <span id="switchText">Don't have an account?</span>
-      <a id="switchLink">Sign Up</a>
-    </div>
-  </div>
-
-  <!-- EMAIL OTP VERIFICATION -->
-  <div id="otpForm" class="hidden">
-    <h2>Verify Your Email</h2>
-    <p style="text-align:center;">Enter the 6-digit code sent to your email.</p>
-
-    <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code">
-    <button id="verifyOtpBtn" type="button">Verify Email</button>
-    <button id="resendOtpBtn" type="button">Resend Code</button>
-    <button id="backToLoginBtn" type="button">Back to Login</button>
-    <p id="otpMessage" style="text-align:center;"></p>
-  </div>
-
-  <!-- RESET PASSWORD -->
-  <div id="resetPasswordForm" class="hidden">
-    <h2>Reset Your Password</h2>
-    <p style="text-align:center">Enter your new password</p>
-
-    <input id="newPassword" type="password" placeholder="New Password (minimum 6 characters)">
-    <button id="updatePasswordBtn" type="button">Update Password</button>
-    <p id="resetMessage" style="text-align:center;"></p>
-  </div>
-
-  <!-- USER PROFILE -->
-  <div id="profile" class="hidden">
-    <h2>My Profile</h2>
-
-    <div class="profileHeaderCard">
-      <h3 id="profileDisplayName">Great Book Member</h3>
-      <p id="userEmail"></p>
-      <p id="profileBioPreview">No bio added yet.</p>
-    </div>
-
-    <input id="fullName" type="text" placeholder="Enter Your Full Name">
-    <textarea id="aboutMe" placeholder="Tell us about yourself" style="height:100px; resize:vertical;"></textarea>
-
-    <button id="saveProfileBtn" type="button">Save Profile</button>
-    <p id="profileMessage" style="text-align:center;"></p>
-
-    <button id="backToHomeFromProfileBtn" class="secondaryBtn" type="button">Back to Home Feed</button>
-    <button id="logoutBtn" type="button">Log Out</button>
-
-    <div class="profileMyPosts">
-      <h3>My Posts (<span id="myPostsCount">0</span>)</h3>
-      <div id="myPostsList">
-        <p style="color: var(--gb-muted);">Loading your posts...</p>
+  <div class="container">
+    <div class="brand-bar">
+      <div class="brand-title">Great Book</div>
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" id="tab-profile" onclick="switchTab('profile')">Profile & Posts</button>
+        <button type="button" class="tab-btn" id="tab-settings" onclick="switchTab('settings')">Settings</button>
+        <button type="button" class="tab-btn" id="tab-contacts" onclick="switchTab('contacts')">Contacts</button>
       </div>
     </div>
-  </div>
 
-  <!-- GREAT BOOK HOME PAGE -->
-  <div id="homePage" class="hidden">
-
-    <div class="greatBookSearch">
-      <input id="greatBookSearchInput" type="search" placeholder="Search posts on Great Book...">
-      <button id="greatBookSearchBtn" type="button">Search</button>
-    </div>
-
-    <nav id="mainNavigation">
-      <button id="homeNavBtn" class="activeNav" type="button">Home</button>
-      <button id="friendsBtn" type="button">Friends</button>
-      <button id="groupsBtn" type="button">Groups</button>
-      <button id="pagesBtn" type="button">Pages</button>
-      <button id="reelsBtn" type="button">Great Reels</button>
-      <button id="dreamsBtn" type="button">Great Dreams</button>
-      <button id="myProfileBtn" type="button">My Profile</button>
-    </nav>
-
-    <!-- FRIENDS SECTION -->
-    <section id="friendsSection" class="hidden">
-      <h2>Great Book Friends</h2>
-
-      <div class="friendsSearch">
-        <input id="friendsSearchInput" type="search" placeholder="Search people on Great Book...">
-        <button id="friendsSearchBtn" type="button">Search</button>
-      </div>
-
-      <div id="friendsSearchResults"></div>
-
-      <div class="friendsTabs">
-        <button id="receivedRequestsBtn" type="button">Received Requests</button>
-        <button id="sentRequestsBtn" type="button">Sent Requests</button>
-        <button id="friendsListBtn" type="button">My Friends</button>
-      </div>
-
-      <div id="friendsContent">Select an option to view your friends.</div>
-    </section>
-
-    <!-- EXTRA TABS SECTION -->
-    <section id="extraSection" class="infoSection hidden">
-      <h2 id="extraSectionTitle">Great Book</h2>
-      <p id="extraSectionText">This feature is coming soon on Great Book.</p>
-    </section>
-
-    <!-- FEED VIEW -->
-    <main id="feedView">
-      <section class="homeBanner">
-        <div>
-          <h2 id="homeWelcomeTitle">Welcome to Great Book!</h2>
-          <p id="homeWelcomeSubtitle">Share thoughts, connect with friends, and explore your turquoise community.</p>
+    <div id="view-profile" class="section-view active">
+      <div class="card">
+        <div class="cover-banner" id="profileCoverDisplay"></div>
+        <div class="profile-header-row">
+          <div class="avatar-box" id="profileAvatarDisplay">AM</div>
+          <button type="button" class="btn-ghost btn-small" onclick="switchTab('settings')">Edit Profile</button>
         </div>
-        <div class="homeStats">
-          <div class="statPill">
-            <strong id="totalPostsStat">0</strong>
-            <span>Total Posts</span>
-          </div>
-          <div class="statPill">
-            <strong id="myPostsStat">0</strong>
-            <span>My Posts</span>
+        <div class="profile-meta">
+          <div class="profile-name" id="profileNameDisplay">Alex Morgan</div>
+          <div class="profile-handle" id="profileHandleDisplay">@alex_morgan</div>
+          <p class="profile-bio" id="profileBioDisplay">Building community spaces on Great Book.</p>
+        </div>
+      </div>
+
+      <div class="gemini-glow-box">
+        <div class="card">
+          <textarea
+            id="postInput"
+            placeholder="Share a post, photo, or video..."
+            onfocus="activateGeminiWindow(true)"
+            onblur="activateGeminiWindow(false)"
+          ></textarea>
+          <input type="file" id="imagePicker" accept="image/*" multiple hidden />
+          <input type="file" id="videoPicker" accept="video/*" multiple hidden />
+          <div id="previewGrid" class="preview-grid"></div>
+          <div class="toolbar">
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" onclick="document.getElementById('imagePicker').click()">+ Photo</button>
+              <button type="button" class="btn-ghost" onclick="document.getElementById('videoPicker').click()">+ Video</button>
+            </div>
+            <button type="button" class="btn-gemini" onclick="createPost()">Publish Post</button>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="postBox">
-        <h2>Create a Post</h2>
-        <textarea id="postText" placeholder="What's on your mind?"></textarea>
-        <button id="createPostBtn" type="button">Create Post</button>
-      </section>
-
-      <section class="feedBox">
-        <h2>News Feed</h2>
-        <div id="newsFeed">
-          <p>Welcome to your Great Book News Feed!</p>
+      <div class="card">
+        <h3 style="font-size: 1rem; margin-bottom: 10px;">Saved Posts</h3>
+        <div id="profileFeed">
+          <p id="emptyPostsMsg" style="color: var(--text-muted); font-size: 0.88rem;">No posts saved on profile yet.</p>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
 
+    <div id="view-settings" class="section-view">
+      <div class="card">
+        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Profile Settings</h3>
+        <div class="form-grid">
+          <div>
+            <label for="inputDisplayName">Display Name</label>
+            <input type="text" id="inputDisplayName" value="Alex Morgan" />
+          </div>
+          <div>
+            <label for="inputUsername">Username</label>
+            <input type="text" id="inputUsername" value="@alex_morgan" />
+          </div>
+          <div>
+            <label for="inputBio">Bio</label>
+            <textarea id="inputBio">Building community spaces on Great Book.</textarea>
+          </div>
+          <div>
+            <label for="avatarFilePicker">Profile Photo</label>
+            <input type="file" id="avatarFilePicker" accept="image/*" />
+          </div>
+          <div>
+            <label for="coverFilePicker">Cover Photo</label>
+            <input type="file" id="coverFilePicker" accept="image/*" />
+          </div>
+          <div>
+            <label for="selectPostVisibility">Post Visibility</label>
+            <select id="selectPostVisibility">
+              <option value="public">Everyone</option>
+              <option value="connections">Connections Only</option>
+              <option value="private">Only Me</option>
+            </select>
+          </div>
+          <div class="switch-row">
+            <span>Allow Comments</span>
+            <input type="checkbox" id="toggleAllowComments" checked />
+          </div>
+          <div class="switch-row">
+            <span>Allow Contact Matching</span>
+            <input type="checkbox" id="toggleContactMatch" checked />
+          </div>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn-gemini" onclick="saveProfileSettings()">Save Settings</button>
+        </div>
+        <div class="status-banner" id="settingsStatus"></div>
+      </div>
+    </div>
+
+    <div id="view-contacts" class="section-view">
+      <div class="card">
+        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Contact Scanning & Invites</h3>
+        <p style="font-size: 0.84rem; color: var(--text-muted);">Scan contacts to find members on Great Book or invite friends.</p>
+        <div class="toolbar">
+          <div class="btn-row">
+            <button type="button" class="btn-gemini" onclick="scanDeviceContacts()">Scan Contacts</button>
+            <button type="button" class="btn-ghost" onclick="copyInviteLink()">Copy Invite Link</button>
+          </div>
+        </div>
+        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+          <label for="manualContactName">Add Contact</label>
+          <div class="btn-row" style="margin-top: 6px;">
+            <input type="text" id="manualContactName" placeholder="Name" style="flex: 1; min-width: 130px;" />
+            <input type="tel" id="manualContactPhone" placeholder="+1 555 0199" style="flex: 1; min-width: 130px;" />
+            <button type="button" class="btn-ghost" onclick="addTestContact()">Add</button>
+          </div>
+        </div>
+        <div class="status-banner" id="contactStatus"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1rem; margin-bottom: 10px;">Contacts List</h3>
+        <div id="contactsList"></div>
+      </div>
+    </div>
   </div>
 
-  <p id="message"></p>
+  <script>
+    const REFERRAL_LINK = 'https://greatbook.app/join?ref=alex_morgan';
+    let stagedMedia = [];
+    let uploadedAvatarDataUrl = '';
+    let uploadedCoverDataUrl = '';
 
-</div>
+    let contactsData = [
+      { id: 1, name: 'Sarah Jenkins', phone: '+1 555 0121', onGreatBook: true, connected: false, invited: false },
+      { id: 2, name: 'David Chen', phone: '+1 555 0144', onGreatBook: true, connected: false, invited: false },
+      { id: 3, name: 'Maya Lin', phone: '+1 555 0178', onGreatBook: false, connected: false, invited: false },
+      { id: 4, name: 'Omar Farooq', phone: '+1 555 0192', onGreatBook: false, connected: false, invited: false }
+    ];
 
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL = 'https://iwxxvprwcmvjcqfcgwlm.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let isSignup = false;
-let currentUserId = null;
-let currentUserEmail = '';
-let greatBookFriendRows = [];
-const openCommentBoxes = new Set();
-
-const email = document.getElementById('email');
-const password = document.getElementById('password');
-const message = document.getElementById('message');
-const authForm = document.getElementById('authForm');
-const profile = document.getElementById('profile');
-const homePage = document.getElementById('homePage');
-const feedView = document.getElementById('feedView');
-const friendsSection = document.getElementById('friendsSection');
-const extraSection = document.getElementById('extraSection');
-const newsFeed = document.getElementById('newsFeed');
-
-function showMessage(text, color = '#0f766e') {
-  if (!message) return;
-  message.textContent = text;
-  message.style.color = color;
-}
-
-window.addEventListener('error', (event) => {
-  console.error('Page Error:', event.error || event.message);
-  showMessage('Script error: ' + (event.message || 'Unknown error'), 'red');
-});
-
-window.addEventListener('unhandledrejection', (event) => {
-  console.error('Unhandled Promise Error:', event.reason);
-  const msg = event.reason?.message || String(event.reason || 'Unknown error');
-  showMessage('Error: ' + msg, 'red');
-});
-
-function showProfileMessage(text, color = '#0f766e') {
-  const result = document.getElementById('profileMessage');
-  if (!result) return;
-  result.textContent = text;
-  result.style.color = color;
-}
-
-function setActiveNav(buttonId) {
-  document.querySelectorAll('#mainNavigation button').forEach(btn => {
-    btn.classList.toggle('activeNav', btn.id === buttonId);
-  });
-}
-
-function showFeedTab() {
-  profile.classList.add('hidden');
-  homePage.classList.remove('hidden');
-  friendsSection.classList.add('hidden');
-  extraSection.classList.add('hidden');
-  feedView.classList.remove('hidden');
-  setActiveNav('homeNavBtn');
-}
-
-function showLogin() {
-  currentUserId = null;
-  currentUserEmail = '';
-  profile.classList.add('hidden');
-  homePage.classList.add('hidden');
-  document.getElementById('otpForm').classList.add('hidden');
-  document.getElementById('resetPasswordForm').classList.add('hidden');
-  document.getElementById('otpCode').value = '';
-  document.getElementById('otpMessage').textContent = '';
-  authForm.classList.remove('hidden');
-  document.getElementById('fullName').value = '';
-  document.getElementById('aboutMe').value = '';
-  showProfileMessage('');
-}
-
-async function loadProfile(user) {
-  showProfileMessage('Loading profile...');
-
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('full_name, about')
-    .eq('id', user.id)
-    .maybeSingle();
-
-  if (error) {
-    showProfileMessage('Could not load profile: ' + error.message, 'red');
-    return;
-  }
-
-  const savedName = data?.full_name || '';
-  const savedAbout = data?.about || '';
-
-  document.getElementById('fullName').value = savedName;
-  document.getElementById('aboutMe').value = savedAbout;
-  document.getElementById('profileDisplayName').textContent = savedName || 'Great Book Member';
-  document.getElementById('profileBioPreview').textContent = savedAbout || 'No bio added yet.';
-  document.getElementById('homeWelcomeTitle').textContent =
-    savedName ? `Welcome back, ${savedName}!` : 'Welcome to Great Book!';
-
-  showProfileMessage('');
-}
-
-async function getAuthorNameMap(userIds) {
-  const uniqueIds = [...new Set(userIds.filter(Boolean))];
-  const map = new Map();
-
-  if (!uniqueIds.length) return map;
-
-  const { data } = await supabase
-    .from('profiles')
-    .select('id, full_name')
-    .in('id', uniqueIds);
-
-  (data || []).forEach(p => {
-    if (p.full_name) {
-      map.set(p.id, p.full_name);
-    }
-  });
-
-  return map;
-}
-
-async function deletePost(postId, buttonEl) {
-  if (!currentUserId) {
-    showMessage('Please log in first.', 'red');
-    return;
-  }
-
-  const confirmed = window.confirm('Are you sure you want to delete this post?');
-  if (!confirmed) return;
-
-  buttonEl.disabled = true;
-  showMessage('Deleting post...');
-
-  try {
-    const { error } = await supabase
-      .from('posts')
-      .delete()
-      .eq('id', postId)
-      .eq('author_id', currentUserId);
-
-    if (error) throw error;
-
-    openCommentBoxes.delete(postId);
-    showMessage('Post deleted successfully!', 'green');
-    await loadPosts();
-  } catch (err) {
-    showMessage('Could not delete post: ' + err.message, 'red');
-    buttonEl.disabled = false;
-  }
-}
-
-async function toggleLike(postId, buttonEl) {
-  if (!currentUserId) {
-    showMessage('Please log in first to like posts.', 'red');
-    return;
-  }
-
-  buttonEl.disabled = true;
-
-  try {
-    const { data: existingLike, error: checkError } = await supabase
-      .from('post_likes')
-      .select('id')
-      .eq('post_id', postId)
-      .eq('user_id', currentUserId)
-      .maybeSingle();
-
-    if (checkError) throw checkError;
-
-    if (existingLike) {
-      const { error: deleteError } = await supabase
-        .from('post_likes')
-        .delete()
-        .eq('id', existingLike.id);
-      if (deleteError) throw deleteError;
-    } else {
-      const { error: insertError } = await supabase
-        .from('post_likes')
-        .insert({
-          post_id: postId,
-          user_id: currentUserId
-        });
-      if (insertError) throw insertError;
+    function activateGeminiWindow(active) {
+      document.body.classList.toggle('gemini-active', active);
     }
 
-    await loadPosts();
-  } catch (err) {
-    showMessage('Like error: ' + err.message, 'red');
-    buttonEl.disabled = false;
-  }
-}
-
-async function addComment(postId, inputEl, buttonEl) {
-  const commentText = inputEl.value.trim();
-
-  if (!commentText) {
-    showMessage('Please write a comment first.', 'red');
-    return;
-  }
-
-  if (!currentUserId) {
-    showMessage('Please log in first to comment.', 'red');
-    return;
-  }
-
-  buttonEl.disabled = true;
-
-  try {
-    const { error } = await supabase
-      .from('post_comments')
-      .insert({
-        post_id: postId,
-        user_id: currentUserId,
-        content: commentText
+    function switchTab(tabName) {
+      ['profile', 'settings', 'contacts'].forEach((name) => {
+        document.getElementById('view-' + name).classList.toggle('active', name === tabName);
+        document.getElementById('tab-' + name).classList.toggle('active', name === tabName);
       });
-
-    if (error) throw error;
-
-    openCommentBoxes.add(postId);
-    inputEl.value = '';
-    await loadPosts();
-  } catch (err) {
-    showMessage('Could not add comment: ' + err.message, 'red');
-    buttonEl.disabled = false;
-  }
-}
-
-function renderMyPostsInProfile(myPosts) {
-  const countEl = document.getElementById('myPostsCount');
-  const listEl = document.getElementById('myPostsList');
-  if (!countEl || !listEl) return;
-
-  countEl.textContent = String(myPosts.length);
-  listEl.replaceChildren();
-
-  if (!myPosts.length) {
-    const emptyP = document.createElement('p');
-    emptyP.style.color = '#475569';
-    emptyP.textContent = 'You have not created any posts yet.';
-    listEl.appendChild(emptyP);
-    return;
-  }
-
-  myPosts.forEach(p => {
-    const item = document.createElement('div');
-    item.className = 'postCard';
-
-    const topRow = document.createElement('div');
-    topRow.className = 'postTopRow';
-
-    const timeSpan = document.createElement('span');
-    timeSpan.className = 'postTime';
-    timeSpan.textContent = new Date(p.created_at).toLocaleString();
-
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'deletePostBtn';
-    delBtn.textContent = 'Delete';
-    delBtn.addEventListener('click', () => deletePost(p.id, delBtn));
-
-    topRow.appendChild(timeSpan);
-    topRow.appendChild(delBtn);
-
-    const bodyP = document.createElement('p');
-    bodyP.className = 'postBody';
-    bodyP.textContent = p.content;
-
-    item.appendChild(topRow);
-    item.appendChild(bodyP);
-    listEl.appendChild(item);
-  });
-}
-
-async function loadPosts() {
-  if (!newsFeed) return;
-
-  newsFeed.textContent = 'Loading posts...';
-
-  const { data: posts, error } = await supabase
-    .from('posts')
-    .select('id, content, created_at, author_id')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    newsFeed.textContent = 'Could not load posts: ' + error.message;
-    return;
-  }
-
-  const allPosts = posts || [];
-  const mine = currentUserId ? allPosts.filter(p => p.author_id === currentUserId) : [];
-
-  document.getElementById('totalPostsStat').textContent = String(allPosts.length);
-  document.getElementById('myPostsStat').textContent = String(mine.length);
-  renderMyPostsInProfile(mine);
-
-  newsFeed.replaceChildren();
-
-  if (!allPosts.length) {
-    const emptyP = document.createElement('p');
-    emptyP.textContent = 'No posts yet. Be the first to post on Great Book!';
-    newsFeed.appendChild(emptyP);
-    return;
-  }
-
-  const postIds = allPosts.map(p => p.id);
-
-  const [{ data: likesData }, { data: commentsData }] = await Promise.all([
-    supabase.from('post_likes').select('post_id, user_id').in('post_id', postIds),
-    supabase.from('post_comments').select('id, post_id, user_id, content, created_at').in('post_id', postIds).order('created_at', { ascending: true })
-  ]);
-
-  const likesList = likesData || [];
-  const commentsList = commentsData || [];
-
-  const authorMap = await getAuthorNameMap([
-    ...allPosts.map(p => p.author_id),
-    ...commentsList.map(c => c.user_id)
-  ]);
-
-  allPosts.forEach(post => {
-    const card = document.createElement('div');
-    card.className = 'postCard';
-
-    const postLikes = likesList.filter(l => l.post_id === post.id);
-    const postComments = commentsList.filter(c => c.post_id === post.id);
-    const userLiked = currentUserId ? postLikes.some(l => l.user_id === currentUserId) : false;
-    const isOwner = currentUserId && post.author_id === currentUserId;
-
-    const topRow = document.createElement('div');
-    topRow.className = 'postTopRow';
-
-    const authorInfo = document.createElement('div');
-    const authorDiv = document.createElement('div');
-    authorDiv.className = 'postAuthor';
-    authorDiv.textContent = authorMap.get(post.author_id) || 'Great Book Member';
-
-    const timeSpan = document.createElement('span');
-    timeSpan.className = 'postTime';
-    timeSpan.textContent = new Date(post.created_at).toLocaleString();
-
-    authorInfo.appendChild(authorDiv);
-    authorInfo.appendChild(timeSpan);
-    topRow.appendChild(authorInfo);
-
-    if (isOwner) {
-      const deleteBtn = document.createElement('button');
-      deleteBtn.type = 'button';
-      deleteBtn.className = 'deletePostBtn';
-      deleteBtn.textContent = 'Delete';
-      deleteBtn.addEventListener('click', () => deletePost(post.id, deleteBtn));
-      topRow.appendChild(deleteBtn);
     }
 
-    const bodyP = document.createElement('p');
-    bodyP.className = 'postBody';
-    bodyP.textContent = post.content;
+    document.getElementById('avatarFilePicker').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedAvatarDataUrl = reader.result; };
+      reader.readAsDataURL(file);
+    });
 
-    const statsDiv = document.createElement('div');
-    statsDiv.className = 'postStats';
+    document.getElementById('coverFilePicker').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedCoverDataUrl = reader.result; };
+      reader.readAsDataURL(file);
+    });
 
-    const likeCountSpan = document.createElement('span');
-    likeCountSpan.textContent = `${postLikes.length} ${postLikes.length === 1 ? 'Like' : 'Likes'}`;
+    function saveProfileSettings() {
+      const name = document.getElementById('inputDisplayName').value.trim() || 'Great Book User';
+      let handle = document.getElementById('inputUsername').value.trim() || '@user';
+      if (!handle.startsWith('@')) handle = '@' + handle;
+      const bio = document.getElementById('inputBio').value.trim();
 
-    const commentCountSpan = document.createElement('span');
-    commentCountSpan.textContent = `${postComments.length} ${postComments.length === 1 ? 'Comment' : 'Comments'}`;
+      document.getElementById('profileNameDisplay').textContent = name;
+      document.getElementById('profileHandleDisplay').textContent = handle;
+      document.getElementById('profileBioDisplay').textContent = bio;
 
-    statsDiv.appendChild(likeCountSpan);
-    statsDiv.appendChild(commentCountSpan);
-
-    const actionsDiv = document.createElement('div');
-    actionsDiv.className = 'postActions';
-
-    const likeBtn = document.createElement('button');
-    likeBtn.type = 'button';
-    likeBtn.className = userLiked ? 'actionBtn liked' : 'actionBtn';
-    likeBtn.textContent = userLiked ? 'Liked' : 'Like';
-    likeBtn.addEventListener('click', () => toggleLike(post.id, likeBtn));
-
-    const commentsBox = document.createElement('div');
-    commentsBox.className = openCommentBoxes.has(post.id) ? 'commentsBox' : 'commentsBox hidden';
-
-    const commentToggleBtn = document.createElement('button');
-    commentToggleBtn.type = 'button';
-    commentToggleBtn.className = 'actionBtn';
-    commentToggleBtn.textContent = 'Comment';
-    commentToggleBtn.addEventListener('click', () => {
-      const isHidden = commentsBox.classList.toggle('hidden');
-      if (!isHidden) {
-        openCommentBoxes.add(post.id);
+      const avatarBox = document.getElementById('profileAvatarDisplay');
+      if (uploadedAvatarDataUrl) {
+        avatarBox.innerHTML = `<img src="${uploadedAvatarDataUrl}" alt="Avatar" />`;
       } else {
-        openCommentBoxes.delete(post.id);
+        avatarBox.textContent = name.slice(0, 2).toUpperCase();
       }
-    });
 
-    actionsDiv.appendChild(likeBtn);
-    actionsDiv.appendChild(commentToggleBtn);
-
-    const commentListDiv = document.createElement('div');
-    commentListDiv.className = 'commentList';
-
-    if (!postComments.length) {
-      const noCommentP = document.createElement('p');
-      noCommentP.style.color = '#475569';
-      noCommentP.style.fontSize = '13px';
-      noCommentP.style.margin = '0 0 10px 0';
-      noCommentP.textContent = 'No comments yet. Write the first comment!';
-      commentListDiv.appendChild(noCommentP);
-    } else {
-      postComments.forEach(c => {
-        const cItem = document.createElement('div');
-        cItem.className = 'commentItem';
-
-        const cAuthor = document.createElement('span');
-        cAuthor.className = 'commentAuthor';
-        cAuthor.textContent = (authorMap.get(c.user_id) || 'Great Book Member') + ':';
-
-        const cText = document.createElement('span');
-        cText.textContent = ' ' + c.content;
-
-        const cTime = document.createElement('span');
-        cTime.className = 'commentTime';
-        cTime.textContent = new Date(c.created_at).toLocaleString();
-
-        cItem.appendChild(cAuthor);
-        cItem.appendChild(cText);
-        cItem.appendChild(cTime);
-        commentListDiv.appendChild(cItem);
-      });
-    }
-
-    const commentFormDiv = document.createElement('div');
-    commentFormDiv.className = 'commentForm';
-
-    const commentInput = document.createElement('input');
-    commentInput.type = 'text';
-    commentInput.placeholder = 'Write a comment...';
-
-    const commentSubmitBtn = document.createElement('button');
-    commentSubmitBtn.type = 'button';
-    commentSubmitBtn.textContent = 'Post Comment';
-
-    commentSubmitBtn.addEventListener('click', () => addComment(post.id, commentInput, commentSubmitBtn));
-    commentInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        addComment(post.id, commentInput, commentSubmitBtn);
+      if (uploadedCoverDataUrl) {
+        document.getElementById('profileCoverDisplay').style.backgroundImage = `url('${uploadedCoverDataUrl}')`;
       }
-    });
 
-    commentFormDiv.appendChild(commentInput);
-    commentFormDiv.appendChild(commentSubmitBtn);
-
-    commentsBox.appendChild(commentListDiv);
-    commentsBox.appendChild(commentFormDiv);
-
-    card.appendChild(topRow);
-    card.appendChild(bodyP);
-    card.appendChild(statsDiv);
-    card.appendChild(actionsDiv);
-    card.appendChild(commentsBox);
-
-    newsFeed.appendChild(card);
-  });
-}
-
-function showUser(user) {
-  currentUserId = user.id;
-  currentUserEmail = user.email || '';
-  authForm.classList.add('hidden');
-  profile.classList.add('hidden');
-  document.getElementById('otpForm').classList.add('hidden');
-  document.getElementById('resetPasswordForm').classList.add('hidden');
-  showFeedTab();
-
-  document.getElementById('userEmail').textContent = 'Email: ' + currentUserEmail;
-  showMessage('');
-
-  loadProfile(user);
-  loadPosts();
-}
-
-const createPostBtn = document.getElementById('createPostBtn');
-const postText = document.getElementById('postText');
-
-if (createPostBtn && postText) {
-  createPostBtn.addEventListener('click', async () => {
-    const content = postText.value.trim();
-
-    if (!content) {
-      showMessage('Please write something before posting.', 'red');
-      return;
+      const status = document.getElementById('settingsStatus');
+      status.textContent = 'Settings saved.';
+      setTimeout(() => { status.textContent = ''; }, 2500);
     }
 
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-
-    if (userError || !userData.user) {
-      showMessage('Please log in first to create a post.', 'red');
-      return;
-    }
-
-    createPostBtn.disabled = true;
-    showMessage('Publishing post...');
-
-    try {
-      const { error } = await supabase
-        .from('posts')
-        .insert({
-          author_id: userData.user.id,
-          content: content
-        });
-
-      if (error) throw error;
-
-      postText.value = '';
-      showMessage('Post published successfully!', 'green');
-      await loadPosts();
-    } catch (err) {
-      showMessage('Could not create post: ' + err.message, 'red');
-    } finally {
-      createPostBtn.disabled = false;
-    }
-  });
-}
-
-document.getElementById('homeNavBtn')?.addEventListener('click', () => {
-  showFeedTab();
-  loadPosts();
-});
-
-document.getElementById('backToHomeFromProfileBtn')?.addEventListener('click', () => {
-  showFeedTab();
-  loadPosts();
-});
-
-document.getElementById('myProfileBtn')?.addEventListener('click', async () => {
-  const { data, error } = await supabase.auth.getUser();
-
-  if (error || !data.user) {
-    showMessage('Please log in first.', 'red');
-    return;
-  }
-
-  homePage.classList.add('hidden');
-  profile.classList.remove('hidden');
-  await loadProfile(data.user);
-  await loadPosts();
-});
-
-function openExtraTab(buttonId, title, description) {
-  homePage.classList.remove('hidden');
-  profile.classList.add('hidden');
-  feedView.classList.add('hidden');
-  friendsSection.classList.add('hidden');
-  extraSection.classList.remove('hidden');
-  document.getElementById('extraSectionTitle').textContent = title;
-  document.getElementById('extraSectionText').textContent = description;
-  setActiveNav(buttonId);
-}
-
-document.getElementById('groupsBtn')?.addEventListener('click', () => {
-  openExtraTab('groupsBtn', 'Great Book Groups', 'Create and join community groups on Great Book.');
-});
-
-document.getElementById('pagesBtn')?.addEventListener('click', () => {
-  openExtraTab('pagesBtn', 'Great Book Pages', 'Follow pages, creators, and brands on Great Book.');
-});
-
-document.getElementById('reelsBtn')?.addEventListener('click', () => {
-  openExtraTab('reelsBtn', 'Great Reels', 'Short videos and highlights from the Great Book community.');
-});
-
-document.getElementById('dreamsBtn')?.addEventListener('click', () => {
-  openExtraTab('dreamsBtn', 'Great Dreams', 'Share goals, ideas, and inspiration on Great Book.');
-});
-
-document.getElementById('switchLink')?.addEventListener('click', () => {
-  isSignup = !isSignup;
-
-  document.getElementById('heading').textContent =
-    isSignup ? 'Create Your Account' : 'Welcome Back!';
-  document.getElementById('description').textContent =
-    isSignup ? 'Join the Great Book community' : 'Login to your Great Book account';
-  document.getElementById('submitBtn').textContent =
-    isSignup ? 'Sign Up' : 'Log In';
-  document.getElementById('switchText').textContent =
-    isSignup ? 'Already have an account?' : "Don't have an account?";
-  document.getElementById('switchLink').textContent =
-    isSignup ? 'Log In' : 'Sign Up';
-
-  showMessage('');
-});
-
-document.getElementById('backToLoginBtn')?.addEventListener('click', () => {
-  isSignup = false;
-  document.getElementById('heading').textContent = 'Welcome Back!';
-  document.getElementById('description').textContent = 'Login to your Great Book account';
-  document.getElementById('submitBtn').textContent = 'Log In';
-  document.getElementById('switchText').textContent = "Don't have an account?";
-  document.getElementById('switchLink').textContent = 'Sign Up';
-  showLogin();
-  showMessage('');
-});
-
-document.getElementById('forgotPassword')?.addEventListener('click', async (event) => {
-  event.preventDefault();
-
-  const e = email.value.trim();
-  if (!e) {
-    showMessage('Please enter your email address first.', 'red');
-    return;
-  }
-
-  showMessage('Sending password reset email...');
-
-  const { error } = await supabase.auth.resetPasswordForEmail(e, {
-    redirectTo: 'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
-  });
-
-  if (error) {
-    showMessage(error.message, 'red');
-  } else {
-    showMessage('Password reset link sent! Please check your email.', 'green');
-  }
-});
-
-document.getElementById('verifyOtpBtn')?.addEventListener('click', async () => {
-  const e = email.value.trim();
-  const token = document.getElementById('otpCode').value.trim();
-  const btn = document.getElementById('verifyOtpBtn');
-  const otpMessage = document.getElementById('otpMessage');
-
-  if (!/^\d{6}$/.test(token)) {
-    otpMessage.textContent = 'Please enter the 6-digit code.';
-    otpMessage.style.color = 'red';
-    return;
-  }
-
-  btn.disabled = true;
-  otpMessage.textContent = 'Verifying your email...';
-
-  try {
-    const { data, error } = await supabase.auth.verifyOtp({
-      email: e,
-      token: token,
-      type: 'signup'
-    });
-
-    if (error) {
-      otpMessage.textContent = error.message;
-      otpMessage.style.color = 'red';
-    } else {
-      document.getElementById('otpForm').classList.add('hidden');
-      showUser(data.user);
-      showMessage('Email verified successfully!', 'green');
-    }
-  } catch (err) {
-    otpMessage.textContent = err.message;
-    otpMessage.style.color = 'red';
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-document.getElementById('resendOtpBtn')?.addEventListener('click', async () => {
-  const e = email.value.trim();
-  const btn = document.getElementById('resendOtpBtn');
-  const otpMessage = document.getElementById('otpMessage');
-
-  if (!e) {
-    otpMessage.textContent = 'Email address is missing.';
-    otpMessage.style.color = 'red';
-    return;
-  }
-
-  btn.disabled = true;
-  otpMessage.textContent = 'Sending a new code...';
-
-  try {
-    const { error } = await supabase.auth.resend({
-      type: 'signup',
-      email: e
-    });
-
-    if (error) {
-      otpMessage.textContent = error.message;
-      otpMessage.style.color = 'red';
-    } else {
-      otpMessage.textContent = 'A new verification code has been sent to your email.';
-      otpMessage.style.color = 'green';
-    }
-  } catch (err) {
-    otpMessage.textContent = err.message;
-    otpMessage.style.color = 'red';
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-document.getElementById('submitBtn')?.addEventListener('click', async () => {
-  const e = email.value.trim();
-  const p = password.value;
-
-  if (!e || !p) {
-    showMessage('Please enter your email and password.', 'red');
-    return;
-  }
-
-  if (p.length < 6) {
-    showMessage('Password must be at least 6 characters.', 'red');
-    return;
-  }
-
-  const btn = document.getElementById('submitBtn');
-  btn.disabled = true;
-  showMessage('Please wait...');
-
-  try {
-    if (isSignup) {
-      const result = await supabase.auth.signUp({
-        email: e,
-        password: p,
-        options: {
-          emailRedirectTo: 'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
+    function handleMediaSelect(files, type) {
+      Array.from(files).forEach((file) => {
+        const maxMB = type === 'image' ? 10 : 50;
+        if (file.size > maxMB * 1024 * 1024) {
+          alert(`"${file.name}" exceeds ${maxMB}MB limit.`);
+          return;
         }
+        stagedMedia.push({ type, url: URL.createObjectURL(file) });
       });
-
-      if (result.error) {
-        showMessage(result.error.message, 'red');
-      } else if (result.data.session) {
-        showUser(result.data.user);
-        showMessage('Account created successfully!', 'green');
-      } else {
-        authForm.classList.add('hidden');
-        document.getElementById('otpForm').classList.remove('hidden');
-        document.getElementById('otpCode').value = '';
-        document.getElementById('otpMessage').textContent = '';
-        showMessage('A 6-digit verification code has been sent to your email.', 'green');
-      }
-    } else {
-      const result = await supabase.auth.signInWithPassword({
-        email: e,
-        password: p
-      });
-
-      if (result.error) {
-        showMessage(result.error.message, 'red');
-      } else {
-        showUser(result.data.user);
-        showMessage('Login successful!', 'green');
-      }
-    }
-  } catch (err) {
-    showMessage(err.message, 'red');
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-document.getElementById('updatePasswordBtn')?.addEventListener('click', async () => {
-  const newPassword = document.getElementById('newPassword').value;
-  const resetMessage = document.getElementById('resetMessage');
-
-  if (newPassword.length < 6) {
-    resetMessage.textContent = 'Password must be at least 6 characters.';
-    resetMessage.style.color = 'red';
-    return;
-  }
-
-  const { error } = await supabase.auth.updateUser({
-    password: newPassword
-  });
-
-  if (error) {
-    resetMessage.textContent = error.message;
-    resetMessage.style.color = 'red';
-  } else {
-    resetMessage.textContent = 'Password updated successfully!';
-    resetMessage.style.color = 'green';
-  }
-});
-
-document.getElementById('saveProfileBtn')?.addEventListener('click', async () => {
-  const btn = document.getElementById('saveProfileBtn');
-  btn.disabled = true;
-  showProfileMessage('Saving profile...');
-
-  try {
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-
-    if (userError || !userData.user) {
-      showProfileMessage('Please log in first.', 'red');
-      return;
+      renderPreviews();
     }
 
-    const user = userData.user;
-    const fullName = document.getElementById('fullName').value.trim();
-    const about = document.getElementById('aboutMe').value.trim();
-
-    const { error } = await supabase
-      .from('profiles')
-      .upsert({
-        id: user.id,
-        full_name: fullName,
-        about: about
-      }, {
-        onConflict: 'id'
-      });
-
-    if (error) {
-      showProfileMessage('Error: ' + error.message, 'red');
-    } else {
-      document.getElementById('profileDisplayName').textContent = fullName || 'Great Book Member';
-      document.getElementById('profileBioPreview').textContent = about || 'No bio added yet.';
-      document.getElementById('homeWelcomeTitle').textContent =
-        fullName ? `Welcome back, ${fullName}!` : 'Welcome to Great Book!';
-      showProfileMessage('Profile saved successfully!', 'green');
-      await loadPosts();
-    }
-  } catch (err) {
-    showProfileMessage(err.message, 'red');
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-document.getElementById('logoutBtn')?.addEventListener('click', async () => {
-  const btn = document.getElementById('logoutBtn');
-  btn.disabled = true;
-
-  const { error } = await supabase.auth.signOut();
-  btn.disabled = false;
-
-  if (error) {
-    showProfileMessage('Logout error: ' + error.message, 'red');
-    return;
-  }
-
-  showLogin();
-  showMessage('You have logged out.');
-});
-
-supabase.auth.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY') {
-    authForm.classList.add('hidden');
-    profile.classList.add('hidden');
-    homePage.classList.add('hidden');
-    document.getElementById('resetPasswordForm').classList.remove('hidden');
-    showMessage('');
-  }
-});
-
-try {
-  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-
-  if (sessionError) {
-    showMessage('Session error: ' + sessionError.message, 'red');
-  } else if (sessionData.session) {
-    showUser(sessionData.session.user);
-  }
-} catch (err) {
-  showMessage('Auth init error: ' + err.message, 'red');
-}
-
-const searchBtn = document.getElementById('greatBookSearchBtn');
-const searchInput = document.getElementById('greatBookSearchInput');
-
-function performGreatBookSearch() {
-  const query = searchInput.value.trim().toLowerCase();
-  const posts = newsFeed.children;
-
-  Array.from(posts).forEach(post => {
-    if (!query) {
-      post.style.display = '';
-      return;
-    }
-
-    const postText = post.textContent.toLowerCase();
-    post.style.display = postText.includes(query) ? '' : 'none';
-  });
-}
-
-searchBtn?.addEventListener('click', performGreatBookSearch);
-searchInput?.addEventListener('input', performGreatBookSearch);
-
-const friendsBtn = document.getElementById('friendsBtn');
-const friendsSearchInput = document.getElementById('friendsSearchInput');
-const friendsSearchBtn = document.getElementById('friendsSearchBtn');
-const friendsSearchResults = document.getElementById('friendsSearchResults');
-const receivedRequestsBtn = document.getElementById('receivedRequestsBtn');
-const sentRequestsBtn = document.getElementById('sentRequestsBtn');
-const friendsListBtn = document.getElementById('friendsListBtn');
-const friendsContent = document.getElementById('friendsContent');
-
-if (friendsBtn && friendsSection) {
-  friendsBtn.addEventListener('click', async () => {
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-
-    if (userError || !userData.user) {
-      showMessage('Please log in first.', 'red');
-      return;
-    }
-
-    homePage.classList.remove('hidden');
-    profile.classList.add('hidden');
-    feedView.classList.add('hidden');
-    extraSection.classList.add('hidden');
-    friendsSection.classList.remove('hidden');
-    setActiveNav('friendsBtn');
-
-    await gbLoadFriendData();
-  });
-}
-
-async function gbLoadFriendData() {
-  if (!friendsContent) return;
-
-  friendsContent.textContent = 'Loading friends...';
-
-  try {
-    const { data: rpcData, error: rpcError } = await supabase.rpc('get_great_book_friend_data');
-    if (rpcError) throw rpcError;
-
-    greatBookFriendRows = rpcData || [];
-    gbRenderReceivedRequests();
-  } catch (err) {
-    console.error('Friends loading error:', err);
-    friendsContent.textContent = 'Could not load friends: ' + err.message;
-  }
-}
-
-function gbCreateFriendButton(label, action) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = label;
-  button.addEventListener('click', action);
-  return button;
-}
-
-function gbRenderFriendRow(row, actionButtons = []) {
-  const item = document.createElement('div');
-  item.className = 'friendRow';
-
-  const name = document.createElement('strong');
-  name.textContent = row.full_name || row.username || 'Great Book User';
-  item.appendChild(name);
-
-  if (row.username) {
-    const username = document.createElement('p');
-    username.textContent = '@' + row.username;
-    item.appendChild(username);
-  }
-
-  actionButtons.forEach(button => item.appendChild(button));
-  return item;
-}
-
-function gbRenderReceivedRequests() {
-  friendsContent.replaceChildren();
-
-  const rows = greatBookFriendRows.filter(row =>
-    row.direction === 'received' && row.status === 'pending'
-  );
-
-  if (!rows.length) {
-    friendsContent.textContent = 'No received requests.';
-    return;
-  }
-
-  rows.forEach(row => {
-    const acceptButton = gbCreateFriendButton('Accept', () =>
-      gbHandleFriendRequest('accept_friend_request', row.request_id)
-    );
-    const declineButton = gbCreateFriendButton('Decline', () =>
-      gbHandleFriendRequest('decline_friend_request', row.request_id)
-    );
-    friendsContent.appendChild(gbRenderFriendRow(row, [acceptButton, declineButton]));
-  });
-}
-
-function gbRenderSentRequests() {
-  friendsContent.replaceChildren();
-
-  const rows = greatBookFriendRows.filter(row =>
-    row.direction === 'sent' && row.status === 'pending'
-  );
-
-  if (!rows.length) {
-    friendsContent.textContent = 'No sent requests.';
-    return;
-  }
-
-  rows.forEach(row => {
-    const cancelButton = gbCreateFriendButton('Cancel Request', () =>
-      gbHandleFriendRequest('cancel_friend_request', row.request_id)
-    );
-    friendsContent.appendChild(gbRenderFriendRow(row, [cancelButton]));
-  });
-}
-
-function gbRenderFriendsList() {
-  friendsContent.replaceChildren();
-
-  const rows = greatBookFriendRows.filter(row => row.status === 'accepted');
-
-  if (!rows.length) {
-    friendsContent.textContent = 'You have no friends yet.';
-    return;
-  }
-
-  rows.forEach(row => {
-    friendsContent.appendChild(gbRenderFriendRow(row));
-  });
-}
-
-async function gbHandleFriendRequest(functionName, requestId) {
-  try {
-    const { error: rpcError } = await supabase.rpc(functionName, {
-      p_request_id: requestId
+    document.getElementById('imagePicker').addEventListener('change', (e) => {
+      handleMediaSelect(e.target.files, 'image');
+      e.target.value = '';
     });
-    if (rpcError) throw rpcError;
 
-    showMessage('Friend request updated successfully!', 'green');
-    await gbLoadFriendData();
-  } catch (err) {
-    console.error('Friend request error:', err);
-    showMessage('Friend request error: ' + err.message, 'red');
-  }
-}
-
-async function gbSearchGreatBookUsers() {
-  const query = friendsSearchInput.value.trim();
-  friendsSearchResults.replaceChildren();
-
-  if (!query) {
-    friendsSearchResults.textContent = 'Please enter a name or username.';
-    return;
-  }
-
-  friendsSearchResults.textContent = 'Searching...';
-
-  try {
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-    if (userError || !userData.user) {
-      throw new Error('Please log in first.');
-    }
-
-    const { data: usersData, error: searchError } = await supabase.rpc('search_great_book_users', {
-      p_query: query
+    document.getElementById('videoPicker').addEventListener('change', (e) => {
+      handleMediaSelect(e.target.files, 'video');
+      e.target.value = '';
     });
-    if (searchError) throw searchError;
 
-    friendsSearchResults.replaceChildren();
-
-    if (!usersData || usersData.length === 0) {
-      friendsSearchResults.textContent = 'No users found.';
-      return;
+    function removeStagedMedia(index) {
+      URL.revokeObjectURL(stagedMedia[index].url);
+      stagedMedia.splice(index, 1);
+      renderPreviews();
     }
 
-    usersData.forEach(targetUser => {
-      if (targetUser.user_id === userData.user.id) return;
+    function renderPreviews() {
+      const grid = document.getElementById('previewGrid');
+      grid.innerHTML = '';
+      stagedMedia.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'preview-item';
+        div.innerHTML = item.type === 'image'
+          ? `<img src="${item.url}" alt="Preview" /><button type="button" class="remove-media" onclick="removeStagedMedia(${idx})">✕</button>`
+          : `<video src="${item.url}" controls></video><button type="button" class="remove-media" onclick="removeStagedMedia(${idx})">✕</button>`;
+        grid.appendChild(div);
+      });
+    }
 
-      const addButton = gbCreateFriendButton('Add Friend', async () => {
-        addButton.disabled = true;
+    function createPost() {
+      const input = document.getElementById('postInput');
+      const text = input.value.trim();
+      if (!text && stagedMedia.length === 0) return;
 
+      const emptyMsg = document.getElementById('emptyPostsMsg');
+      if (emptyMsg) emptyMsg.remove();
+
+      const allowComments = document.getElementById('toggleAllowComments').checked;
+      const postId = 'post-' + Date.now();
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const mediaHTML = stagedMedia.map((m) =>
+        m.type === 'image'
+          ? `<img src="${m.url}" alt="Post image" />`
+          : `<video src="${m.url}" controls></video>`
+      ).join('');
+
+      const commentHTML = allowComments ? `
+        <div class="comment-box-wrapper">
+          <div class="comment-input-row">
+            <input
+              type="text"
+              placeholder="Write a comment..."
+              onfocus="activateGeminiWindow(true)"
+              onblur="activateGeminiWindow(false)"
+              onkeydown="if(event.key === 'Enter') addComment('${postId}', this)"
+            />
+            <button type="button" class="btn-gemini btn-small" onclick="addComment('${postId}', this.previousElementSibling)">Comment</button>
+          </div>
+        </div>
+        <div class="comments-list"></div>
+      ` : `<div class="post-meta">Comments disabled.</div>`;
+
+      const postEl = document.createElement('div');
+      postEl.className = 'post-item';
+      postEl.id = postId;
+      postEl.innerHTML = `
+        <div class="post-meta">Saved to Profile • ${timeStr}</div>
+        ${text ? `<div class="post-text">${escapeHTML(text)}</div>` : ''}
+        ${mediaHTML ? `<div class="post-media">${mediaHTML}</div>` : ''}
+        ${commentHTML}
+      `;
+
+      document.getElementById('profileFeed').prepend(postEl);
+      input.value = '';
+      stagedMedia = [];
+      renderPreviews();
+    }
+
+    function addComment(postId, inputEl) {
+      const val = inputEl.value.trim();
+      if (!val) return;
+      const handle = document.getElementById('profileHandleDisplay').textContent;
+      const list = document.querySelector(`#${postId} .comments-list`);
+      const item = document.createElement('div');
+      item.className = 'comment-pill';
+      item.innerHTML = `<strong>${escapeHTML(handle)}:</strong> ${escapeHTML(val)}`;
+      list.appendChild(item);
+      inputEl.value = '';
+    }
+
+    async function scanDeviceContacts() {
+      const statusEl = document.getElementById('contactStatus');
+      if ('contacts' in navigator && typeof navigator.contacts.select === 'function') {
         try {
-          const { error: sendError } = await supabase.rpc('send_friend_request', {
-            p_receiver_id: targetUser.user_id
-          });
-          if (sendError) throw sendError;
-
-          addButton.textContent = 'Request Sent';
-          showMessage('Friend request sent successfully!', 'green');
-          await gbLoadFriendData();
-        } catch (sendErr) {
-          addButton.disabled = false;
-          showMessage('Could not send request: ' + sendErr.message, 'red');
+          const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+          if (picked && picked.length > 0) {
+            picked.forEach((c, i) => {
+              const phone = (c.tel && c.tel[0]) || 'No phone';
+              const name = (c.name && c.name[0]) || `Contact ${i + 1}`;
+              contactsData.unshift({
+                id: Date.now() + i,
+                name,
+                phone,
+                onGreatBook: phone.endsWith('1') || phone.endsWith('2'),
+                connected: false,
+                invited: false
+              });
+            });
+            statusEl.textContent = `Scanned ${picked.length} contact(s).`;
+          }
+        } catch (e) {
+          statusEl.textContent = 'Showing scanned contacts.';
         }
+      } else {
+        statusEl.textContent = `Scanned ${contactsData.length} contacts.`;
+      }
+      renderContacts();
+    }
+
+    function addTestContact() {
+      const nameInput = document.getElementById('manualContactName');
+      const phoneInput = document.getElementById('manualContactPhone');
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim() || '+1 555 0000';
+      if (!name) return;
+      contactsData.unshift({ id: Date.now(), name, phone, onGreatBook: false, connected: false, invited: false });
+      nameInput.value = '';
+      phoneInput.value = '';
+      renderContacts();
+    }
+
+    function connectContact(id) {
+      const target = contactsData.find((c) => c.id === id);
+      if (target) target.connected = true;
+      renderContacts();
+    }
+
+    function inviteContact(id) {
+      const target = contactsData.find((c) => c.id === id);
+      if (!target) return;
+      target.invited = true;
+      renderContacts();
+      const msg = `Join me on Great Book: ${REFERRAL_LINK}`;
+      if (navigator.share) {
+        navigator.share({ title: 'Great Book Invite', text: msg, url: REFERRAL_LINK }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      document.getElementById('contactStatus').textContent = `Invite ready for ${target.name}.`;
+    }
+
+    function copyInviteLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(REFERRAL_LINK).catch(() => {});
+      }
+      document.getElementById('contactStatus').textContent = `Copied: ${REFERRAL_LINK}`;
+    }
+
+    function renderContacts() {
+      const container = document.getElementById('contactsList');
+      container.innerHTML = '';
+      contactsData.forEach((c) => {
+        const row = document.createElement('div');
+        row.className = 'contact-row';
+        const badge = c.onGreatBook ? `<span class="badge-joined">On Great Book</span>` : '';
+        let btn = '';
+        if (c.onGreatBook) {
+          btn = c.connected
+            ? `<button type="button" class="btn-ghost btn-small" disabled>Connected</button>`
+            : `<button type="button" class="btn-gemini btn-small" onclick="connectContact(${c.id})">Connect</button>`;
+        } else {
+          btn = c.invited
+            ? `<button type="button" class="btn-ghost btn-small" onclick="inviteContact(${c.id})">Invited ✓</button>`
+            : `<button type="button" class="btn-gemini btn-small" onclick="inviteContact(${c.id})">Invite</button>`;
+        }
+        row.innerHTML = `
+          <div>
+            <div class="contact-name">${escapeHTML(c.name)}${badge}</div>
+            <div class="contact-sub">${escapeHTML(c.phone)}</div>
+          </div>
+          <div>${btn}</div>
+        `;
+        container.appendChild(row);
       });
+    }
 
-      friendsSearchResults.appendChild(gbRenderFriendRow(targetUser, [addButton]));
-    });
-  } catch (err) {
-    console.error('User search error:', err);
-    friendsSearchResults.textContent = 'Search error: ' + err.message;
-  }
-}
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
 
-receivedRequestsBtn?.addEventListener('click', gbRenderReceivedRequests);
-sentRequestsBtn?.addEventListener('click', gbRenderSentRequests);
-friendsListBtn?.addEventListener('click', gbRenderFriendsList);
-friendsSearchBtn?.addEventListener('click', gbSearchGreatBookUsers);
-friendsSearchInput?.addEventListener('keydown', event => {
-  if (event.key === 'Enter') {
-    gbSearchGreatBookUsers();
-  }
-});
-</script>
+    renderContacts();
+  </script>
 </body>
 </html>
