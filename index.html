@@ -574,15 +574,13 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      // =========================================================================
-      // 1. اپنی API URL اور PUBLISHABLE / ANON KEY یہاں ڈالیں (SECRET KEY نہ ڈالیں)
-      // =========================================================================
-      const SUPABASE_URL = 'YOUR_API_URL';
-      const SUPABASE_PUBLISHABLE_KEY = 'YOUR_PUBLISHABLE_KEY';
+            const SUPABASE_URL = 'https://iwxxvprwcmvjcqfcgwlm.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
       const MEDIA_BUCKET = 'posts-media';
 
       const MAX_IMAGE_BYTES = 5 * 1024 * 1024;  // 5 MB
       const MAX_VIDEO_BYTES = 20 * 1024 * 1024; // 20 MB
+
 
       const isSupabaseReady =
         typeof window.supabase !== 'undefined' &&
