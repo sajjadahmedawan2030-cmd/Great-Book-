@@ -200,7 +200,7 @@
     }
     .gb-mobile-tab-btn.is-active { background-color: var(--gb-surface-soft); color: var(--gb-primary-dark); }
 
-    .gb-avatar-wrap { position: relative; flex-shrink: 0; z-index: 5; }
+    .gb-avatar-wrap { position: relative; flex-shrink: 0; }
     .gb-avatar-circle {
       width: 36px;
       height: 36px;
@@ -217,33 +217,46 @@
       box-shadow: var(--gb-shadow-sm);
       cursor: pointer;
     }
-    .gb-avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .gb-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Moved from Home top-left to Profile Cover top-left */
-    .gb-mini-circle-wrap {
-      position: relative;
+    /* Small circle back on Home page */
+    .gb-home-small-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--gb-radius-pill);
+      background-color: var(--gb-primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background-color: rgba(255, 255, 255, 0.94);
-      padding: 4px 8px 4px 4px;
-      border-radius: var(--gb-radius-pill);
-      border: 1px solid var(--gb-primary);
-      box-shadow: var(--gb-shadow-sm);
-      z-index: 6;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid var(--gb-primary);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
     }
-    .gb-camera-badge {
-      width: 24px;
-      height: 24px;
+    .gb-home-small-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Camera attached directly to large Profile circle */
+    .gb-big-camera-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 32px;
+      height: 32px;
       border-radius: var(--gb-radius-pill);
-      background-color: var(--gb-surface-soft);
+      background-color: #ffffff;
       color: var(--gb-primary-dark);
-      font-size: 11px;
-      border: 1px solid var(--gb-primary);
+      font-size: 14px;
+      border: 2px solid var(--gb-primary);
+      box-shadow: var(--gb-shadow-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      z-index: 6;
     }
 
     .gb-cover {
@@ -391,11 +404,46 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--gb-text-muted);
-      padding: 6px 2px 8px;
+      padding: 6px 2px 6px;
       border-bottom: 1px solid var(--gb-accent-border);
     }
 
-    /* Bottom action row: Left = + Emoji Picker, Right = Share */
+    /* Facebook-style quick emojis directly beneath every photo/video + full emoji picker */
+    .gb-media-fb-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 2px 2px;
+    }
+    .gb-fb-quick-emoji-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: var(--gb-radius-pill);
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .gb-fb-quick-emoji-btn:hover {
+      transform: scale(1.15);
+      background-color: var(--gb-surface-soft);
+      border-color: var(--gb-primary);
+    }
+    .gb-fb-quick-emoji-btn.is-selected {
+      background-color: var(--gb-surface-soft);
+      border-color: var(--gb-primary);
+      transform: scale(1.08);
+    }
+    .gb-fb-quick-count {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gb-text-muted);
+    }
+
     .gb-post-footer-bar {
       position: relative;
       display: flex;
@@ -442,7 +490,6 @@
       color: var(--gb-primary-dark);
     }
 
-    /* Full Emoji Range Picker Panel (WhatsApp / Keyboard style) */
     .gb-full-emoji-picker {
       position: absolute;
       bottom: 44px;
@@ -465,11 +512,7 @@
       margin-bottom: 6px;
       border-bottom: 1px solid var(--gb-accent-border);
     }
-    .gb-emoji-cat-tabs {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-    }
+    .gb-emoji-cat-tabs { display: flex; gap: 4px; overflow-x: auto; }
     .gb-emoji-cat-btn {
       border: none;
       background: #f1f5f9;
@@ -481,10 +524,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .gb-emoji-cat-btn.is-active {
-      background: var(--gb-primary);
-      color: #ffffff;
-    }
+    .gb-emoji-cat-btn.is-active { background: var(--gb-primary); color: #ffffff; }
     .gb-emoji-grid {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -504,16 +544,10 @@
       align-items: center;
       justify-content: center;
     }
-    .gb-emoji-item-btn:hover {
-      background-color: var(--gb-surface-soft);
-      transform: scale(1.15);
-    }
-    .gb-emoji-item-btn.is-selected {
-      background-color: var(--gb-primary-soft);
-      outline: 2px solid var(--gb-primary);
-    }
+    .gb-emoji-item-btn:hover { background-color: var(--gb-surface-soft); transform: scale(1.15); }
+    .gb-emoji-item-btn.is-selected { background-color: var(--gb-primary-soft); outline: 2px solid var(--gb-primary); }
 
-    /* Real Facebook User Profile Styles (Layered cleanly above cover) */
+    /* Real Facebook User Profile Styles */
     .fb-profile-hero {
       background-color: var(--gb-surface);
       border-radius: var(--gb-radius-lg);
@@ -546,10 +580,17 @@
       position: relative;
       z-index: 4;
     }
+    .fb-profile-avatar-holder {
+      position: relative;
+      margin-top: -56px;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      z-index: 5;
+    }
     .fb-profile-avatar-lg {
       width: 112px;
       height: 112px;
-      margin-top: -56px;
       border-radius: var(--gb-radius-pill);
       border: 4px solid #ffffff;
       background-color: var(--gb-primary);
@@ -561,16 +602,9 @@
       justify-content: center;
       overflow: hidden;
       box-shadow: var(--gb-shadow-md);
-      flex-shrink: 0;
-      position: relative;
-      z-index: 5;
+      cursor: pointer;
     }
-    .fb-profile-avatar-lg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .fb-profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .fb-profile-nav {
       display: flex;
       align-items: center;
@@ -933,8 +967,8 @@
         <div class="gb-brand-row">
           <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
 
-          <!-- Large user circle moved from Profile to Home top-left -->
-          <div id="homeTopLeftUserCircle" class="gb-avatar-circle" title="User Profile Photo" style="width:42px;height:42px;font-size:14px;">GB</div>
+          <!-- Small circle returned to Home header -->
+          <button type="button" id="homeSmallCircleBtn" title="User Profile" class="gb-home-small-circle">GB</button>
 
           <div style="display:flex;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;border-radius:9999px;padding:4px 12px;">
             <span style="font-size:12px;margin-right:6px;color:#0f766e;">🔍</span>
@@ -1113,20 +1147,22 @@
         <!-- REAL FACEBOOK USER PROFILE PAGE -->
         <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:14px;">
 
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <button type="button" id="profileBackToHomeBtn" class="gb-btn gb-btn-soft">← Back</button>
+            <span style="font-size:12px;font-weight:800;color:var(--gb-text-muted);">Profile</span>
+          </div>
+
           <div class="fb-profile-hero">
-            <div id="fbProfileCover" class="fb-profile-cover">
-              <!-- Small circle & camera moved here: top-left of profile cover -->
-              <div class="gb-mini-circle-wrap">
-                <button type="button" id="profileCoverMiniCircleBtn" title="Profile Photo" class="gb-avatar-circle" style="width:32px;height:32px;font-size:11px;border-color:var(--gb-primary);">GB</button>
-                <button type="button" id="profileCoverCameraBtn" title="Change photo via Gallery or Camera" aria-label="Change photo via Gallery or Camera" class="gb-camera-badge">📷</button>
-                <input id="topAvatarGalleryInput" type="file" accept="image/*" class="hidden" />
-                <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
-              </div>
-            </div>
+            <div id="fbProfileCover" class="fb-profile-cover"></div>
 
             <div class="fb-profile-identity-bar">
               <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;">
-                <div id="fbProfileAvatar" class="fb-profile-avatar-lg">GB</div>
+                <div class="fb-profile-avatar-holder">
+                  <div id="fbProfileAvatar" title="Change Profile Photo" class="fb-profile-avatar-lg">GB</div>
+                  <button type="button" id="bigProfileCameraBtn" title="Change photo via Gallery or Camera" aria-label="Change photo via Gallery or Camera" class="gb-big-camera-badge">📷</button>
+                  <input id="topAvatarGalleryInput" type="file" accept="image/*" class="hidden" />
+                  <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
+                </div>
                 <div style="padding-bottom:4px;">
                   <h2 id="fbProfileName" style="margin:0;font-size:22px;font-weight:900;color:var(--gb-text);">GREAT BOOK Member</h2>
                   <p id="fbProfileBio" style="margin:2px 0 4px;font-size:13px;color:var(--gb-text-muted);"></p>
@@ -1290,28 +1326,29 @@
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
         : null;
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v9';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v9';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v9';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v10';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v10';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v10';
 
-      // Full WhatsApp / Keyboard-like Emoji Range categorized
+      const FB_QUICK_EMOJIS = ['👍', '❤️', '🤗', '😂', '😮', '😢'];
+
       const EMOJI_CATEGORIES = {
         smileys: {
           title: 'Smileys',
           emojis: [
             '😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩',
             '😘','😗','😚','😙','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨',
-            '😐','😑','😶','🙄','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒',
-            '🤕','🤢','🤮','🤧','🥵','🥶','🥴',' dizzy','🤯','🤠','🥳','😎','🤓','🧐','😕','😟',
+            '😐','😑','😶','🙄','😏','😒','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒',
+            '🤕','🤢','🤮','🤧','🥵','🥶','🥴','🤯','🤠','🥳','😎','🤓','🧐','😕','😟',
             '🙁','☹️','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖',
             '😣','😞','😓','😩','😫','😤','😡','😠','🤬','😈','👿','💀','💩','🤡','👹','👺'
-          ].filter(e => !e.includes(' '))
+          ]
         },
         gestures: {
           title: 'Gestures',
           emojis: [
             '👍','👎','👊','✊','🤛','🤜','👏','🙌','👐','🤲','🤝','🙏','✍️','💅','🤳','💪',
-            '👈','👉','👆','🖕','👇','☝️','✌️','🤞','🤟','🤘','👌','🤏','👈','👉','👋','🤚',
+            '👈','👉','👆','👇','☝️','✌️','🤞','🤟','🤘','👌','🤏','👋','🤚',
             '🖐️','✋','🖖','🤙','🫂','❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️',
             '💕','💞','💓','💗','💖','💘','💝','💟','🔥','✨','💫','💥','💯','🎉','🎊','🌹'
           ]
@@ -1330,7 +1367,6 @@
       let openEmojiPickerPostId = null;
       let activeEmojiCategory = 'smileys';
 
-      // Facebook-like reaction sound synthesized cleanly via Web Audio API
       let fbAudioCtx = null;
       function playFbReactionSound(isRemoving = false, emoji = '👍') {
         try {
@@ -1344,10 +1380,8 @@
           const now = fbAudioCtx.currentTime;
           const osc = fbAudioCtx.createOscillator();
           const gain = fbAudioCtx.createGain();
-
-          let baseFreq = 540;
           const code = emoji.codePointAt(0) || 0;
-          baseFreq = 450 + (code % 280);
+          const baseFreq = 450 + (code % 280);
 
           if (isRemoving) {
             osc.type = 'sine';
@@ -1375,31 +1409,20 @@
         } catch (e) {}
       }
 
-      const defaultSocial = {
+      // Clean initial social state with zero fake friends or fake friend requests
+      const emptySocial = {
         requestedNames: [],
-        friends: [
-          { name: 'Sarah Jones', initials: 'SJ', note: 'Friend' },
-          { name: 'Hamza Ali', initials: 'HA', note: 'Friend' }
-        ],
-        groups: [
-          { id: 'g1', name: 'GREAT BOOK Official Community', meta: 'Public group • Live', joined: true },
-          { id: 'g2', name: 'Books, Ideas & Writers Hub', meta: 'Public group • Live', joined: false }
-        ],
-        pages: [
-          { id: 'p1', name: 'GREAT BOOK Official Page', meta: 'Official Page', liked: true, manage: true },
-          { id: 'p2', name: 'Creative Minds & Stories', meta: 'Community Page', liked: false, manage: false }
-        ]
+        friends: [],
+        groups: [],
+        pages: []
       };
-
-      const suggestedPeople = [
-        { name: 'Amelia Stone', initials: 'AS', mutual: '14 mutual friends' },
-        { name: 'Tariq Mahmood', initials: 'TM', mutual: '9 mutual friends' },
-        { name: 'Zainab Khan', initials: 'ZK', mutual: '21 mutual friends' },
-        { name: 'Bilal Raza', initials: 'BR', mutual: '6 mutual friends' }
-      ];
 
       function normalizeEmail(em) {
         return String(em || '').trim().toLowerCase();
+      }
+
+      function makeInitials(name) {
+        return (String(name || 'GB').trim().split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2)) || 'GB';
       }
 
       function makeUserRecord(override = {}) {
@@ -1412,7 +1435,7 @@
           location: '',
           dob: '',
           gender: 'Prefer not to say',
-          bio: 'Sharing ideas, photos & videos with the community',
+          bio: 'GREAT BOOK Member',
           avatarPhoto: '',
           coverPhoto: '',
           multiDeviceAlert: true,
@@ -1424,14 +1447,14 @@
             location: 'friends',
             defaultPost: 'public'
           },
-          social: JSON.parse(JSON.stringify(defaultSocial))
+          social: JSON.parse(JSON.stringify(emptySocial))
         }, override, {
           privacy: Object.assign(
             { profile: 'public', email: 'only_me', phone: 'only_me', location: 'friends', defaultPost: 'public' },
             (override && override.privacy) || {}
           ),
           social: Object.assign(
-            JSON.parse(JSON.stringify(defaultSocial)),
+            JSON.parse(JSON.stringify(emptySocial)),
             (override && override.social) || {}
           )
         });
@@ -1452,7 +1475,7 @@
 
       let accountsRegistry = loadAccountsRegistry();
       let currentUser = makeUserRecord();
-      let socialState = JSON.parse(JSON.stringify(defaultSocial));
+      let socialState = JSON.parse(JSON.stringify(emptySocial));
       let posts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
       if (!Array.isArray(posts)) posts = [];
 
@@ -1473,6 +1496,15 @@
       });
       document.getElementById('composerAudienceSelect').addEventListener('change', e => {
         selectedShareAudience = e.target.value || 'public';
+      });
+
+      document.getElementById('homeSmallCircleBtn').addEventListener('click', () => {
+        switchView('profile');
+        switchProfileTab('posts');
+      });
+
+      document.getElementById('profileBackToHomeBtn').addEventListener('click', () => {
+        switchView('feed');
       });
 
       document.getElementById('fbWallCreatePostBtn').addEventListener('click', () => {
@@ -1571,8 +1603,8 @@
       function openAvatarModal() { avatarModal.classList.remove('hidden'); }
       function closeAvatarModal() { avatarModal.classList.add('hidden'); }
 
-      document.getElementById('profileCoverMiniCircleBtn').addEventListener('click', openAvatarModal);
-      document.getElementById('profileCoverCameraBtn').addEventListener('click', openAvatarModal);
+      document.getElementById('bigProfileCameraBtn').addEventListener('click', openAvatarModal);
+      document.getElementById('fbProfileAvatar').addEventListener('click', openAvatarModal);
       document.getElementById('closeAvatarModalBtn').addEventListener('click', closeAvatarModal);
       avatarModal.addEventListener('click', e => { if (e.target === avatarModal) closeAvatarModal(); });
 
@@ -1598,6 +1630,12 @@
         return '';
       }
 
+      function updateOwnPostsAvatarEverywhere(newPhoto) {
+        if (!newPhoto) return;
+        posts = posts.map(p => isOwnPost(p) ? Object.assign({}, p, { author_avatar: newPhoto }) : p);
+        savePostsLocal();
+      }
+
       async function handleAvatarSelection(e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -1610,10 +1648,13 @@
         try {
           const dataUrl = await readFileAsDataUrl(file);
           currentUser.avatarPhoto = dataUrl;
+          updateOwnPostsAvatarEverywhere(dataUrl);
           persistCurrentUserAccount();
           syncUserUI();
+          renderPosts(getSearchFilter());
+          renderFbProfileFeed();
           await syncProfileToSupabase();
-          showNotice('✅ Photo Saved', 'Profile photo saved on Profile, Profile Feed, and Home.');
+          showNotice('✅ Photo Saved', 'Profile photo updated across Profile, Profile Feed, and Home.');
         } catch (ex) {
           showNotice('Photo Error', ex.message || 'Could not update photo.');
         } finally {
@@ -1702,7 +1743,7 @@
           }], { onConflict: 'id' });
         }
 
-        socialState = JSON.parse(JSON.stringify(currentUser.social || defaultSocial));
+        socialState = JSON.parse(JSON.stringify(currentUser.social || emptySocial));
         selectedShareAudience = currentUser.privacy.defaultPost || 'public';
         persistCurrentUserAccount();
       }
@@ -1751,7 +1792,7 @@
         if (!Array.isArray(remoteRows) || !remoteRows.length) return safeLocal;
         const byId = new Map();
         remoteRows.forEach(r => {
-          byId.set(String(r.id), Object.assign({ userReaction: '', storagePath: '' }, r));
+          byId.set(String(r.id), Object.assign({ userReaction: '', storagePath: '', author_avatar: '' }, r));
         });
         safeLocal.forEach(lp => {
           const existing = byId.get(String(lp.id));
@@ -1760,6 +1801,7 @@
             existing.userReaction = lp.userReaction || existing.userReaction || '';
             existing.feeling = existing.feeling || lp.feeling || '';
             existing.location_tag = existing.location_tag || lp.location_tag || '';
+            existing.author_avatar = existing.author_avatar || lp.author_avatar || '';
           } else {
             byId.set(String(lp.id), lp);
           }
@@ -1887,7 +1929,7 @@
             return;
           }
           currentUser = makeUserRecord(savedAcc);
-          socialState = JSON.parse(JSON.stringify(currentUser.social || defaultSocial));
+          socialState = JSON.parse(JSON.stringify(currentUser.social || emptySocial));
           selectedShareAudience = currentUser.privacy.defaultPost || 'public';
           persistCurrentUserAccount();
           await enterApp(secondDev);
@@ -1926,7 +1968,7 @@
           location: location,
           dob: dob,
           gender: gender,
-          bio: `Member from ${location}`,
+          bio: `${fullName} • ${location}`,
           activeDevices: ['Device #1 (Current Browser)'],
           privacy: {
             profile: 'public',
@@ -1935,7 +1977,7 @@
             location: 'friends',
             defaultPost: 'public'
           },
-          social: JSON.parse(JSON.stringify(defaultSocial))
+          social: JSON.parse(JSON.stringify(emptySocial))
         });
 
         currentUser = freshUser;
@@ -1990,10 +2032,11 @@
         showNotice('📧 Reset Email Sent', 'Check ' + email + ' for password recovery instructions.');
       });
 
-      function renderAvatarInto(el, initials) {
+      function renderAvatarInto(el, initials, customPhoto = '') {
         if (!el) return;
-        if (currentUser.avatarPhoto) {
-          el.innerHTML = '<img src="' + escapeHtml(currentUser.avatarPhoto) + '" alt="User Photo" />';
+        const photo = customPhoto || currentUser.avatarPhoto;
+        if (photo) {
+          el.innerHTML = '<img src="' + escapeHtml(photo) + '" alt="User Photo" />';
         } else {
           el.textContent = initials;
         }
@@ -2009,9 +2052,8 @@
       }
 
       function syncUserUI() {
-        const initials = (currentUser.name || 'GB').split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'GB';
-        renderAvatarInto(document.getElementById('homeTopLeftUserCircle'), initials);
-        renderAvatarInto(document.getElementById('profileCoverMiniCircleBtn'), initials);
+        const initials = makeInitials(currentUser.name);
+        renderAvatarInto(document.getElementById('homeSmallCircleBtn'), initials);
         renderAvatarInto(document.getElementById('headerAvatar'), initials);
         renderAvatarInto(document.getElementById('composerCircleAvatar'), initials);
         renderAvatarInto(document.getElementById('fbProfileAvatar'), initials);
@@ -2072,16 +2114,26 @@
             <span class="gb-avatar-circle" style="width:42px;height:42px;cursor:default;">${escapeHtml(f.initials)}</span>
             <div>
               <strong style="font-size:13px;display:block;">${escapeHtml(f.name)}</strong>
-              <span style="font-size:11px;color:#64748b;">${escapeHtml(f.note)}</span>
+              <span style="font-size:11px;color:#64748b;">${escapeHtml(f.note || 'Friend')}</span>
             </div>
           </div>
-        `).join('') || `<div style="font-size:12px;color:#64748b;">No friends added yet.</div>`;
+        `).join('') || `<div style="font-size:12px;color:#64748b;">No friends yet.</div>`;
       }
 
       function isOwnPost(p) {
         const myEmail = normalizeEmail(currentUser.email);
         const ownerEmail = normalizeEmail(p.author_email);
         return Boolean((currentUser.id && p.user_id && p.user_id === currentUser.id) || (myEmail && ownerEmail && myEmail === ownerEmail));
+      }
+
+      function getPostAuthorAvatarHtml(p) {
+        const owner = isOwnPost(p);
+        const initials = makeInitials(p.author_name || 'GB');
+        const photo = owner ? currentUser.avatarPhoto : (p.author_avatar || '');
+        if (photo) {
+          return `<div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;"><img src="${escapeHtml(photo)}" alt="${escapeHtml(p.author_name || 'User')}" /></div>`;
+        }
+        return `<div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">${escapeHtml(initials)}</div>`;
       }
 
       function buildFullEmojiPickerHtml(postId, activeReaction) {
@@ -2108,6 +2160,20 @@
         `;
       }
 
+      function buildMediaReactionsBarHtml(postId, reactions, userReaction) {
+        const buttons = FB_QUICK_EMOJIS.map(em => {
+          const count = Number(reactions[em] || 0);
+          const selected = userReaction === em;
+          return `
+            <button type="button" data-id="${escapeHtml(String(postId))}" data-em="${escapeHtml(em)}" class="pick-range-emoji gb-fb-quick-emoji-btn ${selected ? 'is-selected' : ''}">
+              <span>${em}</span>
+              ${count > 0 ? `<span class="gb-fb-quick-count">${count}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+        return `<div class="gb-media-fb-reactions">${buttons}</div>`;
+      }
+
       function buildPostCardHtml(p) {
         const reactions = p.reactions_json && typeof p.reactions_json === 'object' ? p.reactions_json : {};
         const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
@@ -2120,6 +2186,7 @@
         const postPriv = p.privacy || currentUser.privacy.defaultPost || 'public';
         const owner = isOwnPost(p);
         const plusBtnLabel = p.userReaction ? `${p.userReaction} +` : '+';
+        const hasMedia = Boolean(p.media_url && p.media_type && p.media_type !== 'none');
 
         const metaExtras = [
           p.feeling ? `<span class="gb-badge gb-badge-meta">Feeling: ${escapeHtml(p.feeling)}</span>` : '',
@@ -2131,7 +2198,7 @@
           <article class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
             <div class="gb-post-header">
               <div class="gb-post-author-info">
-                <div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">${escapeHtml((p.author_name || 'GB').slice(0, 2).toUpperCase())}</div>
+                ${getPostAuthorAvatarHtml(p)}
                 <div>
                   <h4 style="margin:0;font-size:13px;font-weight:800;color:#042f2e;">${escapeHtml(p.author_name)}</h4>
                   <div class="gb-post-badges">${metaExtras}</div>
@@ -2143,7 +2210,7 @@
               </div>
             </div>
             ${p.body ? `<div class="gb-post-body-box" style="background:${escapeHtml(style.bg || '#ffffff')};color:${escapeHtml(style.text || '#042f2e')};border-color:${escapeHtml(style.border || '#cbd5e1')};">${escapeHtml(p.body)}</div>` : ''}
-            ${renderMediaElement(p)}
+            ${hasMedia ? `<div>${renderMediaElement(p)}${buildMediaReactionsBarHtml(p.id, reactions, p.userReaction)}</div>` : ''}
             <div>
               <div class="gb-fb-post-stats">
                 <span>${topEmojis ? `${topEmojis} ` : ''}${total}</span>
@@ -2170,78 +2237,126 @@
         initGreatBookPlayers();
       }
 
+      // Suggested friends strictly from real registered accounts or real page/group creators on GREAT BOOK
+      function getRealSuggestedCandidates() {
+        const myEmail = normalizeEmail(currentUser.email);
+        const map = new Map();
+
+        Object.values(accountsRegistry || {}).forEach(acc => {
+          const em = normalizeEmail(acc && acc.email);
+          if (!em || em === myEmail) return;
+          if (!map.has(em)) {
+            map.set(em, {
+              name: acc.name || em,
+              initials: makeInitials(acc.name || em),
+              subtitle: acc.location ? `GREAT BOOK • ${acc.location}` : 'GREAT BOOK Member'
+            });
+          }
+        });
+
+        (socialState.groups || []).forEach(g => {
+          const key = `group-${g.id}`;
+          if (!map.has(key)) {
+            map.set(key, {
+              name: g.name,
+              initials: makeInitials(g.name),
+              subtitle: 'GREAT BOOK Group'
+            });
+          }
+        });
+
+        (socialState.pages || []).forEach(pg => {
+          const key = `page-${pg.id}`;
+          if (!map.has(key)) {
+            map.set(key, {
+              name: pg.name,
+              initials: makeInitials(pg.name),
+              subtitle: 'GREAT BOOK Page'
+            });
+          }
+        });
+
+        return Array.from(map.values());
+      }
+
       function renderFriendsSection() {
+        const candidates = getRealSuggestedCandidates();
         const isRequested = name => socialState.requestedNames.includes(name);
         const isFriend = name => socialState.friends.some(f => f.name === name);
 
-        document.getElementById('suggestedFriendsList').innerHTML = suggestedPeople.map(p => {
-          const added = isFriend(p.name);
-          const sent = isRequested(p.name);
-          const btnLabel = added ? 'Friends ✓' : (sent ? 'Request Sent' : 'Add Friend');
-          return `
-            <div style="padding:12px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span class="gb-avatar-circle" style="width:38px;height:38px;cursor:default;">${escapeHtml(p.initials)}</span>
-                <div>
-                  <strong style="font-size:12px;display:block;">${escapeHtml(p.name)}</strong>
-                  <span style="font-size:11px;color:#475569;">${escapeHtml(p.mutual)}</span>
+        document.getElementById('suggestedFriendsList').innerHTML = candidates.length
+          ? candidates.map(p => {
+              const added = isFriend(p.name);
+              const sent = isRequested(p.name);
+              const btnLabel = added ? 'Friends ✓' : (sent ? 'Request Sent' : 'Add Friend');
+              return `
+                <div style="padding:12px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="gb-avatar-circle" style="width:38px;height:38px;cursor:default;">${escapeHtml(p.initials)}</span>
+                    <div>
+                      <strong style="font-size:12px;display:block;">${escapeHtml(p.name)}</strong>
+                      <span style="font-size:11px;color:#475569;">${escapeHtml(p.subtitle)}</span>
+                    </div>
+                  </div>
+                  <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="border-radius:8px;padding:6px 12px;font-size:11px;">${btnLabel}</button>
                 </div>
-              </div>
-              <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="border-radius:8px;padding:6px 12px;font-size:11px;">${btnLabel}</button>
-            </div>
-          `;
-        }).join('');
+              `;
+            }).join('')
+          : `<div style="font-size:12px;color:#64748b;">No registered members, pages, or groups available yet.</div>`;
 
-        document.getElementById('myFriendsList').innerHTML = socialState.friends.map(f => `
-          <div style="padding:12px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdfa;display:flex;align-items:center;gap:10px;">
-            <span class="gb-avatar-circle" style="width:34px;height:34px;cursor:default;">${escapeHtml(f.initials)}</span>
-            <div><strong>${escapeHtml(f.name)}</strong><span style="display:block;color:#475569;">${escapeHtml(f.note)}</span></div>
-          </div>
-        `).join('');
-
-        document.getElementById('rightSuggestedFriends').innerHTML = suggestedPeople.slice(0, 2).map(p => {
-          const added = isFriend(p.name);
-          const sent = isRequested(p.name);
-          const label = added ? 'Friends ✓' : (sent ? 'Sent' : '+ Add');
-          return `
-            <div style="padding:8px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:6px;">
-              <div style="min-width:0;">
-                <div style="font-size:11px;font-weight:700;color:#042f2e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
-                <div style="font-size:10px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.mutual)}</div>
+        document.getElementById('myFriendsList').innerHTML = (socialState.friends || []).length
+          ? socialState.friends.map(f => `
+              <div style="padding:12px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdfa;display:flex;align-items:center;gap:10px;">
+                <span class="gb-avatar-circle" style="width:34px;height:34px;cursor:default;">${escapeHtml(f.initials)}</span>
+                <div><strong>${escapeHtml(f.name)}</strong><span style="display:block;color:#475569;">${escapeHtml(f.note || 'Friend')}</span></div>
               </div>
-              <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:4px 8px;font-size:10px;flex-shrink:0;">${label}</button>
-            </div>
-          `;
-        }).join('');
+            `).join('')
+          : `<div style="font-size:12px;color:#64748b;">No friends yet.</div>`;
+
+        document.getElementById('rightSuggestedFriends').innerHTML = candidates.length
+          ? candidates.slice(0, 3).map(p => {
+              const added = isFriend(p.name);
+              const sent = isRequested(p.name);
+              const label = added ? 'Friends ✓' : (sent ? 'Sent' : '+ Add');
+              return `
+                <div style="padding:8px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <div style="min-width:0;">
+                    <div style="font-size:11px;font-weight:700;color:#042f2e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
+                    <div style="font-size:10px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.subtitle)}</div>
+                  </div>
+                  <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:4px 8px;font-size:10px;flex-shrink:0;">${label}</button>
+                </div>
+              `;
+            }).join('')
+          : `<div style="font-size:11px;color:#64748b;padding:4px;">No suggested accounts yet.</div>`;
 
         renderFbProfileFriends();
       }
 
       function renderGroupsAndPages() {
-        document.getElementById('groupsList').innerHTML = socialState.groups.map(g => `
-          <div style="padding:14px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <div>
-              <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(g.name)}</strong>
-              <span style="font-size:12px;color:#475569;">${escapeHtml(g.meta)}</span>
-            </div>
-            <button type="button" data-group-id="${escapeHtml(g.id)}" class="group-toggle gb-btn ${g.joined ? 'gb-btn-primary' : 'gb-btn-soft'}">${g.joined ? 'Joined' : 'Join Group'}</button>
-          </div>
-        `).join('');
-
-        document.getElementById('pagesList').innerHTML = socialState.pages.map(pg => {
-          const actionBtn = pg.manage
-            ? `<button type="button" data-tab="profile" class="tab-trigger gb-btn gb-btn-primary">Manage Page</button>`
-            : `<button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-toggle gb-btn ${pg.liked ? 'gb-btn-primary' : 'gb-btn-soft'}">${pg.liked ? 'Liked' : 'Like Page'}</button>`;
-          return `
-            <div style="padding:14px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <div>
-                <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(pg.name)}</strong>
-                <span style="font-size:12px;color:#475569;">${escapeHtml(pg.meta)}</span>
+        document.getElementById('groupsList').innerHTML = (socialState.groups || []).length
+          ? socialState.groups.map(g => `
+              <div style="padding:14px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div>
+                  <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(g.name)}</strong>
+                  <span style="font-size:12px;color:#475569;">${escapeHtml(g.meta)}</span>
+                </div>
+                <button type="button" data-group-id="${escapeHtml(g.id)}" class="group-toggle gb-btn ${g.joined ? 'gb-btn-primary' : 'gb-btn-soft'}">${g.joined ? 'Joined' : 'Join Group'}</button>
               </div>
-              ${actionBtn}
-            </div>
-          `;
-        }).join('');
+            `).join('')
+          : `<div style="font-size:12px;color:#64748b;">No groups created yet.</div>`;
+
+        document.getElementById('pagesList').innerHTML = (socialState.pages || []).length
+          ? socialState.pages.map(pg => `
+              <div style="padding:14px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div>
+                  <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(pg.name)}</strong>
+                  <span style="font-size:12px;color:#475569;">${escapeHtml(pg.meta)}</span>
+                </div>
+                <button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-toggle gb-btn ${pg.liked ? 'gb-btn-primary' : 'gb-btn-soft'}">${pg.liked ? 'Liked' : 'Like Page'}</button>
+              </div>
+            `).join('')
+          : `<div style="font-size:12px;color:#64748b;">No pages created yet.</div>`;
       }
 
       function applyTextareaStyle() {
@@ -2525,6 +2640,7 @@
               author_email: currentUser.email,
               author_phone: currentUser.phone,
               author_name: currentUser.name,
+              author_avatar: currentUser.avatarPhoto || '',
               body: sourcePost.body ? `Shared from ${sourcePost.author_name}:\n${sourcePost.body}` : `Shared a post from ${sourcePost.author_name}`,
               feeling: sourcePost.feeling || '',
               location_tag: sourcePost.location_tag || '',
@@ -2612,6 +2728,7 @@
             author_email: currentUser.email,
             author_phone: currentUser.phone,
             author_name: currentUser.name,
+            author_avatar: currentUser.avatarPhoto || '',
             body: bodyText,
             feeling: feelingText,
             location_tag: locationText,
@@ -2764,7 +2881,7 @@
             socialState.requestedNames = socialState.requestedNames.filter(n => n !== fname);
           } else {
             socialState.requestedNames.push(fname);
-            const found = suggestedPeople.find(s => s.name === fname);
+            const found = getRealSuggestedCandidates().find(s => s.name === fname);
             if (found && !socialState.friends.some(fr => fr.name === fname)) {
               socialState.friends.push({ name: found.name, initials: found.initials, note: 'Friend' });
             }
@@ -2818,7 +2935,7 @@
         savePostsLocal();
 
         currentUser = makeUserRecord();
-        socialState = JSON.parse(JSON.stringify(defaultSocial));
+        socialState = JSON.parse(JSON.stringify(emptySocial));
         document.getElementById('deleteConfirmInput').value = '';
         document.getElementById('fbDeleteConfirmBox').classList.add('hidden');
         syncUserUI();
@@ -2838,7 +2955,7 @@
         try { localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY); } catch (e) {}
 
         currentUser = makeUserRecord();
-        socialState = JSON.parse(JSON.stringify(defaultSocial));
+        socialState = JSON.parse(JSON.stringify(emptySocial));
         selectedShareAudience = 'public';
         document.getElementById('loginEmail').value = '';
         document.getElementById('loginPass').value = '';
@@ -2903,7 +3020,7 @@
         }
         if (savedSessionEmail && accountsRegistry[savedSessionEmail]) {
           currentUser = makeUserRecord(accountsRegistry[savedSessionEmail]);
-          socialState = JSON.parse(JSON.stringify(currentUser.social || defaultSocial));
+          socialState = JSON.parse(JSON.stringify(currentUser.social || emptySocial));
           selectedShareAudience = currentUser.privacy.defaultPost || 'public';
           await enterApp(false);
         }
