@@ -146,7 +146,7 @@
       height: 56px;
       padding: 0 16px;
     }
-    .gb-brand-row { display: flex; align-items: center; gap: 8px; }
+    .gb-brand-row { display: flex; align-items: center; gap: 10px; }
     .gb-logo-text {
       font-size: 19px;
       font-weight: 900;
@@ -200,7 +200,7 @@
     }
     .gb-mobile-tab-btn.is-active { background-color: var(--gb-surface-soft); color: var(--gb-primary-dark); }
 
-    .gb-avatar-wrap { position: relative; flex-shrink: 0; }
+    .gb-avatar-wrap { position: relative; flex-shrink: 0; z-index: 5; }
     .gb-avatar-circle {
       width: 36px;
       height: 36px;
@@ -213,22 +213,34 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border: 1px solid var(--gb-primary-dark);
+      border: 2px solid #ffffff;
+      box-shadow: var(--gb-shadow-sm);
       cursor: pointer;
     }
     .gb-avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Moved from Home top-left to Profile Cover top-left */
+    .gb-mini-circle-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.94);
+      padding: 4px 8px 4px 4px;
+      border-radius: var(--gb-radius-pill);
+      border: 1px solid var(--gb-primary);
+      box-shadow: var(--gb-shadow-sm);
+      z-index: 6;
+    }
     .gb-camera-badge {
-      position: absolute;
-      bottom: -2px;
-      right: -2px;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: var(--gb-radius-pill);
       background-color: var(--gb-surface-soft);
       color: var(--gb-primary-dark);
-      font-size: 10px;
+      font-size: 11px;
       border: 1px solid var(--gb-primary);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -245,6 +257,8 @@
       display: flex;
       align-items: flex-end;
       box-shadow: var(--gb-shadow-sm);
+      position: relative;
+      z-index: 1;
     }
     .gb-cover-inner { width: 100%; padding: 14px 16px; display: flex; justify-content: flex-end; }
     .gb-cover-btn {
@@ -380,70 +394,147 @@
       padding: 6px 2px 8px;
       border-bottom: 1px solid var(--gb-accent-border);
     }
-    .gb-fb-reaction-bar { position: relative; display: flex; align-items: center; padding-top: 4px; }
-    .gb-fb-like-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: var(--gb-radius-md);
-      border: none;
-      background: transparent;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gb-text-muted);
-      cursor: pointer;
-    }
-    .gb-fb-like-btn:hover { background-color: var(--gb-surface-muted); color: var(--gb-primary-dark); }
-    .gb-fb-like-btn.is-active { color: var(--gb-primary-dark); background-color: var(--gb-surface-soft); }
-    .gb-fb-reaction-popup {
-      position: absolute;
-      bottom: 42px;
-      left: 8px;
-      z-index: 25;
-      display: none;
-      align-items: center;
-      gap: 4px;
-      background-color: #ffffff;
-      border: 1px solid var(--gb-accent-border);
-      border-radius: var(--gb-radius-pill);
-      padding: 5px 8px;
-      box-shadow: var(--gb-shadow-md);
-    }
-    .gb-fb-reaction-bar:hover .gb-fb-reaction-popup,
-    .gb-fb-reaction-popup.is-open { display: flex; }
-    .gb-fb-popup-emoji {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--gb-radius-pill);
-      border: none;
-      background: transparent;
-      font-size: 20px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.14s ease, background-color 0.14s ease;
-    }
-    .gb-fb-popup-emoji:hover { transform: scale(1.3) translateY(-3px); background-color: var(--gb-surface-muted); }
-    .gb-fb-popup-emoji.is-selected { background-color: var(--gb-surface-soft); transform: scale(1.16); }
 
-    /* Real Facebook User Profile Styles */
+    /* Bottom action row: Left = + Emoji Picker, Right = Share */
+    .gb-post-footer-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .gb-plus-emoji-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--gb-radius-pill);
+      border: 1px solid var(--gb-accent-border);
+      background-color: var(--gb-surface-muted);
+      color: var(--gb-text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .gb-plus-emoji-btn:hover,
+    .gb-plus-emoji-btn.is-active {
+      background-color: var(--gb-surface-soft);
+      border-color: var(--gb-primary);
+      color: var(--gb-primary-dark);
+    }
+    .gb-post-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--gb-radius-md);
+      border: 1px solid var(--gb-accent-border);
+      background-color: #f8fafc;
+      color: var(--gb-text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .gb-post-share-btn:hover {
+      background-color: var(--gb-surface-soft);
+      border-color: var(--gb-primary);
+      color: var(--gb-primary-dark);
+    }
+
+    /* Full Emoji Range Picker Panel (WhatsApp / Keyboard style) */
+    .gb-full-emoji-picker {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      z-index: 35;
+      width: 100%;
+      max-width: 390px;
+      background-color: #ffffff;
+      border: 1px solid var(--gb-primary);
+      border-radius: var(--gb-radius-lg);
+      box-shadow: var(--gb-shadow-md);
+      padding: 8px;
+    }
+    .gb-emoji-picker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--gb-accent-border);
+    }
+    .gb-emoji-cat-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .gb-emoji-cat-btn {
+      border: none;
+      background: #f1f5f9;
+      color: var(--gb-text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gb-emoji-cat-btn.is-active {
+      background: var(--gb-primary);
+      color: #ffffff;
+    }
+    .gb-emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 3px;
+      max-height: 175px;
+      overflow-y: auto;
+    }
+    .gb-emoji-item-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gb-emoji-item-btn:hover {
+      background-color: var(--gb-surface-soft);
+      transform: scale(1.15);
+    }
+    .gb-emoji-item-btn.is-selected {
+      background-color: var(--gb-primary-soft);
+      outline: 2px solid var(--gb-primary);
+    }
+
+    /* Real Facebook User Profile Styles (Layered cleanly above cover) */
     .fb-profile-hero {
       background-color: var(--gb-surface);
       border-radius: var(--gb-radius-lg);
       border: 1px solid var(--gb-accent-border);
       box-shadow: var(--gb-shadow-sm);
-      overflow: hidden;
+      overflow: visible;
+      position: relative;
+      z-index: 2;
     }
     .fb-profile-cover {
-      height: 155px;
+      height: 165px;
       background-color: var(--gb-primary-dark);
       background-size: cover;
       background-position: center;
       position: relative;
+      z-index: 1;
+      border-radius: var(--gb-radius-lg) var(--gb-radius-lg) 0 0;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
     }
     .fb-profile-identity-bar {
       padding: 0 18px 14px;
@@ -452,6 +543,8 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
+      position: relative;
+      z-index: 4;
     }
     .fb-profile-avatar-lg {
       width: 112px;
@@ -467,10 +560,17 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: var(--gb-shadow-sm);
+      box-shadow: var(--gb-shadow-md);
       flex-shrink: 0;
+      position: relative;
+      z-index: 5;
     }
-    .fb-profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+    .fb-profile-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .fb-profile-nav {
       display: flex;
       align-items: center;
@@ -695,7 +795,7 @@
     </div>
   </div>
 
-  <!-- HEADER AVATAR PHOTO PICKER MODAL -->
+  <!-- AVATAR PHOTO PICKER MODAL -->
   <div id="headerAvatarModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:340px;text-align:center;display:flex;flex-direction:column;gap:12px;">
       <h3 style="margin:0;font-size:14px;font-weight:800;">Update Profile Photo</h3>
@@ -833,12 +933,8 @@
         <div class="gb-brand-row">
           <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
 
-          <div class="gb-avatar-wrap">
-            <button type="button" id="brandCircleAvatarBtn" title="User Photo" class="gb-avatar-circle">GB</button>
-            <button type="button" id="brandCameraOptionBtn" title="Change photo via Gallery or Camera" aria-label="Change photo via Gallery or Camera" class="gb-camera-badge">📷</button>
-            <input id="topAvatarGalleryInput" type="file" accept="image/*" class="hidden" />
-            <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
-          </div>
+          <!-- Large user circle moved from Profile to Home top-left -->
+          <div id="homeTopLeftUserCircle" class="gb-avatar-circle" title="User Profile Photo" style="width:42px;height:42px;font-size:14px;">GB</div>
 
           <div style="display:flex;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;border-radius:9999px;padding:4px 12px;">
             <span style="font-size:12px;margin-right:6px;color:#0f766e;">🔍</span>
@@ -915,7 +1011,7 @@
       <!-- CENTER COLUMN -->
       <section class="gb-center-col">
 
-        <!-- HOME FEED + FACEBOOK-STYLE COMPOSER -->
+        <!-- HOME FEED + COMPOSER -->
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:14px;">
           <div class="gb-fb-composer-card">
             <div class="gb-fb-composer-top">
@@ -941,7 +1037,7 @@
               <textarea id="postInput" rows="3" placeholder="What's on your mind..." class="gb-textarea" style="resize:none;"></textarea>
 
               <div id="feelingLocationRow" class="hidden" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <input id="postFeelingInput" type="text" placeholder="Feeling (e.g., 🤗 Care)..." class="gb-input" />
+                <input id="postFeelingInput" type="text" placeholder="Feeling (e.g., Happy)..." class="gb-input" />
                 <input id="postLocationInput" type="text" placeholder="Location (e.g., Makkah)..." class="gb-input" />
               </div>
 
@@ -978,7 +1074,7 @@
                   📷 Photo/Video
                   <input id="postMediaPickerInput" type="file" accept="image/*,video/*" class="hidden" />
                 </label>
-                <button type="button" id="toggleFeelingBtn" class="gb-fb-action-btn">🤗 Feeling</button>
+                <button type="button" id="toggleFeelingBtn" class="gb-fb-action-btn">😊 Feeling</button>
                 <button type="button" id="toggleLocationBtn" class="gb-fb-action-btn">📍 Location</button>
                 <button type="button" id="toggleStyleDrawerBtn" class="gb-fb-action-btn">🎨 Post Settings</button>
               </div>
@@ -1018,7 +1114,16 @@
         <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:14px;">
 
           <div class="fb-profile-hero">
-            <div id="fbProfileCover" class="fb-profile-cover"></div>
+            <div id="fbProfileCover" class="fb-profile-cover">
+              <!-- Small circle & camera moved here: top-left of profile cover -->
+              <div class="gb-mini-circle-wrap">
+                <button type="button" id="profileCoverMiniCircleBtn" title="Profile Photo" class="gb-avatar-circle" style="width:32px;height:32px;font-size:11px;border-color:var(--gb-primary);">GB</button>
+                <button type="button" id="profileCoverCameraBtn" title="Change photo via Gallery or Camera" aria-label="Change photo via Gallery or Camera" class="gb-camera-badge">📷</button>
+                <input id="topAvatarGalleryInput" type="file" accept="image/*" class="hidden" />
+                <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
+              </div>
+            </div>
+
             <div class="fb-profile-identity-bar">
               <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;">
                 <div id="fbProfileAvatar" class="fb-profile-avatar-lg">GB</div>
@@ -1185,23 +1290,45 @@
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
         : null;
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v8';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v8';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v8';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v9';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v9';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v9';
 
-      // Exact Facebook 6 reactions
-      const REACTION_CHOICES = [
-        { emoji: '👍', label: 'Like' },
-        { emoji: '❤️', label: 'Love' },
-        { emoji: '🤗', label: 'Care' },
-        { emoji: '😂', label: 'Haha' },
-        { emoji: '😮', label: 'Wow' },
-        { emoji: '😢', label: 'Sad' }
-      ];
+      // Full WhatsApp / Keyboard-like Emoji Range categorized
+      const EMOJI_CATEGORIES = {
+        smileys: {
+          title: 'Smileys',
+          emojis: [
+            '😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩',
+            '😘','😗','😚','😙','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨',
+            '😐','😑','😶','🙄','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒',
+            '🤕','🤢','🤮','🤧','🥵','🥶','🥴',' dizzy','🤯','🤠','🥳','😎','🤓','🧐','😕','😟',
+            '🙁','☹️','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖',
+            '😣','😞','😓','😩','😫','😤','😡','😠','🤬','😈','👿','💀','💩','🤡','👹','👺'
+          ].filter(e => !e.includes(' '))
+        },
+        gestures: {
+          title: 'Gestures',
+          emojis: [
+            '👍','👎','👊','✊','🤛','🤜','👏','🙌','👐','🤲','🤝','🙏','✍️','💅','🤳','💪',
+            '👈','👉','👆','🖕','👇','☝️','✌️','🤞','🤟','🤘','👌','🤏','👈','👉','👋','🤚',
+            '🖐️','✋','🖖','🤙','🫂','❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️',
+            '💕','💞','💓','💗','💖','💘','💝','💟','🔥','✨','💫','💥','💯','🎉','🎊','🌹'
+          ]
+        },
+        nature: {
+          title: 'Nature & Fun',
+          emojis: [
+            '🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔',
+            '🐧','🐦','🐤','🦆','🦅','🦉','🦇','🐺','🐗','🐴','🦄','🐝','🦋','🐌','🐞','🐢',
+            '🌸','🌺','🌻','🌼','🌷','🌱','🌲','🌳','🌴','🌵','☀️','🌙','⭐','🌟','⚡','🌈',
+            '⚽','🏀','🏈','⚾','🎾','🏐','🏉','🎱','🎮','🎧','🎬','🎤','🎵','🎶','🏆','🥇'
+          ]
+        }
+      };
 
-      function emptyReactionsMap() {
-        return { '👍': 0, '❤️': 0, '🤗': 0, '😂': 0, '😮': 0, '😢': 0 };
-      }
+      let openEmojiPickerPostId = null;
+      let activeEmojiCategory = 'smileys';
 
       // Facebook-like reaction sound synthesized cleanly via Web Audio API
       let fbAudioCtx = null;
@@ -1219,11 +1346,8 @@
           const gain = fbAudioCtx.createGain();
 
           let baseFreq = 540;
-          if (emoji === '❤️') baseFreq = 620;
-          else if (emoji === '🤗') baseFreq = 580;
-          else if (emoji === '😂') baseFreq = 680;
-          else if (emoji === '😮') baseFreq = 740;
-          else if (emoji === '😢') baseFreq = 440;
+          const code = emoji.codePointAt(0) || 0;
+          baseFreq = 450 + (code % 280);
 
           if (isRemoving) {
             osc.type = 'sine';
@@ -1336,6 +1460,7 @@
       let writingStyle = { bg: '#ffffff', text: '#042f2e', border: '#cbd5e1', circleIcon: '●', circleColor: '#0f766e' };
       let pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
       let selectedShareAudience = 'public';
+      let sharePostTargetId = null;
 
       function openMindEditor() {
         document.getElementById('mindPostEditor').classList.remove('hidden');
@@ -1418,12 +1543,13 @@
 
       function persistCurrentUserAccount() {
         const em = normalizeEmail(currentUser.email);
-        if (!em) return;
-        currentUser.email = em;
-        currentUser.social = socialState;
-        accountsRegistry[em] = makeUserRecord(currentUser);
-        saveAccountsRegistry(accountsRegistry);
-        try { localStorage.setItem(STORAGE_SESSION_EMAIL_KEY, em); } catch (e) {}
+        if (em) {
+          currentUser.email = em;
+          currentUser.social = socialState;
+          accountsRegistry[em] = makeUserRecord(currentUser);
+          saveAccountsRegistry(accountsRegistry);
+          try { localStorage.setItem(STORAGE_SESSION_EMAIL_KEY, em); } catch (e) {}
+        }
       }
 
       function savePostsLocal() {
@@ -1445,8 +1571,8 @@
       function openAvatarModal() { avatarModal.classList.remove('hidden'); }
       function closeAvatarModal() { avatarModal.classList.add('hidden'); }
 
-      document.getElementById('brandCircleAvatarBtn').addEventListener('click', openAvatarModal);
-      document.getElementById('brandCameraOptionBtn').addEventListener('click', openAvatarModal);
+      document.getElementById('profileCoverMiniCircleBtn').addEventListener('click', openAvatarModal);
+      document.getElementById('profileCoverCameraBtn').addEventListener('click', openAvatarModal);
       document.getElementById('closeAvatarModalBtn').addEventListener('click', closeAvatarModal);
       avatarModal.addEventListener('click', e => { if (e.target === avatarModal) closeAvatarModal(); });
 
@@ -1487,7 +1613,7 @@
           persistCurrentUserAccount();
           syncUserUI();
           await syncProfileToSupabase();
-          showNotice('✅ Photo Updated', 'Your profile photo has been updated.');
+          showNotice('✅ Photo Saved', 'Profile photo saved on Profile, Profile Feed, and Home.');
         } catch (ex) {
           showNotice('Photo Error', ex.message || 'Could not update photo.');
         } finally {
@@ -1512,8 +1638,9 @@
           currentUser.coverPhoto = dataUrl;
           persistCurrentUserAccount();
           applyCoverPhoto();
+          syncUserUI();
           await syncProfileToSupabase();
-          showNotice('✅ Cover Updated', 'Cover photo updated.');
+          showNotice('✅ Cover Saved', 'Cover photo saved across Profile and Home.');
         } catch (ex) {
           showNotice('Cover Error', ex.message || 'Could not update cover.');
         } finally {
@@ -1883,7 +2010,8 @@
 
       function syncUserUI() {
         const initials = (currentUser.name || 'GB').split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'GB';
-        renderAvatarInto(document.getElementById('brandCircleAvatarBtn'), initials);
+        renderAvatarInto(document.getElementById('homeTopLeftUserCircle'), initials);
+        renderAvatarInto(document.getElementById('profileCoverMiniCircleBtn'), initials);
         renderAvatarInto(document.getElementById('headerAvatar'), initials);
         renderAvatarInto(document.getElementById('composerCircleAvatar'), initials);
         renderAvatarInto(document.getElementById('fbProfileAvatar'), initials);
@@ -1956,26 +2084,42 @@
         return Boolean((currentUser.id && p.user_id && p.user_id === currentUser.id) || (myEmail && ownerEmail && myEmail === ownerEmail));
       }
 
-      function buildPostCardHtml(p) {
-        const reactions = Object.assign(emptyReactionsMap(), p.reactions_json || {});
-        const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
-        const activeChoice = REACTION_CHOICES.find(c => c.emoji === p.userReaction);
-        const likeText = activeChoice ? `${activeChoice.emoji} ${activeChoice.label}` : '👍 Like';
-
-        const topEmojis = REACTION_CHOICES
-          .filter(c => Number(reactions[c.emoji] || 0) > 0)
-          .slice(0, 3)
-          .map(c => c.emoji)
-          .join('');
-
-        const popupButtons = REACTION_CHOICES.map(c => {
-          const selected = p.userReaction === c.emoji;
-          return `<button type="button" title="${c.label}" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(c.emoji)}" class="fb-popup-emoji gb-fb-popup-emoji ${selected ? 'is-selected' : ''}">${c.emoji}</button>`;
+      function buildFullEmojiPickerHtml(postId, activeReaction) {
+        if (String(openEmojiPickerPostId) !== String(postId)) return '';
+        const cat = EMOJI_CATEGORIES[activeEmojiCategory] || EMOJI_CATEGORIES.smileys;
+        const catTabs = Object.keys(EMOJI_CATEGORIES).map(key => {
+          const isAct = key === activeEmojiCategory;
+          return `<button type="button" data-emoji-cat="${escapeHtml(key)}" class="gb-emoji-cat-btn ${isAct ? 'is-active' : ''}">${escapeHtml(EMOJI_CATEGORIES[key].title)}</button>`;
         }).join('');
+
+        const gridItems = cat.emojis.map(em => {
+          const sel = activeReaction === em;
+          return `<button type="button" data-id="${escapeHtml(String(postId))}" data-em="${escapeHtml(em)}" class="pick-range-emoji gb-emoji-item-btn ${sel ? 'is-selected' : ''}">${em}</button>`;
+        }).join('');
+
+        return `
+          <div class="gb-full-emoji-picker">
+            <div class="gb-emoji-picker-top">
+              <div class="gb-emoji-cat-tabs">${catTabs}</div>
+              <button type="button" class="close-emoji-picker gb-btn gb-btn-ghost" style="padding:2px 7px;font-size:11px;">✕</button>
+            </div>
+            <div class="gb-emoji-grid">${gridItems}</div>
+          </div>
+        `;
+      }
+
+      function buildPostCardHtml(p) {
+        const reactions = p.reactions_json && typeof p.reactions_json === 'object' ? p.reactions_json : {};
+        const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
+        const topEmojis = Object.keys(reactions)
+          .filter(k => Number(reactions[k] || 0) > 0)
+          .slice(0, 4)
+          .join('');
 
         const style = p.style_json || {};
         const postPriv = p.privacy || currentUser.privacy.defaultPost || 'public';
         const owner = isOwnPost(p);
+        const plusBtnLabel = p.userReaction ? `${p.userReaction} +` : '+';
 
         const metaExtras = [
           p.feeling ? `<span class="gb-badge gb-badge-meta">Feeling: ${escapeHtml(p.feeling)}</span>` : '',
@@ -2003,11 +2147,12 @@
             <div>
               <div class="gb-fb-post-stats">
                 <span>${topEmojis ? `${topEmojis} ` : ''}${total}</span>
-                <span>${p.userReaction ? `${p.userReaction} ${activeChoice ? activeChoice.label : ''}` : ''}</span>
+                <span>${p.userReaction ? `Reacted: ${p.userReaction}` : ''}</span>
               </div>
-              <div class="gb-fb-reaction-bar">
-                <div class="gb-fb-reaction-popup">${popupButtons}</div>
-                <button type="button" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(p.userReaction || '👍')}" class="fb-like-action-btn gb-fb-like-btn ${p.userReaction ? 'is-active' : ''}">${likeText}</button>
+              <div class="gb-post-footer-bar">
+                ${buildFullEmojiPickerHtml(p.id, p.userReaction)}
+                <button type="button" data-emoji-post-id="${escapeHtml(String(p.id))}" class="toggle-emoji-picker-btn gb-plus-emoji-btn ${p.userReaction ? 'is-active' : ''}">${plusBtnLabel}</button>
+                <button type="button" data-share-post-id="${escapeHtml(String(p.id))}" class="post-share-action-btn gb-post-share-btn">↗ Share</button>
               </div>
             </div>
           </article>
@@ -2239,7 +2384,7 @@
 
         posts = posts.map(p => {
           if (String(p.id) !== String(postId)) return p;
-          const r = Object.assign(emptyReactionsMap(), p.reactions_json || {});
+          const r = Object.assign({}, p.reactions_json || {});
           let nextUserReaction = chosenEmoji;
 
           if (p.userReaction === chosenEmoji) {
@@ -2257,6 +2402,7 @@
           return Object.assign({}, p, { reactions_json: r, userReaction: nextUserReaction });
         });
 
+        openEmojiPickerPostId = null;
         playFbReactionSound(removedReaction, chosenEmoji);
         savePostsLocal();
         renderPosts(getSearchFilter());
@@ -2345,18 +2491,22 @@
 
       const shareAudienceModal = document.getElementById('shareAudienceModal');
 
-      function openShareAudienceModal() {
-        const bodyText = document.getElementById('postInput').value.trim();
-        if (!bodyText && !pendingUpload.file) {
-          openMindEditor();
-          showNotice('Empty Post', 'Write something in "What\'s on your mind?" or choose a photo/video first.');
-          return;
+      function openShareAudienceModal(existingPostId = null) {
+        sharePostTargetId = existingPostId;
+        if (!existingPostId) {
+          const bodyText = document.getElementById('postInput').value.trim();
+          if (!bodyText && !pendingUpload.file) {
+            openMindEditor();
+            showNotice('Empty Post', 'Write something in "What\'s on your mind?" or choose a photo/video first.');
+            return;
+          }
         }
         shareAudienceModal.classList.remove('hidden');
       }
 
-      document.getElementById('publishPostBtn').addEventListener('click', openShareAudienceModal);
+      document.getElementById('publishPostBtn').addEventListener('click', () => openShareAudienceModal(null));
       document.getElementById('cancelShareAudienceBtn').addEventListener('click', () => {
+        sharePostTargetId = null;
         shareAudienceModal.classList.add('hidden');
       });
 
@@ -2364,6 +2514,38 @@
         shareAudienceModal.classList.add('hidden');
         selectedShareAudience = audienceMode || document.getElementById('composerAudienceSelect').value || 'public';
         syncUserUI();
+
+        if (sharePostTargetId !== null) {
+          const sourcePost = posts.find(item => String(item.id) === String(sharePostTargetId));
+          sharePostTargetId = null;
+          if (sourcePost) {
+            posts.unshift({
+              id: Date.now(),
+              user_id: currentUser.id || 'local-user',
+              author_email: currentUser.email,
+              author_phone: currentUser.phone,
+              author_name: currentUser.name,
+              body: sourcePost.body ? `Shared from ${sourcePost.author_name}:\n${sourcePost.body}` : `Shared a post from ${sourcePost.author_name}`,
+              feeling: sourcePost.feeling || '',
+              location_tag: sourcePost.location_tag || '',
+              media_type: sourcePost.media_type || 'none',
+              media_url: sourcePost.media_url || '',
+              privacy: selectedShareAudience,
+              email_privacy: currentUser.privacy.email,
+              phone_privacy: currentUser.privacy.phone,
+              style_json: Object.assign({}, sourcePost.style_json || writingStyle),
+              reactions_json: {},
+              userReaction: '',
+              storagePath: ''
+            });
+            savePostsLocal();
+            renderPosts(getSearchFilter());
+            renderFbProfileFeed();
+            playFbReactionSound(false, '↗');
+            showNotice('✅ Post Shared', `Shared as ${privacyLabel(selectedShareAudience)}.`);
+          }
+          return;
+        }
 
         const btn = document.getElementById('publishPostBtn');
         const input = document.getElementById('postInput');
@@ -2439,7 +2621,7 @@
             email_privacy: currentUser.privacy.email,
             phone_privacy: currentUser.privacy.phone,
             style_json: Object.assign({}, writingStyle),
-            reactions_json: emptyReactionsMap(),
+            reactions_json: {},
             userReaction: '',
             storagePath: storagePath
           });
@@ -2511,15 +2693,48 @@
           return;
         }
 
-        const reactBtn = e.target.closest('.fb-popup-emoji, .fb-like-action-btn');
-        if (reactBtn) {
-          const rawId = reactBtn.getAttribute('data-id');
+        const togglePickerBtn = e.target.closest('.toggle-emoji-picker-btn');
+        if (togglePickerBtn) {
+          const pid = togglePickerBtn.getAttribute('data-emoji-post-id');
+          openEmojiPickerPostId = (String(openEmojiPickerPostId) === String(pid)) ? null : pid;
+          renderPosts(getSearchFilter());
+          renderFbProfileFeed();
+          return;
+        }
+
+        const closePickerBtn = e.target.closest('.close-emoji-picker');
+        if (closePickerBtn) {
+          openEmojiPickerPostId = null;
+          renderPosts(getSearchFilter());
+          renderFbProfileFeed();
+          return;
+        }
+
+        const catBtn = e.target.closest('.gb-emoji-cat-btn');
+        if (catBtn) {
+          activeEmojiCategory = catBtn.getAttribute('data-emoji-cat') || 'smileys';
+          renderPosts(getSearchFilter());
+          renderFbProfileFeed();
+          return;
+        }
+
+        const rangeEmojiBtn = e.target.closest('.pick-range-emoji');
+        if (rangeEmojiBtn) {
+          const rawId = rangeEmojiBtn.getAttribute('data-id');
           const id = Number.isNaN(Number(rawId)) ? rawId : Number(rawId);
-          const em = reactBtn.getAttribute('data-em') || '👍';
+          const em = rangeEmojiBtn.getAttribute('data-em') || '👍';
           const updatedReactions = applyReactionToPost(id, em);
           if (sb && updatedReactions && typeof id === 'number') {
             await sb.from('posts').update({ reactions_json: updatedReactions }).eq('id', id).catch(() => {});
           }
+          return;
+        }
+
+        const postShareBtn = e.target.closest('.post-share-action-btn');
+        if (postShareBtn) {
+          const rawId = postShareBtn.getAttribute('data-share-post-id');
+          const id = Number.isNaN(Number(rawId)) ? rawId : Number(rawId);
+          openShareAudienceModal(id);
           return;
         }
 
