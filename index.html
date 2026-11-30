@@ -327,18 +327,16 @@
       .gb-right-col { order: 3; padding-left: 0; }
     }
 
-    /* Clean Sketch Layout when Pages view is active */
-    .gb-main-grid.is-pages-focus {
+    .gb-main-grid.is-focused-hub {
       grid-template-columns: 1fr !important;
       max-width: 780px;
       margin: 0 auto;
       padding: 16px 12px;
     }
-    .gb-main-grid.is-pages-focus .gb-center-col {
+    .gb-main-grid.is-focused-hub .gb-center-col {
       padding: 0;
     }
 
-    /* Sketch-based Pages Hub & Clean User Page View */
     .gb-sketch-header {
       display: flex;
       flex-wrap: wrap;
@@ -354,7 +352,7 @@
       align-items: center;
       gap: 6px;
     }
-    .gb-page-subtab-btn {
+    .gb-page-subtab-btn, .gb-group-subtab-btn {
       padding: 6px 12px;
       border-radius: var(--gb-radius-md);
       border: 1px solid var(--gb-accent-border);
@@ -364,7 +362,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .gb-page-subtab-btn.is-active {
+    .gb-page-subtab-btn.is-active, .gb-group-subtab-btn.is-active {
       background-color: var(--gb-primary);
       color: #ffffff;
       border-color: var(--gb-primary);
@@ -425,6 +423,60 @@
       padding-top: 8px;
       border-top: 1px solid var(--gb-accent-border);
       font-size: 12px;
+    }
+
+    /* Enhanced Comments & Comment Reactions inside Group/Page Posts */
+    .gb-hub-comments-panel {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--gb-radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gb-hub-comment-row {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .gb-hub-comment-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gb-hub-comment-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .gb-comment-emoji-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: var(--gb-radius-pill);
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .gb-comment-emoji-chip.is-active {
+      background-color: var(--gb-surface-soft);
+      border-color: var(--gb-primary);
+      font-weight: 800;
+    }
+    .gb-hub-comment-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .gb-fb-composer-card {
@@ -1246,16 +1298,158 @@
           </div>
         </div>
 
+        <!-- FACEBOOK-STYLE GROUPS HUB & CLEAN SINGLE GROUP VIEW -->
         <div id="view-groups" class="view-section hidden">
-          <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
-            <h2 style="margin:0;font-size:16px;font-weight:800;">👨‍👩‍👧‍👦 GREAT BOOK Groups</h2>
-            <div id="groupsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div id="groupsHubContainer" class="gb-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="gb-sketch-header">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="groupsHubBackBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">← BACK</button>
+                <strong style="font-size:15px;font-weight:900;">Groups</strong>
+              </div>
+              <button type="button" id="toggleCreateGroupFormBtn" class="gb-btn gb-btn-primary">+ Create Group</button>
+            </div>
+
+            <div class="gb-sketch-controls-row">
+              <button type="button" data-groupsub="discover" class="gb-group-subtab-btn group-subtab-trigger is-active">Discover</button>
+              <button type="button" data-groupsub="your_groups" class="gb-group-subtab-btn group-subtab-trigger">Your Groups (<span id="yourGroupsTabCount">0</span>)</button>
+              <input id="groupsHubSearchInput" type="text" placeholder="Search groups..." class="gb-input" style="max-width:190px;padding:6px 10px;font-size:12px;" />
+            </div>
+
+            <!-- Create New Group Full Settings -->
+            <div id="createGroupSettingsBox" class="gb-create-page-box hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-size:14px;color:var(--gb-text);">Create New Group</strong>
+                <button type="button" id="closeCreateGroupFormBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
+              </div>
+
+              <div id="newGroupCoverPreview" class="gb-page-cover-preview">
+                <span style="font-size:11px;font-weight:800;color:#ffffff;background:rgba(4,47,46,0.75);padding:3px 8px;border-radius:6px;">Group Cover Photo</span>
+                <label class="gb-btn gb-btn-soft" style="cursor:pointer;padding:5px 10px;font-size:11px;">
+                  ADD Cover Photo
+                  <input id="newGroupCoverInput" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Group Name *</label>
+                  <input id="newGroupNameInput" type="text" placeholder="Enter group name" class="gb-input" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Group Category</label>
+                  <select id="newGroupCategorySelect" class="gb-select">
+                    <option value="Community Group">Community Group</option>
+                    <option value="Study &amp; Learning">Study &amp; Learning</option>
+                    <option value="Business &amp; Network">Business &amp; Network</option>
+                    <option value="Hobbies &amp; Sports">Hobbies &amp; Sports</option>
+                    <option value="Family &amp; Friends">Family &amp; Friends</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Choose Privacy *</label>
+                  <select id="newGroupPrivacySelect" class="gb-select">
+                    <option value="public">🌐 Public Group</option>
+                    <option value="friends">👥 Friends / Members</option>
+                    <option value="only_me">🔒 Only Me</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                  <label style="font-size:11px;font-weight:700;">GROUP DESCRIPTION</label>
+                  <button type="button" id="toggleGroupDescBoldBtn" class="gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:11px;font-weight:900;">BOLD</button>
+                </div>
+                <textarea id="newGroupDescInput" rows="2" placeholder="Describe what this group is about..." class="gb-textarea" style="resize:none;"></textarea>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" id="cancelCreateGroupBtn" class="gb-btn gb-btn-ghost">Cancel</button>
+                <button type="button" id="submitCreateGroupBtn" class="gb-btn gb-btn-primary">Create Group</button>
+              </div>
+            </div>
+
+            <div id="groups-panel-discover" class="group-subpanel" style="display:flex;flex-direction:column;gap:10px;">
+              <div id="groupsDiscoverList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <div id="groups-panel-your_groups" class="group-subpanel hidden" style="display:flex;flex-direction:column;gap:10px;">
+              <strong style="font-size:13px;">Groups You Joined or Created (<span id="yourGroupsCount">0</span>)</strong>
+              <div id="yourGroupsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+
+          <!-- Clean Single Group View -->
+          <div id="singleGroupCleanView" class="gb-clean-page-view hidden">
+            <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="gb-sketch-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" id="backToGroupsHubBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">← BACK</button>
+                  <strong id="activeGroupTitleHeading" style="font-size:16px;font-weight:900;">Group Feed</strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <select id="activeGroupPrivacySelect" class="gb-select" style="width:auto;padding:4px 8px;font-size:11px;font-weight:700;">
+                    <option value="public">🌐 Public</option>
+                    <option value="friends">👥 Friends</option>
+                    <option value="only_me">🔒 Only Me</option>
+                  </select>
+                  <button type="button" id="activeGroupJoinBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;">Join Group</button>
+                </div>
+              </div>
+
+              <div id="activeGroupCoverBanner" class="gb-page-cover-preview">
+                <span id="activeGroupCategoryBadge" class="gb-badge gb-badge-public">Group Category</span>
+              </div>
+
+              <p id="activeGroupDescText" style="margin:0;font-size:12px;color:var(--gb-text-muted);"></p>
+
+              <div class="gb-sketch-controls-row">
+                <button type="button" id="openGroupPostComposerBtn" class="gb-btn gb-btn-primary" style="padding:6px 12px;font-size:12px;">Create Post</button>
+                <input id="activeGroupSearchInput" type="text" placeholder="Search in group..." class="gb-input" style="max-width:190px;padding:6px 10px;font-size:12px;" />
+              </div>
+
+              <div id="groupPostComposerBox" class="hidden gb-create-page-box">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:12px;">Group Post Composer</strong>
+                  <select id="groupPostPrivacySelect" class="gb-select" style="width:auto;padding:4px 8px;font-size:11px;font-weight:700;">
+                    <option value="public">🌐 Public</option>
+                    <option value="friends">👥 Friends</option>
+                    <option value="only_me">🔒 Only Me</option>
+                  </select>
+                </div>
+                <textarea id="groupPostInput" rows="2" placeholder="Write a post for this group..." class="gb-textarea" style="resize:none;"></textarea>
+
+                <div id="groupPostMediaPreviewBox" class="hidden" style="position:relative;">
+                  <img id="groupPostImagePreview" alt="Group photo preview" class="hidden" style="max-height:240px;width:100%;object-fit:cover;border-radius:8px;" />
+                  <video id="groupPostVideoPreview" controls class="hidden" style="max-height:240px;width:100%;background:#000;border-radius:8px;"></video>
+                  <button type="button" id="clearGroupPostMediaBtn" class="gb-btn" style="position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:9999px;background:rgba(0,0,0,0.72);color:#fff;padding:0;font-size:11px;">✕</button>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label class="gb-btn gb-btn-soft" style="cursor:pointer;padding:5px 10px;font-size:11px;">
+                      📷 Photo
+                      <input id="groupPostPhotoInput" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    <label class="gb-btn gb-btn-soft" style="cursor:pointer;padding:5px 10px;font-size:11px;">
+                      🎬 Video
+                      <input id="groupPostVideoInput" type="file" accept="video/*" class="hidden" />
+                    </label>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" id="cancelGroupPostBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">Cancel</button>
+                    <button type="button" id="publishGroupPostBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">Post</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="activeGroupPostsList" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </div>
 
         <!-- HAND-SKETCHED PAGES HUB & USER PAGE VIEW -->
         <div id="view-pages" class="view-section hidden">
-          <!-- Hub List View -->
           <div id="pagesHubContainer" class="gb-card" style="display:flex;flex-direction:column;gap:14px;">
             <div class="gb-sketch-header">
               <div style="display:flex;align-items:center;gap:8px;">
@@ -1272,7 +1466,6 @@
               <input id="pagesHubSearchInput" type="text" placeholder="Search pages..." class="gb-input" style="max-width:190px;padding:6px 10px;font-size:12px;" />
             </div>
 
-            <!-- Create New Page Settings (from hand-drawn sketch) -->
             <div id="createPageSettingsBox" class="gb-create-page-box hidden">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                 <strong style="font-size:14px;color:var(--gb-text);">Create New Page</strong>
@@ -1307,6 +1500,7 @@
                   <select id="newPagePrivacySelect" class="gb-select">
                     <option value="public">🌐 Public</option>
                     <option value="friends">👥 Friends</option>
+                    <option value="only_me">🔒 Only Me</option>
                   </select>
                 </div>
               </div>
@@ -1325,18 +1519,15 @@
               </div>
             </div>
 
-            <!-- Sub-tab 1: Follow -->
             <div id="pages-panel-follow" class="page-subpanel" style="display:flex;flex-direction:column;gap:10px;">
               <div id="pagesDiscoverList" style="display:flex;flex-direction:column;gap:10px;"></div>
             </div>
 
-            <!-- Sub-tab 2: Likes -->
             <div id="pages-panel-likes" class="page-subpanel hidden" style="display:flex;flex-direction:column;gap:10px;">
               <strong style="font-size:13px;">Liked Pages (<span id="likedPagesCount">0</span>)</strong>
               <div id="pagesLikedList" style="display:flex;flex-direction:column;gap:10px;"></div>
             </div>
 
-            <!-- Sub-tab 3: Followings -->
             <div id="pages-panel-followings" class="page-subpanel hidden" style="display:flex;flex-direction:column;gap:14px;">
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <strong style="font-size:13px;">Pages You Follow (<span id="followingPagesCount">0</span>)</strong>
@@ -1350,7 +1541,7 @@
             </div>
           </div>
 
-          <!-- Clean User-Created Page View (Matches hand-drawn sketch: no extra friend/sidebar blocks) -->
+          <!-- Clean User-Created Page View -->
           <div id="singlePageCleanView" class="gb-clean-page-view hidden">
             <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
               <div class="gb-sketch-header">
@@ -1358,7 +1549,12 @@
                   <button type="button" id="backToPagesHubBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">← BACK</button>
                   <strong id="activePageTitleHeading" style="font-size:16px;font-weight:900;">Page Feed</strong>
                 </div>
-                <div style="display:flex;align-items:center;gap:6px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <select id="activePagePrivacySelect" class="gb-select" style="width:auto;padding:4px 8px;font-size:11px;font-weight:700;">
+                    <option value="public">🌐 Public</option>
+                    <option value="friends">👥 Friends</option>
+                    <option value="only_me">🔒 Only Me</option>
+                  </select>
                   <button type="button" id="activePageFollowBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;">Follow</button>
                   <button type="button" id="activePageLikeBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;">Like</button>
                 </div>
@@ -1375,13 +1571,38 @@
                 <input id="activePageSearchInput" type="text" placeholder="Search in page..." class="gb-input" style="max-width:190px;padding:6px 10px;font-size:12px;" />
               </div>
 
-              <!-- Writing and Post Window -->
               <div id="pagePostComposerBox" class="hidden gb-create-page-box">
-                <strong style="font-size:12px;">Writing and Post Window</strong>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:12px;">Writing and Post Window</strong>
+                  <select id="pagePostPrivacySelect" class="gb-select" style="width:auto;padding:4px 8px;font-size:11px;font-weight:700;">
+                    <option value="public">🌐 Public</option>
+                    <option value="friends">👥 Friends</option>
+                    <option value="only_me">🔒 Only Me</option>
+                  </select>
+                </div>
                 <textarea id="pagePostInput" rows="2" placeholder="Write a post for this page..." class="gb-textarea" style="resize:none;"></textarea>
-                <div style="display:flex;justify-content:flex-end;gap:8px;">
-                  <button type="button" id="cancelPagePostBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">Cancel</button>
-                  <button type="button" id="publishPagePostBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">Post</button>
+
+                <div id="pagePostMediaPreviewBox" class="hidden" style="position:relative;">
+                  <img id="pagePostImagePreview" alt="Page photo preview" class="hidden" style="max-height:240px;width:100%;object-fit:cover;border-radius:8px;" />
+                  <video id="pagePostVideoPreview" controls class="hidden" style="max-height:240px;width:100%;background:#000;border-radius:8px;"></video>
+                  <button type="button" id="clearPagePostMediaBtn" class="gb-btn" style="position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:9999px;background:rgba(0,0,0,0.72);color:#fff;padding:0;font-size:11px;">✕</button>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <label class="gb-btn gb-btn-soft" style="cursor:pointer;padding:5px 10px;font-size:11px;">
+                      📷 Photo
+                      <input id="pagePostPhotoInput" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    <label class="gb-btn gb-btn-soft" style="cursor:pointer;padding:5px 10px;font-size:11px;">
+                      🎬 Video
+                      <input id="pagePostVideoInput" type="file" accept="video/*" class="hidden" />
+                    </label>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" id="cancelPagePostBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">Cancel</button>
+                    <button type="button" id="publishPagePostBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">Post</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1572,9 +1793,9 @@
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
         : null;
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v13';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v13';
-      const STORAGE_POSTS_META_KEY = 'gb_live_posts_meta_v13';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v15';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v15';
+      const STORAGE_POSTS_META_KEY = 'gb_live_posts_meta_v15';
       const IDB_DB_NAME = 'GreatBookMediaDB_v1';
       const IDB_STORE_NAME = 'media_blobs';
 
@@ -1615,9 +1836,16 @@
       let openEmojiPickerPostId = null;
       let activeEmojiCategory = 'smileys';
       let activePagesSubtab = 'follow';
+      let activeGroupsSubtab = 'discover';
       let openedPageId = null;
+      let openedGroupId = null;
       let isPageDescBold = false;
+      let isGroupDescBold = false;
       let pendingNewPageCoverUrl = '';
+      let pendingNewGroupCoverUrl = '';
+      let pendingPagePostMedia = { type: 'none', url: '' };
+      let pendingGroupPostMedia = { type: 'none', url: '' };
+      const openCommentPanels = new Set();
 
       let idbInstance = null;
       const mediaBlobUrlCache = new Map();
@@ -1775,25 +2003,73 @@
         document.querySelectorAll('.is-holding').forEach(el => el.classList.remove('is-holding'));
       }
 
-      function incrementPostReactionOnce(postId, chosenEmoji, pulseStep = 0, targetBtnEl = null) {
-        posts = posts.map(p => {
-          if (String(p.id) !== String(postId)) return p;
-          const r = Object.assign({}, p.reactions_json || {});
-          r[chosenEmoji] = Number(r[chosenEmoji] || 0) + 1;
-          return Object.assign({}, p, { reactions_json: r, userReaction: chosenEmoji });
+      function applyReactionToItem(item, chosenEmoji) {
+        const r = Object.assign({}, item.reactions || item.reactions_json || {});
+        r[chosenEmoji] = Number(r[chosenEmoji] || 0) + 1;
+        return Object.assign({}, item, {
+          reactions: r,
+          reactions_json: r,
+          userReaction: chosenEmoji
         });
+      }
+
+      function rerenderActiveReactionTargets(postId, chosenEmoji) {
+        renderPosts(getSearchFilter(), { keepPickerForPostId: openEmojiPickerPostId, holdEmoji: chosenEmoji });
+        renderFbProfileFeed({ holdEmoji: chosenEmoji });
+        if (openedPageId !== null) renderSinglePageView(chosenEmoji);
+        if (openedGroupId !== null) renderSingleGroupView(chosenEmoji);
+        bindHoldReactionEvents();
+      }
+
+      function incrementPostReactionOnce(postId, chosenEmoji, pulseStep = 0) {
+        const sid = String(postId);
+        let matched = false;
+
+        posts = posts.map(p => {
+          if (String(p.id) !== sid) return p;
+          matched = true;
+          return applyReactionToItem(p, chosenEmoji);
+        });
+        if (matched) savePostsLocal();
+
+        let hubMatched = false;
+        if (openedPageId !== null) {
+          socialState.pages = (socialState.pages || []).map(pg => {
+            if (String(pg.id) !== String(openedPageId)) return pg;
+            return Object.assign({}, pg, {
+              posts: (pg.posts || []).map(item => {
+                if (String(item.id) !== sid) return item;
+                hubMatched = true;
+                return applyReactionToItem(item, chosenEmoji);
+              })
+            });
+          });
+        }
+
+        if (openedGroupId !== null) {
+          socialState.groups = (socialState.groups || []).map(grp => {
+            if (String(grp.id) !== String(openedGroupId)) return grp;
+            return Object.assign({}, grp, {
+              posts: (grp.posts || []).map(item => {
+                if (String(item.id) !== sid) return item;
+                hubMatched = true;
+                return applyReactionToItem(item, chosenEmoji);
+              })
+            });
+          });
+        }
+
+        if (hubMatched) persistCurrentUserAccount();
 
         playFbHoldSound(chosenEmoji, pulseStep);
-        savePostsLocal();
-        renderPosts(getSearchFilter(), { keepPickerForPostId: openEmojiPickerPostId, holdEmoji: chosenEmoji, targetBtnEl });
-        renderFbProfileFeed({ holdEmoji: chosenEmoji, targetBtnEl });
+        rerenderActiveReactionTargets(postId, chosenEmoji);
       }
 
       function startHoldReaction(postId, chosenEmoji, btnEl) {
         stopHoldReaction();
         activeHoldKey = `${postId}::${chosenEmoji}`;
         let step = 0;
-        incrementPostReactionOnce(postId, chosenEmoji, step, btnEl);
+        incrementPostReactionOnce(postId, chosenEmoji, step);
 
         holdReactionTimer = setInterval(() => {
           if (activeHoldKey !== `${postId}::${chosenEmoji}`) {
@@ -2289,6 +2565,7 @@
         switchView('feed');
         switchProfileTab('posts');
         switchPagesSubtab('follow');
+        switchGroupsSubtab('discover');
         await hydrateAllSavedMedia();
         await checkMultiDeviceAndWarn(simulateSecondDevice);
         syncUserUI();
@@ -2668,7 +2945,7 @@
             map.set(key, {
               name: g.name,
               initials: makeInitials(g.name),
-              subtitle: 'GREAT BOOK Group'
+              subtitle: g.category ? `GREAT BOOK Group • ${g.category}` : 'GREAT BOOK Group'
             });
           }
         });
@@ -2748,17 +3025,283 @@
         const coverBanner = document.getElementById('coverBanner');
         if (!grid || !leftCol || !rightCol || !coverBanner) return;
 
-        const isPagesView = (viewName === 'pages');
-        leftCol.classList.toggle('hidden', isPagesView);
-        rightCol.classList.toggle('hidden', isPagesView);
-        coverBanner.classList.toggle('hidden', isPagesView);
-        grid.classList.toggle('is-pages-focus', isPagesView);
+        const isFocusedHub = (viewName === 'pages' || viewName === 'groups');
+        leftCol.classList.toggle('hidden', isFocusedHub);
+        rightCol.classList.toggle('hidden', isFocusedHub);
+        coverBanner.classList.toggle('hidden', isFocusedHub);
+        grid.classList.toggle('is-focused-hub', isFocusedHub);
       }
+
+      function canCurrentUserSeePost(p) {
+        const mode = p.privacy || 'public';
+        if (mode === 'public') return true;
+        if (isOwnPost(p)) return true;
+        if (mode === 'friends') {
+          const friendNames = new Set((socialState.friends || []).map(f => f.name));
+          return friendNames.has(p.author_name);
+        }
+        return false;
+      }
+
+      function canUserSeeHubItem(item) {
+        const mode = item.privacy || 'public';
+        if (mode === 'public') return true;
+        const myEmail = normalizeEmail(currentUser.email);
+        const ownerEmail = normalizeEmail(item.authorEmail || '');
+        if (!ownerEmail || (myEmail && ownerEmail === myEmail)) return true;
+        if (mode === 'friends') {
+          const friendNames = new Set((socialState.friends || []).map(f => f.name));
+          return friendNames.has(item.authorName || '');
+        }
+        return false;
+      }
+
+      function normalizeHubComments(rawComments) {
+        if (!Array.isArray(rawComments)) return [];
+        return rawComments.map((c, idx) => {
+          if (typeof c === 'string') {
+            return {
+              id: 'cmt-' + idx,
+              authorName: currentUser.name,
+              text: c,
+              reactions: {}
+            };
+          }
+          return Object.assign({
+            id: 'cmt-' + idx,
+            authorName: currentUser.name,
+            text: '',
+            reactions: {}
+          }, c);
+        });
+      }
+
+      function renderHubPostMedia(item) {
+        if (!item || !item.mediaUrl || !item.mediaType || item.mediaType === 'none') return '';
+        if (item.mediaType === 'video') return buildGreatBookPlayer(item.mediaUrl);
+        return `<img src="${escapeHtml(item.mediaUrl)}" alt="Post photo" loading="lazy" style="width:100%;max-height:280px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;" />`;
+      }
+
+      function buildHubPostReactionsBlock(item, holdEmoji = '') {
+        const reactions = (item.reactions && typeof item.reactions === 'object')
+          ? item.reactions
+          : ((item.reactions_json && typeof item.reactions_json === 'object') ? item.reactions_json : {});
+        const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
+        const topEmojis = Object.keys(reactions)
+          .filter(k => Number(reactions[k] || 0) > 0)
+          .slice(0, 4)
+          .join('');
+        const plusBtnLabel = item.userReaction ? `${item.userReaction} +` : '+';
+
+        return `
+          <div>
+            ${buildMediaReactionsBarHtml(item.id, reactions, item.userReaction, holdEmoji)}
+            <div class="gb-fb-post-stats">
+              <span>${topEmojis ? `${topEmojis} ` : ''}${total}</span>
+              <span>${item.userReaction ? `Reacted: ${item.userReaction}` : ''}</span>
+            </div>
+            <div class="gb-post-footer-bar">
+              ${buildFullEmojiPickerHtml(item.id, item.userReaction, holdEmoji)}
+              <button type="button" data-emoji-post-id="${escapeHtml(String(item.id))}" class="toggle-emoji-picker-btn gb-plus-emoji-btn ${item.userReaction ? 'is-active' : ''}">${plusBtnLabel}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildHubCommentsSectionHtml(scope, postId, rawComments) {
+        const comments = normalizeHubComments(rawComments);
+        const panelKey = `${scope}:${postId}`;
+        const isOpen = openCommentPanels.has(panelKey) || comments.length > 0;
+
+        const commentRowsHtml = comments.map(cmt => {
+          const cReactions = cmt.reactions && typeof cmt.reactions === 'object' ? cmt.reactions : {};
+          const reactionChips = ['👍', '❤️', '😂'].map(em => {
+            const cnt = Number(cReactions[em] || 0);
+            return `
+              <button type="button"
+                data-hub-scope="${escapeHtml(scope)}"
+                data-hub-post-id="${escapeHtml(String(postId))}"
+                data-hub-comment-id="${escapeHtml(String(cmt.id))}"
+                data-hub-comment-emoji="${escapeHtml(em)}"
+                class="hub-comment-emoji-btn gb-comment-emoji-chip ${cnt > 0 ? 'is-active' : ''}">
+                <span>${em}</span>${cnt > 0 ? `<span>${cnt}</span>` : ''}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="gb-hub-comment-row">
+              <div class="gb-hub-comment-top">
+                <div>
+                  <strong style="font-size:11px;color:#042f2e;">${escapeHtml(cmt.authorName || currentUser.name)}</strong>
+                  <div style="font-size:12px;color:#1e293b;margin-top:2px;">${escapeHtml(cmt.text || '')}</div>
+                </div>
+                <button type="button"
+                  data-hub-scope="${escapeHtml(scope)}"
+                  data-hub-post-id="${escapeHtml(String(postId))}"
+                  data-hub-comment-id="${escapeHtml(String(cmt.id))}"
+                  class="hub-del-comment-btn gb-btn"
+                  style="background:none;color:#dc2626;padding:2px 6px;font-size:10px;">✕</button>
+              </div>
+              <div class="gb-hub-comment-reactions">${reactionChips}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="gb-hub-comments-panel ${isOpen ? '' : 'hidden'}" data-comment-panel-key="${escapeHtml(panelKey)}">
+            ${comments.length ? `<div style="display:flex;flex-direction:column;gap:6px;">${commentRowsHtml}</div>` : ''}
+            <form class="hub-inline-comment-form gb-hub-comment-form" data-hub-scope="${escapeHtml(scope)}" data-hub-post-id="${escapeHtml(String(postId))}">
+              <input type="text" placeholder="Write a comment..." class="hub-comment-input gb-input" style="padding:6px 10px;font-size:12px;" />
+              <button type="submit" class="gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">Send</button>
+            </form>
+          </div>
+        `;
+      }
+
+      function mutateHubPost(scope, postId, mutator) {
+        if (scope === 'page' && openedPageId !== null) {
+          socialState.pages = (socialState.pages || []).map(pg => {
+            if (String(pg.id) !== String(openedPageId)) return pg;
+            return Object.assign({}, pg, {
+              posts: (pg.posts || []).map(item => String(item.id) === String(postId) ? mutator(Object.assign({}, item)) : item)
+            });
+          });
+          persistCurrentUserAccount();
+          renderSinglePageView();
+        } else if (scope === 'group' && openedGroupId !== null) {
+          socialState.groups = (socialState.groups || []).map(grp => {
+            if (String(grp.id) !== String(openedGroupId)) return grp;
+            return Object.assign({}, grp, {
+              posts: (grp.posts || []).map(item => String(item.id) === String(postId) ? mutator(Object.assign({}, item)) : item)
+            });
+          });
+          persistCurrentUserAccount();
+          renderSingleGroupView();
+        }
+      }
+
+      function clearPagePostMedia() {
+        pendingPagePostMedia = { type: 'none', url: '' };
+        document.getElementById('pagePostMediaPreviewBox').classList.add('hidden');
+        document.getElementById('pagePostImagePreview').classList.add('hidden');
+        document.getElementById('pagePostImagePreview').src = '';
+        document.getElementById('pagePostVideoPreview').classList.add('hidden');
+        document.getElementById('pagePostVideoPreview').src = '';
+        document.getElementById('pagePostPhotoInput').value = '';
+        document.getElementById('pagePostVideoInput').value = '';
+      }
+
+      function clearGroupPostMedia() {
+        pendingGroupPostMedia = { type: 'none', url: '' };
+        document.getElementById('groupPostMediaPreviewBox').classList.add('hidden');
+        document.getElementById('groupPostImagePreview').classList.add('hidden');
+        document.getElementById('groupPostImagePreview').src = '';
+        document.getElementById('groupPostVideoPreview').classList.add('hidden');
+        document.getElementById('groupPostVideoPreview').src = '';
+        document.getElementById('groupPostPhotoInput').value = '';
+        document.getElementById('groupPostVideoInput').value = '';
+      }
+
+      document.getElementById('pagePostPhotoInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Photo Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingPagePostMedia = { type: 'image', url: String(reader.result || '') };
+          const img = document.getElementById('pagePostImagePreview');
+          const vid = document.getElementById('pagePostVideoPreview');
+          vid.classList.add('hidden');
+          img.src = pendingPagePostMedia.url;
+          img.classList.remove('hidden');
+          document.getElementById('pagePostMediaPreviewBox').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('pagePostVideoInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'video');
+        if (err) {
+          showNotice('Video Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingPagePostMedia = { type: 'video', url: String(reader.result || '') };
+          const img = document.getElementById('pagePostImagePreview');
+          const vid = document.getElementById('pagePostVideoPreview');
+          img.classList.add('hidden');
+          vid.src = pendingPagePostMedia.url;
+          vid.classList.remove('hidden');
+          document.getElementById('pagePostMediaPreviewBox').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('clearPagePostMediaBtn').addEventListener('click', clearPagePostMedia);
+
+      document.getElementById('groupPostPhotoInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Photo Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingGroupPostMedia = { type: 'image', url: String(reader.result || '') };
+          const img = document.getElementById('groupPostImagePreview');
+          const vid = document.getElementById('groupPostVideoPreview');
+          vid.classList.add('hidden');
+          img.src = pendingGroupPostMedia.url;
+          img.classList.remove('hidden');
+          document.getElementById('groupPostMediaPreviewBox').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('groupPostVideoInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'video');
+        if (err) {
+          showNotice('Video Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingGroupPostMedia = { type: 'video', url: String(reader.result || '') };
+          const img = document.getElementById('groupPostImagePreview');
+          const vid = document.getElementById('groupPostVideoPreview');
+          img.classList.add('hidden');
+          vid.src = pendingGroupPostMedia.url;
+          vid.classList.remove('hidden');
+          document.getElementById('groupPostMediaPreviewBox').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('clearGroupPostMediaBtn').addEventListener('click', clearGroupPostMedia);
 
       function openSinglePage(pageId) {
         const pg = (socialState.pages || []).find(item => String(item.id) === String(pageId));
         if (!pg) return;
         openedPageId = pg.id;
+        openedGroupId = null;
+        openEmojiPickerPostId = null;
+        clearPagePostMedia();
         switchView('pages');
         document.getElementById('pagesHubContainer').classList.add('hidden');
         document.getElementById('singlePageCleanView').classList.remove('hidden');
@@ -2768,19 +3311,47 @@
 
       function closeSinglePage() {
         openedPageId = null;
+        openEmojiPickerPostId = null;
+        clearPagePostMedia();
         document.getElementById('singlePageCleanView').classList.add('hidden');
         document.getElementById('pagesHubContainer').classList.remove('hidden');
         renderGroupsAndPages();
       }
 
-      function renderSinglePageView() {
+      function openSingleGroup(groupId) {
+        const grp = (socialState.groups || []).find(item => String(item.id) === String(groupId));
+        if (!grp) return;
+        openedGroupId = grp.id;
+        openedPageId = null;
+        openEmojiPickerPostId = null;
+        clearGroupPostMedia();
+        switchView('groups');
+        document.getElementById('groupsHubContainer').classList.add('hidden');
+        document.getElementById('singleGroupCleanView').classList.remove('hidden');
+        document.getElementById('groupPostComposerBox').classList.add('hidden');
+        renderSingleGroupView();
+      }
+
+      function closeSingleGroup() {
+        openedGroupId = null;
+        openEmojiPickerPostId = null;
+        clearGroupPostMedia();
+        document.getElementById('singleGroupCleanView').classList.add('hidden');
+        document.getElementById('groupsHubContainer').classList.remove('hidden');
+        renderGroupsAndPages();
+      }
+
+      function renderSinglePageView(holdEmoji = '') {
         const pg = (socialState.pages || []).find(item => String(item.id) === String(openedPageId));
         if (!pg) {
           closeSinglePage();
           return;
         }
         document.getElementById('activePageTitleHeading').textContent = pg.name;
-        document.getElementById('activePageTypeBadge').textContent = pg.pageType || 'Page';
+        document.getElementById('activePageTypeBadge').textContent = `${pg.pageType || 'Page'} • ${privacyLabel(pg.privacy || 'public')}`;
+        document.getElementById('activePagePrivacySelect').value = pg.privacy || 'public';
+        document.getElementById('pagePostPrivacySelect').value = pg.privacy || currentUser.privacy.defaultPost || 'public';
+
         const descEl = document.getElementById('activePageDescText');
         descEl.textContent = pg.description || '';
         descEl.style.fontWeight = pg.isDescBold ? '800' : '400';
@@ -2801,31 +3372,117 @@
 
         const q = (document.getElementById('activePageSearchInput').value || '').trim().toLowerCase();
         const pagePosts = Array.isArray(pg.posts) ? pg.posts : [];
-        const filteredPosts = pagePosts.filter(item => !q || (item.text || '').toLowerCase().includes(q));
+        const filteredPosts = pagePosts.filter(item =>
+          canUserSeeHubItem(item) &&
+          (!q || (item.text || '').toLowerCase().includes(q))
+        );
 
         document.getElementById('activePagePostsList').innerHTML = filteredPosts.length
-          ? filteredPosts.map(item => `
-              <article class="gb-page-post-card">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                  <strong style="font-size:13px;">${escapeHtml(pg.name)}</strong>
-                  <button type="button" data-del-page-post-id="${escapeHtml(String(item.id))}" class="del-page-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:3px 9px;font-size:11px;">Delete</button>
-                </div>
-                <p style="margin:0;font-size:13px;white-space:pre-line;">${escapeHtml(item.text)}</p>
-                <div class="gb-page-post-actions">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <button type="button" data-like-page-post-id="${escapeHtml(String(item.id))}" class="like-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">👍 Like (${Number(item.likes || 0)})</button>
-                    <button type="button" data-comment-page-post-id="${escapeHtml(String(item.id))}" class="comment-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">💬 Comment (${(item.comments || []).length})</button>
-                    <button type="button" data-share-page-post-id="${escapeHtml(String(item.id))}" class="share-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">↗ Share (${Number(item.shares || 0)})</button>
+          ? filteredPosts.map(item => {
+              const cmts = normalizeHubComments(item.comments);
+              return `
+                <article class="gb-page-post-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <strong style="font-size:13px;">${escapeHtml(pg.name)}</strong>
+                      ${renderPrivacyBadge(item.privacy || 'public')}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <select data-hub-scope="page" data-hub-post-id="${escapeHtml(String(item.id))}" class="hub-post-privacy-select gb-select" style="width:auto;padding:3px 7px;font-size:10px;font-weight:700;">
+                        <option value="public" ${(item.privacy || 'public') === 'public' ? 'selected' : ''}>🌐 Public</option>
+                        <option value="friends" ${item.privacy === 'friends' ? 'selected' : ''}>👥 Friends</option>
+                        <option value="only_me" ${item.privacy === 'only_me' ? 'selected' : ''}>🔒 Only Me</option>
+                      </select>
+                      <button type="button" data-del-page-post-id="${escapeHtml(String(item.id))}" class="del-page-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:3px 9px;font-size:11px;">Delete</button>
+                    </div>
                   </div>
-                </div>
-                ${(item.comments || []).length ? `
-                  <div style="padding-top:6px;border-top:1px solid #f1f5f9;font-size:11px;color:#475569;">
-                    ${(item.comments || []).map(c => `<div>• ${escapeHtml(c)}</div>`).join('')}
+                  ${item.text ? `<p style="margin:0;font-size:13px;white-space:pre-line;">${escapeHtml(item.text)}</p>` : ''}
+                  ${renderHubPostMedia(item)}
+                  ${buildHubPostReactionsBlock(item, holdEmoji)}
+                  <div class="gb-page-post-actions">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <button type="button" data-like-page-post-id="${escapeHtml(String(item.id))}" class="like-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">👍 Like (${Number(item.likes || 0)})</button>
+                      <button type="button" data-toggle-comment-key="page:${escapeHtml(String(item.id))}" class="toggle-hub-comment-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">💬 Comment (${cmts.length})</button>
+                      <button type="button" data-share-page-post-id="${escapeHtml(String(item.id))}" class="share-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">↗ Share (${Number(item.shares || 0)})</button>
+                    </div>
                   </div>
-                ` : ''}
-              </article>
-            `).join('')
+                  ${buildHubCommentsSectionHtml('page', item.id, cmts)}
+                </article>
+              `;
+            }).join('')
           : `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">No posts in this page yet. Tap "Create Post" above.</div>`;
+        initGreatBookPlayers();
+        bindHoldReactionEvents();
+      }
+
+      function renderSingleGroupView(holdEmoji = '') {
+        const grp = (socialState.groups || []).find(item => String(item.id) === String(openedGroupId));
+        if (!grp) {
+          closeSingleGroup();
+          return;
+        }
+        document.getElementById('activeGroupTitleHeading').textContent = grp.name;
+        document.getElementById('activeGroupCategoryBadge').textContent = `${grp.category || 'Group'} • ${privacyLabel(grp.privacy || 'public')}`;
+        document.getElementById('activeGroupPrivacySelect').value = grp.privacy || 'public';
+        document.getElementById('groupPostPrivacySelect').value = grp.privacy || currentUser.privacy.defaultPost || 'public';
+
+        const descEl = document.getElementById('activeGroupDescText');
+        descEl.textContent = grp.description || grp.meta || '';
+        descEl.style.fontWeight = grp.isDescBold ? '800' : '400';
+
+        const bannerEl = document.getElementById('activeGroupCoverBanner');
+        const defaultCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
+        bannerEl.style.backgroundImage = grp.coverPhoto
+          ? 'url("' + grp.coverPhoto.replace(/"/g, '%22') + '")'
+          : defaultCover;
+
+        const joinBtn = document.getElementById('activeGroupJoinBtn');
+        joinBtn.textContent = grp.joined ? 'Joined ✓' : 'Join Group';
+        joinBtn.className = `gb-btn ${grp.joined ? 'gb-btn-primary' : 'gb-btn-soft'}`;
+
+        const q = (document.getElementById('activeGroupSearchInput').value || '').trim().toLowerCase();
+        const groupPosts = Array.isArray(grp.posts) ? grp.posts : [];
+        const filteredPosts = groupPosts.filter(item =>
+          canUserSeeHubItem(item) &&
+          (!q || (item.text || '').toLowerCase().includes(q))
+        );
+
+        document.getElementById('activeGroupPostsList').innerHTML = filteredPosts.length
+          ? filteredPosts.map(item => {
+              const cmts = normalizeHubComments(item.comments);
+              return `
+                <article class="gb-page-post-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <strong style="font-size:13px;">${escapeHtml(item.authorName || currentUser.name)}</strong>
+                      ${renderPrivacyBadge(item.privacy || 'public')}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <select data-hub-scope="group" data-hub-post-id="${escapeHtml(String(item.id))}" class="hub-post-privacy-select gb-select" style="width:auto;padding:3px 7px;font-size:10px;font-weight:700;">
+                        <option value="public" ${(item.privacy || 'public') === 'public' ? 'selected' : ''}>🌐 Public</option>
+                        <option value="friends" ${item.privacy === 'friends' ? 'selected' : ''}>👥 Friends</option>
+                        <option value="only_me" ${item.privacy === 'only_me' ? 'selected' : ''}>🔒 Only Me</option>
+                      </select>
+                      <button type="button" data-del-group-post-id="${escapeHtml(String(item.id))}" class="del-group-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:3px 9px;font-size:11px;">Delete</button>
+                    </div>
+                  </div>
+                  ${item.text ? `<p style="margin:0;font-size:13px;white-space:pre-line;">${escapeHtml(item.text)}</p>` : ''}
+                  ${renderHubPostMedia(item)}
+                  ${buildHubPostReactionsBlock(item, holdEmoji)}
+                  <div class="gb-page-post-actions">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <button type="button" data-like-group-post-id="${escapeHtml(String(item.id))}" class="like-group-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">👍 Like (${Number(item.likes || 0)})</button>
+                      <button type="button" data-toggle-comment-key="group:${escapeHtml(String(item.id))}" class="toggle-hub-comment-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">💬 Comment (${cmts.length})</button>
+                      <button type="button" data-share-group-post-id="${escapeHtml(String(item.id))}" class="share-group-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">↗ Share (${Number(item.shares || 0)})</button>
+                    </div>
+                  </div>
+                  ${buildHubCommentsSectionHtml('group', item.id, cmts)}
+                </article>
+              `;
+            }).join('')
+          : `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">No posts in this group yet. Tap "Create Post" above.</div>`;
+        initGreatBookPlayers();
+        bindHoldReactionEvents();
       }
 
       function switchPagesSubtab(subtab) {
@@ -2839,6 +3496,16 @@
         document.getElementById('pages-panel-follow').classList.toggle('hidden', activePagesSubtab !== 'follow');
         document.getElementById('pages-panel-likes').classList.toggle('hidden', activePagesSubtab !== 'likes');
         document.getElementById('pages-panel-followings').classList.toggle('hidden', activePagesSubtab !== 'followings');
+        renderGroupsAndPages();
+      }
+
+      function switchGroupsSubtab(subtab) {
+        activeGroupsSubtab = (subtab === 'your_groups') ? 'your_groups' : 'discover';
+        document.querySelectorAll('.group-subtab-trigger').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-groupsub') === activeGroupsSubtab);
+        });
+        document.getElementById('groups-panel-discover').classList.toggle('hidden', activeGroupsSubtab !== 'discover');
+        document.getElementById('groups-panel-your_groups').classList.toggle('hidden', activeGroupsSubtab !== 'your_groups');
         renderGroupsAndPages();
       }
 
@@ -2878,24 +3545,63 @@
       }
 
       function renderGroupsAndPages() {
-        document.getElementById('groupsList').innerHTML = (socialState.groups || []).length
-          ? socialState.groups.map(g => `
-              <div style="padding:14px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <div>
-                  <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(g.name)}</strong>
-                  <span style="font-size:12px;color:#475569;">${escapeHtml(g.meta)}</span>
+        const gq = (document.getElementById('groupsHubSearchInput').value || '').trim().toLowerCase();
+        const allGroups = (socialState.groups || []).filter(g =>
+          canUserSeeHubItem(g) &&
+          (!gq ||
+          (g.name || '').toLowerCase().includes(gq) ||
+          (g.category || '').toLowerCase().includes(gq) ||
+          (g.description || '').toLowerCase().includes(gq) ||
+          (g.meta || '').toLowerCase().includes(gq))
+        );
+        const joinedGroups = allGroups.filter(g => Boolean(g.joined));
+
+        document.getElementById('yourGroupsTabCount').textContent = String(joinedGroups.length);
+        document.getElementById('yourGroupsCount').textContent = String(joinedGroups.length);
+
+        document.getElementById('groupsDiscoverList').innerHTML = allGroups.length
+          ? allGroups.map(g => {
+              const isJoined = Boolean(g.joined);
+              return `
+                <div class="gb-page-item-card">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:190px;flex:1;cursor:pointer;" data-open-group-id="${escapeHtml(g.id)}" class="open-single-group-trigger">
+                    <span class="gb-avatar-circle" style="width:40px;height:40px;">${escapeHtml(makeInitials(g.name))}</span>
+                    <div>
+                      <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(g.name)}</strong>
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:2px;">
+                        <span class="gb-badge gb-badge-meta">${escapeHtml(g.category || 'Group')}</span>
+                        ${renderPrivacyBadge(g.privacy || 'public')}
+                      </div>
+                      ${(g.description || g.meta) ? `<p style="margin:4px 0 0;font-size:11px;color:#475569;font-weight:${g.isDescBold ? '800' : '400'};">${escapeHtml(g.description || g.meta)}</p>` : ''}
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <button type="button" data-group-id="${escapeHtml(g.id)}" class="group-toggle gb-btn ${isJoined ? 'gb-btn-primary' : 'gb-btn-soft'}" style="padding:6px 10px;font-size:11px;">${isJoined ? 'Joined ✓' : 'Join Group'}</button>
+                  </div>
                 </div>
-                <button type="button" data-group-id="${escapeHtml(g.id)}" class="group-toggle gb-btn ${g.joined ? 'gb-btn-primary' : 'gb-btn-soft'}">${g.joined ? 'Joined' : 'Join Group'}</button>
+              `;
+            }).join('')
+          : `<div style="font-size:12px;color:#64748b;">No groups yet. Click "+ Create Group" above.</div>`;
+
+        document.getElementById('yourGroupsList').innerHTML = joinedGroups.length
+          ? joinedGroups.map(g => `
+              <div class="gb-page-item-card">
+                <div data-open-group-id="${escapeHtml(g.id)}" class="open-single-group-trigger" style="cursor:pointer;flex:1;">
+                  <strong style="font-size:13px;display:block;">${escapeHtml(g.name)}</strong>
+                  <span style="font-size:11px;color:#475569;">${escapeHtml(g.category || 'Group')}</span>
+                </div>
+                <button type="button" data-group-id="${escapeHtml(g.id)}" class="group-toggle gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:11px;">Joined ✓</button>
               </div>
             `).join('')
-          : `<div style="font-size:12px;color:#64748b;">No groups created yet.</div>`;
+          : `<div style="font-size:12px;color:#64748b;">You haven't joined any groups yet.</div>`;
 
         const q = (document.getElementById('pagesHubSearchInput').value || '').trim().toLowerCase();
         const allPages = (socialState.pages || []).filter(pg =>
-          !q ||
+          canUserSeeHubItem(pg) &&
+          (!q ||
           (pg.name || '').toLowerCase().includes(q) ||
           (pg.pageType || '').toLowerCase().includes(q) ||
-          (pg.description || '').toLowerCase().includes(q)
+          (pg.description || '').toLowerCase().includes(q))
         );
         const likedPages = allPages.filter(pg => Boolean(pg.liked));
         const followingPages = allPages.filter(pg => Boolean(pg.following));
@@ -2974,6 +3680,10 @@
         document.getElementById('createPageSettingsBox').classList.add('hidden');
       }
 
+      function closeCreateGroupForm() {
+        document.getElementById('createGroupSettingsBox').classList.add('hidden');
+      }
+
       document.getElementById('toggleCreatePageFormBtn').addEventListener('click', () => {
         document.getElementById('createPageSettingsBox').classList.toggle('hidden');
       });
@@ -2982,13 +3692,50 @@
       document.getElementById('pagesHubBackBtn').addEventListener('click', () => switchView('feed'));
       document.getElementById('backToPagesHubBtn').addEventListener('click', closeSinglePage);
       document.getElementById('pagesHubSearchInput').addEventListener('input', renderGroupsAndPages);
-      document.getElementById('activePageSearchInput').addEventListener('input', renderSinglePageView);
+      document.getElementById('activePageSearchInput').addEventListener('input', () => renderSinglePageView());
+
+      document.getElementById('toggleCreateGroupFormBtn').addEventListener('click', () => {
+        document.getElementById('createGroupSettingsBox').classList.toggle('hidden');
+      });
+      document.getElementById('closeCreateGroupFormBtn').addEventListener('click', closeCreateGroupForm);
+      document.getElementById('cancelCreateGroupBtn').addEventListener('click', closeCreateGroupForm);
+      document.getElementById('groupsHubBackBtn').addEventListener('click', () => switchView('feed'));
+      document.getElementById('backToGroupsHubBtn').addEventListener('click', closeSingleGroup);
+      document.getElementById('groupsHubSearchInput').addEventListener('input', renderGroupsAndPages);
+      document.getElementById('activeGroupSearchInput').addEventListener('input', () => renderSingleGroupView());
+
+      document.getElementById('activePagePrivacySelect').addEventListener('change', e => {
+        if (!openedPageId) return;
+        const nextPriv = e.target.value || 'public';
+        socialState.pages = (socialState.pages || []).map(pg =>
+          String(pg.id) === String(openedPageId) ? Object.assign({}, pg, { privacy: nextPriv }) : pg
+        );
+        persistCurrentUserAccount();
+        renderSinglePageView();
+      });
+
+      document.getElementById('activeGroupPrivacySelect').addEventListener('change', e => {
+        if (!openedGroupId) return;
+        const nextPriv = e.target.value || 'public';
+        socialState.groups = (socialState.groups || []).map(grp =>
+          String(grp.id) === String(openedGroupId) ? Object.assign({}, grp, { privacy: nextPriv }) : grp
+        );
+        persistCurrentUserAccount();
+        renderSingleGroupView();
+      });
 
       document.getElementById('togglePageDescBoldBtn').addEventListener('click', () => {
         isPageDescBold = !isPageDescBold;
         const ta = document.getElementById('newPageDescInput');
         ta.style.fontWeight = isPageDescBold ? '800' : '400';
         document.getElementById('togglePageDescBoldBtn').classList.toggle('gb-btn-primary', isPageDescBold);
+      });
+
+      document.getElementById('toggleGroupDescBoldBtn').addEventListener('click', () => {
+        isGroupDescBold = !isGroupDescBold;
+        const ta = document.getElementById('newGroupDescInput');
+        ta.style.fontWeight = isGroupDescBold ? '800' : '400';
+        document.getElementById('toggleGroupDescBoldBtn').classList.toggle('gb-btn-primary', isGroupDescBold);
       });
 
       document.getElementById('newPageCoverInput').addEventListener('change', e => {
@@ -3004,6 +3751,23 @@
         reader.onload = () => {
           pendingNewPageCoverUrl = String(reader.result || '');
           document.getElementById('newPageCoverPreview').style.backgroundImage = 'url("' + pendingNewPageCoverUrl.replace(/"/g, '%22') + '")';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('newGroupCoverInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Cover Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingNewGroupCoverUrl = String(reader.result || '');
+          document.getElementById('newGroupCoverPreview').style.backgroundImage = 'url("' + pendingNewGroupCoverUrl.replace(/"/g, '%22') + '")';
         };
         reader.readAsDataURL(file);
       });
@@ -3024,6 +3788,8 @@
           name: nameVal,
           pageType: typeVal,
           privacy: privacyVal || 'public',
+          authorName: currentUser.name,
+          authorEmail: currentUser.email,
           description: descVal,
           isDescBold: isPageDescBold,
           coverPhoto: pendingNewPageCoverUrl,
@@ -3047,33 +3813,131 @@
         showNotice('✅ Page Created', `"${nameVal}" (${typeVal}) created.`);
       });
 
+      document.getElementById('submitCreateGroupBtn').addEventListener('click', () => {
+        const nameVal = document.getElementById('newGroupNameInput').value.trim();
+        const categoryVal = document.getElementById('newGroupCategorySelect').value;
+        const privacyVal = document.getElementById('newGroupPrivacySelect').value;
+        const descVal = document.getElementById('newGroupDescInput').value.trim();
+
+        if (!nameVal) {
+          showNotice('Group Name Required', 'Please enter a Group Name.');
+          return;
+        }
+
+        const newGroup = {
+          id: 'group-' + Date.now(),
+          name: nameVal,
+          category: categoryVal,
+          privacy: privacyVal || 'public',
+          authorName: currentUser.name,
+          authorEmail: currentUser.email,
+          description: descVal,
+          meta: descVal || `${categoryVal} • ${privacyLabel(privacyVal || 'public')}`,
+          isDescBold: isGroupDescBold,
+          coverPhoto: pendingNewGroupCoverUrl,
+          joined: true,
+          posts: []
+        };
+
+        if (!Array.isArray(socialState.groups)) socialState.groups = [];
+        socialState.groups.unshift(newGroup);
+        persistCurrentUserAccount();
+
+        document.getElementById('newGroupNameInput').value = '';
+        document.getElementById('newGroupDescInput').value = '';
+        document.getElementById('newGroupDescInput').style.fontWeight = '400';
+        isGroupDescBold = false;
+        pendingNewGroupCoverUrl = '';
+        document.getElementById('newGroupCoverPreview').style.backgroundImage = '';
+        closeCreateGroupForm();
+        openSingleGroup(newGroup.id);
+        showNotice('✅ Group Created', `"${nameVal}" created.`);
+      });
+
       document.getElementById('openPagePostComposerBtn').addEventListener('click', () => {
         document.getElementById('pagePostComposerBox').classList.remove('hidden');
         document.getElementById('pagePostInput').focus();
       });
       document.getElementById('cancelPagePostBtn').addEventListener('click', () => {
+        clearPagePostMedia();
         document.getElementById('pagePostComposerBox').classList.add('hidden');
+      });
+
+      document.getElementById('openGroupPostComposerBtn').addEventListener('click', () => {
+        document.getElementById('groupPostComposerBox').classList.remove('hidden');
+        document.getElementById('groupPostInput').focus();
+      });
+      document.getElementById('cancelGroupPostBtn').addEventListener('click', () => {
+        clearGroupPostMedia();
+        document.getElementById('groupPostComposerBox').classList.add('hidden');
       });
 
       document.getElementById('publishPagePostBtn').addEventListener('click', () => {
         const textVal = document.getElementById('pagePostInput').value.trim();
-        if (!textVal || !openedPageId) return;
+        const postPriv = document.getElementById('pagePostPrivacySelect').value || 'public';
+        const hasMedia = pendingPagePostMedia.type !== 'none' && Boolean(pendingPagePostMedia.url);
+        if ((!textVal && !hasMedia) || !openedPageId) return;
+
+        const mediaSnapshot = Object.assign({}, pendingPagePostMedia);
+
         socialState.pages = (socialState.pages || []).map(pg => {
           if (String(pg.id) !== String(openedPageId)) return pg;
           const nextPosts = Array.isArray(pg.posts) ? pg.posts.slice() : [];
           nextPosts.unshift({
             id: 'ppost-' + Date.now(),
+            authorName: currentUser.name,
+            authorEmail: currentUser.email,
+            privacy: postPriv,
             text: textVal,
+            mediaType: mediaSnapshot.type,
+            mediaUrl: mediaSnapshot.url,
             likes: 0,
             shares: 0,
-            comments: []
+            comments: [],
+            reactions: {},
+            userReaction: ''
           });
           return Object.assign({}, pg, { posts: nextPosts });
         });
         persistCurrentUserAccount();
         document.getElementById('pagePostInput').value = '';
+        clearPagePostMedia();
         document.getElementById('pagePostComposerBox').classList.add('hidden');
         renderSinglePageView();
+      });
+
+      document.getElementById('publishGroupPostBtn').addEventListener('click', () => {
+        const textVal = document.getElementById('groupPostInput').value.trim();
+        const postPriv = document.getElementById('groupPostPrivacySelect').value || 'public';
+        const hasMedia = pendingGroupPostMedia.type !== 'none' && Boolean(pendingGroupPostMedia.url);
+        if ((!textVal && !hasMedia) || !openedGroupId) return;
+
+        const mediaSnapshot = Object.assign({}, pendingGroupPostMedia);
+
+        socialState.groups = (socialState.groups || []).map(grp => {
+          if (String(grp.id) !== String(openedGroupId)) return grp;
+          const nextPosts = Array.isArray(grp.posts) ? grp.posts.slice() : [];
+          nextPosts.unshift({
+            id: 'gpost-' + Date.now(),
+            authorName: currentUser.name,
+            authorEmail: currentUser.email,
+            privacy: postPriv,
+            text: textVal,
+            mediaType: mediaSnapshot.type,
+            mediaUrl: mediaSnapshot.url,
+            likes: 0,
+            shares: 0,
+            comments: [],
+            reactions: {},
+            userReaction: ''
+          });
+          return Object.assign({}, grp, { posts: nextPosts });
+        });
+        persistCurrentUserAccount();
+        document.getElementById('groupPostInput').value = '';
+        clearGroupPostMedia();
+        document.getElementById('groupPostComposerBox').classList.add('hidden');
+        renderSingleGroupView();
       });
 
       document.getElementById('activePageFollowBtn').addEventListener('click', () => {
@@ -3094,8 +3958,98 @@
         renderSinglePageView();
       });
 
+      document.getElementById('activeGroupJoinBtn').addEventListener('click', () => {
+        if (!openedGroupId) return;
+        socialState.groups = (socialState.groups || []).map(grp =>
+          String(grp.id) === String(openedGroupId) ? Object.assign({}, grp, { joined: !grp.joined }) : grp
+        );
+        persistCurrentUserAccount();
+        renderSingleGroupView();
+      });
+
+      function handleHubListDelegatedClicks(e) {
+        const toggleCmtBtn = e.target.closest('.toggle-hub-comment-btn');
+        if (toggleCmtBtn) {
+          const key = toggleCmtBtn.getAttribute('data-toggle-comment-key');
+          if (key) {
+            if (openCommentPanels.has(key)) openCommentPanels.delete(key);
+            else openCommentPanels.add(key);
+            const panel = document.querySelector(`[data-comment-panel-key="${CSS.escape(key)}"]`);
+            if (panel) panel.classList.toggle('hidden', !openCommentPanels.has(key));
+          }
+          return true;
+        }
+
+        const cmtEmojiBtn = e.target.closest('.hub-comment-emoji-btn');
+        if (cmtEmojiBtn) {
+          const scope = cmtEmojiBtn.getAttribute('data-hub-scope');
+          const postId = cmtEmojiBtn.getAttribute('data-hub-post-id');
+          const commentId = cmtEmojiBtn.getAttribute('data-hub-comment-id');
+          const em = cmtEmojiBtn.getAttribute('data-hub-comment-emoji') || '👍';
+          mutateHubPost(scope, postId, item => {
+            const list = normalizeHubComments(item.comments).map(c => {
+              if (String(c.id) !== String(commentId)) return c;
+              const rx = Object.assign({}, c.reactions || {});
+              rx[em] = Number(rx[em] || 0) + 1;
+              return Object.assign({}, c, { reactions: rx });
+            });
+            return Object.assign({}, item, { comments: list });
+          });
+          playFbHoldSound(em, 1);
+          return true;
+        }
+
+        const delCmtBtn = e.target.closest('.hub-del-comment-btn');
+        if (delCmtBtn) {
+          const scope = delCmtBtn.getAttribute('data-hub-scope');
+          const postId = delCmtBtn.getAttribute('data-hub-post-id');
+          const commentId = delCmtBtn.getAttribute('data-hub-comment-id');
+          mutateHubPost(scope, postId, item => {
+            const list = normalizeHubComments(item.comments).filter(c => String(c.id) !== String(commentId));
+            return Object.assign({}, item, { comments: list });
+          });
+          return true;
+        }
+
+        return false;
+      }
+
+      document.body.addEventListener('change', e => {
+        const privSel = e.target.closest('.hub-post-privacy-select');
+        if (privSel) {
+          const scope = privSel.getAttribute('data-hub-scope');
+          const postId = privSel.getAttribute('data-hub-post-id');
+          const nextPriv = privSel.value || 'public';
+          mutateHubPost(scope, postId, item => Object.assign({}, item, { privacy: nextPriv }));
+        }
+      });
+
+      document.body.addEventListener('submit', e => {
+        const form = e.target.closest('.hub-inline-comment-form');
+        if (!form) return;
+        e.preventDefault();
+        const input = form.querySelector('.hub-comment-input');
+        const text = input ? input.value.trim() : '';
+        if (!text) return;
+        const scope = form.getAttribute('data-hub-scope');
+        const postId = form.getAttribute('data-hub-post-id');
+        openCommentPanels.add(`${scope}:${postId}`);
+        mutateHubPost(scope, postId, item => {
+          const list = normalizeHubComments(item.comments);
+          list.push({
+            id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            authorName: currentUser.name,
+            text,
+            reactions: {}
+          });
+          return Object.assign({}, item, { comments: list });
+        });
+      });
+
       document.getElementById('activePagePostsList').addEventListener('click', e => {
         if (!openedPageId) return;
+        if (handleHubListDelegatedClicks(e)) return;
+
         const delBtn = e.target.closest('.del-page-post-btn');
         if (delBtn) {
           const postId = delBtn.getAttribute('data-del-page-post-id');
@@ -3122,23 +4076,6 @@
           return;
         }
 
-        const commentBtn = e.target.closest('.comment-page-post-btn');
-        if (commentBtn) {
-          const postId = commentBtn.getAttribute('data-comment-page-post-id');
-          const reply = prompt('Write a comment:');
-          if (reply && reply.trim()) {
-            socialState.pages = (socialState.pages || []).map(pg => {
-              if (String(pg.id) !== String(openedPageId)) return pg;
-              return Object.assign({}, pg, {
-                posts: (pg.posts || []).map(item => String(item.id) === String(postId) ? Object.assign({}, item, { comments: (item.comments || []).concat(reply.trim()) }) : item)
-              });
-            });
-            persistCurrentUserAccount();
-            renderSinglePageView();
-          }
-          return;
-        }
-
         const shareBtn = e.target.closest('.share-page-post-btn');
         if (shareBtn) {
           const postId = shareBtn.getAttribute('data-share-page-post-id');
@@ -3153,6 +4090,50 @@
         }
       });
 
+      document.getElementById('activeGroupPostsList').addEventListener('click', e => {
+        if (!openedGroupId) return;
+        if (handleHubListDelegatedClicks(e)) return;
+
+        const delBtn = e.target.closest('.del-group-post-btn');
+        if (delBtn) {
+          const postId = delBtn.getAttribute('data-del-group-post-id');
+          socialState.groups = (socialState.groups || []).map(grp => {
+            if (String(grp.id) !== String(openedGroupId)) return grp;
+            return Object.assign({}, grp, { posts: (grp.posts || []).filter(item => String(item.id) !== String(postId)) });
+          });
+          persistCurrentUserAccount();
+          renderSingleGroupView();
+          return;
+        }
+
+        const likeBtn = e.target.closest('.like-group-post-btn');
+        if (likeBtn) {
+          const postId = likeBtn.getAttribute('data-like-group-post-id');
+          socialState.groups = (socialState.groups || []).map(grp => {
+            if (String(grp.id) !== String(openedGroupId)) return grp;
+            return Object.assign({}, grp, {
+              posts: (grp.posts || []).map(item => String(item.id) === String(postId) ? Object.assign({}, item, { likes: Number(item.likes || 0) + 1 }) : item)
+            });
+          });
+          persistCurrentUserAccount();
+          renderSingleGroupView();
+          return;
+        }
+
+        const shareBtn = e.target.closest('.share-group-post-btn');
+        if (shareBtn) {
+          const postId = shareBtn.getAttribute('data-share-group-post-id');
+          socialState.groups = (socialState.groups || []).map(grp => {
+            if (String(grp.id) !== String(openedGroupId)) return grp;
+            return Object.assign({}, grp, {
+              posts: (grp.posts || []).map(item => String(item.id) === String(postId) ? Object.assign({}, item, { shares: Number(item.shares || 0) + 1 }) : item)
+            });
+          });
+          persistCurrentUserAccount();
+          renderSingleGroupView();
+        }
+      });
+
       function applyTextareaStyle() {
         const ta = document.getElementById('postInput');
         ta.style.backgroundColor = writingStyle.bg;
@@ -3163,8 +4144,15 @@
       function switchView(viewName) {
         if (viewName !== 'pages' && openedPageId !== null) {
           openedPageId = null;
+          clearPagePostMedia();
           document.getElementById('singlePageCleanView').classList.add('hidden');
           document.getElementById('pagesHubContainer').classList.remove('hidden');
+        }
+        if (viewName !== 'groups' && openedGroupId !== null) {
+          openedGroupId = null;
+          clearGroupPostMedia();
+          document.getElementById('singleGroupCleanView').classList.add('hidden');
+          document.getElementById('groupsHubContainer').classList.remove('hidden');
         }
 
         document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
@@ -3182,6 +4170,17 @@
           } else {
             document.getElementById('singlePageCleanView').classList.add('hidden');
             document.getElementById('pagesHubContainer').classList.remove('hidden');
+            renderGroupsAndPages();
+          }
+        }
+        if (viewName === 'groups') {
+          if (openedGroupId !== null) {
+            document.getElementById('groupsHubContainer').classList.add('hidden');
+            document.getElementById('singleGroupCleanView').classList.remove('hidden');
+            renderSingleGroupView();
+          } else {
+            document.getElementById('singleGroupCleanView').classList.add('hidden');
+            document.getElementById('groupsHubContainer').classList.remove('hidden');
             renderGroupsAndPages();
           }
         }
@@ -3293,17 +4292,6 @@
         if (!url || type === 'none') return '';
         if (type === 'video') return buildGreatBookPlayer(url);
         return `<img src="${escapeHtml(url)}" alt="Post photo" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;" />`;
-      }
-
-      function canCurrentUserSeePost(p) {
-        const mode = p.privacy || 'public';
-        if (mode === 'public') return true;
-        if (isOwnPost(p)) return true;
-        if (mode === 'friends') {
-          const friendNames = new Set((socialState.friends || []).map(f => f.name));
-          return friendNames.has(p.author_name);
-        }
-        return false;
       }
 
       function renderPosts(filter = '', opts = {}) {
@@ -3588,10 +4576,20 @@
         const pageSubBtn = e.target.closest('.page-subtab-trigger');
         if (pageSubBtn) { switchPagesSubtab(pageSubBtn.getAttribute('data-pagesub')); return; }
 
+        const groupSubBtn = e.target.closest('.group-subtab-trigger');
+        if (groupSubBtn) { switchGroupsSubtab(groupSubBtn.getAttribute('data-groupsub')); return; }
+
         const openPageTrigger = e.target.closest('.open-single-page-trigger');
         if (openPageTrigger) {
           const pid = openPageTrigger.getAttribute('data-open-page-id');
           if (pid) openSinglePage(pid);
+          return;
+        }
+
+        const openGroupTrigger = e.target.closest('.open-single-group-trigger');
+        if (openGroupTrigger) {
+          const gid = openGroupTrigger.getAttribute('data-open-group-id');
+          if (gid) openSingleGroup(gid);
           return;
         }
 
@@ -3624,24 +4622,21 @@
         if (togglePickerBtn) {
           const pid = togglePickerBtn.getAttribute('data-emoji-post-id');
           openEmojiPickerPostId = (String(openEmojiPickerPostId) === String(pid)) ? null : pid;
-          renderPosts(getSearchFilter());
-          renderFbProfileFeed();
+          rerenderActiveReactionTargets(pid, '');
           return;
         }
 
         const closePickerBtn = e.target.closest('.close-emoji-picker');
         if (closePickerBtn) {
           openEmojiPickerPostId = null;
-          renderPosts(getSearchFilter());
-          renderFbProfileFeed();
+          rerenderActiveReactionTargets('', '');
           return;
         }
 
         const catBtn = e.target.closest('.gb-emoji-cat-btn');
         if (catBtn) {
           activeEmojiCategory = catBtn.getAttribute('data-emoji-cat') || 'smileys';
-          renderPosts(getSearchFilter());
-          renderFbProfileFeed();
+          rerenderActiveReactionTargets(openEmojiPickerPostId || '', '');
           return;
         }
 
