@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
   <title>GREAT BOOK — Great Messenger, Great Reels, Page &amp; Group Posts</title>
   <link id="dynamicGoogleFontLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
@@ -1535,20 +1534,11 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const SUPABASE_CONFIG = {
-        url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
-        publishableKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
-      };
-
       const EMAILJS_CONFIG = {
         serviceId: 'service_s6h1x4j',
         templateId: 'template_up4ucub',
         publicKey: 'COcrs9v_ohD0x3_yj'
       };
-
-      const sbClient = (window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.publishableKey)
-        ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey)
-        : null;
 
       if (window.emailjs && EMAILJS_CONFIG.publicKey) {
         try {
