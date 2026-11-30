@@ -62,12 +62,13 @@
       user-select: none;
     }
     .gb-btn:active { transform: scale(0.98); }
+    .gb-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .gb-btn-primary { background-color: var(--gb-primary); color: #ffffff; padding: 8px 16px; font-size: 13px; }
-    .gb-btn-primary:hover { background-color: var(--gb-primary-hover); }
+    .gb-btn-primary:hover:not(:disabled) { background-color: var(--gb-primary-hover); }
     .gb-btn-soft { background-color: var(--gb-surface-soft); color: var(--gb-primary-dark); border: 1px solid #5eead4; padding: 7px 12px; font-size: 12px; }
-    .gb-btn-soft:hover { background-color: var(--gb-primary-soft); }
+    .gb-btn-soft:hover:not(:disabled) { background-color: var(--gb-primary-soft); }
     .gb-btn-ghost { background-color: #f1f5f9; color: var(--gb-text); border: 1px solid var(--gb-accent-border); padding: 7px 12px; font-size: 12px; }
-    .gb-btn-ghost:hover { background-color: #e2e8f0; }
+    .gb-btn-ghost:hover:not(:disabled) { background-color: #e2e8f0; }
 
     .gb-input, .gb-select, .gb-textarea {
       width: 100%;
@@ -82,6 +83,28 @@
     .gb-input:focus, .gb-select:focus, .gb-textarea:focus {
       border-color: var(--gb-primary);
       box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.22);
+    }
+
+    .gb-inline-status-box {
+      padding: 9px 12px;
+      border-radius: var(--gb-radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      border: 1.5px solid #0f766e;
+      background-color: #f0fdfa;
+      color: #042f2e;
+      word-break: break-word;
+    }
+    .gb-inline-status-box.is-error {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+    .gb-inline-status-box.is-success {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #14532d;
     }
 
     .gb-card {
@@ -1008,6 +1031,9 @@
 
     <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:16px;">
       <div class="gb-modal-box" style="max-width:450px;display:flex;flex-direction:column;gap:14px;">
+        <!-- Live Auth Status Box so no message is ever silent -->
+        <div id="authLiveStatusBox" class="gb-inline-status-box">Ready for Gmail 6-Digit OTP or Sign In.</div>
+
         <div id="auth-panel-login" class="auth-panel" style="display:flex;flex-direction:column;gap:11px;">
           <h2 style="margin:0;font-size:20px;font-weight:800;text-align:center;">Sign In to GREAT BOOK</h2>
           <input id="loginEmail" type="email" placeholder="Gmail Address (e.g. name@gmail.com)" class="gb-input" />
@@ -1081,7 +1107,6 @@
           <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
         </div>
 
-        <!-- Desktop Nav: Home -> Profile -> Great Messenger -> Friends -> Pages -> Groups -->
         <nav class="gb-nav-desktop">
           <button type="button" data-tab="feed" class="tab-trigger gb-nav-btn is-active">Home</button>
           <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn">Profile</button>
@@ -1098,7 +1123,6 @@
         </div>
       </div>
 
-      <!-- Mobile Nav: Home -> Profile -> Great Messenger -> Friends -> Pages -> Groups -->
       <div class="gb-mobile-tabs no-scrollbar">
         <button type="button" data-tab="feed" class="tab-trigger gb-mobile-tab-btn is-active">Home</button>
         <button type="button" data-tab="profile" class="tab-trigger gb-mobile-tab-btn">Profile</button>
@@ -1129,7 +1153,6 @@
     </div>
 
     <main id="appMainGrid" class="gb-main-grid">
-      <!-- Left Sidebar: Home -> Profile -> Great Messenger -> Friends -> Pages -> Groups -->
       <aside id="appLeftCol" class="gb-left-rail-box">
         <button type="button" data-tab="feed" class="tab-trigger gb-rail-nav-btn is-active"><span>Home</span></button>
         <button type="button" data-tab="profile" class="tab-trigger gb-rail-nav-btn"><span>Profile</span></button>
@@ -1667,13 +1690,24 @@
       let longPressFiredForKey = '';
       let alertTimer = null;
 
-      function showNotice(title, body, ms = 6500) {
+      function setAuthLiveStatus(message, state = 'info') {
+        const box = document.getElementById('authLiveStatusBox');
+        if (!box) return;
+        box.className = 'gb-inline-status-box';
+        if (state === 'error') box.classList.add('is-error');
+        if (state === 'success') box.classList.add('is-success');
+        box.textContent = message;
+      }
+
+      function showNotice(title, body, ms = 6500, state = 'info') {
         document.getElementById('emailAlertTitle').textContent = title;
         document.getElementById('emailAlertBody').textContent = body;
         document.getElementById('emailAlertBanner').classList.remove('hidden');
+        setAuthLiveStatus(`${title}: ${body}`, state);
         if (alertTimer) clearTimeout(alertTimer);
         if (ms > 0) alertTimer = setTimeout(() => document.getElementById('emailAlertBanner').classList.add('hidden'), ms);
       }
+
       document.getElementById('closeEmailAlertBtn').addEventListener('click', () => {
         document.getElementById('emailAlertBanner').classList.add('hidden');
       });
@@ -1708,50 +1742,51 @@
       async function requestSupabaseGmailOtp(draft, isResend = false) {
         generatedFallbackOtp = String(Math.floor(100000 + Math.random() * 900000));
         document.getElementById('otpSentToNotice').textContent = `Sending 6-digit code to ${draft.email}...`;
+        setAuthLiveStatus(`Sending 6-digit OTP to ${draft.email}...`, 'info');
 
-        if (sbClient) {
-          try {
-            let authRes;
-            if (isResend) {
-              authRes = await sbClient.auth.resend({
-                type: 'signup',
-                email: draft.email
-              });
-            } else {
-              authRes = await sbClient.auth.signUp({
-                email: draft.email,
-                password: draft.password,
-                options: {
-                  data: {
-                    full_name: draft.fullName,
-                    dob: draft.dob,
-                    gender: draft.gender
-                  }
-                }
-              });
-            }
-
-            if (authRes && authRes.error) {
-              document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
-              showNotice('Supabase OTP Notice', `${authRes.error.message} | Backup Code: ${generatedFallbackOtp}`, 15000);
-              return;
-            }
-
-            document.getElementById('otpSentToNotice').textContent = `6-digit verification code sent to ${draft.email} via Supabase`;
-            showNotice('Code Sent to Gmail', `Check ${draft.email} (including Spam folder) for your 6-digit code.`);
-            return;
-          } catch (err) {
-            document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
-            showNotice('6-Digit Code', `Gmail: ${draft.email} | Code: ${generatedFallbackOtp}`, 15000);
-            return;
-          }
+        if (!sbClient) {
+          document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
+          showNotice('Local OTP Ready', `Gmail: ${draft.email} | Code: ${generatedFallbackOtp}`, 15000, 'info');
+          return;
         }
 
-        document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
-        showNotice('6-Digit Code', `Gmail: ${draft.email} | Code: ${generatedFallbackOtp}`, 15000);
+        try {
+          let authRes;
+          if (isResend) {
+            authRes = await sbClient.auth.resend({
+              type: 'signup',
+              email: draft.email
+            });
+          } else {
+            authRes = await sbClient.auth.signUp({
+              email: draft.email,
+              password: draft.password,
+              options: {
+                data: {
+                  full_name: draft.fullName,
+                  dob: draft.dob,
+                  gender: draft.gender
+                }
+              }
+            });
+          }
+
+          if (authRes && authRes.error) {
+            document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
+            showNotice('Supabase OTP Notice', `${authRes.error.message} | Backup Code: ${generatedFallbackOtp}`, 15000, 'error');
+            return;
+          }
+
+          document.getElementById('otpSentToNotice').textContent = `6-digit verification code sent to ${draft.email} via Supabase`;
+          showNotice('Code Sent to Gmail', `Check ${draft.email} (including Spam folder) for your 6-digit code.`, 9000, 'success');
+        } catch (err) {
+          document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
+          showNotice('Request Error', `${err.message || err} | Backup Code: ${generatedFallbackOtp}`, 15000, 'error');
+        }
       }
 
       document.getElementById('sendGmailOtpBtn').addEventListener('click', async () => {
+        const sendBtn = document.getElementById('sendGmailOtpBtn');
         const firstName = document.getElementById('signupFirstName').value.trim();
         const surname = document.getElementById('signupSurname').value.trim();
         const email = normalizeEmail(document.getElementById('signupEmail').value);
@@ -1762,31 +1797,50 @@
         const genderRadio = document.querySelector('input[name="signupGender"]:checked');
         const gender = genderRadio ? genderRadio.value : '';
 
-        if (!firstName || !surname) { showNotice('Name Required', 'Please enter both First name and Surname.'); return; }
-        if (!isValidGmailAddress(email)) { showNotice('Valid Gmail Required', 'Please enter a valid @gmail.com address.'); return; }
-        if (pass.length < 6) { showNotice('Password Too Short', 'Password must be at least 6 characters.'); return; }
-        if (!dobDay || !dobMonth || !dobYear) { showNotice('Date of Birth Required', 'Please select Day, Month, and Year.'); return; }
-        if (!gender) { showNotice('Gender Required', 'Please select your gender.'); return; }
+        if (!firstName || !surname) { showNotice('Name Required', 'Please enter both First name and Surname.', 6500, 'error'); return; }
+        if (!isValidGmailAddress(email)) { showNotice('Valid Gmail Required', 'Please enter a valid @gmail.com address.', 6500, 'error'); return; }
+        if (pass.length < 6) { showNotice('Password Too Short', 'Password must be at least 6 characters.', 6500, 'error'); return; }
+        if (!dobDay || !dobMonth || !dobYear) { showNotice('Date of Birth Required', 'Please select Day, Month, and Year.', 6500, 'error'); return; }
+        if (!gender) { showNotice('Gender Required', 'Please select your gender.', 6500, 'error'); return; }
 
-        const fullName = `${firstName} ${surname}`;
-        pendingSignupDraft = { fullName, email, password: pass, dob: `${dobDay} ${dobMonth} ${dobYear}`, gender };
-        document.getElementById('signupOtpCodeInput').value = '';
-        showAuthPanel('otp');
-        await requestSupabaseGmailOtp(pendingSignupDraft, false);
+        sendBtn.disabled = true;
+        try {
+          const fullName = `${firstName} ${surname}`;
+          pendingSignupDraft = { fullName, email, password: pass, dob: `${dobDay} ${dobMonth} ${dobYear}`, gender };
+          document.getElementById('signupOtpCodeInput').value = '';
+          showAuthPanel('otp');
+          await requestSupabaseGmailOtp(pendingSignupDraft, false);
+        } finally {
+          sendBtn.disabled = false;
+        }
       });
 
       document.getElementById('backToSignupDetailsBtn').addEventListener('click', () => showAuthPanel('signup'));
       document.getElementById('resendOtpBtn').addEventListener('click', async () => {
-        if (pendingSignupDraft) await requestSupabaseGmailOtp(pendingSignupDraft, true);
+        if (!pendingSignupDraft) {
+          showNotice('Missing Details', 'Go back and fill sign-up details first.', 6000, 'error');
+          return;
+        }
+        const btn = document.getElementById('resendOtpBtn');
+        btn.disabled = true;
+        try {
+          await requestSupabaseGmailOtp(pendingSignupDraft, true);
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       document.getElementById('verifyOtpAndCreateBtn').addEventListener('click', async () => {
         const enteredCode = document.getElementById('signupOtpCodeInput').value.trim();
         if (!pendingSignupDraft) { showAuthPanel('signup'); return; }
         if (!/^\d{6}$/.test(enteredCode)) {
-          showNotice('Invalid Code', 'Please enter the 6-digit code sent to your Gmail.');
+          showNotice('Invalid Code', 'Please enter the 6-digit code sent to your Gmail.', 6500, 'error');
           return;
         }
+
+        const btn = document.getElementById('verifyOtpAndCreateBtn');
+        btn.disabled = true;
+        setAuthLiveStatus('Verifying 6-digit OTP code...', 'info');
 
         let verifiedViaSupabase = false;
         if (sbClient) {
@@ -1803,7 +1857,8 @@
         }
 
         if (!verifiedViaSupabase && enteredCode !== generatedFallbackOtp) {
-          showNotice('Code Mismatch', 'Please check the 6-digit code in your Gmail or try resending.');
+          btn.disabled = false;
+          showNotice('Code Mismatch', 'Please check the 6-digit code in your Gmail or try resending.', 7000, 'error');
           return;
         }
 
@@ -1819,6 +1874,7 @@
         pendingSignupDraft = null;
         generatedFallbackOtp = '';
         persistAccount();
+        btn.disabled = false;
         enterApp();
       });
 
@@ -1826,35 +1882,43 @@
         accountsRegistry = loadAccountsRegistry();
         const email = normalizeEmail(document.getElementById('loginEmail').value);
         const pass = document.getElementById('loginPass').value.trim();
-        if (!email || !pass) { showNotice('Sign In Failed', 'Enter your Gmail address and password.'); return; }
+        if (!email || !pass) { showNotice('Sign In Failed', 'Enter your Gmail address and password.', 6500, 'error'); return; }
 
-        if (sbClient) {
-          try {
-            const sbLogin = await sbClient.auth.signInWithPassword({ email, password: pass });
-            if (!sbLogin.error && sbLogin.data && sbLogin.data.user) {
-              const existing = accountsRegistry[email] || {};
-              const metaName = (sbLogin.data.user.user_metadata && sbLogin.data.user.user_metadata.full_name) || existing.name || email.split('@')[0];
-              currentUser = makeUserRecord(Object.assign({}, existing, {
-                id: existing.id || sbLogin.data.user.id,
-                name: metaName,
-                email,
-                password: pass
-              }));
-              persistAccount();
-              enterApp();
-              return;
-            }
-          } catch (e) {}
-        }
+        const btn = document.getElementById('loginSubmitBtn');
+        btn.disabled = true;
+        setAuthLiveStatus('Signing in...', 'info');
 
-        const acc = accountsRegistry[email];
-        if (!acc || (acc.password && acc.password !== pass)) {
-          showNotice('Sign In Failed', 'Check your Gmail address and password.');
-          return;
+        try {
+          if (sbClient) {
+            try {
+              const sbLogin = await sbClient.auth.signInWithPassword({ email, password: pass });
+              if (!sbLogin.error && sbLogin.data && sbLogin.data.user) {
+                const existing = accountsRegistry[email] || {};
+                const metaName = (sbLogin.data.user.user_metadata && sbLogin.data.user.user_metadata.full_name) || existing.name || email.split('@')[0];
+                currentUser = makeUserRecord(Object.assign({}, existing, {
+                  id: existing.id || sbLogin.data.user.id,
+                  name: metaName,
+                  email,
+                  password: pass
+                }));
+                persistAccount();
+                enterApp();
+                return;
+              }
+            } catch (e) {}
+          }
+
+          const acc = accountsRegistry[email];
+          if (!acc || (acc.password && acc.password !== pass)) {
+            showNotice('Sign In Failed', 'Check your Gmail address and password.', 6500, 'error');
+            return;
+          }
+          currentUser = makeUserRecord(acc);
+          persistAccount();
+          enterApp();
+        } finally {
+          btn.disabled = false;
         }
-        currentUser = makeUserRecord(acc);
-        persistAccount();
-        enterApp();
       });
 
       document.getElementById('headerLogoutBtn').addEventListener('click', async () => {
@@ -1865,6 +1929,7 @@
         currentUser = makeUserRecord();
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
+        setAuthLiveStatus('Signed out. Ready for Gmail 6-Digit OTP or Sign In.', 'info');
         showAuthPanel('login');
       });
 
