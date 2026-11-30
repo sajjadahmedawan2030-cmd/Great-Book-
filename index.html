@@ -327,35 +327,31 @@
       .gb-right-col { order: 3; padding-left: 0; }
     }
 
-    /* Facebook-style Pages Hub Controls */
-    .gb-pages-top-bar {
+    /* Sketch-based Pages Hub & Clean User Page View */
+    .gb-sketch-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--gb-accent-border);
     }
-    .gb-pages-subtabs {
+    .gb-sketch-controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
     .gb-page-subtab-btn {
-      padding: 7px 14px;
-      border-radius: var(--gb-radius-pill);
+      padding: 6px 12px;
+      border-radius: var(--gb-radius-md);
       border: 1px solid var(--gb-accent-border);
       background-color: #f8fafc;
-      color: var(--gb-text-muted);
+      color: var(--gb-text);
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-    }
-    .gb-page-subtab-btn:hover {
-      background-color: var(--gb-surface-muted);
-      color: var(--gb-primary-dark);
     }
     .gb-page-subtab-btn.is-active {
       background-color: var(--gb-primary);
@@ -371,6 +367,18 @@
       flex-direction: column;
       gap: 10px;
     }
+    .gb-page-cover-preview {
+      height: 110px;
+      border-radius: var(--gb-radius-md);
+      background-color: var(--gb-primary-dark);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--gb-accent-border);
+      padding: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
     .gb-page-item-card {
       padding: 12px 14px;
       border-radius: var(--gb-radius-md);
@@ -381,6 +389,31 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+    .gb-clean-page-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gb-page-post-card {
+      background-color: var(--gb-surface);
+      border-radius: var(--gb-radius-lg);
+      border: 1px solid var(--gb-accent-border);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--gb-shadow-sm);
+    }
+    .gb-page-post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--gb-accent-border);
+      font-size: 12px;
     }
 
     .gb-fb-composer-card {
@@ -1099,10 +1132,10 @@
       </div>
     </section>
 
-    <main class="gb-main-grid">
+    <main id="appMainGrid" class="gb-main-grid">
 
       <!-- LEFT COLUMN -->
-      <aside class="gb-left-col">
+      <aside id="appLeftCol" class="gb-left-col">
         <div class="gb-left-panel" style="display:flex;flex-direction:column;gap:3px;">
           <button type="button" data-tab="feed" class="tab-trigger gb-side-link"><span>🏠 Home</span></button>
           <button type="button" data-tab="friends" class="tab-trigger gb-side-link"><span>👥 Friends</span></button>
@@ -1115,7 +1148,7 @@
       </aside>
 
       <!-- CENTER COLUMN -->
-      <section class="gb-center-col">
+      <section id="appCenterCol" class="gb-center-col">
 
         <!-- HOME FEED + COMPOSER -->
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:14px;">
@@ -1209,55 +1242,70 @@
           </div>
         </div>
 
-        <!-- FACEBOOK-STYLE PAGES HUB -->
+        <!-- HAND-SKETCHED PAGES HUB & USER PAGE VIEW -->
         <div id="view-pages" class="view-section hidden">
-          <div class="gb-card" style="display:flex;flex-direction:column;gap:14px;">
-            <div class="gb-pages-top-bar">
-              <div class="gb-pages-subtabs">
-                <button type="button" data-pagesub="follow" class="gb-page-subtab-btn page-subtab-trigger is-active">Follow pages</button>
-                <button type="button" data-pagesub="following" class="gb-page-subtab-btn page-subtab-trigger">Following pages</button>
+          <!-- Hub List View -->
+          <div id="pagesHubContainer" class="gb-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="gb-sketch-header">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="pagesHubBackBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">← BACK</button>
+                <strong style="font-size:15px;font-weight:900;">Pages</strong>
               </div>
-              <button type="button" id="toggleCreatePageFormBtn" class="gb-btn gb-btn-primary">+ Create page</button>
+              <button type="button" id="toggleCreatePageFormBtn" class="gb-btn gb-btn-primary">+ Create Page</button>
             </div>
 
-            <!-- Facebook-style Create Page Settings -->
+            <div class="gb-sketch-controls-row">
+              <button type="button" data-pagesub="follow" class="gb-page-subtab-btn page-subtab-trigger is-active">Follow</button>
+              <button type="button" data-pagesub="likes" class="gb-page-subtab-btn page-subtab-trigger">Likes</button>
+              <button type="button" data-pagesub="followings" class="gb-page-subtab-btn page-subtab-trigger">Followings</button>
+              <input id="pagesHubSearchInput" type="text" placeholder="Search pages..." class="gb-input" style="max-width:190px;padding:6px 10px;font-size:12px;" />
+            </div>
+
+            <!-- Create New Page Settings (from hand-drawn sketch) -->
             <div id="createPageSettingsBox" class="gb-create-page-box hidden">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <strong style="font-size:14px;color:var(--gb-text);">Create a GREAT BOOK Page</strong>
+                <strong style="font-size:14px;color:var(--gb-text);">Create New Page</strong>
                 <button type="button" id="closeCreatePageFormBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
               </div>
 
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+              <div id="newPageCoverPreview" class="gb-page-cover-preview">
+                <span style="font-size:11px;font-weight:800;color:#ffffff;background:rgba(4,47,46,0.75);padding:3px 8px;border-radius:6px;">Cover Photo</span>
+                <label class="gb-btn gb-btn-soft" style="cursor:pointer;padding:5px 10px;font-size:11px;">
+                  ADD Cover Photo
+                  <input id="newPageCoverInput" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
                 <div>
                   <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Page Name *</label>
-                  <input id="newPageNameInput" type="text" placeholder="e.g., GREAT BOOK Official" class="gb-input" />
+                  <input id="newPageNameInput" type="text" placeholder="Enter page name" class="gb-input" />
                 </div>
                 <div>
-                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Page Type / Category *</label>
+                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Page Type (کس قسم کا پیج بنانا ہے) *</label>
                   <select id="newPageTypeSelect" class="gb-select">
-                    <option value="Business or Brand">Business or Brand</option>
-                    <option value="Creator or Public Figure">Creator or Public Figure</option>
-                    <option value="Community or Local">Community or Local</option>
-                    <option value="Education or Media">Education or Media</option>
-                    <option value="Health or Lifestyle">Health or Lifestyle</option>
+                    <option value="Business / Brand">Business / Brand</option>
+                    <option value="Creator / Public Figure">Creator / Public Figure</option>
+                    <option value="Community / Local">Community / Local</option>
+                    <option value="Education / Knowledge">Education / Knowledge</option>
+                    <option value="Health / Lifestyle">Health / Lifestyle</option>
                   </select>
                 </div>
                 <div>
-                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Privacy / Audience</label>
+                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Audience / Privacy</label>
                   <select id="newPagePrivacySelect" class="gb-select">
                     <option value="public">🌐 Public</option>
                     <option value="friends">👥 Friends</option>
                   </select>
                 </div>
-                <div>
-                  <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Website / Contact (Optional)</label>
-                  <input id="newPageContactInput" type="text" placeholder="https:// or contact info" class="gb-input" />
-                </div>
               </div>
 
               <div>
-                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">About / Page Description</label>
-                <textarea id="newPageDescInput" rows="2" placeholder="Describe what your page is about..." class="gb-textarea" style="resize:none;"></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                  <label style="font-size:11px;font-weight:700;">DESCRIPTION</label>
+                  <button type="button" id="togglePageDescBoldBtn" class="gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:11px;font-weight:900;">BOLD</button>
+                </div>
+                <textarea id="newPageDescInput" rows="2" placeholder="Write page description..." class="gb-textarea" style="resize:none;"></textarea>
               </div>
 
               <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -1266,29 +1314,68 @@
               </div>
             </div>
 
-            <!-- Tab 1: Follow pages (Discover pages + Followers) -->
-            <div id="pages-panel-follow" class="page-subpanel" style="display:flex;flex-direction:column;gap:14px;">
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                <strong style="font-size:13px;color:var(--gb-text);">Discover Pages to Follow</strong>
-                <div id="pagesDiscoverList" style="display:flex;flex-direction:column;gap:10px;"></div>
-              </div>
+            <!-- Sub-tab 1: Follow -->
+            <div id="pages-panel-follow" class="page-subpanel" style="display:flex;flex-direction:column;gap:10px;">
+              <div id="pagesDiscoverList" style="display:flex;flex-direction:column;gap:10px;"></div>
             </div>
 
-            <!-- Tab 2: Following pages (Pages user follows + People following user) -->
-            <div id="pages-panel-following" class="page-subpanel hidden" style="display:flex;flex-direction:column;gap:16px;">
+            <!-- Sub-tab 2: Likes -->
+            <div id="pages-panel-likes" class="page-subpanel hidden" style="display:flex;flex-direction:column;gap:10px;">
+              <strong style="font-size:13px;">Liked Pages (<span id="likedPagesCount">0</span>)</strong>
+              <div id="pagesLikedList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <!-- Sub-tab 3: Followings (Following pages + Who followed user) -->
+            <div id="pages-panel-followings" class="page-subpanel hidden" style="display:flex;flex-direction:column;gap:14px;">
               <div style="display:flex;flex-direction:column;gap:8px;">
-                <strong style="font-size:13px;color:var(--gb-text);">Pages You Are Following (<span id="followingPagesCount">0</span>)</strong>
+                <strong style="font-size:13px;">Pages You Follow (<span id="followingPagesCount">0</span>)</strong>
                 <div id="pagesFollowingList" style="display:flex;flex-direction:column;gap:10px;"></div>
               </div>
-
               <hr class="gb-divider" />
-
               <div style="display:flex;flex-direction:column;gap:8px;">
-                <strong style="font-size:13px;color:var(--gb-text);">Followers — Who Followed You (<span id="followersOfUserCount">0</span>)</strong>
+                <strong style="font-size:13px;">Followers — Who Followed You (<span id="followersOfUserCount">0</span>)</strong>
                 <div id="followersOfUserList" style="display:flex;flex-direction:column;gap:8px;"></div>
               </div>
             </div>
+          </div>
 
+          <!-- Clean User-Created Page View (Matches hand-drawn sketch: no extra friend/sidebar blocks) -->
+          <div id="singlePageCleanView" class="gb-clean-page-view hidden">
+            <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="gb-sketch-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" id="backToPagesHubBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">← BACK</button>
+                  <strong id="activePageTitleHeading" style="font-size:16px;font-weight:900;">Page Feed</strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" id="activePageFollowBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;">Follow</button>
+                  <button type="button" id="activePageLikeBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;">Like</button>
+                </div>
+              </div>
+
+              <div id="activePageCoverBanner" class="gb-page-cover-preview">
+                <span id="activePageTypeBadge" class="gb-badge gb-badge-public">Page Type</span>
+              </div>
+
+              <p id="activePageDescText" style="margin:0;font-size:12px;color:var(--gb-text-muted);"></p>
+
+              <div class="gb-sketch-controls-row">
+                <button type="button" id="openPagePostComposerBtn" class="gb-btn gb-btn-primary" style="padding:6px 12px;font-size:12px;">Create Post</button>
+                <input id="activePageSearchInput" type="text" placeholder="Search in page..." class="gb-input" style="max-width:190px;padding:6px 10px;font-size:12px;" />
+              </div>
+
+              <!-- Writing and Post Window -->
+              <div id="pagePostComposerBox" class="hidden gb-create-page-box">
+                <strong style="font-size:12px;">Writing and Post Window</strong>
+                <textarea id="pagePostInput" rows="2" placeholder="Write a post for this page..." class="gb-textarea" style="resize:none;"></textarea>
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" id="cancelPagePostBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">Cancel</button>
+                  <button type="button" id="publishPagePostBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">Post</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="activePagePostsList" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </div>
 
@@ -1435,7 +1522,7 @@
       </section>
 
       <!-- RIGHT COLUMN -->
-      <aside class="gb-right-col">
+      <aside id="appRightCol" class="gb-right-col">
         <div class="gb-right-panel" style="display:flex;flex-direction:column;gap:10px;">
           <button type="button" id="rightSettingsBtn" class="gb-side-link"><span>👤 My Profile</span></button>
           <div><input id="sideSearchInput" type="text" placeholder="Search..." class="gb-input" style="padding:7px 10px;font-size:12px;" /></div>
@@ -1474,9 +1561,9 @@
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
         : null;
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v12';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v12';
-      const STORAGE_POSTS_META_KEY = 'gb_live_posts_meta_v12';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v13';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v13';
+      const STORAGE_POSTS_META_KEY = 'gb_live_posts_meta_v13';
       const IDB_DB_NAME = 'GreatBookMediaDB_v1';
       const IDB_STORE_NAME = 'media_blobs';
 
@@ -1517,6 +1604,9 @@
       let openEmojiPickerPostId = null;
       let activeEmojiCategory = 'smileys';
       let activePagesSubtab = 'follow';
+      let openedPageId = null;
+      let isPageDescBold = false;
+      let pendingNewPageCoverUrl = '';
 
       let idbInstance = null;
       const mediaBlobUrlCache = new Map();
@@ -2640,13 +2730,108 @@
         renderFbProfileFriends();
       }
 
+      function applyCleanSinglePageLayout(isSinglePage) {
+        const grid = document.getElementById('appMainGrid');
+        const leftCol = document.getElementById('appLeftCol');
+        const rightCol = document.getElementById('appRightCol');
+        if (!grid || !leftCol || !rightCol) return;
+
+        if (isSinglePage) {
+          leftCol.classList.add('hidden');
+          rightCol.classList.add('hidden');
+          grid.style.gridTemplateColumns = '1fr';
+        } else {
+          leftCol.classList.remove('hidden');
+          rightCol.classList.remove('hidden');
+          grid.style.gridTemplateColumns = '';
+        }
+      }
+
+      function openSinglePage(pageId) {
+        const pg = (socialState.pages || []).find(item => String(item.id) === String(pageId));
+        if (!pg) return;
+        openedPageId = pg.id;
+        document.getElementById('pagesHubContainer').classList.add('hidden');
+        document.getElementById('singlePageCleanView').classList.remove('hidden');
+        document.getElementById('pagePostComposerBox').classList.add('hidden');
+        applyCleanSinglePageLayout(true);
+        renderSinglePageView();
+      }
+
+      function closeSinglePage() {
+        openedPageId = null;
+        document.getElementById('singlePageCleanView').classList.add('hidden');
+        document.getElementById('pagesHubContainer').classList.remove('hidden');
+        applyCleanSinglePageLayout(false);
+        renderGroupsAndPages();
+      }
+
+      function renderSinglePageView() {
+        const pg = (socialState.pages || []).find(item => String(item.id) === String(openedPageId));
+        if (!pg) {
+          closeSinglePage();
+          return;
+        }
+        document.getElementById('activePageTitleHeading').textContent = pg.name;
+        document.getElementById('activePageTypeBadge').textContent = pg.pageType || 'Page';
+        const descEl = document.getElementById('activePageDescText');
+        descEl.textContent = pg.description || '';
+        descEl.style.fontWeight = pg.isDescBold ? '800' : '400';
+
+        const bannerEl = document.getElementById('activePageCoverBanner');
+        const defaultCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
+        bannerEl.style.backgroundImage = pg.coverPhoto
+          ? 'url("' + pg.coverPhoto.replace(/"/g, '%22') + '")'
+          : defaultCover;
+
+        const followBtn = document.getElementById('activePageFollowBtn');
+        followBtn.textContent = pg.following ? 'Following ✓' : 'Follow';
+        followBtn.className = `gb-btn ${pg.following ? 'gb-btn-primary' : 'gb-btn-soft'}`;
+
+        const likeBtn = document.getElementById('activePageLikeBtn');
+        likeBtn.textContent = pg.liked ? 'Liked ♥' : 'Like';
+        likeBtn.className = `gb-btn ${pg.liked ? 'gb-btn-primary' : 'gb-btn-soft'}`;
+
+        const q = (document.getElementById('activePageSearchInput').value || '').trim().toLowerCase();
+        const pagePosts = Array.isArray(pg.posts) ? pg.posts : [];
+        const filteredPosts = pagePosts.filter(item => !q || (item.text || '').toLowerCase().includes(q));
+
+        document.getElementById('activePagePostsList').innerHTML = filteredPosts.length
+          ? filteredPosts.map(item => `
+              <article class="gb-page-post-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:13px;">${escapeHtml(pg.name)}</strong>
+                  <button type="button" data-del-page-post-id="${escapeHtml(String(item.id))}" class="del-page-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:3px 9px;font-size:11px;">Delete</button>
+                </div>
+                <p style="margin:0;font-size:13px;white-space:pre-line;">${escapeHtml(item.text)}</p>
+                <div class="gb-page-post-actions">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <button type="button" data-like-page-post-id="${escapeHtml(String(item.id))}" class="like-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">👍 Like (${Number(item.likes || 0)})</button>
+                    <button type="button" data-comment-page-post-id="${escapeHtml(String(item.id))}" class="comment-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">💬 Comment (${(item.comments || []).length})</button>
+                    <button type="button" data-share-page-post-id="${escapeHtml(String(item.id))}" class="share-page-post-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">↗ Share (${Number(item.shares || 0)})</button>
+                  </div>
+                </div>
+                ${(item.comments || []).length ? `
+                  <div style="padding-top:6px;border-top:1px solid #f1f5f9;font-size:11px;color:#475569;">
+                    ${(item.comments || []).map(c => `<div>• ${escapeHtml(c)}</div>`).join('')}
+                  </div>
+                ` : ''}
+              </article>
+            `).join('')
+          : `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">No posts in this page yet. Tap "Create Post" above.</div>`;
+      }
+
       function switchPagesSubtab(subtab) {
-        activePagesSubtab = subtab === 'following' ? 'following' : 'follow';
+        if (subtab === 'likes') activePagesSubtab = 'likes';
+        else if (subtab === 'followings') activePagesSubtab = 'followings';
+        else activePagesSubtab = 'follow';
+
         document.querySelectorAll('.page-subtab-trigger').forEach(btn => {
           btn.classList.toggle('is-active', btn.getAttribute('data-pagesub') === activePagesSubtab);
         });
         document.getElementById('pages-panel-follow').classList.toggle('hidden', activePagesSubtab !== 'follow');
-        document.getElementById('pages-panel-following').classList.toggle('hidden', activePagesSubtab !== 'following');
+        document.getElementById('pages-panel-likes').classList.toggle('hidden', activePagesSubtab !== 'likes');
+        document.getElementById('pages-panel-followings').classList.toggle('hidden', activePagesSubtab !== 'followings');
         renderGroupsAndPages();
       }
 
@@ -2698,45 +2883,65 @@
             `).join('')
           : `<div style="font-size:12px;color:#64748b;">No groups created yet.</div>`;
 
-        const allPages = socialState.pages || [];
+        const q = (document.getElementById('pagesHubSearchInput').value || '').trim().toLowerCase();
+        const allPages = (socialState.pages || []).filter(pg =>
+          !q ||
+          (pg.name || '').toLowerCase().includes(q) ||
+          (pg.pageType || '').toLowerCase().includes(q) ||
+          (pg.description || '').toLowerCase().includes(q)
+        );
+        const likedPages = allPages.filter(pg => Boolean(pg.liked));
         const followingPages = allPages.filter(pg => Boolean(pg.following));
         const followersOfUser = getFollowersOfUserList();
 
         document.getElementById('pagesDiscoverList').innerHTML = allPages.length
           ? allPages.map(pg => {
               const isFollowing = Boolean(pg.following);
+              const isLiked = Boolean(pg.liked);
               return `
                 <div class="gb-page-item-card">
-                  <div style="display:flex;align-items:center;gap:10px;min-width:200px;flex:1;">
-                    <span class="gb-avatar-circle" style="width:40px;height:40px;cursor:default;">${escapeHtml(makeInitials(pg.name))}</span>
+                  <div style="display:flex;align-items:center;gap:10px;min-width:190px;flex:1;cursor:pointer;" data-open-page-id="${escapeHtml(pg.id)}" class="open-single-page-trigger">
+                    <span class="gb-avatar-circle" style="width:40px;height:40px;">${escapeHtml(makeInitials(pg.name))}</span>
                     <div>
                       <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(pg.name)}</strong>
                       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:2px;">
                         <span class="gb-badge gb-badge-meta">${escapeHtml(pg.pageType || 'Page')}</span>
                         ${renderPrivacyBadge(pg.privacy || 'public')}
                       </div>
-                      ${pg.description ? `<p style="margin:4px 0 0;font-size:11px;color:#475569;">${escapeHtml(pg.description)}</p>` : ''}
-                      ${pg.contact ? `<span style="display:block;font-size:11px;color:#0f766e;margin-top:2px;">${escapeHtml(pg.contact)}</span>` : ''}
+                      ${pg.description ? `<p style="margin:4px 0 0;font-size:11px;color:#475569;font-weight:${pg.isDescBold ? '800' : '400'};">${escapeHtml(pg.description)}</p>` : ''}
                     </div>
                   </div>
-                  <button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-follow-toggle gb-btn ${isFollowing ? 'gb-btn-primary' : 'gb-btn-soft'}">${isFollowing ? 'Following ✓' : 'Follow Page'}</button>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-follow-toggle gb-btn ${isFollowing ? 'gb-btn-primary' : 'gb-btn-soft'}" style="padding:6px 10px;font-size:11px;">${isFollowing ? 'Following ✓' : 'Follow'}</button>
+                    <button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-like-toggle gb-btn ${isLiked ? 'gb-btn-primary' : 'gb-btn-ghost'}" style="padding:6px 10px;font-size:11px;">${isLiked ? 'Liked ♥' : 'Like'}</button>
+                  </div>
                 </div>
               `;
             }).join('')
-          : `<div style="font-size:12px;color:#64748b;">No pages created yet. Click "+ Create page" above to create your first page.</div>`;
+          : `<div style="font-size:12px;color:#64748b;">No pages yet. Click "+ Create Page" above.</div>`;
+
+        document.getElementById('likedPagesCount').textContent = String(likedPages.length);
+        document.getElementById('pagesLikedList').innerHTML = likedPages.length
+          ? likedPages.map(pg => `
+              <div class="gb-page-item-card">
+                <div data-open-page-id="${escapeHtml(pg.id)}" class="open-single-page-trigger" style="cursor:pointer;">
+                  <strong style="font-size:13px;display:block;">${escapeHtml(pg.name)}</strong>
+                  <span style="font-size:11px;color:#475569;">${escapeHtml(pg.pageType || 'Page')}</span>
+                </div>
+                <button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-like-toggle gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:11px;">Liked ♥</button>
+              </div>
+            `).join('')
+          : `<div style="font-size:12px;color:#64748b;">No liked pages yet.</div>`;
 
         document.getElementById('followingPagesCount').textContent = String(followingPages.length);
         document.getElementById('pagesFollowingList').innerHTML = followingPages.length
           ? followingPages.map(pg => `
               <div class="gb-page-item-card">
-                <div style="display:flex;align-items:center;gap:10px;min-width:200px;flex:1;">
-                  <span class="gb-avatar-circle" style="width:38px;height:38px;cursor:default;">${escapeHtml(makeInitials(pg.name))}</span>
-                  <div>
-                    <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(pg.name)}</strong>
-                    <span style="font-size:11px;color:#475569;">${escapeHtml(pg.pageType || 'Page')}</span>
-                  </div>
+                <div data-open-page-id="${escapeHtml(pg.id)}" class="open-single-page-trigger" style="cursor:pointer;">
+                  <strong style="font-size:13px;display:block;">${escapeHtml(pg.name)}</strong>
+                  <span style="font-size:11px;color:#475569;">${escapeHtml(pg.pageType || 'Page')}</span>
                 </div>
-                <button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-follow-toggle gb-btn gb-btn-ghost">Following ✓</button>
+                <button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-follow-toggle gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:11px;">Following ✓</button>
               </div>
             `).join('')
           : `<div style="font-size:12px;color:#64748b;">You are not following any pages yet.</div>`;
@@ -2759,11 +2964,6 @@
       }
 
       // Create Page settings controls
-      function openCreatePageForm() {
-        switchView('pages');
-        document.getElementById('createPageSettingsBox').classList.remove('hidden');
-        document.getElementById('newPageNameInput').focus();
-      }
       function closeCreatePageForm() {
         document.getElementById('createPageSettingsBox').classList.add('hidden');
       }
@@ -2773,12 +2973,39 @@
       });
       document.getElementById('closeCreatePageFormBtn').addEventListener('click', closeCreatePageForm);
       document.getElementById('cancelCreatePageBtn').addEventListener('click', closeCreatePageForm);
+      document.getElementById('pagesHubBackBtn').addEventListener('click', () => switchView('feed'));
+      document.getElementById('backToPagesHubBtn').addEventListener('click', closeSinglePage);
+      document.getElementById('pagesHubSearchInput').addEventListener('input', renderGroupsAndPages);
+      document.getElementById('activePageSearchInput').addEventListener('input', renderSinglePageView);
+
+      document.getElementById('togglePageDescBoldBtn').addEventListener('click', () => {
+        isPageDescBold = !isPageDescBold;
+        const ta = document.getElementById('newPageDescInput');
+        ta.style.fontWeight = isPageDescBold ? '800' : '400';
+        document.getElementById('togglePageDescBoldBtn').classList.toggle('gb-btn-primary', isPageDescBold);
+      });
+
+      document.getElementById('newPageCoverInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Cover Limit', err);
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingNewPageCoverUrl = String(reader.result || '');
+          document.getElementById('newPageCoverPreview').style.backgroundImage = 'url("' + pendingNewPageCoverUrl.replace(/"/g, '%22') + '")';
+        };
+        reader.readAsDataURL(file);
+      });
 
       document.getElementById('submitCreatePageBtn').addEventListener('click', () => {
         const nameVal = document.getElementById('newPageNameInput').value.trim();
         const typeVal = document.getElementById('newPageTypeSelect').value;
         const privacyVal = document.getElementById('newPagePrivacySelect').value;
-        const contactVal = document.getElementById('newPageContactInput').value.trim();
         const descVal = document.getElementById('newPageDescInput').value.trim();
 
         if (!nameVal) {
@@ -2791,9 +3018,12 @@
           name: nameVal,
           pageType: typeVal,
           privacy: privacyVal || 'public',
-          contact: contactVal,
           description: descVal,
-          following: true
+          isDescBold: isPageDescBold,
+          coverPhoto: pendingNewPageCoverUrl,
+          following: true,
+          liked: true,
+          posts: []
         };
 
         if (!Array.isArray(socialState.pages)) socialState.pages = [];
@@ -2801,12 +3031,121 @@
         persistCurrentUserAccount();
 
         document.getElementById('newPageNameInput').value = '';
-        document.getElementById('newPageContactInput').value = '';
         document.getElementById('newPageDescInput').value = '';
+        document.getElementById('newPageDescInput').style.fontWeight = '400';
+        isPageDescBold = false;
+        pendingNewPageCoverUrl = '';
+        document.getElementById('newPageCoverPreview').style.backgroundImage = '';
         closeCreatePageForm();
-        renderGroupsAndPages();
-        renderFriendsSection();
-        showNotice('✅ Page Created', `"${nameVal}" (${typeVal}) has been created and saved.`);
+        openSinglePage(newPage.id);
+        showNotice('✅ Page Created', `"${nameVal}" (${typeVal}) created.`);
+      });
+
+      // Single Page Post Composer & Actions
+      document.getElementById('openPagePostComposerBtn').addEventListener('click', () => {
+        document.getElementById('pagePostComposerBox').classList.remove('hidden');
+        document.getElementById('pagePostInput').focus();
+      });
+      document.getElementById('cancelPagePostBtn').addEventListener('click', () => {
+        document.getElementById('pagePostComposerBox').classList.add('hidden');
+      });
+
+      document.getElementById('publishPagePostBtn').addEventListener('click', () => {
+        const textVal = document.getElementById('pagePostInput').value.trim();
+        if (!textVal || !openedPageId) return;
+        socialState.pages = (socialState.pages || []).map(pg => {
+          if (String(pg.id) !== String(openedPageId)) return pg;
+          const nextPosts = Array.isArray(pg.posts) ? pg.posts.slice() : [];
+          nextPosts.unshift({
+            id: 'ppost-' + Date.now(),
+            text: textVal,
+            likes: 0,
+            shares: 0,
+            comments: []
+          });
+          return Object.assign({}, pg, { posts: nextPosts });
+        });
+        persistCurrentUserAccount();
+        document.getElementById('pagePostInput').value = '';
+        document.getElementById('pagePostComposerBox').classList.add('hidden');
+        renderSinglePageView();
+      });
+
+      document.getElementById('activePageFollowBtn').addEventListener('click', () => {
+        if (!openedPageId) return;
+        socialState.pages = (socialState.pages || []).map(pg =>
+          String(pg.id) === String(openedPageId) ? Object.assign({}, pg, { following: !pg.following }) : pg
+        );
+        persistCurrentUserAccount();
+        renderSinglePageView();
+      });
+
+      document.getElementById('activePageLikeBtn').addEventListener('click', () => {
+        if (!openedPageId) return;
+        socialState.pages = (socialState.pages || []).map(pg =>
+          String(pg.id) === String(openedPageId) ? Object.assign({}, pg, { liked: !pg.liked }) : pg
+        );
+        persistCurrentUserAccount();
+        renderSinglePageView();
+      });
+
+      document.getElementById('activePagePostsList').addEventListener('click', e => {
+        if (!openedPageId) return;
+        const delBtn = e.target.closest('.del-page-post-btn');
+        if (delBtn) {
+          const postId = delBtn.getAttribute('data-del-page-post-id');
+          socialState.pages = (socialState.pages || []).map(pg => {
+            if (String(pg.id) !== String(openedPageId)) return pg;
+            return Object.assign({}, pg, { posts: (pg.posts || []).filter(item => String(item.id) !== String(postId)) });
+          });
+          persistCurrentUserAccount();
+          renderSinglePageView();
+          return;
+        }
+
+        const likeBtn = e.target.closest('.like-page-post-btn');
+        if (likeBtn) {
+          const postId = likeBtn.getAttribute('data-like-page-post-id');
+          socialState.pages = (socialState.pages || []).map(pg => {
+            if (String(pg.id) !== String(openedPageId)) return pg;
+            return Object.assign({}, pg, {
+              posts: (pg.posts || []).map(item => String(item.id) === String(postId) ? Object.assign({}, item, { likes: Number(item.likes || 0) + 1 }) : item)
+            });
+          });
+          persistCurrentUserAccount();
+          renderSinglePageView();
+          return;
+        }
+
+        const commentBtn = e.target.closest('.comment-page-post-btn');
+        if (commentBtn) {
+          const postId = commentBtn.getAttribute('data-comment-page-post-id');
+          const reply = prompt('Write a comment:');
+          if (reply && reply.trim()) {
+            socialState.pages = (socialState.pages || []).map(pg => {
+              if (String(pg.id) !== String(openedPageId)) return pg;
+              return Object.assign({}, pg, {
+                posts: (pg.posts || []).map(item => String(item.id) === String(postId) ? Object.assign({}, item, { comments: (item.comments || []).concat(reply.trim()) }) : item)
+              });
+            });
+            persistCurrentUserAccount();
+            renderSinglePageView();
+          }
+          return;
+        }
+
+        const shareBtn = e.target.closest('.share-page-post-btn');
+        if (shareBtn) {
+          const postId = shareBtn.getAttribute('data-share-page-post-id');
+          socialState.pages = (socialState.pages || []).map(pg => {
+            if (String(pg.id) !== String(openedPageId)) return pg;
+            return Object.assign({}, pg, {
+              posts: (pg.posts || []).map(item => String(item.id) === String(postId) ? Object.assign({}, item, { shares: Number(item.shares || 0) + 1 }) : item)
+            });
+          });
+          persistCurrentUserAccount();
+          renderSinglePageView();
+        }
       });
 
       function applyTextareaStyle() {
@@ -2817,6 +3156,13 @@
       }
 
       function switchView(viewName) {
+        if (viewName !== 'pages' && openedPageId !== null) {
+          openedPageId = null;
+          document.getElementById('singlePageCleanView').classList.add('hidden');
+          document.getElementById('pagesHubContainer').classList.remove('hidden');
+          applyCleanSinglePageLayout(false);
+        }
+
         document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
         const target = document.getElementById('view-' + viewName);
         if (target) target.classList.remove('hidden');
@@ -3226,6 +3572,13 @@
         const pageSubBtn = e.target.closest('.page-subtab-trigger');
         if (pageSubBtn) { switchPagesSubtab(pageSubBtn.getAttribute('data-pagesub')); return; }
 
+        const openPageTrigger = e.target.closest('.open-single-page-trigger');
+        if (openPageTrigger) {
+          const pid = openPageTrigger.getAttribute('data-open-page-id');
+          if (pid) openSinglePage(pid);
+          return;
+        }
+
         const colorBtn = e.target.closest('.color-circle');
         if (colorBtn) {
           writingStyle.bg = colorBtn.getAttribute('data-bg');
@@ -3298,6 +3651,17 @@
           const pid = pageFollowBtn.getAttribute('data-page-id');
           socialState.pages = (socialState.pages || []).map(pg =>
             pg.id === pid ? Object.assign({}, pg, { following: !pg.following }) : pg
+          );
+          persistCurrentUserAccount();
+          renderGroupsAndPages();
+          return;
+        }
+
+        const pageLikeBtn = e.target.closest('.page-like-toggle');
+        if (pageLikeBtn) {
+          const pid = pageLikeBtn.getAttribute('data-page-id');
+          socialState.pages = (socialState.pages || []).map(pg =>
+            pg.id === pid ? Object.assign({}, pg, { liked: !pg.liked }) : pg
           );
           persistCurrentUserAccount();
           renderGroupsAndPages();
