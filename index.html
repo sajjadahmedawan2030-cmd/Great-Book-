@@ -426,12 +426,14 @@
       border-bottom-left-radius: 2px;
     }
     .gb-msg-photo-img {
-      max-width: 220px;
-      max-height: 200px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 260px;
       border-radius: 8px;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      border: 1px solid rgba(255,255,255,0.35);
+      cursor: zoom-in;
     }
     .gb-msg-voice-audio {
       width: 210px;
@@ -561,19 +563,81 @@
       color: #ffffff;
     }
 
-    .gb-media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 8px;
-    }
-    .gb-media-grid img,
-    .gb-media-grid video {
+    /* FULL SIZE MEDIA ACROSS FEED, PROFILE, PAGES & GROUPS */
+    .gb-media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       width: 100%;
-      max-height: 220px;
-      object-fit: cover;
+    }
+    .gb-full-media-img,
+    .gb-full-media-video {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
-      background: #042f2e;
+      background-color: #042f2e;
+      display: block;
+    }
+    .gb-full-media-img {
+      cursor: zoom-in;
+    }
+    @media (min-width: 820px) {
+      .gb-full-media-img,
+      .gb-full-media-video {
+        max-height: 78vh;
+      }
+    }
+
+    /* FACEBOOK-LIKE FULLSCREEN MEDIA LIGHTBOX */
+    .gb-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(2, 16, 16, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .gb-lightbox-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gb-lightbox-close-btn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 102;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--gb-radius-pill);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background-color: rgba(4, 47, 46, 0.85);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gb-lightbox-media-img,
+    .gb-lightbox-media-video {
+      max-width: 100%;
+      max-height: 94vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
     }
 
     .gb-great-reels-box {
@@ -592,7 +656,7 @@
       padding-bottom: 4px;
     }
     .gb-reel-card {
-      width: 132px;
+      width: 150px;
       flex-shrink: 0;
       border: 1.5px solid var(--gb-text);
       border-radius: 10px;
@@ -604,8 +668,9 @@
     }
     .gb-reel-video {
       width: 100%;
-      height: 175px;
-      object-fit: cover;
+      height: auto;
+      max-height: 240px;
+      object-fit: contain;
       background: #042f2e;
       display: block;
     }
@@ -963,6 +1028,12 @@
 </head>
 <body>
 
+  <!-- FACEBOOK-STYLE FULLSCREEN MEDIA LIGHTBOX -->
+  <div id="mediaLightboxModal" class="gb-lightbox-backdrop hidden">
+    <button type="button" id="closeMediaLightboxBtn" class="gb-lightbox-close-btn" title="Close">✕</button>
+    <div id="mediaLightboxStage" class="gb-lightbox-inner"></div>
+  </div>
+
   <!-- TOAST / OTP ALERT BANNER -->
   <div id="emailAlertBanner" class="gb-toast hidden">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
@@ -1269,13 +1340,13 @@
 
             <div id="studioCanvasBox" class="gb-canvas-writing-area gb-frame-none" style="background-color:#ffffff;color:#042f2e;">
               <textarea id="studioPostTextarea" placeholder="Write your post..." style="font-family:'Poppins', sans-serif;font-size:16px;font-weight:400;color:#042f2e;"></textarea>
-              <div id="studioMediaPreview" class="hidden gb-media-grid"></div>
+              <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;">
               <div style="display:flex;flex-direction:column;gap:6px;">
                 <button type="button" id="studioShareBtn" class="gb-btn gb-btn-soft" style="padding:7px 14px;font-size:12px;">
-                  <span>Share</span>
+                  <span id="studioShareBtnLabel">Share</span>
                   <span>▾</span>
                 </button>
 
@@ -1288,14 +1359,14 @@
                     <input type="radio" name="studioAudRadio" value="friends" class="studio-aud-radio" />
                     <span>friends</span>
                   </label>
-                  <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                  <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
                     <input type="radio" name="studioAudRadio" value="onlyme" class="studio-aud-radio" />
                     <span>onlyme</span>
                   </label>
                 </div>
               </div>
 
-              <button type="button" id="studioConfirmPostBtn" class="gb-btn gb-btn-primary hidden" style="padding:8px 20px;font-size:13px;">
+              <button type="button" id="studioConfirmPostBtn" class="gb-btn gb-btn-primary" style="padding:8px 20px;font-size:13px;">
                 Post
               </button>
             </div>
@@ -1559,13 +1630,14 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v32';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v32';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v32';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v32';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v32';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v32';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v32';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v33';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v33';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v33';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v33';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v33';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v33';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v33';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v33';
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
@@ -1638,6 +1710,17 @@
         try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
       }
 
+      function loadPersistentPrivacy() {
+        try {
+          const v = localStorage.getItem(STORAGE_PERSISTENT_PRIVACY_KEY);
+          return (v === 'public' || v === 'friends' || v === 'onlyme') ? v : 'public';
+        } catch (e) { return 'public'; }
+      }
+      function savePersistentPrivacy(val) {
+        if (val !== 'public' && val !== 'friends' && val !== 'onlyme') return;
+        try { localStorage.setItem(STORAGE_PERSISTENT_PRIVACY_KEY, val); } catch (e) {}
+      }
+
       function loadAccountsRegistry() { return loadJsonObject(STORAGE_ACCOUNTS_KEY); }
       function saveAccountsRegistry(reg) { saveJsonObject(STORAGE_ACCOUNTS_KEY, reg); }
 
@@ -1676,7 +1759,7 @@
       let studioPicFilter = 'none';
       let studioMultiMode = false;
       let studioMediaList = [];
-      let studioMarkedAudience = '';
+      let activePrivacy = loadPersistentPrivacy();
 
       let openTrayPostKey = '';
       let openCommentBoxPostKey = '';
@@ -1687,6 +1770,34 @@
       let longPressTimer = null;
       let longPressFiredForKey = '';
       let alertTimer = null;
+
+      // =========================================================================
+      // FACEBOOK-LIKE FULLSCREEN MEDIA LIGHTBOX
+      // =========================================================================
+      const lightboxModal = document.getElementById('mediaLightboxModal');
+      const lightboxStage = document.getElementById('mediaLightboxStage');
+
+      function openMediaLightbox(type, url, filterVal = 'none') {
+        if (!url) return;
+        if (type === 'video') {
+          lightboxStage.innerHTML = `<video src="${escapeHtml(url)}" controls autoplay playsinline class="gb-lightbox-media-video" style="filter:${escapeHtml(filterVal)};"></video>`;
+        } else {
+          lightboxStage.innerHTML = `<img src="${escapeHtml(url)}" alt="Full view" class="gb-lightbox-media-img" style="filter:${escapeHtml(filterVal)};" />`;
+        }
+        lightboxModal.classList.remove('hidden');
+      }
+
+      function closeMediaLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxStage.innerHTML = '';
+      }
+
+      document.getElementById('closeMediaLightboxBtn').addEventListener('click', closeMediaLightbox);
+      lightboxModal.addEventListener('click', e => {
+        if (e.target === lightboxModal || e.target === lightboxStage) {
+          closeMediaLightbox();
+        }
+      });
 
       function setAuthLiveStatus(message, state = 'info') {
         const box = document.getElementById('authLiveStatusBox');
@@ -1901,6 +2012,14 @@
         else el.textContent = initials;
       }
 
+      function syncPrivacySelectionUI() {
+        activePrivacy = loadPersistentPrivacy();
+        document.querySelectorAll('.studio-aud-radio').forEach(r => {
+          r.checked = (r.value === activePrivacy);
+        });
+        document.getElementById('studioShareBtnLabel').textContent = `Share (${activePrivacy})`;
+      }
+
       function syncUserAndCoverUI() {
         const initials = makeFirstLastInitials(currentUser.name);
         renderUserCircleEl(document.getElementById('homeCoverLargeCircle'), initials);
@@ -1918,6 +2037,7 @@
         const coverBg = currentUser.coverPhoto ? `url("${currentUser.coverPhoto.replace(/"/g, '%22')}")` : defaultCover;
         document.getElementById('homeCoverBanner').style.backgroundImage = coverBg;
         document.getElementById('fbProfileCover').style.backgroundImage = coverBg;
+        syncPrivacySelectionUI();
       }
 
       function enterApp() {
@@ -2151,7 +2271,7 @@
         } else {
           boxEl.innerHTML = threadMsgs.map(m => `
             <div class="gb-msg-bubble ${m.sender === 'me' ? 'is-me' : 'is-them'}">
-              ${m.photoUrl ? `<img src="${escapeHtml(m.photoUrl)}" alt="Photo" class="gb-msg-photo-img" />` : ''}
+              ${m.photoUrl ? `<img src="${escapeHtml(m.photoUrl)}" alt="Photo" class="gb-msg-photo-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.photoUrl)}" />` : ''}
               ${m.voiceUrl ? `<audio src="${escapeHtml(m.voiceUrl)}" controls class="gb-msg-voice-audio"></audio>` : ''}
               ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
               <div style="font-size:10px;opacity:0.75;text-align:right;">${escapeHtml(m.time || '')}</div>
@@ -2200,6 +2320,7 @@
       // PUBLISH POST/REEL INTO HOME FEED + USER PROFILE
       // =========================================================================
       function publishToHomeFeedAndProfile({ id, authorName, sourceLabel, body, media, privacy }) {
+        const chosenPrivacy = privacy || loadPersistentPrivacy();
         const postRecord = {
           id: id || ('post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
           author_name: authorName || currentUser.name,
@@ -2214,7 +2335,7 @@
           fontWeight: studioBold ? '800' : '400',
           frameClass: studioFrameClass,
           picFilter: studioPicFilter,
-          privacy: privacy || 'public',
+          privacy: chosenPrivacy,
           userReaction: '',
           reactionsList: [],
           comments: []
@@ -2237,6 +2358,123 @@
 
         renderHomeFeedStream();
         renderProfilePosts();
+      }
+
+      // =========================================================================
+      // SHARED INTERACTIVE POST WIDGET (LIKE, REACTIONS, COMMENTS, REPLIES, SHARE)
+      // =========================================================================
+      function getPostReactionsList(postObj) {
+        if (Array.isArray(postObj.reactionsList) && postObj.reactionsList.length) {
+          return postObj.reactionsList;
+        }
+        if (postObj.userReaction) {
+          return [{
+            userKey: normalizeEmail(currentUser.email) || 'me',
+            userName: currentUser.name || 'GREAT BOOK Member',
+            emoji: postObj.userReaction
+          }];
+        }
+        return [];
+      }
+
+      function buildCommentsAndRepliesHtml(postObj, boxKey) {
+        const comments = Array.isArray(postObj.comments) ? postObj.comments : [];
+        const isOpen = (openCommentBoxPostKey === boxKey);
+
+        const commentsHtml = comments.map(c => {
+          const replies = Array.isArray(c.replies) ? c.replies : [];
+          const repliesHtml = replies.map(r => `
+            <div class="gb-reply-item">
+              <strong style="font-size:11px;color:var(--gb-primary-dark);">${escapeHtml(r.author || currentUser.name)}</strong>
+              <div style="margin-top:2px;">${escapeHtml(r.text || '')}</div>
+            </div>
+          `).join('');
+
+          const replyingNow = (String(activeReplyTargetCommentId) === String(c.id));
+          return `
+            <div class="gb-comment-item">
+              <strong style="font-size:12px;">${escapeHtml(c.author || currentUser.name)}</strong>
+              <div style="font-size:13px;white-space:pre-line;">${escapeHtml(c.text || '')}</div>
+              <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-small-reply-link-btn">reply</button>
+              ${repliesHtml}
+              ${replyingNow ? `
+                <div style="display:flex;gap:6px;margin-top:6px;">
+                  <input type="text" data-reply-comment-id="${escapeHtml(c.id)}" placeholder="Write reply..." class="reply-text-input gb-input" style="padding:5px 8px;font-size:12px;" />
+                  <button type="button" data-submit-reply-comment-id="${escapeHtml(c.id)}" class="submit-reply-btn gb-btn gb-btn-primary" style="padding:5px 10px;font-size:11px;">reply</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="gb-comment-thread-box ${isOpen ? '' : 'hidden'}">
+            ${commentsHtml ? `<div style="display:flex;flex-direction:column;gap:6px;">${commentsHtml}</div>` : ''}
+            <div style="display:flex;gap:6px;">
+              <input type="text" placeholder="Write a comment..." class="active-comment-input gb-input" style="padding:6px 10px;font-size:13px;" />
+              <button type="button" class="submit-new-comment-btn gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">Comment</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPostMediaHtml(mediaList, filterVal = 'none') {
+        if (!Array.isArray(mediaList) || !mediaList.length) return '';
+        return `
+          <div class="gb-media-stack">
+            ${mediaList.map(m =>
+              m.type === 'video'
+                ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(filterVal)}" style="filter:${escapeHtml(filterVal)};"></video>`
+                : `<img src="${escapeHtml(m.url)}" alt="Post media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(filterVal)}" style="filter:${escapeHtml(filterVal)};" />`
+            ).join('')}
+          </div>
+        `;
+      }
+
+      function buildPostActionBarAndCommentsHtml(item, boxKey) {
+        const trayOpen = (openTrayPostKey === boxKey);
+        const reactionsArr = getPostReactionsList(item);
+        const likeCount = reactionsArr.length;
+        const myKey = normalizeEmail(currentUser.email) || 'me';
+        const myEntry = reactionsArr.find(r => r.userKey === myKey);
+        const chosenReaction = (myEntry && myEntry.emoji) || item.userReaction || '';
+        const commentsCount = Array.isArray(item.comments) ? item.comments.length : 0;
+
+        const trayEmojis = [...LIKE_TRAY_EMOJIS, '+'];
+        const trayHtml = trayOpen ? `
+          <div class="gb-reaction-tray">
+            ${trayEmojis.map(em => `<button type="button" data-tray-post-id="${escapeHtml(item.id)}" data-tray-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-tray-emoji-btn">${em}</button>`).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="gb-post-like-share-row">
+            <div class="gb-like-group-wrap">
+              <div class="gb-like-wrap">
+                ${trayHtml}
+                ${chosenReaction ? `<div class="gb-active-reaction-above-like">${chosenReaction}</div>` : ''}
+                <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
+                  <span>${chosenReaction || '👍'}</span>
+                  <span>Like</span>
+                </button>
+              </div>
+              <button type="button" data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-like-count-link-btn" title="See who liked or reacted">
+                ${likeCount}
+              </button>
+            </div>
+
+            <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-btn gb-btn-soft" style="padding:5px 12px;font-size:12px;">
+              Share
+            </button>
+          </div>
+
+          <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-comment-strip-btn">
+            <span>Comment</span>
+            <span>(${commentsCount})</span>
+          </button>
+
+          ${buildCommentsAndRepliesHtml(item, boxKey)}
+        `;
       }
 
       // =========================================================================
@@ -2393,11 +2631,22 @@
         const entryId = 'pgp-' + Date.now();
         const mediaArr = draftPagePostMedia ? [draftPagePostMedia] : [];
         const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const currentPriv = loadPersistentPrivacy();
 
         pages = pages.map(item => {
           if (String(item.id) !== String(activePageId)) return item;
           const list = Array.isArray(item.posts) ? item.posts.slice() : [];
-          list.unshift({ id: entryId, author: pg.name, body: text, media: mediaArr, createdAt: timeStr });
+          list.unshift({
+            id: entryId,
+            author: pg.name,
+            body: text,
+            media: mediaArr,
+            createdAt: timeStr,
+            privacy: currentPriv,
+            userReaction: '',
+            reactionsList: [],
+            comments: []
+          });
           return Object.assign({}, item, { posts: list });
         });
         saveJsonArray(STORAGE_PAGES_KEY, pages);
@@ -2408,7 +2657,7 @@
           sourceLabel: '',
           body: text,
           media: mediaArr,
-          privacy: 'public'
+          privacy: currentPriv
         });
 
         draftPagePostMedia = null;
@@ -2427,19 +2676,23 @@
           box.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No posts on this Page yet.</div>`;
           return;
         }
-        box.innerHTML = list.map(p => `
-          <article class="gb-sketch-post-card">
-            <div class="gb-sketch-post-top">
-              <div>
-                <strong style="font-size:13px;">${escapeHtml(p.author || pg.name)}</strong>
-                <span style="font-size:11px;color:var(--gb-text-muted);margin-left:6px;">${escapeHtml(p.createdAt || '')}</span>
+        box.innerHTML = list.map(p => {
+          const boxKey = `post:${p.id}`;
+          return `
+            <article class="gb-sketch-post-card" data-post-card-id="${escapeHtml(p.id)}">
+              <div class="gb-sketch-post-top">
+                <div>
+                  <strong style="font-size:13px;">${escapeHtml(p.author || pg.name)}</strong>
+                  <span style="font-size:11px;color:var(--gb-text-muted);margin-left:6px;">${escapeHtml(p.createdAt || '')}</span>
+                </div>
+                <button type="button" data-del-page-post-id="${escapeHtml(p.id)}" class="del-page-post-btn gb-cross-delete-btn">✕</button>
               </div>
-              <button type="button" data-del-page-post-id="${escapeHtml(p.id)}" class="del-page-post-btn gb-cross-delete-btn">✕</button>
-            </div>
-            ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
-            ${renderPostMediaHtml(p.media, 'none')}
-          </article>
-        `).join('');
+              ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
+              ${renderPostMediaHtml(p.media, 'none')}
+              ${buildPostActionBarAndCommentsHtml(p, boxKey)}
+            </article>
+          `;
+        }).join('');
       }
 
       // =========================================================================
@@ -2578,6 +2831,7 @@
         const entryId = 'grp-p-' + Date.now();
         const mediaArr = draftGroupPostMedia ? [draftGroupPostMedia] : [];
         const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const currentPriv = loadPersistentPrivacy();
 
         groups = groups.map(item => {
           if (String(item.id) !== String(activeGroupId)) return item;
@@ -2588,7 +2842,11 @@
             body: text,
             media: mediaArr,
             approved: !item.postApproval,
-            createdAt: timeStr
+            createdAt: timeStr,
+            privacy: currentPriv,
+            userReaction: '',
+            reactionsList: [],
+            comments: []
           });
           return Object.assign({}, item, { posts: list });
         });
@@ -2600,7 +2858,7 @@
           sourceLabel: '',
           body: text,
           media: mediaArr,
-          privacy: grp.privacy === 'Private' ? 'friends' : 'public'
+          privacy: currentPriv
         });
 
         draftGroupPostMedia = null;
@@ -2619,26 +2877,30 @@
           box.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No posts in this Group yet.</div>`;
           return;
         }
-        box.innerHTML = list.map(p => `
-          <article class="gb-sketch-post-card">
-            <div class="gb-sketch-post-top">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <strong style="font-size:13px;">${escapeHtml(p.author || currentUser.name)}</strong>
-                <span class="gb-sketch-public-pill">${p.approved === false ? 'Pending Approval' : 'Approved'}</span>
-                <span style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(p.createdAt || '')}</span>
+        box.innerHTML = list.map(p => {
+          const boxKey = `post:${p.id}`;
+          return `
+            <article class="gb-sketch-post-card" data-post-card-id="${escapeHtml(p.id)}">
+              <div class="gb-sketch-post-top">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:13px;">${escapeHtml(p.author || currentUser.name)}</strong>
+                  <span class="gb-sketch-public-pill">${p.approved === false ? 'Pending Approval' : 'Approved'}</span>
+                  <span style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(p.createdAt || '')}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  ${p.approved === false
+                    ? `<button type="button" data-approve-group-post-id="${escapeHtml(p.id)}" class="approve-group-post-btn gb-btn gb-btn-primary" style="padding:3px 9px;font-size:11px;">Approve</button>`
+                    : ''
+                  }
+                  <button type="button" data-del-group-post-id="${escapeHtml(p.id)}" class="del-group-post-btn gb-cross-delete-btn">✕</button>
+                </div>
               </div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                ${p.approved === false
-                  ? `<button type="button" data-approve-group-post-id="${escapeHtml(p.id)}" class="approve-group-post-btn gb-btn gb-btn-primary" style="padding:3px 9px;font-size:11px;">Approve</button>`
-                  : ''
-                }
-                <button type="button" data-del-group-post-id="${escapeHtml(p.id)}" class="del-group-post-btn gb-cross-delete-btn">✕</button>
-              </div>
-            </div>
-            ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
-            ${renderPostMediaHtml(p.media, 'none')}
-          </article>
-        `).join('');
+              ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
+              ${renderPostMediaHtml(p.media, 'none')}
+              ${buildPostActionBarAndCommentsHtml(p, boxKey)}
+            </article>
+          `;
+        }).join('');
       }
 
       // =========================================================================
@@ -2670,20 +2932,15 @@
         box.classList.remove('hidden');
         box.innerHTML = studioMediaList.map(m =>
           m.type === 'video'
-            ? `<video src="${escapeHtml(m.url)}" controls style="filter:${escapeHtml(studioPicFilter)};"></video>`
-            : `<img src="${escapeHtml(m.url)}" alt="Selected media" style="filter:${escapeHtml(studioPicFilter)};" />`
+            ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(studioPicFilter)}" style="filter:${escapeHtml(studioPicFilter)};"></video>`
+            : `<img src="${escapeHtml(m.url)}" alt="Selected media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(studioPicFilter)}" style="filter:${escapeHtml(studioPicFilter)};" />`
         ).join('');
-      }
-
-      function resetStudioAudienceAndPostBtn() {
-        studioMarkedAudience = '';
-        document.querySelectorAll('.studio-aud-radio').forEach(r => { r.checked = false; });
-        document.getElementById('studioConfirmPostBtn').classList.add('hidden');
       }
 
       document.getElementById('openMindComposerBar').addEventListener('click', () => {
         const box = document.getElementById('postStudioWindow');
         box.classList.toggle('hidden');
+        syncPrivacySelectionUI();
         applyStudioCanvasStyles();
         if (!box.classList.contains('hidden')) document.getElementById('studioPostTextarea').focus();
       });
@@ -2807,20 +3064,22 @@
       });
 
       document.getElementById('studioShareBtn').addEventListener('click', () => {
+        syncPrivacySelectionUI();
         document.getElementById('studioAudienceChoices').classList.toggle('hidden');
       });
 
       document.querySelectorAll('.studio-aud-radio').forEach(radio => {
         radio.addEventListener('change', () => {
           if (radio.checked) {
-            studioMarkedAudience = radio.value;
-            document.getElementById('studioConfirmPostBtn').classList.remove('hidden');
+            activePrivacy = radio.value;
+            savePersistentPrivacy(activePrivacy);
+            document.getElementById('studioShareBtnLabel').textContent = `Share (${activePrivacy})`;
+            document.getElementById('studioAudienceChoices').classList.add('hidden');
           }
         });
       });
 
       document.getElementById('studioConfirmPostBtn').addEventListener('click', () => {
-        if (!studioMarkedAudience) return;
         const text = document.getElementById('studioPostTextarea').value.trim();
         if (!text && !studioMediaList.length) { showNotice('Empty Post', 'Write text or choose media first.'); return; }
 
@@ -2829,13 +3088,12 @@
           sourceLabel: '',
           body: text,
           media: studioMediaList.slice(),
-          privacy: studioMarkedAudience
+          privacy: loadPersistentPrivacy()
         });
 
         document.getElementById('studioPostTextarea').value = '';
         studioMediaList = [];
         renderStudioMediaPreview();
-        resetStudioAudienceAndPostBtn();
         document.getElementById('studioAudienceChoices').classList.add('hidden');
         document.getElementById('postStudioWindow').classList.add('hidden');
       });
@@ -2844,7 +3102,7 @@
         const reelsCardsHtml = greatReels.length
           ? greatReels.map(r => `
               <div class="gb-reel-card">
-                <video src="${escapeHtml(r.videoUrl)}" controls playsinline class="gb-reel-video"></video>
+                <video src="${escapeHtml(r.videoUrl)}" controls playsinline class="gb-reel-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(r.videoUrl)}"></video>
                 <div class="gb-reel-meta">
                   <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.author || currentUser.name)}</strong>
                   <span style="color:var(--gb-primary-dark);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.source || 'Great Reel')}</span>
@@ -2946,91 +3204,8 @@
         }).join('');
       }
 
-      function getPostReactionsList(postObj) {
-        if (Array.isArray(postObj.reactionsList) && postObj.reactionsList.length) {
-          return postObj.reactionsList;
-        }
-        if (postObj.userReaction) {
-          return [{
-            userKey: normalizeEmail(currentUser.email) || 'me',
-            userName: currentUser.name || 'GREAT BOOK Member',
-            emoji: postObj.userReaction
-          }];
-        }
-        return [];
-      }
-
-      function buildCommentsAndRepliesHtml(postObj, boxKey) {
-        const comments = Array.isArray(postObj.comments) ? postObj.comments : [];
-        const isOpen = (openCommentBoxPostKey === boxKey);
-
-        const commentsHtml = comments.map(c => {
-          const replies = Array.isArray(c.replies) ? c.replies : [];
-          const repliesHtml = replies.map(r => `
-            <div class="gb-reply-item">
-              <strong style="font-size:11px;color:var(--gb-primary-dark);">${escapeHtml(r.author || currentUser.name)}</strong>
-              <div style="margin-top:2px;">${escapeHtml(r.text || '')}</div>
-            </div>
-          `).join('');
-
-          const replyingNow = (String(activeReplyTargetCommentId) === String(c.id));
-          return `
-            <div class="gb-comment-item">
-              <strong style="font-size:12px;">${escapeHtml(c.author || currentUser.name)}</strong>
-              <div style="font-size:13px;white-space:pre-line;">${escapeHtml(c.text || '')}</div>
-              <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-small-reply-link-btn">reply</button>
-              ${repliesHtml}
-              ${replyingNow ? `
-                <div style="display:flex;gap:6px;margin-top:6px;">
-                  <input type="text" data-reply-comment-id="${escapeHtml(c.id)}" placeholder="Write reply..." class="reply-text-input gb-input" style="padding:5px 8px;font-size:12px;" />
-                  <button type="button" data-submit-reply-comment-id="${escapeHtml(c.id)}" class="submit-reply-btn gb-btn gb-btn-primary" style="padding:5px 10px;font-size:11px;">reply</button>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="gb-comment-thread-box ${isOpen ? '' : 'hidden'}">
-            ${commentsHtml ? `<div style="display:flex;flex-direction:column;gap:6px;">${commentsHtml}</div>` : ''}
-            <div style="display:flex;gap:6px;">
-              <input type="text" placeholder="Write a comment..." class="active-comment-input gb-input" style="padding:6px 10px;font-size:13px;" />
-              <button type="button" class="submit-new-comment-btn gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">Comment</button>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderPostMediaHtml(mediaList, filterVal = 'none') {
-        if (!Array.isArray(mediaList) || !mediaList.length) return '';
-        return `
-          <div class="gb-media-grid">
-            ${mediaList.map(m =>
-              m.type === 'video'
-                ? `<video src="${escapeHtml(m.url)}" controls style="filter:${escapeHtml(filterVal)};"></video>`
-                : `<img src="${escapeHtml(m.url)}" alt="Post media" style="filter:${escapeHtml(filterVal)};" />`
-            ).join('')}
-          </div>
-        `;
-      }
-
       function renderPostCardHtml(item, showCrossDelete = false) {
         const boxKey = `post:${item.id}`;
-        const trayOpen = (openTrayPostKey === boxKey);
-        const reactionsArr = getPostReactionsList(item);
-        const likeCount = reactionsArr.length;
-        const myKey = normalizeEmail(currentUser.email) || 'me';
-        const myEntry = reactionsArr.find(r => r.userKey === myKey);
-        const chosenReaction = (myEntry && myEntry.emoji) || item.userReaction || '';
-        const commentsCount = Array.isArray(item.comments) ? item.comments.length : 0;
-
-        const trayEmojis = [...LIKE_TRAY_EMOJIS, '+'];
-        const trayHtml = trayOpen ? `
-          <div class="gb-reaction-tray">
-            ${trayEmojis.map(em => `<button type="button" data-tray-post-id="${escapeHtml(item.id)}" data-tray-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-tray-emoji-btn">${em}</button>`).join('')}
-          </div>
-        ` : '';
-
         return `
           <article class="gb-sketch-post-card ${escapeHtml(item.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(item.bgColor || '#ffffff')};color:${escapeHtml(item.textColor || '#042f2e')};font-family:${escapeHtml(item.fontFamily || 'inherit')};">
             <div class="gb-sketch-post-top">
@@ -3043,33 +3218,7 @@
 
             ${item.body ? `<div style="font-size:${escapeHtml(item.fontSize || 14)}px;font-weight:${escapeHtml(item.fontWeight || '400')};line-height:1.45;white-space:pre-line;padding:2px;">${escapeHtml(item.body)}</div>` : ''}
             ${renderPostMediaHtml(item.media, item.picFilter || 'none')}
-
-            <div class="gb-post-like-share-row">
-              <div class="gb-like-group-wrap">
-                <div class="gb-like-wrap">
-                  ${trayHtml}
-                  ${chosenReaction ? `<div class="gb-active-reaction-above-like">${chosenReaction}</div>` : ''}
-                  <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
-                    <span>${chosenReaction || '👍'}</span>
-                    <span>Like</span>
-                  </button>
-                </div>
-                <button type="button" data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-like-count-link-btn" title="See who liked or reacted">
-                  ${likeCount}
-                </button>
-              </div>
-
-              <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-btn gb-btn-soft" style="padding:5px 12px;font-size:12px;">
-                Share
-              </button>
-            </div>
-
-            <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-comment-strip-btn">
-              <span>Comment</span>
-              <span>(${commentsCount})</span>
-            </button>
-
-            ${buildCommentsAndRepliesHtml(item, boxKey)}
+            ${buildPostActionBarAndCommentsHtml(item, boxKey)}
           </article>
         `;
       }
@@ -3126,7 +3275,12 @@
       });
       document.querySelectorAll('.existing-share-radio').forEach(r => {
         r.addEventListener('change', () => {
-          if (r.checked) document.getElementById('confirmShareModalBtn').classList.remove('hidden');
+          if (r.checked) {
+            activePrivacy = r.value;
+            savePersistentPrivacy(activePrivacy);
+            syncPrivacySelectionUI();
+            document.getElementById('confirmShareModalBtn').classList.remove('hidden');
+          }
         });
       });
       document.getElementById('confirmShareModalBtn').addEventListener('click', () => {
@@ -3146,8 +3300,30 @@
         });
       });
 
+      function findPostLikeEntryById(postId) {
+        const mainPost = posts.find(p => String(p.id) === String(postId));
+        if (mainPost) return mainPost;
+
+        for (const pg of pages) {
+          const found = (pg.posts || []).find(p => String(p.id) === String(postId));
+          if (found) return found;
+        }
+        for (const grp of groups) {
+          const found = (grp.posts || []).find(p => String(p.id) === String(postId));
+          if (found) return found;
+        }
+        return null;
+      }
+
+      function refreshAllPostViews() {
+        renderHomeFeedStream();
+        renderProfilePosts();
+        if (activePageId) renderActivePagePosts();
+        if (activeGroupId) renderActiveGroupPosts();
+      }
+
       function openReactionsModalForPost(postId) {
-        const item = posts.find(p => String(p.id) === String(postId));
+        const item = findPostLikeEntryById(postId);
         const bodyEl = document.getElementById('reactionsListBody');
         const list = item ? getPostReactionsList(item) : [];
         if (!list.length) {
@@ -3163,12 +3339,28 @@
         document.getElementById('reactionsListModal').classList.remove('hidden');
       }
 
+      function mutatePostEverywhere(postId, updaterFn) {
+        posts = posts.map(item => String(item.id) === String(postId) ? updaterFn(item) : item);
+        saveJsonArray(STORAGE_POSTS_KEY, posts);
+
+        pages = pages.map(pg => ({
+          ...pg,
+          posts: (pg.posts || []).map(p => String(p.id) === String(postId) ? updaterFn(p) : p)
+        }));
+        saveJsonArray(STORAGE_PAGES_KEY, pages);
+
+        groups = groups.map(grp => ({
+          ...grp,
+          posts: (grp.posts || []).map(p => String(p.id) === String(postId) ? updaterFn(p) : p)
+        }));
+        saveJsonArray(STORAGE_GROUPS_KEY, groups);
+      }
+
       function applyPostReaction(postId, nextEmoji) {
         const myKey = normalizeEmail(currentUser.email) || 'me';
         const myName = currentUser.name || 'GREAT BOOK Member';
 
-        posts = posts.map(item => {
-          if (String(item.id) !== String(postId)) return item;
+        mutatePostEverywhere(postId, item => {
           let list = getPostReactionsList(item).filter(r => r.userKey !== myKey);
           if (nextEmoji) {
             list.push({ userKey: myKey, userName: myName, emoji: nextEmoji });
@@ -3178,10 +3370,9 @@
             reactionsList: list
           });
         });
-        saveJsonArray(STORAGE_POSTS_KEY, posts);
+
         openTrayPostKey = '';
-        renderHomeFeedStream();
-        renderProfilePosts();
+        refreshAllPostViews();
       }
 
       document.body.addEventListener('pointerdown', e => {
@@ -3192,8 +3383,7 @@
         longPressTimer = setTimeout(() => {
           longPressFiredForKey = pid;
           openTrayPostKey = `post:${pid}`;
-          renderHomeFeedStream();
-          renderProfilePosts();
+          refreshAllPostViews();
         }, 380);
       });
 
@@ -3205,23 +3395,19 @@
         const clean = String(text || '').trim();
         if (!clean) return;
         const newCmt = { id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), author: currentUser.name, text: clean, replies: [] };
-        posts = posts.map(item => {
-          if (String(item.id) !== String(postId)) return item;
+        mutatePostEverywhere(postId, item => {
           const list = Array.isArray(item.comments) ? item.comments.slice() : [];
           list.push(newCmt);
           return Object.assign({}, item, { comments: list });
         });
-        saveJsonArray(STORAGE_POSTS_KEY, posts);
-        renderHomeFeedStream();
-        renderProfilePosts();
+        refreshAllPostViews();
       }
 
       function addReply(postId, commentId, replyText) {
         const clean = String(replyText || '').trim();
         if (!clean) return;
         const newRep = { id: 'rep-' + Date.now(), author: currentUser.name, text: clean };
-        posts = posts.map(item => {
-          if (String(item.id) !== String(postId)) return item;
+        mutatePostEverywhere(postId, item => {
           const list = (item.comments || []).map(c => {
             if (String(c.id) !== String(commentId)) return c;
             const reps = Array.isArray(c.replies) ? c.replies.slice() : [];
@@ -3230,10 +3416,8 @@
           });
           return Object.assign({}, item, { comments: list });
         });
-        saveJsonArray(STORAGE_POSTS_KEY, posts);
         activeReplyTargetCommentId = null;
-        renderHomeFeedStream();
-        renderProfilePosts();
+        refreshAllPostViews();
       }
 
       document.body.addEventListener('change', e => {
@@ -3282,6 +3466,16 @@
       });
 
       document.body.addEventListener('click', e => {
+        const lbMedia = e.target.closest('.lightbox-trigger-media');
+        if (lbMedia && lbMedia.tagName === 'IMG') {
+          openMediaLightbox(
+            lbMedia.getAttribute('data-media-type') || 'image',
+            lbMedia.getAttribute('data-media-url') || '',
+            lbMedia.getAttribute('data-media-filter') || 'none'
+          );
+          return;
+        }
+
         const viewReactBtn = e.target.closest('.view-reactions-count-btn');
         if (viewReactBtn) {
           openReactionsModalForPost(viewReactBtn.getAttribute('data-view-reactions-post-id'));
@@ -3375,8 +3569,8 @@
           const pid = likeBtn.getAttribute('data-like-post-id');
           if (longPressFiredForKey === pid) { longPressFiredForKey = ''; return; }
           const key = `post:${pid}`;
-          if (openTrayPostKey === key) { openTrayPostKey = ''; renderHomeFeedStream(); renderProfilePosts(); return; }
-          const postObj = posts.find(item => String(item.id) === String(pid));
+          if (openTrayPostKey === key) { openTrayPostKey = ''; refreshAllPostViews(); return; }
+          const postObj = findPostLikeEntryById(pid);
           const myKey = normalizeEmail(currentUser.email) || 'me';
           const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
           const already = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
@@ -3389,7 +3583,7 @@
           const pid = trayBtn.getAttribute('data-tray-post-id');
           const em = trayBtn.getAttribute('data-tray-emoji') || '👍';
           const chosen = em === '+' ? ['🤗', '🔥', '👏', '😢'][Math.floor(Math.random() * 4)] : em;
-          const postObj = posts.find(item => String(item.id) === String(pid));
+          const postObj = findPostLikeEntryById(pid);
           const myKey = normalizeEmail(currentUser.email) || 'me';
           const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
           const currentEmo = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
@@ -3403,8 +3597,7 @@
           const key = `post:${pid}`;
           openCommentBoxPostKey = (openCommentBoxPostKey === key) ? '' : key;
           activeReplyTargetCommentId = null;
-          renderHomeFeedStream();
-          renderProfilePosts();
+          refreshAllPostViews();
           const card = document.querySelector(`[data-post-card-id="${CSS.escape(pid)}"]`);
           const inp = card && card.querySelector('.active-comment-input');
           if (inp) inp.focus();
@@ -3425,8 +3618,7 @@
         if (openRepBtn) {
           const cid = openRepBtn.getAttribute('data-reply-to-comment-id');
           activeReplyTargetCommentId = (String(activeReplyTargetCommentId) === String(cid)) ? null : cid;
-          renderHomeFeedStream();
-          renderProfilePosts();
+          refreshAllPostViews();
           const repInp = document.querySelector(`.reply-text-input[data-reply-comment-id="${CSS.escape(cid)}"]`);
           if (repInp) repInp.focus();
           return;
@@ -3446,8 +3638,9 @@
         const shBtn = e.target.closest('.share-any-post-btn');
         if (shBtn) {
           pendingSharePostId = shBtn.getAttribute('data-share-post-id');
-          document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = false; });
-          document.getElementById('confirmShareModalBtn').classList.add('hidden');
+          const currentPriv = loadPersistentPrivacy();
+          document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === currentPriv); });
+          document.getElementById('confirmShareModalBtn').classList.remove('hidden');
           shareModal.classList.remove('hidden');
         }
       });
