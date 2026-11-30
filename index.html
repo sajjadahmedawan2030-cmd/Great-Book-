@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
-  <title>GREAT BOOK — Page Name, Page Type &amp; Long-Press Reactions</title>
+  <title>GREAT BOOK — Page Layout, Turquoise Composer &amp; Social Feed</title>
   <style>
     :root {
       --gb-bg: #eef4f4;
@@ -21,6 +21,8 @@
       --gb-primary-dark: #115e59;
       --gb-primary-hover: #0d9488;
       --gb-primary-soft: #99f6e4;
+      --gb-turquoise-vivid: #14b8a6;
+      --gb-turquoise-vivid-dark: #0d9488;
       --gb-danger: #dc2626;
       --gb-radius-lg: 12px;
       --gb-radius-md: 8px;
@@ -93,9 +95,6 @@
       border: 1px solid transparent;
       line-height: 1.4;
     }
-    .gb-badge-public { background-color: #ccfbf1; color: #115e59; border-color: #5eead4; }
-    .gb-badge-friends { background-color: #e0f2fe; color: #075985; border-color: #bae6fd; }
-    .gb-badge-only_me { background-color: #fef3c7; color: #92400e; border-color: #fde68a; }
     .gb-badge-meta { background-color: #f1f5f9; color: #475569; border-color: #cbd5e1; }
 
     .gb-card {
@@ -301,12 +300,12 @@
 
     .gb-main-grid.is-focused-hub {
       grid-template-columns: 1fr !important;
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 12px;
+      padding: 14px 10px;
     }
 
-    /* Sketch-faithful Single Page Workspace */
+    /* Single Page Layout per User Specification */
     .gb-sketch-page-shell {
       background-color: var(--gb-surface);
       border: 2px solid var(--gb-text);
@@ -314,17 +313,16 @@
       box-shadow: var(--gb-shadow-md);
       overflow: hidden;
     }
-    .gb-sketch-page-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
+    .gb-page-above-cover-name {
+      padding: 10px 16px;
       border-bottom: 2px solid var(--gb-text);
       background-color: var(--gb-surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .gb-sketch-page-hero {
-      min-height: 125px;
+    .gb-page-clean-cover {
+      min-height: 155px;
       background-color: var(--gb-primary-dark);
       background-size: cover;
       background-position: center;
@@ -332,22 +330,47 @@
       padding: 12px 14px;
       display: flex;
       align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: flex-end;
     }
+    .gb-below-cover-back-bar {
+      padding: 8px 14px;
+      border-bottom: 2px solid var(--gb-text);
+      background-color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .gb-back-arrow-btn {
+      padding: 6px 14px;
+      border-radius: var(--gb-radius-md);
+      border: 1.5px solid var(--gb-text);
+      background-color: #ffffff;
+      color: var(--gb-text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gb-back-arrow-btn:hover {
+      background-color: var(--gb-surface-soft);
+      border-color: var(--gb-primary);
+    }
+
+    /* Three Columns Below Cover: Left (small) | Center (large feed) | Right (small) */
     .gb-sketch-three-col {
       display: grid;
       grid-template-columns: 1fr;
     }
     @media (min-width: 820px) {
       .gb-sketch-three-col {
-        grid-template-columns: 155px minmax(0, 1fr) 210px;
+        grid-template-columns: 155px minmax(0, 1fr) 185px;
       }
     }
     .gb-sketch-left-rail {
       padding: 12px 10px;
-      border-bottom: 1px solid var(--gb-accent-border);
+      border-bottom: 1.5px solid var(--gb-text);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -358,13 +381,14 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-height: 320px;
     }
     .gb-sketch-right-rail {
       padding: 12px 10px;
-      border-top: 1px solid var(--gb-accent-border);
+      border-top: 1.5px solid var(--gb-text);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       background-color: #f8fafc;
     }
     @media (min-width: 820px) {
@@ -380,17 +404,18 @@
     .gb-sketch-rail-link {
       width: 100%;
       text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: var(--gb-radius-md);
-      padding: 7px 10px;
-      font-size: 13px;
+      padding: 7px 9px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--gb-text);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 4px;
     }
     .gb-sketch-rail-link:hover,
     .gb-sketch-rail-link.is-active {
@@ -398,26 +423,26 @@
       border-color: var(--gb-primary);
       color: var(--gb-primary-dark);
     }
+
     .gb-sketch-create-box {
       border: 2px solid var(--gb-text);
       border-radius: var(--gb-radius-md);
-      background-color: #ffffff;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gb-text);
+      background-color: var(--gb-turquoise-vivid);
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       width: fit-content;
+      box-shadow: var(--gb-shadow-sm);
     }
     .gb-sketch-create-box:hover {
-      background-color: var(--gb-surface-soft);
-      border-color: var(--gb-primary);
+      background-color: var(--gb-turquoise-vivid-dark);
     }
 
-    /* Inline Page Settings Editor */
     .gb-inline-page-settings-box {
       border: 1.5px solid var(--gb-primary);
       background-color: var(--gb-surface-muted);
@@ -428,7 +453,7 @@
       gap: 8px;
     }
 
-    /* Post Card inside Sketch Page Feed */
+    /* Post Card inside Page Feed */
     .gb-sketch-post-card {
       border: 2px solid var(--gb-text);
       border-radius: var(--gb-radius-md);
@@ -456,6 +481,21 @@
       font-weight: 800;
       background-color: #f8fafc;
     }
+    .gb-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .gb-media-grid img,
+    .gb-media-grid video {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #042f2e;
+    }
+
     .gb-sketch-action-bar {
       position: relative;
       display: flex;
@@ -463,6 +503,7 @@
       gap: 8px;
       padding-top: 8px;
       border-top: 1.5px solid var(--gb-text);
+      flex-wrap: wrap;
     }
 
     /* Facebook-style Long-Press Reaction Tray above Like */
@@ -505,8 +546,7 @@
       transition: transform 0.14s cubic-bezier(0.2, 1.5, 0.4, 1), background-color 0.12s ease;
     }
     .gb-tray-emoji-btn:hover,
-    .gb-tray-emoji-btn:active,
-    .gb-tray-emoji-btn.is-hovered {
+    .gb-tray-emoji-btn:active {
       transform: scale(1.48) translateY(-6px);
       background-color: var(--gb-surface-soft);
       z-index: 2;
@@ -523,44 +563,86 @@
       animation: gbReactionPopIn 0.15s ease-out;
     }
 
-    /* Create Post Small Modal Window */
-    .gb-small-create-window {
-      background-color: #ffffff;
+    /* Vivid Turquoise Small Create Post Window */
+    .gb-turquoise-create-window {
+      background-color: var(--gb-turquoise-vivid);
+      color: #ffffff;
       border: 2px solid var(--gb-text);
       border-radius: var(--gb-radius-lg);
       box-shadow: var(--gb-shadow-md);
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
     }
-    .gb-plus-circle-btn {
-      width: 34px;
-      height: 34px;
+    .gb-turquoise-cam-btn {
+      width: 36px;
+      height: 36px;
       border-radius: var(--gb-radius-pill);
-      border: 2px solid var(--gb-primary);
-      background-color: var(--gb-surface-soft);
-      color: var(--gb-primary-dark);
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1;
+      border: 2px solid #ffffff;
+      background-color: var(--gb-turquoise-vivid-dark);
+      color: #ffffff;
+      font-size: 16px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .gb-plus-circle-btn:hover {
+    .gb-media-picker-popover {
+      background-color: #ffffff;
+      color: var(--gb-text);
+      border: 2px solid var(--gb-text);
+      border-radius: var(--gb-radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gb-circle-multi-toggle {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--gb-radius-pill);
+      border: 2px solid var(--gb-primary);
+      background-color: #ffffff;
+      color: var(--gb-primary-dark);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .gb-circle-multi-toggle.is-multi {
       background-color: var(--gb-primary);
       color: #ffffff;
     }
 
+    .gb-heart-plus-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--gb-radius-pill);
+      border: 2px solid #ffffff;
+      background-color: var(--gb-turquoise-vivid-dark);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .gb-inline-emoji-box {
-      border: 1.5px solid var(--gb-primary);
+      border: 1.5px solid var(--gb-text);
       border-radius: var(--gb-radius-md);
-      background-color: #f8fafc;
+      background-color: #ffffff;
+      color: var(--gb-text);
       padding: 8px;
     }
     .gb-emoji-grid-8 {
@@ -793,7 +875,7 @@
     .gb-modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(4, 47, 46, 0.55);
+      background-color: rgba(4, 47, 46, 0.58);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -846,27 +928,45 @@
     </div>
   </div>
 
-  <!-- SMALL "CREATE POST" WINDOW INSIDE PAGE -->
+  <!-- TURQUOISE SMALL "CREATE POST" WINDOW INSIDE PAGE -->
   <div id="pageCreatePostModal" class="gb-modal-backdrop hidden">
-    <div class="gb-small-create-window">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid #cbd5e1;padding-bottom:8px;">
-        <strong style="font-size:14px;font-weight:900;">Create Post</strong>
-        <div style="display:flex;align-items:center;gap:6px;position:relative;">
-          <button type="button" id="pageModalPrivacyTriggerBtn" class="gb-sketch-public-pill" style="cursor:pointer;">
-            <span id="pageModalPrivacyLabel">🌐 Public</span>
-            <span>▼</span>
-          </button>
-          <div id="pageModalPrivacyMenu" class="hidden" style="position:absolute;top:30px;right:0;z-index:20;background:#ffffff;border:1.5px solid #042f2e;border-radius:8px;box-shadow:var(--gb-shadow-md);padding:4px;min-width:130px;display:flex;flex-direction:column;gap:2px;">
-            <button type="button" data-ppriv="public" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">🌐 Public</button>
-            <button type="button" data-ppriv="friends" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">👥 Friends</button>
-            <button type="button" data-ppriv="only_me" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">🔒 Only Me</button>
-          </div>
-          <button type="button" id="closePageCreateModalBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
+    <div class="gb-turquoise-create-window">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid rgba(255,255,255,0.45);padding-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="turquoiseCameraBtn" title="Gallery Photos & Videos" class="gb-turquoise-cam-btn">📷</button>
+          <strong style="font-size:15px;font-weight:900;">Create Post</strong>
         </div>
+        <button type="button" id="closePageCreateModalBtn" class="gb-btn" style="background:#ffffff;color:#042f2e;padding:4px 9px;font-size:11px;">✕</button>
+      </div>
+
+      <!-- Camera Options Popover: Photos (with multi-select circle) & Videos (with multi-select circle) -->
+      <div id="turquoiseMediaPopover" class="hidden gb-media-picker-popover">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #e2e8f0;">
+          <button type="button" id="selectGalleryPhotosBtn" class="gb-btn gb-btn-soft" style="flex:1;justify-content:flex-start;padding:6px 10px;font-size:12px;">
+            🖼️ Select Photos from Gallery <span id="photoMultiStatusLabel" style="font-size:10px;opacity:0.8;">(Single)</span>
+          </button>
+          <button type="button" id="photoMultiCircleBtn" title="Click circle to select multiple photos" class="gb-circle-multi-toggle">○</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;">
+          <button type="button" id="selectGalleryVideosBtn" class="gb-btn gb-btn-soft" style="flex:1;justify-content:flex-start;padding:6px 10px;font-size:12px;">
+            🎬 Select Videos from Gallery <span id="videoMultiStatusLabel" style="font-size:10px;opacity:0.8;">(Single)</span>
+          </button>
+          <button type="button" id="videoMultiCircleBtn" title="Click circle to select multiple videos" class="gb-circle-multi-toggle">○</button>
+        </div>
+
+        <input id="pageSinglePhotoInput" type="file" accept="image/*" class="hidden" />
+        <input id="pageMultiPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+        <input id="pageSingleVideoInput" type="file" accept="video/*" class="hidden" />
+        <input id="pageMultiVideoInput" type="file" accept="video/*" multiple class="hidden" />
       </div>
 
       <textarea id="pageModalPostTextarea" rows="4" placeholder="Write your post here..." class="gb-textarea" style="resize:none;"></textarea>
 
+      <!-- Selected Media Preview Strip -->
+      <div id="pageModalMediaPreview" class="hidden gb-media-grid"></div>
+
+      <!-- Full Emoji Drawer toggled by Heart + Plus on bottom right -->
       <div id="pageModalEmojiDrawer" class="hidden gb-inline-emoji-box">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
           <div style="display:flex;gap:4px;">
@@ -879,14 +979,34 @@
         <div id="pageModalEmojiGrid" class="gb-emoji-grid-8"></div>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px;">
-        <button type="button" id="pageModalPlusEmojiBtn" title="Add Emoji" class="gb-plus-circle-btn">+</button>
-        <button type="button" id="pageModalSharePostBtn" class="gb-btn gb-btn-primary" style="padding:8px 18px;font-size:12px;">Share Post</button>
+      <!-- Bottom Row: Share (with Public / Friends / Only Me options) + Post button + Heart-Plus Emoji button -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;position:relative;flex-wrap:wrap;">
+          <button type="button" id="turquoiseShareTriggerBtn" class="gb-btn" style="background:#ffffff;color:#042f2e;padding:8px 12px;font-size:12px;">
+            <span>Share: <strong id="pageModalPrivacyLabel">Public</strong></span>
+            <span>▼</span>
+          </button>
+
+          <div id="pageModalPrivacyMenu" class="hidden" style="position:absolute;bottom:42px;left:0;z-index:25;background:#ffffff;color:#042f2e;border:1.5px solid #042f2e;border-radius:8px;box-shadow:var(--gb-shadow-md);padding:4px;min-width:140px;display:flex;flex-direction:column;gap:2px;">
+            <button type="button" data-ppriv="public" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">🌐 Public</button>
+            <button type="button" data-ppriv="friends" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">👥 Friends</button>
+            <button type="button" data-ppriv="only_me" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">🔒 Only Me</button>
+          </div>
+
+          <button type="button" id="pageModalSharePostBtn" class="gb-btn" style="background:#042f2e;color:#ffffff;padding:8px 16px;font-size:12px;">
+            Post
+          </button>
+        </div>
+
+        <button type="button" id="pageModalPlusEmojiBtn" title="Emojis" class="gb-heart-plus-btn">
+          <span>➕</span>
+          <span>❤️</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- SHARE PRIVACY MODAL -->
+  <!-- SHARE PRIVACY MODAL (For Re-sharing Existing Posts) -->
   <div id="shareAudienceModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:290px;padding:14px;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -1051,7 +1171,7 @@
           </div>
         </div>
 
-        <!-- PAGES HUB + HAND-SKETCHED PAGE VIEW -->
+        <!-- PAGES HUB + SINGLE PAGE VIEW -->
         <div id="view-pages" class="view-section hidden">
           <div id="pagesHubContainer" class="gb-card" style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -1091,15 +1211,30 @@
             <div id="pagesDiscoverList" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
 
-          <!-- SKETCHED SINGLE PAGE VIEW -->
+          <!-- SINGLE PAGE VIEW -->
           <div id="singlePageSketchView" class="gb-sketch-page-shell hidden">
-            <div class="gb-sketch-page-topbar">
-              <button type="button" id="sketchBackBtn" class="gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">← BACK</button>
-              <strong id="sketchPageNameHeading" style="font-size:18px;font-weight:900;letter-spacing:0.03em;">PAGE NAME</strong>
-              <button type="button" id="togglePageSettingsEditorBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;">⚙️ Page Settings</button>
+            <!-- Page Name directly above Cover -->
+            <div class="gb-page-above-cover-name">
+              <strong id="sketchPageNameHeading" style="font-size:19px;font-weight:900;letter-spacing:0.03em;">PAGE NAME</strong>
             </div>
 
-            <!-- Inline Page Settings Editor (Page Name & Page Type sync) -->
+            <!-- Clean Cover Photo with Add Cover only on bottom right -->
+            <div id="sketchPageCoverBanner" class="gb-page-clean-cover">
+              <label class="gb-cover-btn" style="padding:5px 12px;font-size:11px;">
+                Add Cover
+                <input id="sketchPageCoverInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Back + Arrow directly below Cover -> navigates to Home Page -->
+            <div class="gb-below-cover-back-bar">
+              <button type="button" id="sketchBackBtn" title="Go to Home Page" class="gb-back-arrow-btn">
+                <span>←</span>
+                <span>Back</span>
+              </button>
+            </div>
+
+            <!-- Inline Page Settings Editor (Page Name & Page Type) -->
             <div id="pageSettingsEditorBox" class="hidden gb-inline-page-settings-box" style="margin:10px 14px 0;">
               <strong style="font-size:13px;">Page Settings (Page Name &amp; Page Type)</strong>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;">
@@ -1117,35 +1252,31 @@
               </div>
             </div>
 
-            <div id="sketchPageCoverBanner" class="gb-sketch-page-hero">
-              <span id="sketchPageTypeBadge" class="gb-badge gb-badge-public">Page Type</span>
-              <label class="gb-cover-btn" style="padding:5px 10px;font-size:11px;">
-                ADD cover
-                <input id="sketchPageCoverInput" type="file" accept="image/*" class="hidden" />
-              </label>
-            </div>
-
+            <!-- Three Columns Below Cover -->
             <div class="gb-sketch-three-col">
-              <!-- Left Rail: Likes, Follow, Following -->
+              <!-- Left Column: Likes 👍, Follow, Followings, Page settings ⚙️ -->
               <div class="gb-sketch-left-rail">
                 <button type="button" id="sketchRailLikesBtn" class="gb-sketch-rail-link">
-                  <span>Likes</span>
+                  <span>Likes 👍</span>
                   <span id="sketchRailLikesCount">0</span>
                 </button>
                 <button type="button" id="sketchRailFollowBtn" class="gb-sketch-rail-link">
                   <span>Follow</span>
-                  <span id="sketchRailFollowStatus">No</span>
+                  <span id="sketchRailFollowStatus"></span>
                 </button>
                 <button type="button" id="sketchRailFollowingBtn" class="gb-sketch-rail-link">
-                  <span>Following</span>
+                  <span>Followings</span>
                   <span id="sketchRailFollowingCount">0</span>
+                </button>
+                <button type="button" id="togglePageSettingsEditorBtn" class="gb-sketch-rail-link">
+                  <span>Page settings ⚙️</span>
                 </button>
               </div>
 
-              <!-- Center Feed: Create post + Page Feed -->
+              <!-- Center Column: Create Post + Page Feed -->
               <div class="gb-sketch-center-feed">
                 <button type="button" id="sketchOpenCreatePostBtn" class="gb-sketch-create-box">
-                  <span>Create post</span>
+                  <span>Create Post</span>
                 </button>
 
                 <div style="font-size:15px;font-weight:900;color:var(--gb-text);">Page Feed</div>
@@ -1153,14 +1284,14 @@
                 <div id="sketchPagePostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
               </div>
 
-              <!-- Right Rail: Top Posts & Top vidos -->
+              <!-- Right Column: Top posts & Top videos -->
               <div class="gb-sketch-right-rail">
                 <div>
-                  <div style="font-size:14px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;margin-bottom:8px;">Top Posts</div>
+                  <div style="font-size:13px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;margin-bottom:8px;">Top posts</div>
                   <div id="sketchTopPostsList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
                 </div>
                 <div>
-                  <div style="font-size:14px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;margin-bottom:8px;">Top vidos</div>
+                  <div style="font-size:13px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;margin-bottom:8px;">Top videos</div>
                   <div id="sketchTopVideosList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
                 </div>
               </div>
@@ -1222,9 +1353,9 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v19';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v19';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v19';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v21';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v21';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v21';
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
@@ -1418,6 +1549,9 @@
       let openedPageId = null;
       let pageModalPrivacy = 'public';
       let activeModalEmojiCat = 'smileys';
+      let photoMultiSelect = false;
+      let videoMultiSelect = false;
+      let stagedMediaItems = [];
       let openTrayPostKey = '';
       let openCommentBoxPostKey = '';
       let activeCommentLang = 'ur';
@@ -1427,7 +1561,7 @@
       let longPressFiredForKey = '';
       let alertTimer = null;
 
-      function showNotice(title, body, ms = 4500) {
+      function showNotice(title, body, ms = 4200) {
         document.getElementById('emailAlertTitle').textContent = title;
         document.getElementById('emailAlertBody').textContent = body;
         document.getElementById('emailAlertBanner').classList.remove('hidden');
@@ -1631,7 +1765,7 @@
         });
       });
 
-      // Pages Hub & Sketch Single Page
+      // Pages Hub & Single Page
       function getActivePage() {
         return (currentUser.social.pages || []).find(pg => String(pg.id) === String(openedPageId)) || null;
       }
@@ -1643,8 +1777,9 @@
         persistAccount();
       }
 
-      function publishPagePostToHomeAndProfile(pageObj, postText, privacyMode) {
+      function publishPagePostToPageProfileAndFeed(pageObj, postText, privacyMode, mediaList) {
         const postId = 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+        const cleanMedia = Array.isArray(mediaList) ? mediaList.slice() : [];
         const newPost = {
           id: postId,
           pageId: pageObj.id,
@@ -1653,8 +1788,8 @@
           author_name: pageObj.name,
           author_email: currentUser.email,
           body: postText,
-          media_type: 'none',
-          media_url: '',
+          media: cleanMedia,
+          sharesCount: 0,
           privacy: privacyMode || 'public',
           userReaction: '',
           comments: [],
@@ -1665,7 +1800,10 @@
         pageObj.posts.unshift(newPost);
         saveActivePage(pageObj);
 
-        posts.unshift(Object.assign({}, newPost));
+        posts.unshift(Object.assign({}, newPost, {
+          savedOnProfile: true,
+          sharedToNewsFeed: true
+        }));
         savePosts();
       }
 
@@ -1702,17 +1840,18 @@
         renderSketchPageView();
       }
 
+      // Back + Arrow below cover navigates directly to Home Page
       document.getElementById('sketchBackBtn').addEventListener('click', () => {
         openedPageId = null;
         openTrayPostKey = '';
         openCommentBoxPostKey = '';
         document.getElementById('singlePageSketchView').classList.add('hidden');
         document.getElementById('pagesHubContainer').classList.remove('hidden');
-        switchView('pages');
-        renderPagesHub();
+        switchView('feed');
+        renderGlobalFeed();
       });
 
-      // Active Page Settings Editor (Page Name & Page Type)
+      // Page Settings Editor in Left Column
       document.getElementById('togglePageSettingsEditorBtn').addEventListener('click', () => {
         const pg = getActivePage();
         if (!pg) return;
@@ -1757,7 +1896,7 @@
         renderPagesHub();
         renderGlobalFeed();
         renderProfilePosts();
-        showNotice('✅ Page Settings Saved', `${newName} (${newType})`);
+        showNotice('✅ Page Settings Saved', `${newName} • ${newType}`);
       });
 
       document.getElementById('toggleCreatePageFormBtn').addEventListener('click', () => {
@@ -1811,7 +1950,7 @@
         e.target.value = '';
       });
 
-      // Left Rail buttons on Sketch Page: Likes, Follow, Following
+      // Left Rail buttons on Sketch Page
       document.getElementById('sketchRailLikesBtn').addEventListener('click', () => {
         const pg = getActivePage();
         if (!pg) return;
@@ -1837,19 +1976,40 @@
         renderSketchPageView();
       });
 
-      // Small Create Post Modal inside Page
+      // Turquoise Create Post Window Logic
       const createPostModal = document.getElementById('pageCreatePostModal');
       const privMenu = document.getElementById('pageModalPrivacyMenu');
+      const mediaPopover = document.getElementById('turquoiseMediaPopover');
 
       function setPageModalPrivacy(mode) {
         pageModalPrivacy = mode || 'public';
-        document.getElementById('pageModalPrivacyLabel').textContent = privacyLabel(pageModalPrivacy);
+        document.getElementById('pageModalPrivacyLabel').textContent =
+          mode === 'only_me' ? 'Only Me' : (mode === 'friends' ? 'Friends' : 'Public');
         privMenu.classList.add('hidden');
+      }
+
+      function renderStagedMediaPreview() {
+        const box = document.getElementById('pageModalMediaPreview');
+        if (!stagedMediaItems.length) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.remove('hidden');
+        box.innerHTML = stagedMediaItems.map(m =>
+          m.type === 'video'
+            ? `<video src="${escapeHtml(m.url)}" controls></video>`
+            : `<img src="${escapeHtml(m.url)}" alt="Selected photo" />`
+        ).join('');
       }
 
       document.getElementById('sketchOpenCreatePostBtn').addEventListener('click', () => {
         if (!getActivePage()) return;
         document.getElementById('pageModalPostTextarea').value = '';
+        stagedMediaItems = [];
+        renderStagedMediaPreview();
+        mediaPopover.classList.add('hidden');
+        privMenu.classList.add('hidden');
         document.getElementById('pageModalEmojiDrawer').classList.add('hidden');
         setPageModalPrivacy('public');
         createPostModal.classList.remove('hidden');
@@ -1860,7 +2020,72 @@
         createPostModal.classList.add('hidden');
       });
 
-      document.getElementById('pageModalPrivacyTriggerBtn').addEventListener('click', e => {
+      document.getElementById('turquoiseCameraBtn').addEventListener('click', () => {
+        mediaPopover.classList.toggle('hidden');
+      });
+
+      document.getElementById('photoMultiCircleBtn').addEventListener('click', () => {
+        photoMultiSelect = !photoMultiSelect;
+        const btn = document.getElementById('photoMultiCircleBtn');
+        btn.classList.toggle('is-multi', photoMultiSelect);
+        btn.textContent = photoMultiSelect ? '✓' : '○';
+        document.getElementById('photoMultiStatusLabel').textContent = photoMultiSelect ? '(Multiple)' : '(Single)';
+      });
+
+      document.getElementById('videoMultiCircleBtn').addEventListener('click', () => {
+        videoMultiSelect = !videoMultiSelect;
+        const btn = document.getElementById('videoMultiCircleBtn');
+        btn.classList.toggle('is-multi', videoMultiSelect);
+        btn.textContent = videoMultiSelect ? '✓' : '○';
+        document.getElementById('videoMultiStatusLabel').textContent = videoMultiSelect ? '(Multiple)' : '(Single)';
+      });
+
+      document.getElementById('selectGalleryPhotosBtn').addEventListener('click', () => {
+        if (photoMultiSelect) document.getElementById('pageMultiPhotoInput').click();
+        else document.getElementById('pageSinglePhotoInput').click();
+      });
+
+      document.getElementById('selectGalleryVideosBtn').addEventListener('click', () => {
+        if (videoMultiSelect) document.getElementById('pageMultiVideoInput').click();
+        else document.getElementById('pageSingleVideoInput').click();
+      });
+
+      function ingestFiles(fileList, mediaType, allowMultiple) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        if (!allowMultiple) {
+          stagedMediaItems = stagedMediaItems.filter(x => x.type !== mediaType);
+        }
+        const chosen = allowMultiple ? files : [files[0]];
+        chosen.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            stagedMediaItems.push({ type: mediaType, url: String(reader.result || '') });
+            renderStagedMediaPreview();
+          };
+          reader.readAsDataURL(file);
+        });
+        mediaPopover.classList.add('hidden');
+      }
+
+      document.getElementById('pageSinglePhotoInput').addEventListener('change', e => {
+        ingestFiles(e.target.files, 'image', false);
+        e.target.value = '';
+      });
+      document.getElementById('pageMultiPhotoInput').addEventListener('change', e => {
+        ingestFiles(e.target.files, 'image', true);
+        e.target.value = '';
+      });
+      document.getElementById('pageSingleVideoInput').addEventListener('change', e => {
+        ingestFiles(e.target.files, 'video', false);
+        e.target.value = '';
+      });
+      document.getElementById('pageMultiVideoInput').addEventListener('change', e => {
+        ingestFiles(e.target.files, 'video', true);
+        e.target.value = '';
+      });
+
+      document.getElementById('turquoiseShareTriggerBtn').addEventListener('click', e => {
         e.stopPropagation();
         privMenu.classList.toggle('hidden');
       });
@@ -1915,16 +2140,17 @@
       document.getElementById('pageModalSharePostBtn').addEventListener('click', () => {
         const pg = getActivePage();
         const text = document.getElementById('pageModalPostTextarea').value.trim();
-        if (!pg || !text) {
-          showNotice('Empty Post', 'Please write something before sharing.');
+        if (!pg || (!text && !stagedMediaItems.length)) {
+          showNotice('Empty Post', 'Please write text or select photo/video.');
           return;
         }
-        publishPagePostToHomeAndProfile(pg, text, pageModalPrivacy);
+        publishPagePostToPageProfileAndFeed(pg, text, pageModalPrivacy, stagedMediaItems);
+        stagedMediaItems = [];
         createPostModal.classList.add('hidden');
         renderSketchPageView();
         renderGlobalFeed();
         renderProfilePosts();
-        showNotice('✅ Shared to Page, Home & Profile', `${pg.name} • ${privacyLabel(pageModalPrivacy)}`);
+        showNotice('✅ Posted', `Saved on Page & Profile, and shared to Home Feed (${privacyLabel(pageModalPrivacy)})`);
       });
 
       // Reactions & Toggle Delete on Like
@@ -1966,7 +2192,6 @@
         applyReactionToStore(postId, nextEmoji, mode);
       }
 
-      // Long-press hold on Like button (Facebook style)
       function openReactionTrayFor(postId, mode) {
         const key = `${mode}:${postId}`;
         longPressFiredForKey = key;
@@ -2159,6 +2384,19 @@
         }
       }
 
+      function renderPostMediaHtml(mediaList) {
+        if (!Array.isArray(mediaList) || !mediaList.length) return '';
+        return `
+          <div class="gb-media-grid">
+            ${mediaList.map(m =>
+              m.type === 'video'
+                ? `<video src="${escapeHtml(m.url)}" controls></video>`
+                : `<img src="${escapeHtml(m.url)}" alt="Post photo" />`
+            ).join('')}
+          </div>
+        `;
+      }
+
       function renderPostCardMarkup(item, mode = 'page') {
         const postKey = `${mode}:${item.id}`;
         const trayOpen = (openTrayPostKey === postKey);
@@ -2186,7 +2424,8 @@
               <button type="button" data-del-post-id="${escapeHtml(item.id)}" data-del-post-mode="${mode}" class="delete-any-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:3px 10px;font-size:11px;border:1px solid #fecaca;">Delete</button>
             </div>
 
-            <div style="font-size:13px;line-height:1.5;white-space:pre-line;padding:4px 2px;">${escapeHtml(item.body || '')}</div>
+            ${item.body ? `<div style="font-size:13px;line-height:1.5;white-space:pre-line;padding:2px;">${escapeHtml(item.body)}</div>` : ''}
+            ${renderPostMediaHtml(item.media)}
 
             <div class="gb-sketch-action-bar">
               <div class="gb-like-wrap">
@@ -2213,15 +2452,19 @@
         `;
       }
 
+      function postPopularityScore(p) {
+        const likes = p.userReaction ? 1 : 0;
+        const shares = Number(p.sharesCount || 0);
+        const cmts = Array.isArray(p.comments) ? p.comments.length : 0;
+        return likes * 3 + shares * 4 + cmts * 2;
+      }
+
       function renderSketchPageView() {
         const pg = getActivePage();
         if (!pg) return;
 
         const currentPageName = pg.name || 'PAGE NAME';
-        const currentPageType = pg.pageType || 'Page Type';
-
         document.getElementById('sketchPageNameHeading').textContent = currentPageName;
-        document.getElementById('sketchPageTypeBadge').textContent = `${currentPageType} • ${privacyLabel(pg.privacy || 'public')}`;
 
         const defaultCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
         document.getElementById('sketchPageCoverBanner').style.backgroundImage = pg.coverPhoto
@@ -2235,19 +2478,25 @@
         const pagePosts = Array.isArray(pg.posts) ? pg.posts : [];
         document.getElementById('sketchPagePostsList').innerHTML = pagePosts.length
           ? pagePosts.map(item => renderPostCardMarkup(item, 'page')).join('')
-          : `<div style="font-size:12px;color:#64748b;padding:8px;">Click "Create post" above to add a post to ${escapeHtml(currentPageName)}.</div>`;
+          : `<div style="font-size:12px;color:#64748b;padding:8px;">Click "Create Post" above to add a post to ${escapeHtml(currentPageName)}.</div>`;
 
-        document.getElementById('sketchTopPostsList').innerHTML = pagePosts.slice(0, 3).map(p =>
-          `<div style="padding:5px 7px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.body || '')}</div>`
+        const rankedPosts = pagePosts.slice().sort((a, b) => postPopularityScore(b) - postPopularityScore(a));
+        document.getElementById('sketchTopPostsList').innerHTML = rankedPosts.slice(0, 4).map(p =>
+          `<div style="padding:5px 7px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.body || 'Media Post')}</div>`
         ).join('') || `<div style="color:#64748b;">No posts yet</div>`;
 
-        const vids = pagePosts.filter(p => p.media_type === 'video');
-        document.getElementById('sketchTopVideosList').innerHTML = vids.length
-          ? vids.slice(0, 3).map(v => `<div style="padding:5px 7px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;">🎬 ${escapeHtml(v.body || 'Video')}</div>`).join('')
+        const videoPosts = pagePosts
+          .filter(p => Array.isArray(p.media) && p.media.some(m => m.type === 'video'))
+          .sort((a, b) => postPopularityScore(b) - postPopularityScore(a));
+
+        document.getElementById('sketchTopVideosList').innerHTML = videoPosts.length
+          ? videoPosts.slice(0, 4).map(v =>
+              `<div style="padding:5px 7px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🎬 ${escapeHtml(v.body || 'Video')}</div>`
+            ).join('')
           : `<div style="color:#64748b;">No videos yet</div>`;
       }
 
-      // Global Feed & Profile Feed
+      // Global News Feed & Profile Feed
       function renderGlobalFeed() {
         const el = document.getElementById('postsList');
         if (!posts.length) {
@@ -2276,8 +2525,8 @@
           author_name: currentUser.name,
           author_email: currentUser.email,
           body: text,
-          media_type: 'none',
-          media_url: '',
+          media: [],
+          sharesCount: 0,
           privacy: priv,
           userReaction: '',
           comments: []
@@ -2306,9 +2555,9 @@
           id: 'sh-' + Date.now(),
           author_name: currentUser.name,
           author_email: currentUser.email,
-          body: `Shared: ${source.body || ''}`,
-          media_type: source.media_type || 'none',
-          media_url: source.media_url || '',
+          body: source.body || '',
+          media: Array.isArray(source.media) ? source.media.slice() : [],
+          sharesCount: 0,
           privacy: chosenPriv,
           userReaction: '',
           comments: []
@@ -2316,7 +2565,7 @@
         savePosts();
         renderGlobalFeed();
         renderProfilePosts();
-        showNotice('✅ Shared & Saved', `Saved to Home & Profile (${privacyLabel(chosenPriv)})`);
+        showNotice('✅ Shared & Saved', `Saved to Profile & shared to News Feed (${privacyLabel(chosenPriv)})`);
       });
 
       // Click handlers
