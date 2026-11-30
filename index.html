@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
-  <title>GREAT BOOK — Page Layout, Turquoise Composer &amp; Social Feed</title>
+  <title>GREAT BOOK — Home Feed, Stories Media, Multi-Media Composer &amp; Profile</title>
   <style>
     :root {
       --gb-bg: #eef4f4;
@@ -84,25 +84,12 @@
       box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.22);
     }
 
-    .gb-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 10px;
-      border-radius: var(--gb-radius-pill);
-      font-size: 11px;
-      font-weight: 800;
-      border: 1px solid transparent;
-      line-height: 1.4;
-    }
-    .gb-badge-meta { background-color: #f1f5f9; color: #475569; border-color: #cbd5e1; }
-
     .gb-card {
       background-color: var(--gb-surface);
       border-radius: var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-text);
       box-shadow: var(--gb-shadow-sm);
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
 
     .gb-header {
@@ -118,12 +105,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      height: 56px;
-      padding: 0 16px;
+      height: 54px;
+      padding: 0 14px;
     }
     .gb-brand-row { display: flex; align-items: center; gap: 10px; }
     .gb-logo-text {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       color: var(--gb-primary);
       background: none;
@@ -133,7 +120,7 @@
     }
     .gb-nav-desktop { display: none; align-items: center; gap: 4px; }
     .gb-nav-btn {
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: var(--gb-radius-md);
       font-size: 12px;
       font-weight: 700;
@@ -174,8 +161,8 @@
     .gb-mobile-tab-btn.is-active { background-color: var(--gb-surface-soft); color: var(--gb-primary-dark); }
 
     .gb-avatar-circle {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: var(--gb-radius-pill);
       background-color: var(--gb-primary);
       color: #ffffff;
@@ -192,273 +179,273 @@
     }
     .gb-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .gb-home-small-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--gb-radius-pill);
-      background-color: var(--gb-primary);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
+    /* Home Top Title Above Cover + Cover With Large User Circle */
+    .gb-home-top-title-bar {
+      background-color: var(--gb-surface);
+      border-bottom: 1.5px solid var(--gb-text);
+      padding: 8px 16px;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 2px solid var(--gb-primary);
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
+      justify-content: space-between;
     }
-    .gb-home-small-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .gb-big-camera-badge {
-      position: absolute;
-      bottom: 2px;
-      right: 2px;
-      width: 32px;
-      height: 32px;
-      border-radius: var(--gb-radius-pill);
-      background-color: #ffffff;
-      color: var(--gb-primary-dark);
-      font-size: 14px;
-      border: 2px solid var(--gb-primary);
-      box-shadow: var(--gb-shadow-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 6;
-    }
-
-    .gb-cover {
+    .gb-home-hero-cover {
       width: 100%;
-      min-height: 175px;
+      min-height: 155px;
       background-color: var(--gb-primary-dark);
       background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80');
       background-size: cover;
       background-position: center;
+      border-bottom: 2px solid var(--gb-text);
+      padding: 14px 16px;
       display: flex;
-      align-items: flex-end;
-      box-shadow: var(--gb-shadow-sm);
+      align-items: center;
+      justify-content: flex-start;
     }
-    .gb-cover-inner { width: 100%; padding: 14px 16px; display: flex; justify-content: flex-end; }
-    .gb-cover-btn {
+    .gb-cover-large-user-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: var(--gb-radius-pill);
+      background-color: var(--gb-primary);
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: var(--gb-shadow-md);
+      font-size: 26px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       cursor: pointer;
-      padding: 7px 14px;
-      border-radius: var(--gb-radius-md);
-      background-color: #ffffff;
-      color: var(--gb-primary-dark);
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--gb-primary);
-      box-shadow: var(--gb-shadow-sm);
+      flex-shrink: 0;
+    }
+    .gb-cover-large-user-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Top Stories Strip Below Cover */
+    .gb-top-stories-strip {
+      background-color: var(--gb-surface);
+      border-bottom: 2px solid var(--gb-text);
+      padding: 10px 14px;
+    }
+    .gb-stories-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-top: 8px;
+    }
+    .gb-story-tile {
+      position: relative;
+      width: 92px;
+      height: 124px;
+      border: 1.5px solid var(--gb-text);
+      border-radius: 10px;
+      background-color: var(--gb-surface-muted);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .gb-story-tile:hover { border-color: var(--gb-primary); }
+    .gb-story-media-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .gb-story-overlay-top {
+      position: relative;
+      z-index: 1;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(to bottom, rgba(4,47,46,0.65), transparent);
+      color: #ffffff;
+    }
+    .gb-story-overlay-bottom {
+      position: relative;
+      z-index: 1;
+      padding: 5px;
+      background: linear-gradient(to top, rgba(4,47,46,0.78), transparent);
+      color: #ffffff;
+      font-size: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gb-story-text-center {
+      position: relative;
+      z-index: 1;
+      padding: 4px 6px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.25;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
     }
 
+    /* Main 3-Column Layout: Left Rail | Center Feed | Right Suggested Friends Rail */
     .gb-app-shell { display: flex; flex-direction: column; min-height: 100vh; }
     .gb-main-grid {
       flex: 1;
       width: 100%;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-      padding: 16px 0;
+      gap: 12px;
+      padding: 12px 10px;
     }
-    .gb-left-col { order: 2; padding-right: 8px; }
-    .gb-center-col { order: 1; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
-    .gb-right-col { order: 3; padding-left: 8px; }
-
-    .gb-left-panel {
-      background-color: var(--gb-surface);
-      border-radius: 0 var(--gb-radius-lg) var(--gb-radius-lg) 0;
-      border: 1px solid var(--gb-accent-border);
-      border-left: none;
-      padding: 12px;
-      box-shadow: var(--gb-shadow-sm);
-    }
-    .gb-right-panel {
-      background-color: var(--gb-surface);
-      border-radius: var(--gb-radius-lg) 0 0 var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
-      border-right: none;
-      padding: 12px;
-      box-shadow: var(--gb-shadow-sm);
-    }
-
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       .gb-nav-desktop { display: flex; }
       .gb-mobile-tabs { display: none; }
-      .gb-cover { min-height: 210px; }
+      .gb-home-hero-cover { min-height: 185px; }
       .gb-main-grid {
-        grid-template-columns: 245px minmax(0, 1fr) 255px;
-        gap: 16px;
-        padding: 18px 0;
+        grid-template-columns: 165px minmax(0, 1fr) 180px;
+        gap: 12px;
+        padding: 14px 16px;
       }
-      .gb-left-col { order: 1; padding-right: 0; }
-      .gb-center-col { order: 2; padding: 0; }
-      .gb-right-col { order: 3; padding-left: 0; }
     }
 
-    .gb-main-grid.is-focused-hub {
-      grid-template-columns: 1fr !important;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 10px;
-    }
-
-    /* Single Page Layout per User Specification */
-    .gb-sketch-page-shell {
+    .gb-left-rail-box {
       background-color: var(--gb-surface);
       border: 2px solid var(--gb-text);
-      border-radius: var(--gb-radius-lg);
-      box-shadow: var(--gb-shadow-md);
-      overflow: hidden;
-    }
-    .gb-page-above-cover-name {
-      padding: 10px 16px;
-      border-bottom: 2px solid var(--gb-text);
-      background-color: var(--gb-surface-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .gb-page-clean-cover {
-      min-height: 155px;
-      background-color: var(--gb-primary-dark);
-      background-size: cover;
-      background-position: center;
-      border-bottom: 2px solid var(--gb-text);
-      padding: 12px 14px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-    }
-    .gb-below-cover-back-bar {
-      padding: 8px 14px;
-      border-bottom: 2px solid var(--gb-text);
-      background-color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-    .gb-back-arrow-btn {
-      padding: 6px 14px;
       border-radius: var(--gb-radius-md);
-      border: 1.5px solid var(--gb-text);
-      background-color: #ffffff;
-      color: var(--gb-text);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
       gap: 6px;
+      align-self: start;
     }
-    .gb-back-arrow-btn:hover {
-      background-color: var(--gb-surface-soft);
-      border-color: var(--gb-primary);
-    }
-
-    /* Three Columns Below Cover: Left (small) | Center (large feed) | Right (small) */
-    .gb-sketch-three-col {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 820px) {
-      .gb-sketch-three-col {
-        grid-template-columns: 155px minmax(0, 1fr) 185px;
-      }
-    }
-    .gb-sketch-left-rail {
-      padding: 12px 10px;
-      border-bottom: 1.5px solid var(--gb-text);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background-color: #f8fafc;
-    }
-    .gb-sketch-center-feed {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 320px;
-    }
-    .gb-sketch-right-rail {
-      padding: 12px 10px;
-      border-top: 1.5px solid var(--gb-text);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      background-color: #f8fafc;
-    }
-    @media (min-width: 820px) {
-      .gb-sketch-left-rail {
-        border-bottom: none;
-        border-right: 2px solid var(--gb-text);
-      }
-      .gb-sketch-right-rail {
-        border-top: none;
-        border-left: 2px solid var(--gb-text);
-      }
-    }
-    .gb-sketch-rail-link {
+    .gb-rail-nav-btn {
       width: 100%;
       text-align: left;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--gb-radius-md);
-      padding: 7px 9px;
-      font-size: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--gb-text);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
     }
-    .gb-sketch-rail-link:hover,
-    .gb-sketch-rail-link.is-active {
+    .gb-rail-nav-btn:hover,
+    .gb-rail-nav-btn.is-active {
       background-color: var(--gb-surface-soft);
       border-color: var(--gb-primary);
       color: var(--gb-primary-dark);
     }
 
-    .gb-sketch-create-box {
+    .gb-center-feed-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gb-right-suggest-rail {
+      background-color: var(--gb-surface);
       border: 2px solid var(--gb-text);
       border-radius: var(--gb-radius-md);
-      background-color: var(--gb-turquoise-vivid);
-      color: #ffffff;
-      padding: 9px 14px;
-      font-size: 13px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-self: start;
+    }
+    .gb-suggest-side-card {
+      border: 1.5px solid var(--gb-text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    /* Inline "What's on your mind" Window + Plus Button */
+    .gb-home-mind-window {
+      border: 2px solid var(--gb-text);
+      border-radius: var(--gb-radius-md);
+      background-color: var(--gb-surface);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gb-plus-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--gb-radius-pill);
+      border: 2px solid var(--gb-text);
+      background-color: var(--gb-surface-soft);
+      color: var(--gb-primary-dark);
+      font-size: 20px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      width: fit-content;
-      box-shadow: var(--gb-shadow-sm);
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
     }
-    .gb-sketch-create-box:hover {
-      background-color: var(--gb-turquoise-vivid-dark);
-    }
+    .gb-plus-circle-btn:hover { background-color: var(--gb-turquoise-vivid); color: #ffffff; }
 
-    .gb-inline-page-settings-box {
-      border: 1.5px solid var(--gb-primary);
-      background-color: var(--gb-surface-muted);
-      border-radius: var(--gb-radius-md);
+    /* Plus Composer Pop-up Window */
+    .gb-plus-composer-window {
+      border: 2px solid var(--gb-text);
+      border-radius: var(--gb-radius-lg);
       padding: 12px;
+      box-shadow: var(--gb-shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .gb-swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--gb-radius-pill);
+      border: 2px solid var(--gb-text);
+      cursor: pointer;
+      padding: 0;
+    }
+    .gb-multi-circle-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--gb-radius-pill);
+      border: 2px solid var(--gb-primary);
+      background-color: #ffffff;
+      color: var(--gb-primary-dark);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .gb-multi-circle-btn.is-active {
+      background-color: var(--gb-primary);
+      color: #ffffff;
     }
 
-    /* Post Card inside Page Feed */
+    /* Post Card Matching Sketch */
     .gb-sketch-post-card {
       border: 2px solid var(--gb-text);
       border-radius: var(--gb-radius-md);
       background-color: #ffffff;
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -468,7 +455,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
     }
     .gb-sketch-public-pill {
       display: inline-flex;
@@ -481,32 +467,64 @@
       font-weight: 800;
       background-color: #f8fafc;
     }
+    .gb-cross-delete-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--gb-radius-pill);
+      border: 1.5px solid var(--gb-text);
+      background-color: #ffffff;
+      color: var(--gb-text);
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gb-cross-delete-btn:hover { background-color: #fef2f2; color: var(--gb-danger); border-color: var(--gb-danger); }
+
     .gb-media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 8px;
     }
     .gb-media-grid img,
     .gb-media-grid video {
       width: 100%;
-      max-height: 240px;
+      max-height: 230px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #042f2e;
     }
 
-    .gb-sketch-action-bar {
-      position: relative;
+    /* Action Layout: Like (bottom-left), Share (bottom-right), Comment (wide strip below) */
+    .gb-post-like-share-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding-top: 8px;
+      padding-top: 6px;
       border-top: 1.5px solid var(--gb-text);
-      flex-wrap: wrap;
     }
+    .gb-comment-strip-btn {
+      width: 100%;
+      border: 1.5px solid var(--gb-text);
+      border-radius: 6px;
+      background-color: #f8fafc;
+      color: var(--gb-text);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .gb-comment-strip-btn:hover { background-color: var(--gb-surface-soft); }
 
-    /* Facebook-style Long-Press Reaction Tray above Like */
+    /* Long-Press Reaction Tray */
     .gb-like-wrap {
       position: relative;
       display: inline-flex;
@@ -519,7 +537,7 @@
     }
     .gb-reaction-tray {
       position: absolute;
-      bottom: 42px;
+      bottom: 40px;
       left: 0;
       z-index: 45;
       background-color: #ffffff;
@@ -551,124 +569,40 @@
       background-color: var(--gb-surface-soft);
       z-index: 2;
     }
-    .gb-tray-emoji-btn.is-active {
-      background-color: var(--gb-primary-soft);
-      outline: 2px solid var(--gb-primary);
-    }
     .gb-active-reaction-above-like {
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1.1;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       padding-left: 4px;
-      animation: gbReactionPopIn 0.15s ease-out;
     }
 
-    /* Vivid Turquoise Small Create Post Window */
-    .gb-turquoise-create-window {
-      background-color: var(--gb-turquoise-vivid);
-      color: #ffffff;
-      border: 2px solid var(--gb-text);
-      border-radius: var(--gb-radius-lg);
-      box-shadow: var(--gb-shadow-md);
-      width: 100%;
-      max-width: 450px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .gb-turquoise-cam-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--gb-radius-pill);
-      border: 2px solid #ffffff;
-      background-color: var(--gb-turquoise-vivid-dark);
-      color: #ffffff;
-      font-size: 16px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .gb-media-picker-popover {
-      background-color: #ffffff;
-      color: var(--gb-text);
+    /* Full-width Suggested Friends Strip Between Every 2 Posts */
+    .gb-midfeed-suggest-bar {
       border: 2px solid var(--gb-text);
       border-radius: var(--gb-radius-md);
-      padding: 10px;
+      background-color: var(--gb-surface);
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .gb-circle-multi-toggle {
-      width: 22px;
-      height: 22px;
-      border-radius: var(--gb-radius-pill);
-      border: 2px solid var(--gb-primary);
-      background-color: #ffffff;
-      color: var(--gb-primary-dark);
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-    .gb-circle-multi-toggle.is-multi {
-      background-color: var(--gb-primary);
-      color: #ffffff;
-    }
-
-    .gb-heart-plus-btn {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: var(--gb-radius-pill);
-      border: 2px solid #ffffff;
-      background-color: var(--gb-turquoise-vivid-dark);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .gb-inline-emoji-box {
-      border: 1.5px solid var(--gb-text);
-      border-radius: var(--gb-radius-md);
-      background-color: #ffffff;
-      color: var(--gb-text);
-      padding: 8px;
-    }
-    .gb-emoji-grid-8 {
+    .gb-midfeed-suggest-grid {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
-      max-height: 148px;
-      overflow-y: auto;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
     }
-    .gb-emoji-pick-btn {
-      border: none;
-      background: transparent;
-      border-radius: 6px;
-      font-size: 18px;
-      padding: 4px 0;
-      cursor: pointer;
+    .gb-midfeed-suggest-card {
+      border: 1.5px solid var(--gb-text);
+      border-radius: 8px;
+      padding: 8px;
+      background-color: var(--gb-surface-muted);
       display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .gb-emoji-pick-btn:hover {
-      background-color: var(--gb-surface-soft);
-      transform: scale(1.15);
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
     }
 
-    /* Comment Window + Multi-Language Keyboard */
+    /* Comments & Replies + Multi-language keyboard */
     .gb-comment-thread-box {
       border-top: 1px solid var(--gb-accent-border);
       padding-top: 8px;
@@ -707,7 +641,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      max-height: 120px;
+      max-height: 110px;
       overflow-y: auto;
     }
     .gb-kb-key-btn {
@@ -721,39 +655,9 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
-    .gb-kb-key-btn:hover {
-      background-color: var(--gb-surface-soft);
-      border-color: var(--gb-primary);
-    }
+    .gb-kb-key-btn:hover { background-color: var(--gb-surface-soft); }
 
-    .gb-page-subtab-btn {
-      padding: 6px 12px;
-      border-radius: var(--gb-radius-md);
-      border: 1px solid var(--gb-accent-border);
-      background-color: #f8fafc;
-      color: var(--gb-text);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .gb-page-subtab-btn.is-active {
-      background-color: var(--gb-primary);
-      color: #ffffff;
-      border-color: var(--gb-primary);
-    }
-    .gb-create-page-box {
-      background-color: var(--gb-surface-muted);
-      border: 1px solid var(--gb-primary);
-      border-radius: var(--gb-radius-lg);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
     .gb-page-item-card {
       padding: 12px 14px;
       border-radius: var(--gb-radius-md);
@@ -766,39 +670,11 @@
       gap: 10px;
     }
 
-    .gb-fb-composer-card {
-      background-color: var(--gb-surface);
-      border-radius: var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
-      box-shadow: var(--gb-shadow-sm);
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .gb-fb-composer-top { display: flex; align-items: center; gap: 10px; }
-
-    .gb-side-link {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: var(--gb-radius-md);
-      background: transparent;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gb-text);
-      text-align: left;
-      cursor: pointer;
-    }
-    .gb-side-link:hover { background-color: var(--gb-surface-soft); color: var(--gb-primary-dark); }
-
+    /* Profile Hero */
     .fb-profile-hero {
       background-color: var(--gb-surface);
       border-radius: var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-text);
       box-shadow: var(--gb-shadow-sm);
       overflow: visible;
     }
@@ -808,6 +684,10 @@
       background-size: cover;
       background-position: center;
       border-radius: var(--gb-radius-lg) var(--gb-radius-lg) 0 0;
+      padding: 12px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
     }
     .fb-profile-identity-bar {
       padding: 0 18px 14px;
@@ -819,19 +699,19 @@
     }
     .fb-profile-avatar-holder {
       position: relative;
-      margin-top: -56px;
-      width: 112px;
-      height: 112px;
+      margin-top: -54px;
+      width: 108px;
+      height: 108px;
       flex-shrink: 0;
     }
     .fb-profile-avatar-lg {
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       border-radius: var(--gb-radius-pill);
       border: 4px solid #ffffff;
       background-color: var(--gb-primary);
       color: #ffffff;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -841,35 +721,21 @@
       cursor: pointer;
     }
     .fb-profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .fb-profile-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 18px;
-      border-top: 1px solid var(--gb-accent-border);
-    }
-    .fb-profile-nav-btn {
-      padding: 12px 16px;
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gb-text-muted);
-      cursor: pointer;
-    }
-    .fb-profile-nav-btn.is-active {
+    .gb-big-camera-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--gb-radius-pill);
+      background-color: #ffffff;
       color: var(--gb-primary-dark);
-      border-bottom-color: var(--gb-primary);
-    }
-    .fb-info-line {
-      font-size: 12px;
-      color: var(--gb-text);
-      padding: 6px 0;
-      border-bottom: 1px solid #f1f5f9;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 13px;
+      border: 2px solid var(--gb-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .gb-modal-backdrop {
@@ -885,10 +751,10 @@
     .gb-modal-box {
       background-color: #ffffff;
       border-radius: var(--gb-radius-lg);
-      border: 1px solid var(--gb-accent-border);
+      border: 1.5px solid var(--gb-text);
       box-shadow: var(--gb-shadow-md);
       width: 100%;
-      padding: 20px;
+      padding: 18px;
     }
     .gb-toast {
       position: fixed;
@@ -902,14 +768,14 @@
       color: #ffffff;
       border: 1px solid #14b8a6;
       border-radius: var(--gb-radius-lg);
-      padding: 14px 16px;
+      padding: 12px 16px;
       box-shadow: var(--gb-shadow-md);
       font-size: 12px;
     }
     .gb-footer {
       background-color: #ffffff;
-      border-top: 1px solid var(--gb-accent-border);
-      padding: 14px 16px;
+      border-top: 1.5px solid var(--gb-text);
+      padding: 12px 16px;
       font-size: 12px;
       color: var(--gb-text-muted);
     }
@@ -928,97 +794,67 @@
     </div>
   </div>
 
-  <!-- TURQUOISE SMALL "CREATE POST" WINDOW INSIDE PAGE -->
-  <div id="pageCreatePostModal" class="gb-modal-backdrop hidden">
-    <div class="gb-turquoise-create-window">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid rgba(255,255,255,0.45);padding-bottom:8px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" id="turquoiseCameraBtn" title="Gallery Photos & Videos" class="gb-turquoise-cam-btn">📷</button>
-          <strong style="font-size:15px;font-weight:900;">Create Post</strong>
-        </div>
-        <button type="button" id="closePageCreateModalBtn" class="gb-btn" style="background:#ffffff;color:#042f2e;padding:4px 9px;font-size:11px;">✕</button>
+  <!-- CREATE STORY MODAL (Photo, Video & Text) -->
+  <div id="createStoryModal" class="gb-modal-backdrop hidden">
+    <div class="gb-modal-box" style="max-width:380px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-size:14px;font-weight:900;">Create Story</strong>
+        <button type="button" id="closeCreateStoryModalBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
       </div>
 
-      <!-- Camera Options Popover: Photos (with multi-select circle) & Videos (with multi-select circle) -->
-      <div id="turquoiseMediaPopover" class="hidden gb-media-picker-popover">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #e2e8f0;">
-          <button type="button" id="selectGalleryPhotosBtn" class="gb-btn gb-btn-soft" style="flex:1;justify-content:flex-start;padding:6px 10px;font-size:12px;">
-            🖼️ Select Photos from Gallery <span id="photoMultiStatusLabel" style="font-size:10px;opacity:0.8;">(Single)</span>
-          </button>
-          <button type="button" id="photoMultiCircleBtn" title="Click circle to select multiple photos" class="gb-circle-multi-toggle">○</button>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;">
-          <button type="button" id="selectGalleryVideosBtn" class="gb-btn gb-btn-soft" style="flex:1;justify-content:flex-start;padding:6px 10px;font-size:12px;">
-            🎬 Select Videos from Gallery <span id="videoMultiStatusLabel" style="font-size:10px;opacity:0.8;">(Single)</span>
-          </button>
-          <button type="button" id="videoMultiCircleBtn" title="Click circle to select multiple videos" class="gb-circle-multi-toggle">○</button>
-        </div>
-
-        <input id="pageSinglePhotoInput" type="file" accept="image/*" class="hidden" />
-        <input id="pageMultiPhotoInput" type="file" accept="image/*" multiple class="hidden" />
-        <input id="pageSingleVideoInput" type="file" accept="video/*" class="hidden" />
-        <input id="pageMultiVideoInput" type="file" accept="video/*" multiple class="hidden" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="storyPickPhotoBtn" class="gb-btn gb-btn-soft" style="flex:1;padding:7px 10px;font-size:12px;">🖼️ Photo</button>
+        <button type="button" id="storyPickVideoBtn" class="gb-btn gb-btn-soft" style="flex:1;padding:7px 10px;font-size:12px;">🎬 Video</button>
+        <button type="button" id="storyClearMediaBtn" class="gb-btn gb-btn-ghost" style="padding:7px 10px;font-size:11px;">Clear Media</button>
       </div>
 
-      <textarea id="pageModalPostTextarea" rows="4" placeholder="Write your post here..." class="gb-textarea" style="resize:none;"></textarea>
+      <input id="storyPhotoFileInput" type="file" accept="image/*" class="hidden" />
+      <input id="storyVideoFileInput" type="file" accept="video/*" class="hidden" />
 
-      <!-- Selected Media Preview Strip -->
-      <div id="pageModalMediaPreview" class="hidden gb-media-grid"></div>
+      <div id="storyMediaPreviewBox" class="hidden" style="border:1.5px solid var(--gb-text);border-radius:8px;overflow:hidden;max-height:200px;background:#042f2e;"></div>
 
-      <!-- Full Emoji Drawer toggled by Heart + Plus on bottom right -->
-      <div id="pageModalEmojiDrawer" class="hidden gb-inline-emoji-box">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
-          <div style="display:flex;gap:4px;">
-            <button type="button" data-modal-ecat="smileys" class="modal-ecat-btn gb-btn gb-btn-primary" style="padding:3px 8px;font-size:10px;">Smileys</button>
-            <button type="button" data-modal-ecat="gestures" class="modal-ecat-btn gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:10px;">Hearts &amp; Hands</button>
-            <button type="button" data-modal-ecat="nature" class="modal-ecat-btn gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:10px;">Fun &amp; Nature</button>
-          </div>
-          <button type="button" id="closePageModalEmojiBtn" class="gb-btn gb-btn-ghost" style="padding:2px 6px;font-size:10px;">✕</button>
-        </div>
-        <div id="pageModalEmojiGrid" class="gb-emoji-grid-8"></div>
-      </div>
+      <textarea id="storyTextInput" rows="2" placeholder="Write story caption or text..." class="gb-textarea" style="resize:none;"></textarea>
 
-      <!-- Bottom Row: Share (with Public / Friends / Only Me options) + Post button + Heart-Plus Emoji button -->
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:6px;position:relative;flex-wrap:wrap;">
-          <button type="button" id="turquoiseShareTriggerBtn" class="gb-btn" style="background:#ffffff;color:#042f2e;padding:8px 12px;font-size:12px;">
-            <span>Share: <strong id="pageModalPrivacyLabel">Public</strong></span>
-            <span>▼</span>
-          </button>
+      <button type="button" id="publishStorySubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;">Publish Story</button>
+    </div>
+  </div>
 
-          <div id="pageModalPrivacyMenu" class="hidden" style="position:absolute;bottom:42px;left:0;z-index:25;background:#ffffff;color:#042f2e;border:1.5px solid #042f2e;border-radius:8px;box-shadow:var(--gb-shadow-md);padding:4px;min-width:140px;display:flex;flex-direction:column;gap:2px;">
-            <button type="button" data-ppriv="public" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">🌐 Public</button>
-            <button type="button" data-ppriv="friends" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">👥 Friends</button>
-            <button type="button" data-ppriv="only_me" class="page-modal-priv-option gb-side-link" style="padding:6px 8px;font-size:12px;">🔒 Only Me</button>
-          </div>
-
-          <button type="button" id="pageModalSharePostBtn" class="gb-btn" style="background:#042f2e;color:#ffffff;padding:8px 16px;font-size:12px;">
-            Post
-          </button>
-        </div>
-
-        <button type="button" id="pageModalPlusEmojiBtn" title="Emojis" class="gb-heart-plus-btn">
-          <span>➕</span>
-          <span>❤️</span>
-        </button>
+  <!-- PROFILE DELETE CONFIRMATION MODAL (Only inside Profile) -->
+  <div id="profileDeleteConfirmModal" class="gb-modal-backdrop hidden">
+    <div class="gb-modal-box" style="max-width:320px;display:flex;flex-direction:column;gap:12px;">
+      <strong style="font-size:14px;">Delete Post?</strong>
+      <p style="margin:0;font-size:12px;color:var(--gb-text-muted);">Do you want to delete this post from your profile?</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="cancelProfileDeleteBtn" class="gb-btn gb-btn-ghost" style="padding:6px 12px;font-size:12px;">Cancel</button>
+        <button type="button" id="confirmProfileDeleteBtn" class="gb-btn" style="background:#dc2626;color:#ffffff;padding:6px 14px;font-size:12px;">Delete</button>
       </div>
     </div>
   </div>
 
-  <!-- SHARE PRIVACY MODAL (For Re-sharing Existing Posts) -->
+  <!-- STORY VIEWER MODAL (Photo, Video & Text) -->
+  <div id="storyViewerModal" class="gb-modal-backdrop hidden">
+    <div class="gb-modal-box" style="max-width:380px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong id="storyViewerAuthor" style="font-size:14px;">Story</strong>
+        <button type="button" id="closeStoryViewerBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
+      </div>
+      <div id="storyViewerContent" style="min-height:190px;border:1.5px solid var(--gb-text);border-radius:10px;padding:10px;background:var(--gb-surface-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- SHARE PRIVACY MODAL FOR EXISTING POSTS -->
   <div id="shareAudienceModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:290px;padding:14px;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <strong style="font-size:13px;">Choose Privacy &amp; Share</strong>
+        <strong style="font-size:13px;">Share Post</strong>
         <button type="button" id="cancelShareAudienceBtn" class="gb-btn gb-btn-ghost" style="padding:2px 7px;font-size:11px;">✕</button>
       </div>
       <select id="modalShareAudienceSelect" class="gb-select" style="font-size:12px;font-weight:700;">
-        <option value="public">🌐 Public</option>
-        <option value="friends">👥 Friends</option>
-        <option value="only_me">🔒 Only Me</option>
+        <option value="public">public</option>
+        <option value="friends">friends</option>
+        <option value="onlyme">onlyme</option>
       </select>
-      <button type="button" id="confirmShareModalBtn" class="gb-btn gb-btn-primary">↗ Share</button>
+      <button type="button" id="confirmShareModalBtn" class="gb-btn gb-btn-primary">Post</button>
     </div>
   </div>
 
@@ -1034,44 +870,32 @@
 
   <!-- AUTH SCREEN -->
   <div id="authScreen" class="gb-app-shell">
-    <div class="gb-cover" style="justify-content:center;align-items:center;min-height:190px;padding:32px 16px;text-align:center;color:#fff;">
-      <div style="background:rgba(15,118,110,0.90);padding:18px 24px;border-radius:12px;border:1px solid rgba(255,255,255,0.28);">
-        <div class="gb-avatar-circle" style="width:48px;height:48px;margin:0 auto 8px;background:#ffffff;color:#0f766e;font-size:18px;cursor:default;">GB</div>
-        <h1 style="margin:0;font-size:32px;font-weight:900;">GREAT BOOK</h1>
-        <p style="margin:6px 0 0;font-size:13px;color:#ccfbf1;">Connect with friends, groups &amp; pages on Computer, Android &amp; iPhone</p>
+    <div class="gb-home-hero-cover" style="justify-content:center;min-height:185px;text-align:center;color:#fff;">
+      <div style="background:rgba(15,118,110,0.92);padding:18px 24px;border-radius:12px;border:1px solid rgba(255,255,255,0.28);">
+        <h1 style="margin:0;font-size:30px;font-weight:900;">GREAT BOOK</h1>
+        <p style="margin:6px 0 0;font-size:13px;color:#ccfbf1;">Sign in or create your account</p>
       </div>
     </div>
 
-    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:16px;margin-top:-12px;">
-      <div class="gb-modal-box" style="max-width:440px;display:flex;flex-direction:column;gap:14px;">
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:16px;">
+      <div class="gb-modal-box" style="max-width:430px;display:flex;flex-direction:column;gap:14px;">
         <div id="auth-panel-login" class="auth-panel" style="display:flex;flex-direction:column;gap:12px;">
           <h2 style="margin:0;font-size:20px;font-weight:800;text-align:center;">Sign In to GREAT BOOK</h2>
-          <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:4px;">Email Address</label>
-            <input id="loginEmail" type="email" placeholder="name@example.com" class="gb-input" />
-          </div>
-          <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:4px;">Password</label>
-            <input id="loginPass" type="password" placeholder="Enter password" class="gb-input" />
-          </div>
-          <button type="button" id="loginSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;font-size:14px;">Sign In</button>
-          <div style="padding-top:10px;border-top:1px solid var(--gb-accent-border);">
-            <button type="button" data-authmode="signup" class="auth-mode-btn gb-btn gb-btn-soft" style="width:100%;padding:10px;">+ Create New GREAT BOOK Account</button>
-          </div>
+          <input id="loginEmail" type="email" placeholder="Email Address" class="gb-input" />
+          <input id="loginPass" type="password" placeholder="Password" class="gb-input" />
+          <button type="button" id="loginSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:11px;">Sign In</button>
+          <button type="button" data-authmode="signup" class="auth-mode-btn gb-btn gb-btn-soft" style="width:100%;padding:10px;">+ Create New Account</button>
         </div>
 
         <div id="auth-panel-signup" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">← Back to Sign In</button>
-            <span style="font-size:11px;font-weight:700;color:#0f766e;">Create Account</span>
-          </div>
-          <h2 style="margin:0;font-size:19px;font-weight:800;text-align:center;">Create Your GREAT BOOK Account</h2>
-          <input id="signupName" type="text" placeholder="Full Name *" class="gb-input" />
+          <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;justify-content:flex-start;">← Back to Sign In</button>
+          <h2 style="margin:0;font-size:19px;font-weight:800;text-align:center;">Create Account</h2>
+          <input id="signupName" type="text" placeholder="Full Name (e.g. Sajjad Ahmed) *" class="gb-input" />
           <input id="signupEmail" type="email" placeholder="Email Address *" class="gb-input" />
-          <input id="signupPhone" type="tel" placeholder="Mobile Number *" class="gb-input" />
-          <input id="signupLocation" type="text" placeholder="Location (City / Country) *" class="gb-input" />
+          <input id="signupPhone" type="tel" placeholder="Mobile Number" class="gb-input" />
+          <input id="signupLocation" type="text" placeholder="Location *" class="gb-input" />
           <input id="signupPass" type="password" placeholder="Create Password (min 6 chars) *" class="gb-input" />
-          <button type="button" id="signupSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;">Create Account</button>
+          <button type="button" id="signupSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:11px;">Create Account</button>
         </div>
       </div>
     </div>
@@ -1083,19 +907,18 @@
       <div class="gb-header-inner">
         <div class="gb-brand-row">
           <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
-          <button type="button" id="homeSmallCircleBtn" title="User Profile" class="gb-home-small-circle">GB</button>
-          <div style="display:flex;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;border-radius:9999px;padding:4px 12px;">
+          <div style="display:flex;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;border-radius:9999px;padding:4px 10px;">
             <span style="font-size:12px;margin-right:6px;color:#0f766e;">🔍</span>
-            <input id="topSearchInput" type="text" placeholder="Search GREAT BOOK..." style="border:none;background:transparent;font-size:12px;outline:none;width:140px;color:#042f2e;" />
+            <input id="topSearchInput" type="text" placeholder="Search..." style="border:none;background:transparent;font-size:12px;outline:none;width:120px;color:#042f2e;" />
           </div>
         </div>
 
         <nav class="gb-nav-desktop">
-          <button type="button" data-tab="feed" class="tab-trigger gb-nav-btn is-active">🏠 Home</button>
-          <button type="button" data-tab="friends" class="tab-trigger gb-nav-btn">👥 Friends</button>
-          <button type="button" data-tab="groups" class="tab-trigger gb-nav-btn">👨‍👩‍👧‍👦 Groups</button>
-          <button type="button" data-tab="pages" class="tab-trigger gb-nav-btn">🚩 Pages</button>
-          <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn">👤 Profile</button>
+          <button type="button" data-tab="feed" class="tab-trigger gb-nav-btn is-active">Home</button>
+          <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn">Profile</button>
+          <button type="button" data-tab="friends" class="tab-trigger gb-nav-btn">Friends</button>
+          <button type="button" data-tab="pages" class="tab-trigger gb-nav-btn">Pages</button>
+          <button type="button" data-tab="groups" class="tab-trigger gb-nav-btn">Groups</button>
         </nav>
 
         <div style="display:flex;align-items:center;gap:6px;">
@@ -1106,203 +929,163 @@
       </div>
 
       <div class="gb-mobile-tabs no-scrollbar">
-        <button type="button" data-tab="feed" class="tab-trigger gb-mobile-tab-btn is-active">🏠 Home</button>
-        <button type="button" data-tab="friends" class="tab-trigger gb-mobile-tab-btn">👥 Friends</button>
-        <button type="button" data-tab="groups" class="tab-trigger gb-mobile-tab-btn">👨‍👩‍👧‍👦 Groups</button>
-        <button type="button" data-tab="pages" class="tab-trigger gb-mobile-tab-btn">🚩 Pages</button>
-        <button type="button" data-tab="profile" class="tab-trigger gb-mobile-tab-btn">👤 Profile</button>
+        <button type="button" data-tab="feed" class="tab-trigger gb-mobile-tab-btn is-active">Home</button>
+        <button type="button" data-tab="profile" class="tab-trigger gb-mobile-tab-btn">Profile</button>
+        <button type="button" data-tab="friends" class="tab-trigger gb-mobile-tab-btn">Friends</button>
+        <button type="button" data-tab="pages" class="tab-trigger gb-mobile-tab-btn">Pages</button>
+        <button type="button" data-tab="groups" class="tab-trigger gb-mobile-tab-btn">Groups</button>
       </div>
     </header>
 
-    <section id="coverBanner" class="gb-cover">
-      <div class="gb-cover-inner">
-        <label class="gb-cover-btn">
-          📷 Add Cover Photo
-          <input id="coverPhotoInput" type="file" accept="image/*" class="hidden" />
-        </label>
+    <!-- HOME HEADER: GREAT BOOK Above Cover + Clean Cover With Large User Circle (Synced With Profile) -->
+    <div id="homeTopHeroSection">
+      <div class="gb-home-top-title-bar">
+        <strong style="font-size:17px;font-weight:900;letter-spacing:0.03em;">Great Book</strong>
+        <span id="homeHeroUsernameLabel" style="font-size:12px;font-weight:800;color:var(--gb-primary-dark);"></span>
       </div>
-    </section>
+
+      <section id="homeCoverBanner" class="gb-home-hero-cover">
+        <div id="homeCoverLargeCircle" title="User Profile" class="gb-cover-large-user-circle">GB</div>
+      </section>
+
+      <!-- Top Stories Column Below Cover -->
+      <section class="gb-top-stories-strip">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="font-size:14px;font-weight:900;">Top stories</strong>
+          <button type="button" id="addStoryQuickBtn" class="gb-btn gb-btn-soft" style="padding:3px 10px;font-size:11px;">+ Add Story</button>
+        </div>
+        <div id="topStoriesRow" class="gb-stories-row"></div>
+      </section>
+    </div>
 
     <main id="appMainGrid" class="gb-main-grid">
-      <aside id="appLeftCol" class="gb-left-col">
-        <div class="gb-left-panel" style="display:flex;flex-direction:column;gap:3px;">
-          <button type="button" data-tab="feed" class="tab-trigger gb-side-link"><span>🏠 Home</span></button>
-          <button type="button" data-tab="friends" class="tab-trigger gb-side-link"><span>👥 Friends</span></button>
-          <button type="button" data-tab="groups" class="tab-trigger gb-side-link"><span>👨‍👩‍👧‍👦 Groups</span></button>
-          <button type="button" data-tab="pages" class="tab-trigger gb-side-link"><span>🚩 Pages</span></button>
-          <button type="button" data-tab="profile" class="tab-trigger gb-side-link"><span>👤 <span id="sideName">GREAT BOOK Member</span></span></button>
+      <!-- LEFT COLUMN: Home, Profile, Friends, Pages, Groups, See more -->
+      <aside id="appLeftCol" class="gb-left-rail-box">
+        <button type="button" data-tab="feed" class="tab-trigger gb-rail-nav-btn is-active"><span>Home</span></button>
+        <button type="button" data-tab="profile" class="tab-trigger gb-rail-nav-btn"><span>Profile</span></button>
+        <button type="button" data-tab="friends" class="tab-trigger gb-rail-nav-btn"><span>Friends</span></button>
+        <button type="button" data-tab="pages" class="tab-trigger gb-rail-nav-btn"><span>Pages</span></button>
+        <button type="button" data-tab="groups" class="tab-trigger gb-rail-nav-btn"><span>Groups</span></button>
+        <div id="leftSeeMoreExtra" class="hidden" style="display:flex;flex-direction:column;gap:4px;padding-top:4px;border-top:1px solid #e2e8f0;">
+          <span style="font-size:11px;color:var(--gb-text-muted);padding:2px 6px;">GREAT BOOK Hub</span>
         </div>
+        <button type="button" id="leftSeeMoreBtn" class="gb-rail-nav-btn" style="color:var(--gb-primary-dark);">
+          <span>See more</span>
+          <span id="leftSeeMoreArrow">▾</span>
+        </button>
       </aside>
 
-      <section id="appCenterCol" class="gb-center-col">
-        <!-- HOME FEED -->
-        <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:14px;">
-          <div class="gb-fb-composer-card">
-            <div class="gb-fb-composer-top">
-              <div id="composerCircleAvatar" class="gb-avatar-circle" style="width:38px;height:38px;cursor:default;">GB</div>
-              <input id="homePostInput" type="text" placeholder="What's on your mind..." class="gb-input" />
-              <select id="homePostPrivacySelect" class="gb-select" style="width:auto;font-size:12px;font-weight:700;">
-                <option value="public">🌐 Public</option>
-                <option value="friends">👥 Friends</option>
-                <option value="only_me">🔒 Only Me</option>
+      <!-- CENTER COLUMN -->
+      <section id="appCenterCol" class="gb-center-feed-col">
+        <!-- HOME VIEW -->
+        <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- Small Window: What's on your mind + User Name + Small Circle + Plus Button -->
+          <div class="gb-home-mind-window">
+            <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
+              <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:32px;height:32px;font-size:11px;">GB</div>
+              <strong id="mindUserNameText" style="font-size:12px;font-weight:800;">Member</strong>
+              <input id="homeQuickMindInput" type="text" placeholder="What's on your mind..." class="gb-input" style="padding:6px 10px;font-size:12px;" />
+            </div>
+            <button type="button" id="openPlusComposerBtn" title="Open Post Composer" class="gb-plus-circle-btn">+</button>
+          </div>
+
+          <!-- Plus Pop-Up Window -->
+          <div id="plusComposerWindow" class="hidden gb-plus-composer-window" style="background-color:#ffffff;color:#042f2e;font-family:inherit;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--gb-text);padding-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="plusCamTriggerBtn" title="Gallery Photos & Videos" class="gb-btn gb-btn-soft" style="padding:6px 10px;font-size:14px;">📷</button>
+                <strong style="font-size:13px;font-weight:900;">Create Post</strong>
+              </div>
+              <button type="button" id="closePlusComposerBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
+            </div>
+
+            <!-- Gallery Photos & Videos Selector + Multi Circle -->
+            <div id="plusMediaOptionsBox" class="hidden" style="background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;color:#042f2e;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <button type="button" id="plusPickPhotosBtn" class="gb-btn gb-btn-soft" style="flex:1;justify-content:flex-start;padding:6px 10px;font-size:12px;">
+                  🖼️ Photos (Gallery)
+                </button>
+                <span style="font-size:11px;font-weight:800;">Multi</span>
+                <button type="button" id="plusPhotoMultiCircleBtn" title="Select multiple photos" class="gb-multi-circle-btn">○</button>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <button type="button" id="plusPickVideosBtn" class="gb-btn gb-btn-soft" style="flex:1;justify-content:flex-start;padding:6px 10px;font-size:12px;">
+                  🎬 Videos (Gallery)
+                </button>
+                <span style="font-size:11px;font-weight:800;">Multi</span>
+                <button type="button" id="plusVideoMultiCircleBtn" title="Select multiple videos" class="gb-multi-circle-btn">○</button>
+              </div>
+
+              <input id="plusSinglePhotoInput" type="file" accept="image/*" class="hidden" />
+              <input id="plusMultiPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+              <input id="plusSingleVideoInput" type="file" accept="video/*" class="hidden" />
+              <input id="plusMultiVideoInput" type="file" accept="video/*" multiple class="hidden" />
+            </div>
+
+            <!-- Background Colors, Text Colors & Fonts -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,0.85);padding:6px 8px;border-radius:8px;border:1px solid var(--gb-text);color:#042f2e;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span style="font-size:11px;font-weight:800;">BG:</span>
+                <button type="button" data-pbg="#ffffff" class="plus-bg-swatch gb-swatch-dot" style="background:#ffffff;"></button>
+                <button type="button" data-pbg="#ccfbf1" class="plus-bg-swatch gb-swatch-dot" style="background:#ccfbf1;"></button>
+                <button type="button" data-pbg="#e0f2fe" class="plus-bg-swatch gb-swatch-dot" style="background:#e0f2fe;"></button>
+                <button type="button" data-pbg="#fef3c7" class="plus-bg-swatch gb-swatch-dot" style="background:#fef3c7;"></button>
+                <button type="button" data-pbg="#14b8a6" class="plus-bg-swatch gb-swatch-dot" style="background:#14b8a6;"></button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span style="font-size:11px;font-weight:800;">Color:</span>
+                <button type="button" data-pcol="#042f2e" class="plus-col-swatch gb-swatch-dot" style="background:#042f2e;"></button>
+                <button type="button" data-pcol="#0f766e" class="plus-col-swatch gb-swatch-dot" style="background:#0f766e;"></button>
+                <button type="button" data-pcol="#ffffff" class="plus-col-swatch gb-swatch-dot" style="background:#ffffff;"></button>
+              </div>
+
+              <select id="plusFontSelect" class="gb-select" style="width:auto;padding:3px 8px;font-size:11px;font-weight:700;">
+                <option value="inherit">Default Font</option>
+                <option value="Georgia, serif">Serif Font</option>
+                <option value="'Courier New', monospace">Mono Font</option>
               </select>
-              <button type="button" id="publishHomePostBtn" class="gb-btn gb-btn-primary">Share</button>
-            </div>
-          </div>
-          <div id="postsList" style="display:flex;flex-direction:column;gap:14px;"></div>
-        </div>
-
-        <!-- FRIENDS -->
-        <div id="view-friends" class="view-section hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
-            <h2 style="margin:0;font-size:16px;font-weight:800;">👥 Friends</h2>
-            <div id="myFriendsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:12px;"></div>
-          </div>
-        </div>
-
-        <!-- GROUPS -->
-        <div id="view-groups" class="view-section hidden">
-          <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <strong style="font-size:16px;font-weight:900;">Groups</strong>
-              <button type="button" id="quickCreateGroupBtn" class="gb-btn gb-btn-primary">+ Create Group</button>
-            </div>
-            <div id="groupsListContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>
-        </div>
-
-        <!-- PAGES HUB + SINGLE PAGE VIEW -->
-        <div id="view-pages" class="view-section hidden">
-          <div id="pagesHubContainer" class="gb-card" style="display:flex;flex-direction:column;gap:14px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <strong style="font-size:16px;font-weight:900;">Pages</strong>
-              <button type="button" id="toggleCreatePageFormBtn" class="gb-btn gb-btn-primary">+ Create New Page</button>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              <button type="button" data-pagesub="follow" class="gb-page-subtab-btn page-subtab-trigger is-active">Follow</button>
-              <button type="button" data-pagesub="likes" class="gb-page-subtab-btn page-subtab-trigger">Likes</button>
-              <button type="button" data-pagesub="followings" class="gb-page-subtab-btn page-subtab-trigger">Followings</button>
-            </div>
+            <textarea id="plusComposerTextarea" rows="3" placeholder="Write post..." class="gb-textarea" style="resize:none;background:rgba(255,255,255,0.92);color:#042f2e;"></textarea>
 
-            <div id="createPageSettingsBox" class="gb-create-page-box hidden">
-              <strong style="font-size:14px;">Create Page</strong>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-                <input id="newPageNameInput" type="text" placeholder="Page Name *" class="gb-input" />
-                <select id="newPageTypeSelect" class="gb-select">
-                  <option value="Business / Brand">Business / Brand</option>
-                  <option value="Creator / Public Figure">Creator / Public Figure</option>
-                  <option value="Education / Knowledge">Education / Knowledge</option>
-                  <option value="Community / Local">Community / Local</option>
-                </select>
-                <select id="newPagePrivacySelect" class="gb-select">
-                  <option value="public">🌐 Public</option>
-                  <option value="friends">👥 Friends</option>
-                  <option value="only_me">🔒 Only Me</option>
-                </select>
+            <div id="plusComposerMediaPreview" class="hidden gb-media-grid"></div>
+
+            <!-- Share -> public, friends, onlyme -> Post -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:relative;">
+              <div style="display:flex;align-items:center;gap:6px;position:relative;">
+                <button type="button" id="plusShareMenuBtn" class="gb-btn gb-btn-soft" style="padding:7px 12px;font-size:12px;">
+                  <span>Share (<strong id="plusSelectedAudienceText">public</strong>)</span>
+                  <span>▾</span>
+                </button>
+
+                <div id="plusAudienceDropdown" class="hidden" style="position:absolute;bottom:38px;left:0;z-index:30;background:#ffffff;color:#042f2e;border:1.5px solid var(--gb-text);border-radius:8px;box-shadow:var(--gb-shadow-md);padding:4px;min-width:120px;display:flex;flex-direction:column;gap:2px;">
+                  <button type="button" data-aud="public" class="plus-aud-opt gb-rail-nav-btn" style="padding:5px 8px;font-size:12px;">public</button>
+                  <button type="button" data-aud="friends" class="plus-aud-opt gb-rail-nav-btn" style="padding:5px 8px;font-size:12px;">friends</button>
+                  <button type="button" data-aud="onlyme" class="plus-aud-opt gb-rail-nav-btn" style="padding:5px 8px;font-size:12px;">onlyme</button>
+                </div>
               </div>
-              <textarea id="newPageDescInput" rows="2" placeholder="Page description..." class="gb-textarea" style="resize:none;"></textarea>
-              <div style="display:flex;justify-content:flex-end;gap:8px;">
-                <button type="button" id="cancelCreatePageBtn" class="gb-btn gb-btn-ghost">Cancel</button>
-                <button type="button" id="submitCreatePageBtn" class="gb-btn gb-btn-primary">Create Page</button>
-              </div>
-            </div>
 
-            <div id="pagesDiscoverList" style="display:flex;flex-direction:column;gap:10px;"></div>
-          </div>
-
-          <!-- SINGLE PAGE VIEW -->
-          <div id="singlePageSketchView" class="gb-sketch-page-shell hidden">
-            <!-- Page Name directly above Cover -->
-            <div class="gb-page-above-cover-name">
-              <strong id="sketchPageNameHeading" style="font-size:19px;font-weight:900;letter-spacing:0.03em;">PAGE NAME</strong>
-            </div>
-
-            <!-- Clean Cover Photo with Add Cover only on bottom right -->
-            <div id="sketchPageCoverBanner" class="gb-page-clean-cover">
-              <label class="gb-cover-btn" style="padding:5px 12px;font-size:11px;">
-                Add Cover
-                <input id="sketchPageCoverInput" type="file" accept="image/*" class="hidden" />
-              </label>
-            </div>
-
-            <!-- Back + Arrow directly below Cover -> navigates to Home Page -->
-            <div class="gb-below-cover-back-bar">
-              <button type="button" id="sketchBackBtn" title="Go to Home Page" class="gb-back-arrow-btn">
-                <span>←</span>
-                <span>Back</span>
+              <button type="button" id="plusFinalPostBtn" class="gb-btn gb-btn-primary" style="padding:7px 18px;font-size:12px;">
+                Post
               </button>
             </div>
-
-            <!-- Inline Page Settings Editor (Page Name & Page Type) -->
-            <div id="pageSettingsEditorBox" class="hidden gb-inline-page-settings-box" style="margin:10px 14px 0;">
-              <strong style="font-size:13px;">Page Settings (Page Name &amp; Page Type)</strong>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;">
-                <input id="editActivePageNameInput" type="text" placeholder="Page Name" class="gb-input" />
-                <select id="editActivePageTypeSelect" class="gb-select">
-                  <option value="Business / Brand">Business / Brand</option>
-                  <option value="Creator / Public Figure">Creator / Public Figure</option>
-                  <option value="Education / Knowledge">Education / Knowledge</option>
-                  <option value="Community / Local">Community / Local</option>
-                </select>
-              </div>
-              <div style="display:flex;justify-content:flex-end;gap:8px;">
-                <button type="button" id="cancelActivePageSettingsBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;">Cancel</button>
-                <button type="button" id="saveActivePageSettingsBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">Save Settings</button>
-              </div>
-            </div>
-
-            <!-- Three Columns Below Cover -->
-            <div class="gb-sketch-three-col">
-              <!-- Left Column: Likes 👍, Follow, Followings, Page settings ⚙️ -->
-              <div class="gb-sketch-left-rail">
-                <button type="button" id="sketchRailLikesBtn" class="gb-sketch-rail-link">
-                  <span>Likes 👍</span>
-                  <span id="sketchRailLikesCount">0</span>
-                </button>
-                <button type="button" id="sketchRailFollowBtn" class="gb-sketch-rail-link">
-                  <span>Follow</span>
-                  <span id="sketchRailFollowStatus"></span>
-                </button>
-                <button type="button" id="sketchRailFollowingBtn" class="gb-sketch-rail-link">
-                  <span>Followings</span>
-                  <span id="sketchRailFollowingCount">0</span>
-                </button>
-                <button type="button" id="togglePageSettingsEditorBtn" class="gb-sketch-rail-link">
-                  <span>Page settings ⚙️</span>
-                </button>
-              </div>
-
-              <!-- Center Column: Create Post + Page Feed -->
-              <div class="gb-sketch-center-feed">
-                <button type="button" id="sketchOpenCreatePostBtn" class="gb-sketch-create-box">
-                  <span>Create Post</span>
-                </button>
-
-                <div style="font-size:15px;font-weight:900;color:var(--gb-text);">Page Feed</div>
-
-                <div id="sketchPagePostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
-              </div>
-
-              <!-- Right Column: Top posts & Top videos -->
-              <div class="gb-sketch-right-rail">
-                <div>
-                  <div style="font-size:13px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;margin-bottom:8px;">Top posts</div>
-                  <div id="sketchTopPostsList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
-                </div>
-                <div>
-                  <div style="font-size:13px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;margin-bottom:8px;">Top videos</div>
-                  <div id="sketchTopVideosList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
-                </div>
-              </div>
-            </div>
           </div>
+
+          <!-- Home Feed Stream (Posts + Suggest Friends every 2 posts) -->
+          <div id="homeFeedStream" style="display:flex;flex-direction:column;gap:12px;"></div>
         </div>
 
         <!-- PROFILE VIEW -->
-        <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;">
           <div class="fb-profile-hero">
-            <div id="fbProfileCover" class="fb-profile-cover"></div>
+            <div id="fbProfileCover" class="fb-profile-cover">
+              <label class="gb-cover-btn" style="padding:6px 12px;font-size:11px;">
+                📷 Cover Photo
+                <input id="profileCoverInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
             <div class="fb-profile-identity-bar">
               <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;">
                 <div class="fb-profile-avatar-holder">
@@ -1312,72 +1095,82 @@
                   <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
                 </div>
                 <div style="padding-bottom:4px;">
-                  <h2 id="fbProfileName" style="margin:0;font-size:22px;font-weight:900;">GREAT BOOK Member</h2>
+                  <h2 id="fbProfileName" style="margin:0;font-size:21px;font-weight:900;">GREAT BOOK Member</h2>
                   <p id="fbProfileBio" style="margin:2px 0 0;font-size:12px;color:var(--gb-text-muted);"></p>
                 </div>
               </div>
             </div>
-            <div class="fb-profile-nav">
-              <button type="button" data-ptab="posts" class="fb-ptab fb-profile-nav-btn is-active">Posts</button>
-              <button type="button" data-ptab="about" class="fb-ptab fb-profile-nav-btn">About</button>
+          </div>
+
+          <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+
+        <!-- FRIENDS VIEW -->
+        <div id="view-friends" class="view-section hidden">
+          <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+            <strong style="font-size:15px;font-weight:900;">Friends &amp; Suggested Friends</strong>
+            <div id="allSuggestedFriendsGrid" class="gb-midfeed-suggest-grid"></div>
+          </div>
+        </div>
+
+        <!-- PAGES VIEW -->
+        <div id="view-pages" class="view-section hidden">
+          <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:15px;font-weight:900;">Pages</strong>
+              <button type="button" id="createQuickPageBtn" class="gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">+ New Page</button>
             </div>
+            <div id="pagesListBox" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
+        </div>
 
-          <div id="fb-panel-posts" style="display:flex;flex-direction:column;gap:12px;">
-            <div id="fbUserSavedPostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
-          </div>
-
-          <div id="fb-panel-about" class="gb-card hidden" style="display:flex;flex-direction:column;gap:6px;">
-            <div class="fb-info-line"><span>Name</span><strong id="profName">GREAT BOOK Member</strong></div>
-            <div class="fb-info-line"><span>Email</span><strong id="profEmail">Not set</strong></div>
-            <div class="fb-info-line"><span>Location</span><strong id="profLocation">Not set</strong></div>
+        <!-- GROUPS VIEW -->
+        <div id="view-groups" class="view-section hidden">
+          <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:15px;font-weight:900;">Groups</strong>
+              <button type="button" id="createQuickGroupBtn" class="gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">+ New Group</button>
+            </div>
+            <div id="groupsListBox" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
         </div>
       </section>
 
-      <aside id="appRightCol" class="gb-right-col">
-        <div class="gb-right-panel" style="display:flex;flex-direction:column;gap:8px;">
-          <strong style="font-size:12px;">GREAT BOOK</strong>
-          <span style="font-size:11px;color:var(--gb-text-muted);">Pages, Home &amp; Profile synced</span>
-        </div>
+      <!-- RIGHT COLUMN: Suggest Friends (4 boxes + See more) -->
+      <aside id="appRightCol" class="gb-right-suggest-rail">
+        <strong style="font-size:13px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;">Suggest Friends</strong>
+        <div id="rightSuggestFriendsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <button type="button" id="rightSuggestSeeMoreBtn" class="gb-rail-nav-btn" style="justify-content:center;border:1px solid var(--gb-text);background:#f8fafc;">
+          See more
+        </button>
       </aside>
     </main>
 
     <footer class="gb-footer">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
         <span>© GREAT BOOK</span>
-        <span>Page Feed • Long-Press Reactions • Multi-Language Comments</span>
+        <span>Home • Profile • Friends • Pages • Groups</span>
       </div>
     </footer>
   </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v21';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v21';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v21';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v23';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v23';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v23';
+      const STORAGE_STORIES_KEY = 'gb_live_stories_v23';
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
-      const EMOJI_SETS = {
-        smileys: [
-          '😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩',
-          '😘','😗','😚','😙','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨',
-          '😐','😑','😶','🙄','😏','😒','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕',
-          '🤢','🤮','🤧','🥵','🥶','🥴','🤯','🤠','🥳','😎','🤓','🧐','😕','😟','🙁','☹️',
-          '😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞'
-        ],
-        gestures: [
-          '👍','👎','👊','✊','🤛','🤜','👏','🙌','👐','🤲','🤝','🙏','✍️','💅','🤳','💪',
-          '❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖',
-          '💘','💝','💟','🔥','✨','💫','💥','💯','🎉','🎊','🌹','💐','🌷','🌺','🌸','🌼'
-        ],
-        nature: [
-          '🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔',
-          '🐧','🐦','🐤','🦆','🦅','🦉','🦇','🐺','🐗','🐴','🦄','🐝','🦋','🐌','🐞','🐢',
-          '☀️','🌙','⭐','🌟','⚡','🌈','⚽','🏀','🏈','⚾','🎾','🏐','🎮','🎧','🎬','🎤'
-        ]
-      };
+      const SUGGESTED_USERS_POOL = [
+        { id: 'su-1', name: 'Bilal Khan', city: 'Lahore' },
+        { id: 'su-2', name: 'Ayesha Noor', city: 'Islamabad' },
+        { id: 'su-3', name: 'Usman Tariq', city: 'Karachi' },
+        { id: 'su-4', name: 'Hina Raza', city: 'Multan' },
+        { id: 'su-5', name: 'Zain Abbas', city: 'Faisalabad' },
+        { id: 'su-6', name: 'Mariam Ali', city: 'Rawalpindi' }
+      ];
 
       const LANGUAGE_KEYBOARDS = {
         ur: {
@@ -1394,8 +1187,7 @@
           dir: 'ltr',
           keys: [
             'q','w','e','r','t','y','u','i','o','p','a','s','d','f','g','h','j','k','l','z',
-            'x','c','v','b','n','m','Q','W','E','R','T','Y','U','I','O','P','A','S','D','F',
-            'G','H','J','K','L','Z','X','C','V','B','N','M','.',',','?','!','0','1','2','3',' '
+            'x','c','v','b','n','m','.',',','?','!','0','1','2','3','4','5','6','7','8','9',' '
           ]
         },
         ar: {
@@ -1403,91 +1195,24 @@
           dir: 'rtl',
           keys: [
             'ا','أ','إ','آ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ',
-            'ع','غ','ف','ق','ك','ل','م','ن','ه','ة','و','ؤ','ي','ئ','ى','ء','،','؛','؟','!',
-            '٠','١','٢','٣','٤','٥','٦','٧','٨','٩',' '
-          ]
-        },
-        hi: {
-          label: 'हिन्दी (Hindi)',
-          dir: 'ltr',
-          keys: [
-            'अ','आ','इ','ई','उ','ऊ','ए','ऐ','ओ','औ','क','ख','ग','घ','च','छ','ज','झ','ट','ठ',
-            'ड','ढ','ण','त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स',
-            'ह','ा','ि','ी','ु','ू','े','ै','ो','ौ','।','?','!','०','१','२','३','४','५',' '
-          ]
-        },
-        fa: {
-          label: 'فارسی (Persian)',
-          dir: 'rtl',
-          keys: [
-            'ا','آ','ب','پ','ت','ث','ج','چ','ح','خ','د','ذ','ر','ز','ژ','س','ش','ص','ض','ط',
-            'ظ','ع','غ','ف','ق','ک','گ','ل','م','ن','و','ه','ی','،','؟','!','۰','۱','۲','۳','۴',' '
-          ]
-        },
-        tr: {
-          label: 'Türkçe (Turkish)',
-          dir: 'ltr',
-          keys: [
-            'a','b','c','ç','d','e','f','g','ğ','h','ı','i','j','k','l','m','n','o','ö','p',
-            'r','s','ş','t','u','ü','v','y','z','A','B','C','Ç','D','E','F','G','Ğ','H','I',
-            'İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z','.',',','?',' '
-          ]
-        },
-        fr: {
-          label: 'Français (French)',
-          dir: 'ltr',
-          keys: [
-            'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t',
-            'u','v','w','x','y','z','é','è','ê','ë','à','â','ç','î','ï','ô','ù','û','ü','.',',','?','!',' '
-          ]
-        },
-        es: {
-          label: 'Español (Spanish)',
-          dir: 'ltr',
-          keys: [
-            'a','b','c','d','e','f','g','h','i','j','k','l','m','n','ñ','o','p','q','r','s',
-            't','u','v','w','x','y','z','á','é','í','ó','ú','ü','¿','¡','.',',','?','!',' '
-          ]
-        },
-        de: {
-          label: 'Deutsch (German)',
-          dir: 'ltr',
-          keys: [
-            'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t',
-            'u','v','w','x','y','z','ä','ö','ü','ß','.',',','?','!',' '
-          ]
-        },
-        zh: {
-          label: '中文 (Chinese)',
-          dir: 'ltr',
-          keys: [
-            '你','好','谢','谢','赞','棒','太','了','欢','迎','朋','友','爱','心','笑','看',
-            '发','布','评','论','回','复','语','言','世','界','美','丽','快','乐','。','！','？',' '
-          ]
-        },
-        ja: {
-          label: '日本語 (Japanese)',
-          dir: 'ltr',
-          keys: [
-            'あ','い','う','え','お','か','き','く','け','こ','さ','し','す','せ','そ','た','ち','つ','て','と',
-            'な','に','ぬ','ね','の','は','ひ','ふ','へ','ほ','ま','み','む','め','も','や','ゆ','よ','ら','り',
-            'る','れ','ろ','わ','を','ん','。','、','！','？',' '
-          ]
-        },
-        ru: {
-          label: 'Русский (Russian)',
-          dir: 'ltr',
-          keys: [
-            'а','б','в','г','д','е','ё','ж','з','и','й','к','л','м','н','о','п','р','с','т',
-            'у','ф','х','ц','ч','ш','щ','ъ','ы','ь','э','ю','я','.',',','?','!',' '
+            'ع','غ','ف','ق','ك','ل','م','ن','ه','ة','و','ؤ','ي','ئ','ى','ء','،','؛','؟','!',' '
           ]
         }
       };
 
       function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
-      function makeInitials(name) {
-        return (String(name || 'GB').trim().split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2)) || 'GB';
+
+      function makeFirstLastInitials(name) {
+        const parts = String(name || 'GB').trim().split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+          return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+        if (parts.length === 1) {
+          return parts[0].slice(0, 2).toUpperCase();
+        }
+        return 'GB';
       }
+
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -1496,10 +1221,11 @@
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
-      function privacyLabel(mode) {
-        if (mode === 'only_me') return '🔒 Only Me';
-        if (mode === 'friends') return '👥 Friends';
-        return '🌐 Public';
+
+      function audienceText(aud) {
+        if (aud === 'onlyme') return 'onlyme';
+        if (aud === 'friends') return 'friends';
+        return 'public';
       }
 
       function makeUserRecord(override = {}) {
@@ -1510,16 +1236,17 @@
           password: '',
           phone: '',
           location: '',
-          bio: 'GREAT BOOK Member',
+          bio: '',
           avatarPhoto: '',
           coverPhoto: '',
           social: {
+            sentRequests: [],
             friends: [],
             groups: [],
             pages: []
           }
         }, override, {
-          social: Object.assign({ friends: [], groups: [], pages: [] }, (override && override.social) || {})
+          social: Object.assign({ sentRequests: [], friends: [], groups: [], pages: [] }, (override && override.social) || {})
         });
       }
 
@@ -1541,27 +1268,47 @@
       function savePosts() {
         try { localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts)); } catch (e) {}
       }
+      function loadStories() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_STORIES_KEY) || '[]');
+          if (Array.isArray(raw) && raw.length) return raw;
+          return [
+            { id: 'st-1', author: 'Bilal Khan', text: 'Morning view from Lahore!', mediaType: '', mediaUrl: '' },
+            { id: 'st-2', author: 'Ayesha Noor', text: 'New update on GREAT BOOK', mediaType: '', mediaUrl: '' }
+          ];
+        } catch (e) { return []; }
+      }
+      function saveStories() {
+        try { localStorage.setItem(STORAGE_STORIES_KEY, JSON.stringify(stories)); } catch (e) {}
+      }
 
       let accountsRegistry = loadAccountsRegistry();
       let currentUser = makeUserRecord();
       let posts = loadPosts();
+      let stories = loadStories();
 
-      let openedPageId = null;
-      let pageModalPrivacy = 'public';
-      let activeModalEmojiCat = 'smileys';
-      let photoMultiSelect = false;
-      let videoMultiSelect = false;
-      let stagedMediaItems = [];
+      let stagedStoryMedia = { type: '', url: '' };
+
+      let plusAudience = 'public';
+      let plusBgColor = '#ffffff';
+      let plusTextColor = '#042f2e';
+      let plusFontFamily = 'inherit';
+      let plusPhotoMulti = false;
+      let plusVideoMulti = false;
+      let plusStagedMedia = [];
+
       let openTrayPostKey = '';
       let openCommentBoxPostKey = '';
       let activeCommentLang = 'ur';
       let activeReplyTargetCommentId = null;
       let pendingSharePostId = null;
+      let pendingProfileDeletePostId = null;
+      let rightSuggestExpanded = false;
       let longPressTimer = null;
       let longPressFiredForKey = '';
       let alertTimer = null;
 
-      function showNotice(title, body, ms = 4200) {
+      function showNotice(title, body, ms = 4000) {
         document.getElementById('emailAlertTitle').textContent = title;
         document.getElementById('emailAlertBody').textContent = body;
         document.getElementById('emailAlertBanner').classList.remove('hidden');
@@ -1581,31 +1328,29 @@
         try { localStorage.setItem(STORAGE_SESSION_EMAIL_KEY, em); } catch (e) {}
       }
 
-      function renderAvatarEl(el, initials, photo = '') {
+      function renderUserCircleEl(el, initials, photo = '') {
         if (!el) return;
         const src = photo || currentUser.avatarPhoto;
-        if (src) el.innerHTML = `<img src="${escapeHtml(src)}" alt="Photo" />`;
+        if (src) el.innerHTML = `<img src="${escapeHtml(src)}" alt="User Photo" />`;
         else el.textContent = initials;
       }
 
-      function syncUserUI() {
-        const initials = makeInitials(currentUser.name);
-        renderAvatarEl(document.getElementById('homeSmallCircleBtn'), initials);
-        renderAvatarEl(document.getElementById('headerAvatar'), initials);
-        renderAvatarEl(document.getElementById('composerCircleAvatar'), initials);
-        renderAvatarEl(document.getElementById('fbProfileAvatar'), initials);
+      function syncUserAndCoverUI() {
+        const initials = makeFirstLastInitials(currentUser.name);
+        renderUserCircleEl(document.getElementById('homeCoverLargeCircle'), initials);
+        renderUserCircleEl(document.getElementById('mindSmallCircleAvatar'), initials);
+        renderUserCircleEl(document.getElementById('headerAvatar'), initials);
+        renderUserCircleEl(document.getElementById('fbProfileAvatar'), initials);
 
+        document.getElementById('homeHeroUsernameLabel').textContent = currentUser.name;
+        document.getElementById('mindUserNameText').textContent = currentUser.name;
         document.getElementById('headerUserName').textContent = (currentUser.name || 'Member').split(/\s+/)[0];
-        document.getElementById('sideName').textContent = currentUser.name;
         document.getElementById('fbProfileName').textContent = currentUser.name;
-        document.getElementById('fbProfileBio').textContent = currentUser.bio || '';
-        document.getElementById('profName').textContent = currentUser.name;
-        document.getElementById('profEmail').textContent = currentUser.email || 'Not set';
-        document.getElementById('profLocation').textContent = currentUser.location || 'Not set';
+        document.getElementById('fbProfileBio').textContent = currentUser.bio || currentUser.location || '';
 
         const defaultCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
         const coverBg = currentUser.coverPhoto ? `url("${currentUser.coverPhoto.replace(/"/g, '%22')}")` : defaultCover;
-        document.getElementById('coverBanner').style.backgroundImage = coverBg;
+        document.getElementById('homeCoverBanner').style.backgroundImage = coverBg;
         document.getElementById('fbProfileCover').style.backgroundImage = coverBg;
       }
 
@@ -1618,19 +1363,20 @@
         });
       });
 
-      async function enterApp() {
+      function enterApp() {
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
-        syncUserUI();
-        renderPagesHub();
-        renderGlobalFeed();
+        syncUserAndCoverUI();
+        renderTopStories();
+        renderSuggestFriendsRails();
+        renderHomeFeedStream();
         renderProfilePosts();
-        renderGroupsList();
-        renderFriendsList();
+        renderPagesBox();
+        renderGroupsBox();
         switchView('feed');
       }
 
-      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+      document.getElementById('loginSubmitBtn').addEventListener('click', () => {
         accountsRegistry = loadAccountsRegistry();
         const email = normalizeEmail(document.getElementById('loginEmail').value);
         const pass = document.getElementById('loginPass').value.trim();
@@ -1639,20 +1385,16 @@
           return;
         }
         const acc = accountsRegistry[email];
-        if (!acc) {
-          showNotice('Not Found', 'No account found. Create an account first.');
-          return;
-        }
-        if (acc.password && acc.password !== pass) {
-          showNotice('Wrong Password', 'Password does not match.');
+        if (!acc || (acc.password && acc.password !== pass)) {
+          showNotice('Sign In Failed', 'Invalid email or password.');
           return;
         }
         currentUser = makeUserRecord(acc);
         persistAccount();
-        await enterApp();
+        enterApp();
       });
 
-      document.getElementById('signupSubmitBtn').addEventListener('click', async () => {
+      document.getElementById('signupSubmitBtn').addEventListener('click', () => {
         const name = document.getElementById('signupName').value.trim();
         const email = normalizeEmail(document.getElementById('signupEmail').value);
         const phone = document.getElementById('signupPhone').value.trim();
@@ -1672,8 +1414,7 @@
           bio: `${name} • ${location}`
         });
         persistAccount();
-        await enterApp();
-        showNotice('✅ Account Ready', `Welcome ${name}!`);
+        enterApp();
       });
 
       document.getElementById('headerLogoutBtn').addEventListener('click', () => {
@@ -1683,7 +1424,7 @@
         document.getElementById('authScreen').classList.remove('hidden');
       });
 
-      // Avatar & Cover
+      // Avatar & Cover Photo Sync
       const avatarModal = document.getElementById('headerAvatarModal');
       document.getElementById('bigProfileCameraBtn').addEventListener('click', () => avatarModal.classList.remove('hidden'));
       document.getElementById('fbProfileAvatar').addEventListener('click', () => avatarModal.classList.remove('hidden'));
@@ -1704,9 +1445,7 @@
         reader.onload = () => {
           currentUser.avatarPhoto = String(reader.result || '');
           persistAccount();
-          syncUserUI();
-          renderGlobalFeed();
-          renderProfilePosts();
+          syncUserAndCoverUI();
         };
         reader.readAsDataURL(file);
         e.target.value = '';
@@ -1714,14 +1453,14 @@
       document.getElementById('topAvatarGalleryInput').addEventListener('change', onAvatarChosen);
       document.getElementById('topAvatarCameraInput').addEventListener('change', onAvatarChosen);
 
-      document.getElementById('coverPhotoInput').addEventListener('change', e => {
+      document.getElementById('profileCoverInput').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           currentUser.coverPhoto = String(reader.result || '');
           persistAccount();
-          syncUserUI();
+          syncUserAndCoverUI();
         };
         reader.readAsDataURL(file);
         e.target.value = '';
@@ -1733,501 +1472,402 @@
         const target = document.getElementById('view-' + viewName);
         if (target) target.classList.remove('hidden');
 
-        const isFocusedPage = (viewName === 'pages' && openedPageId !== null);
-        document.getElementById('appLeftCol').classList.toggle('hidden', isFocusedPage);
-        document.getElementById('appRightCol').classList.toggle('hidden', isFocusedPage);
-        document.getElementById('coverBanner').classList.toggle('hidden', isFocusedPage);
-        document.getElementById('appMainGrid').classList.toggle('is-focused-hub', isFocusedPage);
+        document.getElementById('homeTopHeroSection').classList.toggle('hidden', viewName !== 'feed');
 
         document.querySelectorAll('.gb-nav-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === viewName));
         document.querySelectorAll('.gb-mobile-tab-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === viewName));
+        document.querySelectorAll('.gb-rail-nav-btn[data-tab]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === viewName));
+
+        if (viewName === 'profile') renderProfilePosts();
+        if (viewName === 'friends') renderAllSuggestedFriendsGrid();
       }
 
       document.querySelectorAll('.tab-trigger').forEach(btn => {
         btn.addEventListener('click', () => {
-          const tab = btn.getAttribute('data-tab');
-          if (tab !== 'pages') openedPageId = null;
-          switchView(tab);
+          switchView(btn.getAttribute('data-tab'));
         });
       });
 
-      document.getElementById('homeSmallCircleBtn').addEventListener('click', () => {
-        openedPageId = null;
+      document.getElementById('homeCoverLargeCircle').addEventListener('click', () => {
         switchView('profile');
       });
 
-      document.querySelectorAll('.fb-ptab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const t = btn.getAttribute('data-ptab');
-          document.querySelectorAll('.fb-ptab').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-ptab') === t));
-          document.getElementById('fb-panel-posts').classList.toggle('hidden', t !== 'posts');
-          document.getElementById('fb-panel-about').classList.toggle('hidden', t !== 'about');
-        });
+      document.getElementById('leftSeeMoreBtn').addEventListener('click', () => {
+        const box = document.getElementById('leftSeeMoreExtra');
+        const isHidden = box.classList.toggle('hidden');
+        document.getElementById('leftSeeMoreArrow').textContent = isHidden ? '▾' : '▴';
       });
 
-      // Pages Hub & Single Page
-      function getActivePage() {
-        return (currentUser.social.pages || []).find(pg => String(pg.id) === String(openedPageId)) || null;
-      }
+      // Top Stories (Photo, Video & Text)
+      const createStoryModal = document.getElementById('createStoryModal');
 
-      function saveActivePage(updatedPage) {
-        currentUser.social.pages = (currentUser.social.pages || []).map(pg =>
-          String(pg.id) === String(updatedPage.id) ? updatedPage : pg
-        );
-        persistAccount();
-      }
-
-      function publishPagePostToPageProfileAndFeed(pageObj, postText, privacyMode, mediaList) {
-        const postId = 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-        const cleanMedia = Array.isArray(mediaList) ? mediaList.slice() : [];
-        const newPost = {
-          id: postId,
-          pageId: pageObj.id,
-          pageName: pageObj.name,
-          pageType: pageObj.pageType || 'Page',
-          author_name: pageObj.name,
-          author_email: currentUser.email,
-          body: postText,
-          media: cleanMedia,
-          sharesCount: 0,
-          privacy: privacyMode || 'public',
-          userReaction: '',
-          comments: [],
-          created_at: new Date().toISOString()
-        };
-
-        pageObj.posts = Array.isArray(pageObj.posts) ? pageObj.posts : [];
-        pageObj.posts.unshift(newPost);
-        saveActivePage(pageObj);
-
-        posts.unshift(Object.assign({}, newPost, {
-          savedOnProfile: true,
-          sharedToNewsFeed: true
-        }));
-        savePosts();
-      }
-
-      function renderPagesHub() {
-        const listEl = document.getElementById('pagesDiscoverList');
-        const pages = currentUser.social.pages || [];
-        if (!pages.length) {
-          listEl.innerHTML = `<div style="font-size:12px;color:#64748b;">No pages created yet. Click "+ Create New Page" to create one.</div>`;
-          return;
-        }
-        listEl.innerHTML = pages.map(pg => `
-          <div class="gb-page-item-card">
-            <div style="cursor:pointer;flex:1;" data-open-sketch-page="${escapeHtml(pg.id)}" class="open-sketch-page-trigger">
-              <strong style="font-size:14px;display:block;">${escapeHtml(pg.name)}</strong>
-              <span style="font-size:11px;color:#475569;">${escapeHtml(pg.pageType || 'Page')} • ${privacyLabel(pg.privacy || 'public')}</span>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" data-open-sketch-page="${escapeHtml(pg.id)}" class="open-sketch-page-trigger gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">Open Page</button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      function openSketchPage(pageId) {
-        const pg = (currentUser.social.pages || []).find(item => String(item.id) === String(pageId));
-        if (!pg) return;
-        openedPageId = pg.id;
-        openTrayPostKey = '';
-        openCommentBoxPostKey = '';
-        document.getElementById('pageSettingsEditorBox').classList.add('hidden');
-        switchView('pages');
-        document.getElementById('pagesHubContainer').classList.add('hidden');
-        document.getElementById('singlePageSketchView').classList.remove('hidden');
-        renderSketchPageView();
-      }
-
-      // Back + Arrow below cover navigates directly to Home Page
-      document.getElementById('sketchBackBtn').addEventListener('click', () => {
-        openedPageId = null;
-        openTrayPostKey = '';
-        openCommentBoxPostKey = '';
-        document.getElementById('singlePageSketchView').classList.add('hidden');
-        document.getElementById('pagesHubContainer').classList.remove('hidden');
-        switchView('feed');
-        renderGlobalFeed();
-      });
-
-      // Page Settings Editor in Left Column
-      document.getElementById('togglePageSettingsEditorBtn').addEventListener('click', () => {
-        const pg = getActivePage();
-        if (!pg) return;
-        const box = document.getElementById('pageSettingsEditorBox');
-        box.classList.toggle('hidden');
-        if (!box.classList.contains('hidden')) {
-          document.getElementById('editActivePageNameInput').value = pg.name || '';
-          document.getElementById('editActivePageTypeSelect').value = pg.pageType || 'Business / Brand';
-        }
-      });
-
-      document.getElementById('cancelActivePageSettingsBtn').addEventListener('click', () => {
-        document.getElementById('pageSettingsEditorBox').classList.add('hidden');
-      });
-
-      document.getElementById('saveActivePageSettingsBtn').addEventListener('click', () => {
-        const pg = getActivePage();
-        if (!pg) return;
-        const newName = document.getElementById('editActivePageNameInput').value.trim();
-        const newType = document.getElementById('editActivePageTypeSelect').value;
-        if (!newName) {
-          showNotice('Page Name Required', 'Please enter a valid Page Name.');
-          return;
-        }
-        pg.name = newName;
-        pg.pageType = newType;
-        pg.posts = (pg.posts || []).map(p => Object.assign({}, p, {
-          pageName: newName,
-          pageType: newType,
-          author_name: newName
-        }));
-        saveActivePage(pg);
-
-        posts = posts.map(p => String(p.pageId) === String(pg.id)
-          ? Object.assign({}, p, { pageName: newName, pageType: newType, author_name: newName })
-          : p
-        );
-        savePosts();
-
-        document.getElementById('pageSettingsEditorBox').classList.add('hidden');
-        renderSketchPageView();
-        renderPagesHub();
-        renderGlobalFeed();
-        renderProfilePosts();
-        showNotice('✅ Page Settings Saved', `${newName} • ${newType}`);
-      });
-
-      document.getElementById('toggleCreatePageFormBtn').addEventListener('click', () => {
-        document.getElementById('createPageSettingsBox').classList.toggle('hidden');
-      });
-      document.getElementById('cancelCreatePageBtn').addEventListener('click', () => {
-        document.getElementById('createPageSettingsBox').classList.add('hidden');
-      });
-
-      document.getElementById('submitCreatePageBtn').addEventListener('click', () => {
-        const name = document.getElementById('newPageNameInput').value.trim();
-        const pageType = document.getElementById('newPageTypeSelect').value;
-        const privacy = document.getElementById('newPagePrivacySelect').value || 'public';
-        const description = document.getElementById('newPageDescInput').value.trim();
-        if (!name) {
-          showNotice('Page Name Required', 'Please enter a Page Name.');
-          return;
-        }
-        const newPage = {
-          id: 'page-' + Date.now(),
-          name,
-          pageType,
-          privacy,
-          description,
-          coverPhoto: '',
-          liked: false,
-          likesCount: 0,
-          following: false,
-          followingCount: 0,
-          posts: []
-        };
-        currentUser.social.pages.unshift(newPage);
-        persistAccount();
-        document.getElementById('newPageNameInput').value = '';
-        document.getElementById('newPageDescInput').value = '';
-        document.getElementById('createPageSettingsBox').classList.add('hidden');
-        openSketchPage(newPage.id);
-      });
-
-      document.getElementById('sketchPageCoverInput').addEventListener('change', e => {
-        const pg = getActivePage();
-        const file = e.target.files && e.target.files[0];
-        if (!pg || !file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          pg.coverPhoto = String(reader.result || '');
-          saveActivePage(pg);
-          renderSketchPageView();
-        };
-        reader.readAsDataURL(file);
-        e.target.value = '';
-      });
-
-      // Left Rail buttons on Sketch Page
-      document.getElementById('sketchRailLikesBtn').addEventListener('click', () => {
-        const pg = getActivePage();
-        if (!pg) return;
-        pg.liked = !pg.liked;
-        pg.likesCount = Math.max(0, Number(pg.likesCount || 0) + (pg.liked ? 1 : -1));
-        saveActivePage(pg);
-        renderSketchPageView();
-      });
-
-      document.getElementById('sketchRailFollowBtn').addEventListener('click', () => {
-        const pg = getActivePage();
-        if (!pg) return;
-        pg.following = !pg.following;
-        saveActivePage(pg);
-        renderSketchPageView();
-      });
-
-      document.getElementById('sketchRailFollowingBtn').addEventListener('click', () => {
-        const pg = getActivePage();
-        if (!pg) return;
-        pg.followingCount = Number(pg.followingCount || 0) + 1;
-        saveActivePage(pg);
-        renderSketchPageView();
-      });
-
-      // Turquoise Create Post Window Logic
-      const createPostModal = document.getElementById('pageCreatePostModal');
-      const privMenu = document.getElementById('pageModalPrivacyMenu');
-      const mediaPopover = document.getElementById('turquoiseMediaPopover');
-
-      function setPageModalPrivacy(mode) {
-        pageModalPrivacy = mode || 'public';
-        document.getElementById('pageModalPrivacyLabel').textContent =
-          mode === 'only_me' ? 'Only Me' : (mode === 'friends' ? 'Friends' : 'Public');
-        privMenu.classList.add('hidden');
-      }
-
-      function renderStagedMediaPreview() {
-        const box = document.getElementById('pageModalMediaPreview');
-        if (!stagedMediaItems.length) {
+      function renderStoryMediaPreview() {
+        const box = document.getElementById('storyMediaPreviewBox');
+        if (!stagedStoryMedia.url) {
           box.classList.add('hidden');
           box.innerHTML = '';
           return;
         }
         box.classList.remove('hidden');
-        box.innerHTML = stagedMediaItems.map(m =>
+        box.innerHTML = stagedStoryMedia.type === 'video'
+          ? `<video src="${escapeHtml(stagedStoryMedia.url)}" controls style="width:100%;max-height:190px;display:block;"></video>`
+          : `<img src="${escapeHtml(stagedStoryMedia.url)}" alt="Story preview" style="width:100%;max-height:190px;object-fit:cover;display:block;" />`;
+      }
+
+      document.getElementById('addStoryQuickBtn').addEventListener('click', () => {
+        stagedStoryMedia = { type: '', url: '' };
+        document.getElementById('storyTextInput').value = '';
+        renderStoryMediaPreview();
+        createStoryModal.classList.remove('hidden');
+      });
+
+      document.getElementById('closeCreateStoryModalBtn').addEventListener('click', () => {
+        createStoryModal.classList.add('hidden');
+      });
+
+      document.getElementById('storyPickPhotoBtn').addEventListener('click', () => {
+        document.getElementById('storyPhotoFileInput').click();
+      });
+
+      document.getElementById('storyPickVideoBtn').addEventListener('click', () => {
+        document.getElementById('storyVideoFileInput').click();
+      });
+
+      document.getElementById('storyClearMediaBtn').addEventListener('click', () => {
+        stagedStoryMedia = { type: '', url: '' };
+        renderStoryMediaPreview();
+      });
+
+      function onStoryFileSelected(e, mType) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          stagedStoryMedia = { type: mType, url: String(reader.result || '') };
+          renderStoryMediaPreview();
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      }
+
+      document.getElementById('storyPhotoFileInput').addEventListener('change', e => onStoryFileSelected(e, 'image'));
+      document.getElementById('storyVideoFileInput').addEventListener('change', e => onStoryFileSelected(e, 'video'));
+
+      document.getElementById('publishStorySubmitBtn').addEventListener('click', () => {
+        const txt = document.getElementById('storyTextInput').value.trim();
+        if (!txt && !stagedStoryMedia.url) {
+          showNotice('Empty Story', 'Please select a photo/video or write story text.');
+          return;
+        }
+        stories.unshift({
+          id: 'st-' + Date.now(),
+          author: currentUser.name,
+          text: txt,
+          mediaType: stagedStoryMedia.type || '',
+          mediaUrl: stagedStoryMedia.url || ''
+        });
+        saveStories();
+        stagedStoryMedia = { type: '', url: '' };
+        createStoryModal.classList.add('hidden');
+        renderTopStories();
+        showNotice('✅ Story Added', 'Your story is now live in Top stories.');
+      });
+
+      function renderTopStories() {
+        const row = document.getElementById('topStoriesRow');
+        row.innerHTML = stories.map(st => {
+          const initials = makeFirstLastInitials(st.author);
+          let bgMediaHtml = '';
+          if (st.mediaUrl && st.mediaType === 'image') {
+            bgMediaHtml = `<img src="${escapeHtml(st.mediaUrl)}" alt="Story" class="gb-story-media-bg" />`;
+          } else if (st.mediaUrl && st.mediaType === 'video') {
+            bgMediaHtml = `<video src="${escapeHtml(st.mediaUrl)}" muted playsinline preload="metadata" class="gb-story-media-bg"></video>`;
+          }
+
+          const centerContent = (!st.mediaUrl && st.text)
+            ? `<div class="gb-story-text-center">${escapeHtml(st.text)}</div>`
+            : `<div style="flex:1;"></div>`;
+
+          const bottomLabel = st.text || (st.mediaType === 'video' ? '🎬 Video' : (st.mediaType === 'image' ? '🖼️ Photo' : 'Story'));
+
+          return `
+            <div data-story-id="${escapeHtml(st.id)}" class="story-card-trigger gb-story-tile">
+              ${bgMediaHtml}
+              <div class="gb-story-overlay-top">
+                <span style="width:20px;height:20px;border-radius:9999px;background:var(--gb-primary);color:#fff;font-size:9px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${escapeHtml(initials)}</span>
+                <span style="font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(st.author)}</span>
+              </div>
+              ${centerContent}
+              <div class="gb-story-overlay-bottom">${escapeHtml(bottomLabel)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('topStoriesRow').addEventListener('click', e => {
+        const card = e.target.closest('.story-card-trigger');
+        if (!card) return;
+        const st = stories.find(item => String(item.id) === String(card.getAttribute('data-story-id')));
+        if (!st) return;
+
+        document.getElementById('storyViewerAuthor').textContent = st.author;
+        let viewerBody = '';
+        if (st.mediaUrl && st.mediaType === 'video') {
+          viewerBody += `<video src="${escapeHtml(st.mediaUrl)}" controls autoplay style="width:100%;max-height:300px;border-radius:8px;background:#042f2e;"></video>`;
+        } else if (st.mediaUrl && st.mediaType === 'image') {
+          viewerBody += `<img src="${escapeHtml(st.mediaUrl)}" alt="Story" style="width:100%;max-height:300px;object-fit:contain;border-radius:8px;" />`;
+        }
+        if (st.text) {
+          viewerBody += `<div style="font-size:14px;font-weight:700;padding:4px 8px;">${escapeHtml(st.text)}</div>`;
+        }
+        document.getElementById('storyViewerContent').innerHTML = viewerBody;
+        document.getElementById('storyViewerModal').classList.remove('hidden');
+      });
+
+      document.getElementById('closeStoryViewerBtn').addEventListener('click', () => {
+        document.getElementById('storyViewerContent').innerHTML = '';
+        document.getElementById('storyViewerModal').classList.add('hidden');
+      });
+
+      // Suggested Friends & Friend Requests
+      function isRequestSent(userId) {
+        return (currentUser.social.sentRequests || []).includes(String(userId));
+      }
+
+      function sendFriendRequest(userId) {
+        const idStr = String(userId);
+        if (!currentUser.social.sentRequests.includes(idStr)) {
+          currentUser.social.sentRequests.push(idStr);
+          persistAccount();
+        }
+        renderSuggestFriendsRails();
+        renderHomeFeedStream();
+        renderAllSuggestedFriendsGrid();
+        showNotice('✅ Friend Request Sent', 'Request sent to GREAT BOOK user.');
+      }
+
+      function renderSuggestFriendsRails() {
+        const sideBox = document.getElementById('rightSuggestFriendsList');
+        const count = rightSuggestExpanded ? SUGGESTED_USERS_POOL.length : 4;
+        const slice = SUGGESTED_USERS_POOL.slice(0, count);
+        sideBox.innerHTML = slice.map(u => {
+          const sent = isRequestSent(u.id);
+          return `
+            <div class="gb-suggest-side-card">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="gb-avatar-circle" style="width:26px;height:26px;font-size:10px;cursor:default;">${escapeHtml(makeFirstLastInitials(u.name))}</div>
+                <strong style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(u.name)}</strong>
+              </div>
+              <button type="button" data-req-uid="${escapeHtml(u.id)}" class="send-friend-req-btn gb-btn ${sent ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:4px 8px;font-size:10px;width:100%;">
+                ${sent ? 'Requested' : 'Add Friend'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('rightSuggestSeeMoreBtn').addEventListener('click', () => {
+        rightSuggestExpanded = !rightSuggestExpanded;
+        document.getElementById('rightSuggestSeeMoreBtn').textContent = rightSuggestExpanded ? 'Show less' : 'See more';
+        renderSuggestFriendsRails();
+      });
+
+      function buildMidFeedSuggestBarHtml(startIndex = 0) {
+        const items = SUGGESTED_USERS_POOL.slice(startIndex, startIndex + 4);
+        return `
+          <div class="gb-midfeed-suggest-bar">
+            <strong style="font-size:13px;font-weight:900;">Suggest Friends</strong>
+            <div class="gb-midfeed-suggest-grid">
+              ${items.map(u => {
+                const sent = isRequestSent(u.id);
+                return `
+                  <div class="gb-midfeed-suggest-card">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <div class="gb-avatar-circle" style="width:28px;height:28px;font-size:10px;cursor:default;">${escapeHtml(makeFirstLastInitials(u.name))}</div>
+                      <strong style="font-size:12px;">${escapeHtml(u.name)}</strong>
+                    </div>
+                    <button type="button" data-req-uid="${escapeHtml(u.id)}" class="send-friend-req-btn gb-btn ${sent ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:5px 8px;font-size:11px;width:100%;">
+                      ${sent ? 'Requested' : 'Add Friend'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAllSuggestedFriendsGrid() {
+        const el = document.getElementById('allSuggestedFriendsGrid');
+        el.innerHTML = SUGGESTED_USERS_POOL.map(u => {
+          const sent = isRequestSent(u.id);
+          return `
+            <div class="gb-midfeed-suggest-card">
+              <strong style="font-size:12px;">${escapeHtml(u.name)}</strong>
+              <span style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(u.city)}</span>
+              <button type="button" data-req-uid="${escapeHtml(u.id)}" class="send-friend-req-btn gb-btn ${sent ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:5px 8px;font-size:11px;width:100%;">
+                ${sent ? 'Requested' : 'Add Friend'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Plus Composer Window Controls
+      const plusWin = document.getElementById('plusComposerWindow');
+      const plusMediaBox = document.getElementById('plusMediaOptionsBox');
+      const plusAudMenu = document.getElementById('plusAudienceDropdown');
+
+      function applyPlusComposerStyles() {
+        plusWin.style.backgroundColor = plusBgColor;
+        plusWin.style.color = plusTextColor;
+        plusWin.style.fontFamily = plusFontFamily;
+        document.getElementById('plusComposerTextarea').style.fontFamily = plusFontFamily;
+      }
+
+      function renderPlusStagedMedia() {
+        const preview = document.getElementById('plusComposerMediaPreview');
+        if (!plusStagedMedia.length) {
+          preview.classList.add('hidden');
+          preview.innerHTML = '';
+          return;
+        }
+        preview.classList.remove('hidden');
+        preview.innerHTML = plusStagedMedia.map(m =>
           m.type === 'video'
             ? `<video src="${escapeHtml(m.url)}" controls></video>`
-            : `<img src="${escapeHtml(m.url)}" alt="Selected photo" />`
+            : `<img src="${escapeHtml(m.url)}" alt="Selected media" />`
         ).join('');
       }
 
-      document.getElementById('sketchOpenCreatePostBtn').addEventListener('click', () => {
-        if (!getActivePage()) return;
-        document.getElementById('pageModalPostTextarea').value = '';
-        stagedMediaItems = [];
-        renderStagedMediaPreview();
-        mediaPopover.classList.add('hidden');
-        privMenu.classList.add('hidden');
-        document.getElementById('pageModalEmojiDrawer').classList.add('hidden');
-        setPageModalPrivacy('public');
-        createPostModal.classList.remove('hidden');
-        document.getElementById('pageModalPostTextarea').focus();
+      document.getElementById('openPlusComposerBtn').addEventListener('click', () => {
+        const quickSeed = document.getElementById('homeQuickMindInput').value.trim();
+        if (quickSeed && !document.getElementById('plusComposerTextarea').value.trim()) {
+          document.getElementById('plusComposerTextarea').value = quickSeed;
+        }
+        plusWin.classList.toggle('hidden');
+        applyPlusComposerStyles();
       });
 
-      document.getElementById('closePageCreateModalBtn').addEventListener('click', () => {
-        createPostModal.classList.add('hidden');
+      document.getElementById('closePlusComposerBtn').addEventListener('click', () => {
+        plusWin.classList.add('hidden');
       });
 
-      document.getElementById('turquoiseCameraBtn').addEventListener('click', () => {
-        mediaPopover.classList.toggle('hidden');
+      document.getElementById('plusCamTriggerBtn').addEventListener('click', () => {
+        plusMediaBox.classList.toggle('hidden');
       });
 
-      document.getElementById('photoMultiCircleBtn').addEventListener('click', () => {
-        photoMultiSelect = !photoMultiSelect;
-        const btn = document.getElementById('photoMultiCircleBtn');
-        btn.classList.toggle('is-multi', photoMultiSelect);
-        btn.textContent = photoMultiSelect ? '✓' : '○';
-        document.getElementById('photoMultiStatusLabel').textContent = photoMultiSelect ? '(Multiple)' : '(Single)';
+      document.getElementById('plusPhotoMultiCircleBtn').addEventListener('click', () => {
+        plusPhotoMulti = !plusPhotoMulti;
+        const btn = document.getElementById('plusPhotoMultiCircleBtn');
+        btn.classList.toggle('is-active', plusPhotoMulti);
+        btn.textContent = plusPhotoMulti ? '✓' : '○';
       });
 
-      document.getElementById('videoMultiCircleBtn').addEventListener('click', () => {
-        videoMultiSelect = !videoMultiSelect;
-        const btn = document.getElementById('videoMultiCircleBtn');
-        btn.classList.toggle('is-multi', videoMultiSelect);
-        btn.textContent = videoMultiSelect ? '✓' : '○';
-        document.getElementById('videoMultiStatusLabel').textContent = videoMultiSelect ? '(Multiple)' : '(Single)';
+      document.getElementById('plusVideoMultiCircleBtn').addEventListener('click', () => {
+        plusVideoMulti = !plusVideoMulti;
+        const btn = document.getElementById('plusVideoMultiCircleBtn');
+        btn.classList.toggle('is-active', plusVideoMulti);
+        btn.textContent = plusVideoMulti ? '✓' : '○';
       });
 
-      document.getElementById('selectGalleryPhotosBtn').addEventListener('click', () => {
-        if (photoMultiSelect) document.getElementById('pageMultiPhotoInput').click();
-        else document.getElementById('pageSinglePhotoInput').click();
+      document.getElementById('plusPickPhotosBtn').addEventListener('click', () => {
+        if (plusPhotoMulti) document.getElementById('plusMultiPhotoInput').click();
+        else document.getElementById('plusSinglePhotoInput').click();
       });
 
-      document.getElementById('selectGalleryVideosBtn').addEventListener('click', () => {
-        if (videoMultiSelect) document.getElementById('pageMultiVideoInput').click();
-        else document.getElementById('pageSingleVideoInput').click();
+      document.getElementById('plusPickVideosBtn').addEventListener('click', () => {
+        if (plusVideoMulti) document.getElementById('plusMultiVideoInput').click();
+        else document.getElementById('plusSingleVideoInput').click();
       });
 
-      function ingestFiles(fileList, mediaType, allowMultiple) {
+      function handlePlusFiles(fileList, mType, isMulti) {
         const files = Array.from(fileList || []);
         if (!files.length) return;
-        if (!allowMultiple) {
-          stagedMediaItems = stagedMediaItems.filter(x => x.type !== mediaType);
-        }
-        const chosen = allowMultiple ? files : [files[0]];
-        chosen.forEach(file => {
+        if (!isMulti) plusStagedMedia = plusStagedMedia.filter(item => item.type !== mType);
+        const targetFiles = isMulti ? files : [files[0]];
+        targetFiles.forEach(file => {
           const reader = new FileReader();
           reader.onload = () => {
-            stagedMediaItems.push({ type: mediaType, url: String(reader.result || '') });
-            renderStagedMediaPreview();
+            plusStagedMedia.push({ type: mType, url: String(reader.result || '') });
+            renderPlusStagedMedia();
           };
           reader.readAsDataURL(file);
         });
-        mediaPopover.classList.add('hidden');
+        plusMediaBox.classList.add('hidden');
       }
 
-      document.getElementById('pageSinglePhotoInput').addEventListener('change', e => {
-        ingestFiles(e.target.files, 'image', false);
-        e.target.value = '';
-      });
-      document.getElementById('pageMultiPhotoInput').addEventListener('change', e => {
-        ingestFiles(e.target.files, 'image', true);
-        e.target.value = '';
-      });
-      document.getElementById('pageSingleVideoInput').addEventListener('change', e => {
-        ingestFiles(e.target.files, 'video', false);
-        e.target.value = '';
-      });
-      document.getElementById('pageMultiVideoInput').addEventListener('change', e => {
-        ingestFiles(e.target.files, 'video', true);
-        e.target.value = '';
+      document.getElementById('plusSinglePhotoInput').addEventListener('change', e => { handlePlusFiles(e.target.files, 'image', false); e.target.value = ''; });
+      document.getElementById('plusMultiPhotoInput').addEventListener('change', e => { handlePlusFiles(e.target.files, 'image', true); e.target.value = ''; });
+      document.getElementById('plusSingleVideoInput').addEventListener('change', e => { handlePlusFiles(e.target.files, 'video', false); e.target.value = ''; });
+      document.getElementById('plusMultiVideoInput').addEventListener('change', e => { handlePlusFiles(e.target.files, 'video', true); e.target.value = ''; });
+
+      document.querySelectorAll('.plus-bg-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          plusBgColor = sw.getAttribute('data-pbg') || '#ffffff';
+          applyPlusComposerStyles();
+        });
       });
 
-      document.getElementById('turquoiseShareTriggerBtn').addEventListener('click', e => {
+      document.querySelectorAll('.plus-col-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          plusTextColor = sw.getAttribute('data-pcol') || '#042f2e';
+          applyPlusComposerStyles();
+        });
+      });
+
+      document.getElementById('plusFontSelect').addEventListener('change', e => {
+        plusFontFamily = e.target.value || 'inherit';
+        applyPlusComposerStyles();
+      });
+
+      document.getElementById('plusShareMenuBtn').addEventListener('click', e => {
         e.stopPropagation();
-        privMenu.classList.toggle('hidden');
+        plusAudMenu.classList.toggle('hidden');
       });
 
-      document.querySelectorAll('.page-modal-priv-option').forEach(opt => {
+      document.querySelectorAll('.plus-aud-opt').forEach(opt => {
         opt.addEventListener('click', () => {
-          setPageModalPrivacy(opt.getAttribute('data-ppriv'));
+          plusAudience = audienceText(opt.getAttribute('data-aud'));
+          document.getElementById('plusSelectedAudienceText').textContent = plusAudience;
+          plusAudMenu.classList.add('hidden');
         });
       });
 
-      function renderModalEmojiGrid() {
-        const grid = document.getElementById('pageModalEmojiGrid');
-        const list = EMOJI_SETS[activeModalEmojiCat] || EMOJI_SETS.smileys;
-        grid.innerHTML = list.map(em =>
-          `<button type="button" data-insert-emoji="${escapeHtml(em)}" class="modal-insert-emoji-btn gb-emoji-pick-btn">${em}</button>`
-        ).join('');
-      }
-
-      document.getElementById('pageModalPlusEmojiBtn').addEventListener('click', () => {
-        const drawer = document.getElementById('pageModalEmojiDrawer');
-        drawer.classList.toggle('hidden');
-        if (!drawer.classList.contains('hidden')) renderModalEmojiGrid();
-      });
-
-      document.getElementById('closePageModalEmojiBtn').addEventListener('click', () => {
-        document.getElementById('pageModalEmojiDrawer').classList.add('hidden');
-      });
-
-      document.querySelectorAll('.modal-ecat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeModalEmojiCat = btn.getAttribute('data-modal-ecat') || 'smileys';
-          document.querySelectorAll('.modal-ecat-btn').forEach(b => {
-            const act = b === btn;
-            b.className = `modal-ecat-btn gb-btn ${act ? 'gb-btn-primary' : 'gb-btn-ghost'}`;
-          });
-          renderModalEmojiGrid();
-        });
-      });
-
-      document.getElementById('pageModalEmojiGrid').addEventListener('click', e => {
-        const btn = e.target.closest('.modal-insert-emoji-btn');
-        if (!btn) return;
-        const em = btn.getAttribute('data-insert-emoji') || '';
-        const ta = document.getElementById('pageModalPostTextarea');
-        const start = ta.selectionStart || ta.value.length;
-        const end = ta.selectionEnd || ta.value.length;
-        ta.value = ta.value.slice(0, start) + em + ta.value.slice(end);
-        ta.focus();
-        ta.setSelectionRange(start + em.length, start + em.length);
-      });
-
-      document.getElementById('pageModalSharePostBtn').addEventListener('click', () => {
-        const pg = getActivePage();
-        const text = document.getElementById('pageModalPostTextarea').value.trim();
-        if (!pg || (!text && !stagedMediaItems.length)) {
-          showNotice('Empty Post', 'Please write text or select photo/video.');
+      document.getElementById('plusFinalPostBtn').addEventListener('click', () => {
+        const text = document.getElementById('plusComposerTextarea').value.trim();
+        if (!text && !plusStagedMedia.length) {
+          showNotice('Empty Post', 'Please enter text or select photo/video.');
           return;
         }
-        publishPagePostToPageProfileAndFeed(pg, text, pageModalPrivacy, stagedMediaItems);
-        stagedMediaItems = [];
-        createPostModal.classList.add('hidden');
-        renderSketchPageView();
-        renderGlobalFeed();
+        const newPost = {
+          id: 'post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          author_name: currentUser.name,
+          author_email: currentUser.email,
+          body: text,
+          media: plusStagedMedia.slice(),
+          bgColor: plusBgColor,
+          textColor: plusTextColor,
+          fontFamily: plusFontFamily,
+          privacy: plusAudience,
+          userReaction: '',
+          comments: [],
+          created_at: new Date().toISOString()
+        };
+        posts.unshift(newPost);
+        savePosts();
+
+        document.getElementById('plusComposerTextarea').value = '';
+        document.getElementById('homeQuickMindInput').value = '';
+        plusStagedMedia = [];
+        renderPlusStagedMedia();
+        plusWin.classList.add('hidden');
+        renderHomeFeedStream();
         renderProfilePosts();
-        showNotice('✅ Posted', `Saved on Page & Profile, and shared to Home Feed (${privacyLabel(pageModalPrivacy)})`);
+        showNotice('✅ Uploaded', `Post uploaded (${plusAudience}).`);
       });
 
-      // Reactions & Toggle Delete on Like
-      function applyReactionToStore(postId, emoji, mode) {
-        if (mode === 'page') {
-          const pg = getActivePage();
-          if (!pg) return;
-          pg.posts = (pg.posts || []).map(item => {
-            if (String(item.id) !== String(postId)) return item;
-            return Object.assign({}, item, { userReaction: emoji });
-          });
-          saveActivePage(pg);
-          openTrayPostKey = '';
-          renderSketchPageView();
-        } else {
-          posts = posts.map(item => {
-            if (String(item.id) !== String(postId)) return item;
-            return Object.assign({}, item, { userReaction: emoji });
-          });
-          savePosts();
-          openTrayPostKey = '';
-          renderGlobalFeed();
-          renderProfilePosts();
-        }
-      }
-
-      function togglePostEmojiReaction(postId, emoji, mode = 'page') {
-        const targetEmoji = emoji || '👍';
-        const list = mode === 'page' ? ((getActivePage() && getActivePage().posts) || []) : posts;
-        const currentItem = list.find(item => String(item.id) === String(postId));
-        const nextEmoji = (currentItem && currentItem.userReaction === targetEmoji) ? '' : targetEmoji;
-        applyReactionToStore(postId, nextEmoji, mode);
-      }
-
-      function handleQuickLikeTap(postId, mode = 'page') {
-        const list = mode === 'page' ? ((getActivePage() && getActivePage().posts) || []) : posts;
-        const currentItem = list.find(item => String(item.id) === String(postId));
-        const nextEmoji = (currentItem && currentItem.userReaction) ? '' : '👍';
-        applyReactionToStore(postId, nextEmoji, mode);
-      }
-
-      function openReactionTrayFor(postId, mode) {
-        const key = `${mode}:${postId}`;
-        longPressFiredForKey = key;
-        if (openTrayPostKey !== key) {
-          openTrayPostKey = key;
-          if (mode === 'page') renderSketchPageView();
-          else { renderGlobalFeed(); renderProfilePosts(); }
-        }
-      }
-
-      document.body.addEventListener('pointerdown', e => {
-        const likeBtn = e.target.closest('.like-action-btn');
-        if (!likeBtn) return;
-        const pid = likeBtn.getAttribute('data-like-post-id');
-        const mode = likeBtn.getAttribute('data-like-post-mode') || 'page';
-        if (longPressTimer) clearTimeout(longPressTimer);
-        longPressTimer = setTimeout(() => {
-          openReactionTrayFor(pid, mode);
-        }, 380);
-      });
-
-      function cancelLongPressTimer() {
-        if (longPressTimer) {
-          clearTimeout(longPressTimer);
-          longPressTimer = null;
-        }
-      }
-      document.body.addEventListener('pointerup', cancelLongPressTimer);
-      document.body.addEventListener('pointercancel', cancelLongPressTimer);
-      document.body.addEventListener('pointerleave', e => {
-        if (e.target && e.target.closest && e.target.closest('.like-action-btn')) {
-          cancelLongPressTimer();
-        }
-      });
-
-      // Multi-language keyboard & comments + replies
+      // Comments, Replies & Multi-Language Keyboard
       function buildMultiLanguageKeyboardHtml() {
         const langObj = LANGUAGE_KEYBOARDS[activeCommentLang] || LANGUAGE_KEYBOARDS.ur;
         const langOptions = Object.keys(LANGUAGE_KEYBOARDS).map(code =>
@@ -2242,12 +1882,12 @@
           <div class="gb-lang-keyboard">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <label style="font-size:11px;font-weight:800;color:var(--gb-primary-dark);">
-                🌐 Language Keyboard:
+                Language:
                 <select class="comment-lang-select gb-select" style="width:auto;padding:3px 8px;font-size:11px;font-weight:700;margin-left:4px;">
                   ${langOptions}
                 </select>
               </label>
-              <button type="button" class="kb-backspace-btn gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">⌫ Delete</button>
+              <button type="button" class="kb-backspace-btn gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">⌫</button>
             </div>
             <div class="gb-kb-keys-wrap" dir="${langObj.dir}">${keyButtons}</div>
           </div>
@@ -2258,32 +1898,28 @@
         const comments = Array.isArray(postObj.comments) ? postObj.comments : [];
         const isOpen = (openCommentBoxPostKey === boxKey);
 
-        const commentsListHtml = comments.map(c => {
+        const commentsHtml = comments.map(c => {
           const replies = Array.isArray(c.replies) ? c.replies : [];
           const repliesHtml = replies.map(r => `
             <div class="gb-reply-item">
               <strong style="font-size:11px;color:var(--gb-primary-dark);">${escapeHtml(r.author || currentUser.name)}</strong>
-              <span class="gb-badge gb-badge-meta" style="margin-left:4px;">${escapeHtml(r.langLabel || '')}</span>
               <div style="margin-top:2px;">${escapeHtml(r.text || '')}</div>
             </div>
           `).join('');
 
-          const isReplyingHere = (String(activeReplyTargetCommentId) === String(c.id));
+          const replyingNow = (String(activeReplyTargetCommentId) === String(c.id));
 
           return `
             <div class="gb-comment-item">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <div>
-                  <strong style="font-size:12px;">${escapeHtml(c.author || currentUser.name)}</strong>
-                  <span class="gb-badge gb-badge-meta" style="margin-left:4px;">${escapeHtml(c.langLabel || '')}</span>
-                </div>
-                <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:10px;">↩ Reply</button>
+                <strong style="font-size:12px;">${escapeHtml(c.author || currentUser.name)}</strong>
+                <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:10px;">Reply</button>
               </div>
-              <div style="font-size:13px;color:var(--gb-text);">${escapeHtml(c.text || '')}</div>
+              <div style="font-size:13px;">${escapeHtml(c.text || '')}</div>
               ${repliesHtml}
-              ${isReplyingHere ? `
+              ${replyingNow ? `
                 <div style="display:flex;gap:6px;margin-top:6px;">
-                  <input type="text" data-reply-comment-id="${escapeHtml(c.id)}" placeholder="Write a reply..." class="reply-text-input gb-input" style="padding:5px 8px;font-size:12px;" />
+                  <input type="text" data-reply-comment-id="${escapeHtml(c.id)}" placeholder="Write reply..." class="reply-text-input gb-input" style="padding:5px 8px;font-size:12px;" />
                   <button type="button" data-submit-reply-comment-id="${escapeHtml(c.id)}" class="submit-reply-btn gb-btn gb-btn-primary" style="padding:5px 10px;font-size:11px;">Reply</button>
                 </div>
               ` : ''}
@@ -2292,8 +1928,8 @@
         }).join('');
 
         return `
-          <div class="gb-comment-thread-box ${isOpen ? '' : 'hidden'}" data-comment-box-for="${escapeHtml(boxKey)}">
-            ${commentsListHtml ? `<div style="display:flex;flex-direction:column;gap:6px;">${commentsListHtml}</div>` : ''}
+          <div class="gb-comment-thread-box ${isOpen ? '' : 'hidden'}">
+            ${commentsHtml ? `<div style="display:flex;flex-direction:column;gap:6px;">${commentsHtml}</div>` : ''}
             <div style="display:flex;gap:6px;">
               <input type="text" placeholder="Write a comment..." class="active-comment-input gb-input" style="padding:6px 10px;font-size:12px;" />
               <button type="button" class="submit-new-comment-btn gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">Comment</button>
@@ -2303,87 +1939,6 @@
         `;
       }
 
-      function addCommentToPost(postId, text, mode = 'page') {
-        const clean = String(text || '').trim();
-        if (!clean) return;
-        const langObj = LANGUAGE_KEYBOARDS[activeCommentLang] || LANGUAGE_KEYBOARDS.ur;
-        const newComment = {
-          id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-          author: currentUser.name,
-          langLabel: langObj.label,
-          text: clean,
-          replies: []
-        };
-
-        if (mode === 'page') {
-          const pg = getActivePage();
-          if (!pg) return;
-          pg.posts = (pg.posts || []).map(item => {
-            if (String(item.id) !== String(postId)) return item;
-            const list = Array.isArray(item.comments) ? item.comments.slice() : [];
-            list.push(newComment);
-            return Object.assign({}, item, { comments: list });
-          });
-          saveActivePage(pg);
-          renderSketchPageView();
-        } else {
-          posts = posts.map(item => {
-            if (String(item.id) !== String(postId)) return item;
-            const list = Array.isArray(item.comments) ? item.comments.slice() : [];
-            list.push(newComment);
-            return Object.assign({}, item, { comments: list });
-          });
-          savePosts();
-          renderGlobalFeed();
-          renderProfilePosts();
-        }
-      }
-
-      function addReplyToComment(postId, commentId, replyText, mode = 'page') {
-        const clean = String(replyText || '').trim();
-        if (!clean) return;
-        const langObj = LANGUAGE_KEYBOARDS[activeCommentLang] || LANGUAGE_KEYBOARDS.ur;
-        const newReply = {
-          id: 'rep-' + Date.now(),
-          author: currentUser.name,
-          langLabel: langObj.label,
-          text: clean
-        };
-
-        if (mode === 'page') {
-          const pg = getActivePage();
-          if (!pg) return;
-          pg.posts = (pg.posts || []).map(item => {
-            if (String(item.id) !== String(postId)) return item;
-            const list = (item.comments || []).map(c => {
-              if (String(c.id) !== String(commentId)) return c;
-              const reps = Array.isArray(c.replies) ? c.replies.slice() : [];
-              reps.push(newReply);
-              return Object.assign({}, c, { replies: reps });
-            });
-            return Object.assign({}, item, { comments: list });
-          });
-          saveActivePage(pg);
-          activeReplyTargetCommentId = null;
-          renderSketchPageView();
-        } else {
-          posts = posts.map(item => {
-            if (String(item.id) !== String(postId)) return item;
-            const list = (item.comments || []).map(c => {
-              if (String(c.id) !== String(commentId)) return c;
-              const reps = Array.isArray(c.replies) ? c.replies.slice() : [];
-              reps.push(newReply);
-              return Object.assign({}, c, { replies: reps });
-            });
-            return Object.assign({}, item, { comments: list });
-          });
-          savePosts();
-          activeReplyTargetCommentId = null;
-          renderGlobalFeed();
-          renderProfilePosts();
-        }
-      }
-
       function renderPostMediaHtml(mediaList) {
         if (!Array.isArray(mediaList) || !mediaList.length) return '';
         return `
@@ -2391,150 +1946,110 @@
             ${mediaList.map(m =>
               m.type === 'video'
                 ? `<video src="${escapeHtml(m.url)}" controls></video>`
-                : `<img src="${escapeHtml(m.url)}" alt="Post photo" />`
+                : `<img src="${escapeHtml(m.url)}" alt="Post media" />`
             ).join('')}
           </div>
         `;
       }
 
-      function renderPostCardMarkup(item, mode = 'page') {
-        const postKey = `${mode}:${item.id}`;
-        const trayOpen = (openTrayPostKey === postKey);
+      function renderPostCardHtml(item, showCrossDelete = false) {
+        const boxKey = `post:${item.id}`;
+        const trayOpen = (openTrayPostKey === boxKey);
         const chosenReaction = item.userReaction || '';
         const commentsCount = Array.isArray(item.comments) ? item.comments.length : 0;
-        const pageTypeTag = item.pageType ? `<span class="gb-badge gb-badge-meta">${escapeHtml(item.pageType)}</span>` : '';
 
         const trayEmojis = [...LIKE_TRAY_EMOJIS, '+'];
         const trayHtml = trayOpen ? `
           <div class="gb-reaction-tray">
             ${trayEmojis.map(em => `
-              <button type="button" data-tray-post-id="${escapeHtml(item.id)}" data-tray-mode="${mode}" data-tray-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-tray-emoji-btn ${chosenReaction === em ? 'is-active' : ''}">${em}</button>
+              <button type="button" data-tray-post-id="${escapeHtml(item.id)}" data-tray-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-tray-emoji-btn">${em}</button>
             `).join('')}
           </div>
         ` : '';
 
+        const cardBg = item.bgColor || '#ffffff';
+        const cardCol = item.textColor || '#042f2e';
+        const cardFont = item.fontFamily || 'inherit';
+
         return `
-          <article class="gb-sketch-post-card" data-post-card-id="${escapeHtml(item.id)}" data-post-card-mode="${mode}">
+          <article class="gb-sketch-post-card" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(cardBg)};color:${escapeHtml(cardCol)};font-family:${escapeHtml(cardFont)};">
             <div class="gb-sketch-post-top">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="gb-sketch-public-pill">${privacyLabel(item.privacy || 'public')}</span>
+                <span class="gb-sketch-public-pill" style="color:#042f2e;">${escapeHtml(audienceText(item.privacy))}</span>
                 <strong style="font-size:12px;">${escapeHtml(item.author_name || currentUser.name)}</strong>
-                ${pageTypeTag}
               </div>
-              <button type="button" data-del-post-id="${escapeHtml(item.id)}" data-del-post-mode="${mode}" class="delete-any-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:3px 10px;font-size:11px;border:1px solid #fecaca;">Delete</button>
+              ${showCrossDelete
+                ? `<button type="button" data-profile-del-id="${escapeHtml(item.id)}" title="Delete post" class="profile-cross-del-btn gb-cross-delete-btn">✕</button>`
+                : ''
+              }
             </div>
 
             ${item.body ? `<div style="font-size:13px;line-height:1.5;white-space:pre-line;padding:2px;">${escapeHtml(item.body)}</div>` : ''}
             ${renderPostMediaHtml(item.media)}
 
-            <div class="gb-sketch-action-bar">
+            <div class="gb-post-like-share-row">
               <div class="gb-like-wrap">
                 ${trayHtml}
                 ${chosenReaction ? `<div class="gb-active-reaction-above-like">${chosenReaction}</div>` : ''}
-                <button type="button" data-like-post-id="${escapeHtml(item.id)}" data-like-post-mode="${mode}" title="Hold to pick reaction, tap to toggle" class="like-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
+                <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
                   <span>${chosenReaction || '👍'}</span>
                   <span>Like</span>
                 </button>
               </div>
 
-              <button type="button" data-comment-post-id="${escapeHtml(item.id)}" data-comment-post-mode="${mode}" class="comment-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
-                <span>Comment</span>
-                <span>(${commentsCount})</span>
-              </button>
-
-              <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;margin-left:auto;">
-                ↗ Share
+              <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-btn gb-btn-soft" style="padding:5px 12px;font-size:12px;">
+                Share
               </button>
             </div>
 
-            ${buildCommentsAndRepliesHtml(item, postKey)}
+            <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-comment-strip-btn">
+              <span>Comment</span>
+              <span>(${commentsCount})</span>
+            </button>
+
+            ${buildCommentsAndRepliesHtml(item, boxKey)}
           </article>
         `;
       }
 
-      function postPopularityScore(p) {
-        const likes = p.userReaction ? 1 : 0;
-        const shares = Number(p.sharesCount || 0);
-        const cmts = Array.isArray(p.comments) ? p.comments.length : 0;
-        return likes * 3 + shares * 4 + cmts * 2;
-      }
-
-      function renderSketchPageView() {
-        const pg = getActivePage();
-        if (!pg) return;
-
-        const currentPageName = pg.name || 'PAGE NAME';
-        document.getElementById('sketchPageNameHeading').textContent = currentPageName;
-
-        const defaultCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
-        document.getElementById('sketchPageCoverBanner').style.backgroundImage = pg.coverPhoto
-          ? `url("${pg.coverPhoto.replace(/"/g, '%22')}")`
-          : defaultCover;
-
-        document.getElementById('sketchRailLikesCount').textContent = String(Number(pg.likesCount || 0));
-        document.getElementById('sketchRailFollowStatus').textContent = pg.following ? '✓' : '';
-        document.getElementById('sketchRailFollowingCount').textContent = String(Number(pg.followingCount || 0));
-
-        const pagePosts = Array.isArray(pg.posts) ? pg.posts : [];
-        document.getElementById('sketchPagePostsList').innerHTML = pagePosts.length
-          ? pagePosts.map(item => renderPostCardMarkup(item, 'page')).join('')
-          : `<div style="font-size:12px;color:#64748b;padding:8px;">Click "Create Post" above to add a post to ${escapeHtml(currentPageName)}.</div>`;
-
-        const rankedPosts = pagePosts.slice().sort((a, b) => postPopularityScore(b) - postPopularityScore(a));
-        document.getElementById('sketchTopPostsList').innerHTML = rankedPosts.slice(0, 4).map(p =>
-          `<div style="padding:5px 7px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.body || 'Media Post')}</div>`
-        ).join('') || `<div style="color:#64748b;">No posts yet</div>`;
-
-        const videoPosts = pagePosts
-          .filter(p => Array.isArray(p.media) && p.media.some(m => m.type === 'video'))
-          .sort((a, b) => postPopularityScore(b) - postPopularityScore(a));
-
-        document.getElementById('sketchTopVideosList').innerHTML = videoPosts.length
-          ? videoPosts.slice(0, 4).map(v =>
-              `<div style="padding:5px 7px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🎬 ${escapeHtml(v.body || 'Video')}</div>`
-            ).join('')
-          : `<div style="color:#64748b;">No videos yet</div>`;
-      }
-
-      // Global News Feed & Profile Feed
-      function renderGlobalFeed() {
-        const el = document.getElementById('postsList');
+      function renderHomeFeedStream() {
+        const stream = document.getElementById('homeFeedStream');
         if (!posts.length) {
-          el.innerHTML = `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">No posts yet.</div>`;
+          stream.innerHTML = `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts yet. Click + to create a post.</div>`;
           return;
         }
-        el.innerHTML = posts.map(p => renderPostCardMarkup(p, 'global')).join('');
+        let html = '';
+        posts.forEach((p, idx) => {
+          html += renderPostCardHtml(p, false);
+          if ((idx + 1) % 2 === 0) {
+            html += buildMidFeedSuggestBarHtml((idx + 1) % 4);
+          }
+        });
+        stream.innerHTML = html;
       }
 
       function renderProfilePosts() {
-        const el = document.getElementById('fbUserSavedPostsList');
+        const listEl = document.getElementById('profilePostsList');
         const myEmail = normalizeEmail(currentUser.email);
-        const own = posts.filter(p => !myEmail || normalizeEmail(p.author_email) === myEmail);
-        el.innerHTML = own.length
-          ? own.map(p => renderPostCardMarkup(p, 'global')).join('')
-          : `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">No posts saved on profile yet.</div>`;
+        const ownPosts = posts.filter(p => !myEmail || normalizeEmail(p.author_email) === myEmail);
+        listEl.innerHTML = ownPosts.length
+          ? ownPosts.map(p => renderPostCardHtml(p, true)).join('')
+          : `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts in your profile yet.</div>`;
       }
 
-      document.getElementById('publishHomePostBtn').addEventListener('click', () => {
-        const input = document.getElementById('homePostInput');
-        const text = input.value.trim();
-        const priv = document.getElementById('homePostPrivacySelect').value || 'public';
-        if (!text) return;
-        posts.unshift({
-          id: 'h-' + Date.now(),
-          author_name: currentUser.name,
-          author_email: currentUser.email,
-          body: text,
-          media: [],
-          sharesCount: 0,
-          privacy: priv,
-          userReaction: '',
-          comments: []
-        });
+      const delModal = document.getElementById('profileDeleteConfirmModal');
+      document.getElementById('cancelProfileDeleteBtn').addEventListener('click', () => {
+        pendingProfileDeletePostId = null;
+        delModal.classList.add('hidden');
+      });
+      document.getElementById('confirmProfileDeleteBtn').addEventListener('click', () => {
+        if (!pendingProfileDeletePostId) return;
+        posts = posts.filter(p => String(p.id) !== String(pendingProfileDeletePostId));
         savePosts();
-        input.value = '';
-        renderGlobalFeed();
+        pendingProfileDeletePostId = null;
+        delModal.classList.add('hidden');
         renderProfilePosts();
+        renderHomeFeedStream();
       });
 
       const shareModal = document.getElementById('shareAudienceModal');
@@ -2542,85 +2057,161 @@
         pendingSharePostId = null;
         shareModal.classList.add('hidden');
       });
-
       document.getElementById('confirmShareModalBtn').addEventListener('click', () => {
-        const chosenPriv = document.getElementById('modalShareAudienceSelect').value || 'public';
-        const source = posts.find(p => String(p.id) === String(pendingSharePostId))
-          || (getActivePage() && (getActivePage().posts || []).find(p => String(p.id) === String(pendingSharePostId)));
+        const chosenAud = audienceText(document.getElementById('modalShareAudienceSelect').value);
+        const orig = posts.find(p => String(p.id) === String(pendingSharePostId));
         pendingSharePostId = null;
         shareModal.classList.add('hidden');
-        if (!source) return;
+        if (!orig) return;
 
         posts.unshift({
           id: 'sh-' + Date.now(),
           author_name: currentUser.name,
           author_email: currentUser.email,
-          body: source.body || '',
-          media: Array.isArray(source.media) ? source.media.slice() : [],
-          sharesCount: 0,
-          privacy: chosenPriv,
+          body: orig.body || '',
+          media: Array.isArray(orig.media) ? orig.media.slice() : [],
+          bgColor: orig.bgColor || '#ffffff',
+          textColor: orig.textColor || '#042f2e',
+          fontFamily: orig.fontFamily || 'inherit',
+          privacy: chosenAud,
           userReaction: '',
           comments: []
         });
         savePosts();
-        renderGlobalFeed();
+        renderHomeFeedStream();
         renderProfilePosts();
-        showNotice('✅ Shared & Saved', `Saved to Profile & shared to News Feed (${privacyLabel(chosenPriv)})`);
       });
 
-      // Click handlers
+      function applyPostReaction(postId, nextEmoji) {
+        posts = posts.map(item => {
+          if (String(item.id) !== String(postId)) return item;
+          return Object.assign({}, item, { userReaction: nextEmoji });
+        });
+        savePosts();
+        openTrayPostKey = '';
+        renderHomeFeedStream();
+        renderProfilePosts();
+      }
+
+      document.body.addEventListener('pointerdown', e => {
+        const likeBtn = e.target.closest('.like-action-btn');
+        if (!likeBtn) return;
+        const pid = likeBtn.getAttribute('data-like-post-id');
+        if (longPressTimer) clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          longPressFiredForKey = pid;
+          openTrayPostKey = `post:${pid}`;
+          renderHomeFeedStream();
+          renderProfilePosts();
+        }, 380);
+      });
+
+      function clearHoldTimer() {
+        if (longPressTimer) {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
+        }
+      }
+      document.body.addEventListener('pointerup', clearHoldTimer);
+      document.body.addEventListener('pointercancel', clearHoldTimer);
+
+      function addComment(postId, text) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        const newCmt = {
+          id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          author: currentUser.name,
+          text: clean,
+          replies: []
+        };
+        posts = posts.map(item => {
+          if (String(item.id) !== String(postId)) return item;
+          const list = Array.isArray(item.comments) ? item.comments.slice() : [];
+          list.push(newCmt);
+          return Object.assign({}, item, { comments: list });
+        });
+        savePosts();
+        renderHomeFeedStream();
+        renderProfilePosts();
+      }
+
+      function addReply(postId, commentId, replyText) {
+        const clean = String(replyText || '').trim();
+        if (!clean) return;
+        const newRep = {
+          id: 'rep-' + Date.now(),
+          author: currentUser.name,
+          text: clean
+        };
+        posts = posts.map(item => {
+          if (String(item.id) !== String(postId)) return item;
+          const list = (item.comments || []).map(c => {
+            if (String(c.id) !== String(commentId)) return c;
+            const reps = Array.isArray(c.replies) ? c.replies.slice() : [];
+            reps.push(newRep);
+            return Object.assign({}, c, { replies: reps });
+          });
+          return Object.assign({}, item, { comments: list });
+        });
+        savePosts();
+        activeReplyTargetCommentId = null;
+        renderHomeFeedStream();
+        renderProfilePosts();
+      }
+
       document.body.addEventListener('click', e => {
-        const openPageBtn = e.target.closest('.open-sketch-page-trigger');
-        if (openPageBtn) {
-          openSketchPage(openPageBtn.getAttribute('data-open-sketch-page'));
+        const reqBtn = e.target.closest('.send-friend-req-btn');
+        if (reqBtn) {
+          sendFriendRequest(reqBtn.getAttribute('data-req-uid'));
+          return;
+        }
+
+        const profDelBtn = e.target.closest('.profile-cross-del-btn');
+        if (profDelBtn) {
+          pendingProfileDeletePostId = profDelBtn.getAttribute('data-profile-del-id');
+          delModal.classList.remove('hidden');
           return;
         }
 
         const likeBtn = e.target.closest('.like-action-btn');
         if (likeBtn) {
           const pid = likeBtn.getAttribute('data-like-post-id');
-          const mode = likeBtn.getAttribute('data-like-post-mode') || 'page';
-          const key = `${mode}:${pid}`;
-
-          if (longPressFiredForKey === key) {
+          if (longPressFiredForKey === pid) {
             longPressFiredForKey = '';
             return;
           }
-
+          const key = `post:${pid}`;
           if (openTrayPostKey === key) {
             openTrayPostKey = '';
-            if (mode === 'page') renderSketchPageView();
-            else { renderGlobalFeed(); renderProfilePosts(); }
-          } else {
-            handleQuickLikeTap(pid, mode);
+            renderHomeFeedStream();
+            renderProfilePosts();
+            return;
           }
+          const postObj = posts.find(item => String(item.id) === String(pid));
+          const nextEm = (postObj && postObj.userReaction) ? '' : '👍';
+          applyPostReaction(pid, nextEm);
           return;
         }
 
-        const trayEmojiBtn = e.target.closest('.tray-pick-emoji-btn');
-        if (trayEmojiBtn) {
-          const pid = trayEmojiBtn.getAttribute('data-tray-post-id');
-          const mode = trayEmojiBtn.getAttribute('data-tray-mode') || 'page';
-          const em = trayEmojiBtn.getAttribute('data-tray-emoji') || '👍';
-          if (em === '+') {
-            const extra = ['🤗', '🔥', '👏', '😢'];
-            const nextEm = extra[Math.floor(Math.random() * extra.length)];
-            togglePostEmojiReaction(pid, nextEm, mode);
-          } else {
-            togglePostEmojiReaction(pid, em, mode);
-          }
+        const trayBtn = e.target.closest('.tray-pick-emoji-btn');
+        if (trayBtn) {
+          const pid = trayBtn.getAttribute('data-tray-post-id');
+          const em = trayBtn.getAttribute('data-tray-emoji') || '👍';
+          const chosen = em === '+' ? ['🤗', '🔥', '👏', '😢'][Math.floor(Math.random() * 4)] : em;
+          const postObj = posts.find(item => String(item.id) === String(pid));
+          const nextEm = (postObj && postObj.userReaction === chosen) ? '' : chosen;
+          applyPostReaction(pid, nextEm);
           return;
         }
 
-        const commentBtn = e.target.closest('.comment-action-btn');
-        if (commentBtn) {
-          const pid = commentBtn.getAttribute('data-comment-post-id');
-          const mode = commentBtn.getAttribute('data-comment-post-mode') || 'page';
-          const key = `${mode}:${pid}`;
+        const cmtBtn = e.target.closest('.comment-strip-btn');
+        if (cmtBtn) {
+          const pid = cmtBtn.getAttribute('data-comment-post-id');
+          const key = `post:${pid}`;
           openCommentBoxPostKey = (openCommentBoxPostKey === key) ? '' : key;
           activeReplyTargetCommentId = null;
-          if (mode === 'page') renderSketchPageView();
-          else { renderGlobalFeed(); renderProfilePosts(); }
+          renderHomeFeedStream();
+          renderProfilePosts();
           return;
         }
 
@@ -2628,84 +2219,53 @@
         if (kbKeyBtn) {
           const ch = kbKeyBtn.getAttribute('data-kb-key') || '';
           const card = kbKeyBtn.closest('[data-post-card-id]');
-          const input = card && card.querySelector('.active-comment-input');
-          if (input) {
-            input.value += ch;
-            input.focus();
-          }
+          const inp = card && card.querySelector('.active-comment-input');
+          if (inp) { inp.value += ch; inp.focus(); }
           return;
         }
 
         const kbBackBtn = e.target.closest('.kb-backspace-btn');
         if (kbBackBtn) {
           const card = kbBackBtn.closest('[data-post-card-id]');
-          const input = card && card.querySelector('.active-comment-input');
-          if (input) {
-            input.value = input.value.slice(0, -1);
-            input.focus();
-          }
+          const inp = card && card.querySelector('.active-comment-input');
+          if (inp) { inp.value = inp.value.slice(0, -1); inp.focus(); }
           return;
         }
 
-        const submitCmtBtn = e.target.closest('.submit-new-comment-btn');
-        if (submitCmtBtn) {
-          const card = submitCmtBtn.closest('[data-post-card-id]');
+        const subCmtBtn = e.target.closest('.submit-new-comment-btn');
+        if (subCmtBtn) {
+          const card = subCmtBtn.closest('[data-post-card-id]');
           if (!card) return;
           const pid = card.getAttribute('data-post-card-id');
-          const mode = card.getAttribute('data-post-card-mode') || 'page';
-          const input = card.querySelector('.active-comment-input');
-          if (input && input.value.trim()) {
-            addCommentToPost(pid, input.value.trim(), mode);
-          }
+          const inp = card.querySelector('.active-comment-input');
+          if (inp && inp.value.trim()) addComment(pid, inp.value.trim());
           return;
         }
 
-        const openReplyBtn = e.target.closest('.open-reply-input-btn');
-        if (openReplyBtn) {
-          const cid = openReplyBtn.getAttribute('data-reply-to-comment-id');
+        const openRepBtn = e.target.closest('.open-reply-input-btn');
+        if (openRepBtn) {
+          const cid = openRepBtn.getAttribute('data-reply-to-comment-id');
           activeReplyTargetCommentId = (String(activeReplyTargetCommentId) === String(cid)) ? null : cid;
-          if (openedPageId) renderSketchPageView();
-          else { renderGlobalFeed(); renderProfilePosts(); }
+          renderHomeFeedStream();
+          renderProfilePosts();
           return;
         }
 
-        const submitReplyBtn = e.target.closest('.submit-reply-btn');
-        if (submitReplyBtn) {
-          const cid = submitReplyBtn.getAttribute('data-submit-reply-comment-id');
-          const card = submitReplyBtn.closest('[data-post-card-id]');
+        const subRepBtn = e.target.closest('.submit-reply-btn');
+        if (subRepBtn) {
+          const cid = subRepBtn.getAttribute('data-submit-reply-comment-id');
+          const card = subRepBtn.closest('[data-post-card-id]');
           if (!card) return;
           const pid = card.getAttribute('data-post-card-id');
-          const mode = card.getAttribute('data-post-card-mode') || 'page';
-          const input = card.querySelector(`.reply-text-input[data-reply-comment-id="${CSS.escape(cid)}"]`);
-          if (input && input.value.trim()) {
-            addReplyToComment(pid, cid, input.value.trim(), mode);
-          }
+          const inp = card.querySelector(`.reply-text-input[data-reply-comment-id="${CSS.escape(cid)}"]`);
+          if (inp && inp.value.trim()) addReply(pid, cid, inp.value.trim());
           return;
         }
 
-        const shareBtn = e.target.closest('.share-any-post-btn');
-        if (shareBtn) {
-          pendingSharePostId = shareBtn.getAttribute('data-share-post-id');
+        const shBtn = e.target.closest('.share-any-post-btn');
+        if (shBtn) {
+          pendingSharePostId = shBtn.getAttribute('data-share-post-id');
           shareModal.classList.remove('hidden');
-          return;
-        }
-
-        const delBtn = e.target.closest('.delete-any-post-btn');
-        if (delBtn) {
-          const pid = delBtn.getAttribute('data-del-post-id');
-          const mode = delBtn.getAttribute('data-del-post-mode') || 'page';
-          if (mode === 'page') {
-            const pg = getActivePage();
-            if (!pg) return;
-            pg.posts = (pg.posts || []).filter(item => String(item.id) !== String(pid));
-            saveActivePage(pg);
-            renderSketchPageView();
-          } else {
-            posts = posts.filter(item => String(item.id) !== String(pid));
-            savePosts();
-            renderGlobalFeed();
-            renderProfilePosts();
-          }
         }
       });
 
@@ -2713,34 +2273,42 @@
         const langSel = e.target.closest('.comment-lang-select');
         if (langSel) {
           activeCommentLang = langSel.value || 'ur';
-          if (openedPageId) renderSketchPageView();
-          else { renderGlobalFeed(); renderProfilePosts(); }
+          renderHomeFeedStream();
+          renderProfilePosts();
         }
       });
 
-      document.getElementById('quickCreateGroupBtn').addEventListener('click', () => {
-        const gName = prompt('Enter Group Name:');
-        if (!gName || !gName.trim()) return;
-        currentUser.social.groups.unshift({ id: 'g-' + Date.now(), name: gName.trim() });
-        persistAccount();
-        renderGroupsList();
-      });
+      function renderPagesBox() {
+        const el = document.getElementById('pagesListBox');
+        const pgs = currentUser.social.pages || [];
+        el.innerHTML = pgs.length
+          ? pgs.map(p => `<div class="gb-page-item-card"><strong>${escapeHtml(p.name)}</strong></div>`).join('')
+          : `<div style="font-size:12px;color:var(--gb-text-muted);">No pages yet.</div>`;
+      }
 
-      function renderGroupsList() {
-        const el = document.getElementById('groupsListContainer');
+      function renderGroupsBox() {
+        const el = document.getElementById('groupsListBox');
         const grps = currentUser.social.groups || [];
         el.innerHTML = grps.length
           ? grps.map(g => `<div class="gb-page-item-card"><strong>${escapeHtml(g.name)}</strong></div>`).join('')
-          : `<div style="font-size:12px;color:#64748b;">No groups yet.</div>`;
+          : `<div style="font-size:12px;color:var(--gb-text-muted);">No groups yet.</div>`;
       }
 
-      function renderFriendsList() {
-        const el = document.getElementById('myFriendsList');
-        const frs = currentUser.social.friends || [];
-        el.innerHTML = frs.length
-          ? frs.map(f => `<div class="gb-page-item-card"><strong>${escapeHtml(f.name)}</strong></div>`).join('')
-          : `<div style="font-size:12px;color:#64748b;">No friends yet.</div>`;
-      }
+      document.getElementById('createQuickPageBtn').addEventListener('click', () => {
+        const name = prompt('Enter Page Name:');
+        if (!name || !name.trim()) return;
+        currentUser.social.pages.unshift({ id: 'pg-' + Date.now(), name: name.trim() });
+        persistAccount();
+        renderPagesBox();
+      });
+
+      document.getElementById('createQuickGroupBtn').addEventListener('click', () => {
+        const name = prompt('Enter Group Name:');
+        if (!name || !name.trim()) return;
+        currentUser.social.groups.unshift({ id: 'grp-' + Date.now(), name: name.trim() });
+        persistAccount();
+        renderGroupsBox();
+      });
 
       const savedEm = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
       if (savedEm && accountsRegistry[savedEm]) {
