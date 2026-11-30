@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
   <title>GREAT BOOK — Great Messenger, Great Reels, Page &amp; Group Posts</title>
   <link id="dynamicGoogleFontLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --gb-bg: #eef4f4;
@@ -1253,7 +1254,7 @@
                     <input type="radio" name="studioAudRadio" value="friends" class="studio-aud-radio" />
                     <span>friends</span>
                   </label>
-                  <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                  <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
                     <input type="radio" name="studioAudRadio" value="onlyme" class="studio-aud-radio" />
                     <span>onlyme</span>
                   </label>
@@ -1510,52 +1511,22 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const OTP_MAIL_CONFIG = {
-        emailjs: { publicKey: '', serviceId: '', templateId: '' },
-        supabase: { url: '', anonKey: '', edgeFunctionName: 'send-otp-email' }
+      const SUPABASE_CONFIG = {
+        url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
+        publishableKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
       };
 
-      async function sendRealGmailOtp(toGmail, otpCode, recipientName) {
-        if (OTP_MAIL_CONFIG.emailjs.publicKey && OTP_MAIL_CONFIG.emailjs.serviceId && OTP_MAIL_CONFIG.emailjs.templateId) {
-          const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              lib_version: '4.4.1',
-              user_id: OTP_MAIL_CONFIG.emailjs.publicKey,
-              service_id: OTP_MAIL_CONFIG.emailjs.serviceId,
-              template_id: OTP_MAIL_CONFIG.emailjs.templateId,
-              template_params: { to_email: toGmail, to_name: recipientName, otp_code: otpCode, app_name: 'GREAT BOOK' }
-            })
-          });
-          if (res.ok) return { sentVia: 'EmailJS', delivered: true };
-        }
+      const sbClient = (window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.publishableKey)
+        ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey)
+        : null;
 
-        if (OTP_MAIL_CONFIG.supabase.url && OTP_MAIL_CONFIG.supabase.anonKey) {
-          const fnName = OTP_MAIL_CONFIG.supabase.edgeFunctionName || 'send-otp-email';
-          const endpoint = `${OTP_MAIL_CONFIG.supabase.url.replace(/\/+$/, '')}/functions/v1/${fnName}`;
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': OTP_MAIL_CONFIG.supabase.anonKey,
-              'Authorization': `Bearer ${OTP_MAIL_CONFIG.supabase.anonKey}`
-            },
-            body: JSON.stringify({ email: toGmail, name: recipientName, otp: otpCode, app: 'GREAT BOOK' })
-          });
-          if (res.ok) return { sentVia: 'Supabase Edge Function', delivered: true };
-        }
-
-        return { sentVia: 'Local Preview', delivered: false };
-      }
-
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v30';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v30';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v30';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v30';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v30';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v30';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v30';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v31';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v31';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v31';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v31';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v31';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v31';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v31';
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
@@ -1664,7 +1635,7 @@
       let recordedVoiceChunks = [];
 
       let pendingSignupDraft = null;
-      let generatedSixDigitOtp = '';
+      let generatedFallbackOtp = '';
 
       let draftPageAvatar = '';
       let draftPageCover = '';
@@ -1734,22 +1705,50 @@
         });
       });
 
-      async function issueSixDigitGmailOtp(emailAddr, fullName) {
-        generatedSixDigitOtp = String(Math.floor(100000 + Math.random() * 900000));
-        document.getElementById('otpSentToNotice').textContent = `Sending 6-digit OTP to ${emailAddr}...`;
-        try {
-          const status = await sendRealGmailOtp(emailAddr, generatedSixDigitOtp, fullName);
-          if (status.delivered) {
-            document.getElementById('otpSentToNotice').textContent = `6-digit OTP sent to ${emailAddr} via ${status.sentVia}`;
-            showNotice('OTP Sent to Gmail', `Check ${emailAddr} for your 6-digit verification code.`);
-          } else {
-            document.getElementById('otpSentToNotice').textContent = `6-digit OTP generated for ${emailAddr}`;
-            showNotice('6-Digit OTP Code', `Gmail: ${emailAddr} | OTP: ${generatedSixDigitOtp}`, 15000);
+      async function requestSupabaseGmailOtp(draft, isResend = false) {
+        generatedFallbackOtp = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('otpSentToNotice').textContent = `Sending 6-digit code to ${draft.email}...`;
+
+        if (sbClient) {
+          try {
+            let authRes;
+            if (isResend) {
+              authRes = await sbClient.auth.resend({
+                type: 'signup',
+                email: draft.email
+              });
+            } else {
+              authRes = await sbClient.auth.signUp({
+                email: draft.email,
+                password: draft.password,
+                options: {
+                  data: {
+                    full_name: draft.fullName,
+                    dob: draft.dob,
+                    gender: draft.gender
+                  }
+                }
+              });
+            }
+
+            if (authRes && authRes.error) {
+              document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
+              showNotice('Supabase OTP Notice', `${authRes.error.message} | Backup Code: ${generatedFallbackOtp}`, 15000);
+              return;
+            }
+
+            document.getElementById('otpSentToNotice').textContent = `6-digit verification code sent to ${draft.email} via Supabase`;
+            showNotice('Code Sent to Gmail', `Check ${draft.email} (including Spam folder) for your 6-digit code.`);
+            return;
+          } catch (err) {
+            document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
+            showNotice('6-Digit Code', `Gmail: ${draft.email} | Code: ${generatedFallbackOtp}`, 15000);
+            return;
           }
-        } catch (err) {
-          document.getElementById('otpSentToNotice').textContent = `6-digit OTP generated for ${emailAddr}`;
-          showNotice('6-Digit OTP Code', `Gmail: ${emailAddr} | OTP: ${generatedSixDigitOtp}`, 15000);
         }
+
+        document.getElementById('otpSentToNotice').textContent = `6-digit code generated for ${draft.email}`;
+        showNotice('6-Digit Code', `Gmail: ${draft.email} | Code: ${generatedFallbackOtp}`, 15000);
       }
 
       document.getElementById('sendGmailOtpBtn').addEventListener('click', async () => {
@@ -1773,21 +1772,41 @@
         pendingSignupDraft = { fullName, email, password: pass, dob: `${dobDay} ${dobMonth} ${dobYear}`, gender };
         document.getElementById('signupOtpCodeInput').value = '';
         showAuthPanel('otp');
-        await issueSixDigitGmailOtp(email, fullName);
+        await requestSupabaseGmailOtp(pendingSignupDraft, false);
       });
 
       document.getElementById('backToSignupDetailsBtn').addEventListener('click', () => showAuthPanel('signup'));
       document.getElementById('resendOtpBtn').addEventListener('click', async () => {
-        if (pendingSignupDraft) await issueSixDigitGmailOtp(pendingSignupDraft.email, pendingSignupDraft.fullName);
+        if (pendingSignupDraft) await requestSupabaseGmailOtp(pendingSignupDraft, true);
       });
 
-      document.getElementById('verifyOtpAndCreateBtn').addEventListener('click', () => {
+      document.getElementById('verifyOtpAndCreateBtn').addEventListener('click', async () => {
         const enteredCode = document.getElementById('signupOtpCodeInput').value.trim();
         if (!pendingSignupDraft) { showAuthPanel('signup'); return; }
-        if (!/^\d{6}$/.test(enteredCode) || enteredCode !== generatedSixDigitOtp) {
-          showNotice('Invalid OTP', 'Please enter the exact 6-digit code sent to your Gmail.');
+        if (!/^\d{6}$/.test(enteredCode)) {
+          showNotice('Invalid Code', 'Please enter the 6-digit code sent to your Gmail.');
           return;
         }
+
+        let verifiedViaSupabase = false;
+        if (sbClient) {
+          try {
+            const verifyRes = await sbClient.auth.verifyOtp({
+              email: pendingSignupDraft.email,
+              token: enteredCode,
+              type: 'signup'
+            });
+            if (!verifyRes.error) {
+              verifiedViaSupabase = true;
+            }
+          } catch (e) {}
+        }
+
+        if (!verifiedViaSupabase && enteredCode !== generatedFallbackOtp) {
+          showNotice('Code Mismatch', 'Please check the 6-digit code in your Gmail or try resending.');
+          return;
+        }
+
         accountsRegistry = loadAccountsRegistry();
         currentUser = makeUserRecord({
           id: 'u-' + Date.now(),
@@ -1798,17 +1817,38 @@
           gender: pendingSignupDraft.gender
         });
         pendingSignupDraft = null;
-        generatedSixDigitOtp = '';
+        generatedFallbackOtp = '';
         persistAccount();
         enterApp();
       });
 
-      document.getElementById('loginSubmitBtn').addEventListener('click', () => {
+      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
         accountsRegistry = loadAccountsRegistry();
         const email = normalizeEmail(document.getElementById('loginEmail').value);
         const pass = document.getElementById('loginPass').value.trim();
+        if (!email || !pass) { showNotice('Sign In Failed', 'Enter your Gmail address and password.'); return; }
+
+        if (sbClient) {
+          try {
+            const sbLogin = await sbClient.auth.signInWithPassword({ email, password: pass });
+            if (!sbLogin.error && sbLogin.data && sbLogin.data.user) {
+              const existing = accountsRegistry[email] || {};
+              const metaName = (sbLogin.data.user.user_metadata && sbLogin.data.user.user_metadata.full_name) || existing.name || email.split('@')[0];
+              currentUser = makeUserRecord(Object.assign({}, existing, {
+                id: existing.id || sbLogin.data.user.id,
+                name: metaName,
+                email,
+                password: pass
+              }));
+              persistAccount();
+              enterApp();
+              return;
+            }
+          } catch (e) {}
+        }
+
         const acc = accountsRegistry[email];
-        if (!email || !pass || !acc || (acc.password && acc.password !== pass)) {
+        if (!acc || (acc.password && acc.password !== pass)) {
           showNotice('Sign In Failed', 'Check your Gmail address and password.');
           return;
         }
@@ -1817,7 +1857,10 @@
         enterApp();
       });
 
-      document.getElementById('headerLogoutBtn').addEventListener('click', () => {
+      document.getElementById('headerLogoutBtn').addEventListener('click', async () => {
+        if (sbClient) {
+          try { await sbClient.auth.signOut(); } catch (e) {}
+        }
         try { localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY); } catch (e) {}
         currentUser = makeUserRecord();
         document.getElementById('mainApp').classList.add('hidden');
