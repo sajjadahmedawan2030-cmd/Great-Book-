@@ -327,6 +327,17 @@
       .gb-right-col { order: 3; padding-left: 0; }
     }
 
+    /* Clean Sketch Layout when Pages view is active */
+    .gb-main-grid.is-pages-focus {
+      grid-template-columns: 1fr !important;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 12px;
+    }
+    .gb-main-grid.is-pages-focus .gb-center-col {
+      padding: 0;
+    }
+
     /* Sketch-based Pages Hub & Clean User Page View */
     .gb-sketch-header {
       display: flex;
@@ -368,7 +379,7 @@
       gap: 10px;
     }
     .gb-page-cover-preview {
-      height: 110px;
+      height: 115px;
       border-radius: var(--gb-radius-md);
       background-color: var(--gb-primary-dark);
       background-size: cover;
@@ -1325,7 +1336,7 @@
               <div id="pagesLikedList" style="display:flex;flex-direction:column;gap:10px;"></div>
             </div>
 
-            <!-- Sub-tab 3: Followings (Following pages + Who followed user) -->
+            <!-- Sub-tab 3: Followings -->
             <div id="pages-panel-followings" class="page-subpanel hidden" style="display:flex;flex-direction:column;gap:14px;">
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <strong style="font-size:13px;">Pages You Follow (<span id="followingPagesCount">0</span>)</strong>
@@ -2730,31 +2741,28 @@
         renderFbProfileFriends();
       }
 
-      function applyCleanSinglePageLayout(isSinglePage) {
+      function syncChromeForView(viewName) {
         const grid = document.getElementById('appMainGrid');
         const leftCol = document.getElementById('appLeftCol');
         const rightCol = document.getElementById('appRightCol');
-        if (!grid || !leftCol || !rightCol) return;
+        const coverBanner = document.getElementById('coverBanner');
+        if (!grid || !leftCol || !rightCol || !coverBanner) return;
 
-        if (isSinglePage) {
-          leftCol.classList.add('hidden');
-          rightCol.classList.add('hidden');
-          grid.style.gridTemplateColumns = '1fr';
-        } else {
-          leftCol.classList.remove('hidden');
-          rightCol.classList.remove('hidden');
-          grid.style.gridTemplateColumns = '';
-        }
+        const isPagesView = (viewName === 'pages');
+        leftCol.classList.toggle('hidden', isPagesView);
+        rightCol.classList.toggle('hidden', isPagesView);
+        coverBanner.classList.toggle('hidden', isPagesView);
+        grid.classList.toggle('is-pages-focus', isPagesView);
       }
 
       function openSinglePage(pageId) {
         const pg = (socialState.pages || []).find(item => String(item.id) === String(pageId));
         if (!pg) return;
         openedPageId = pg.id;
+        switchView('pages');
         document.getElementById('pagesHubContainer').classList.add('hidden');
         document.getElementById('singlePageCleanView').classList.remove('hidden');
         document.getElementById('pagePostComposerBox').classList.add('hidden');
-        applyCleanSinglePageLayout(true);
         renderSinglePageView();
       }
 
@@ -2762,7 +2770,6 @@
         openedPageId = null;
         document.getElementById('singlePageCleanView').classList.add('hidden');
         document.getElementById('pagesHubContainer').classList.remove('hidden');
-        applyCleanSinglePageLayout(false);
         renderGroupsAndPages();
       }
 
@@ -2963,7 +2970,6 @@
           : `<div style="font-size:12px;color:#64748b;">No followers yet.</div>`;
       }
 
-      // Create Page settings controls
       function closeCreatePageForm() {
         document.getElementById('createPageSettingsBox').classList.add('hidden');
       }
@@ -3041,7 +3047,6 @@
         showNotice('✅ Page Created', `"${nameVal}" (${typeVal}) created.`);
       });
 
-      // Single Page Post Composer & Actions
       document.getElementById('openPagePostComposerBtn').addEventListener('click', () => {
         document.getElementById('pagePostComposerBox').classList.remove('hidden');
         document.getElementById('pagePostInput').focus();
@@ -3160,15 +3165,26 @@
           openedPageId = null;
           document.getElementById('singlePageCleanView').classList.add('hidden');
           document.getElementById('pagesHubContainer').classList.remove('hidden');
-          applyCleanSinglePageLayout(false);
         }
 
         document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
         const target = document.getElementById('view-' + viewName);
         if (target) target.classList.remove('hidden');
 
+        syncChromeForView(viewName);
+
         if (viewName === 'feed') renderPosts(getSearchFilter());
-        if (viewName === 'pages') renderGroupsAndPages();
+        if (viewName === 'pages') {
+          if (openedPageId !== null) {
+            document.getElementById('pagesHubContainer').classList.add('hidden');
+            document.getElementById('singlePageCleanView').classList.remove('hidden');
+            renderSinglePageView();
+          } else {
+            document.getElementById('singlePageCleanView').classList.add('hidden');
+            document.getElementById('pagesHubContainer').classList.remove('hidden');
+            renderGroupsAndPages();
+          }
+        }
         if (viewName === 'profile') {
           syncUserUI();
           renderFbProfileFeed();
