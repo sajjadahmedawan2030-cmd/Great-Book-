@@ -670,6 +670,25 @@
       padding-top: 6px;
       border-top: 1.5px solid var(--gb-text);
     }
+    .gb-like-group-wrap {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .gb-like-count-link-btn {
+      background: #f0fdfa;
+      border: 1px solid #0f766e;
+      border-radius: var(--gb-radius-pill);
+      color: #042f2e;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .gb-like-count-link-btn:hover {
+      background-color: var(--gb-surface-soft);
+    }
     .gb-comment-strip-btn {
       width: 100%;
       border: 1.5px solid var(--gb-text);
@@ -779,8 +798,19 @@
       flex-direction: column;
       gap: 4px;
     }
+    .gb-small-reply-link-btn {
+      background: none;
+      border: none;
+      padding: 1px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gb-primary-dark);
+      cursor: pointer;
+      text-decoration: underline;
+      align-self: flex-start;
+    }
     .gb-reply-item {
-      margin-left: 18px;
+      margin-left: 16px;
       margin-top: 4px;
       background-color: #ffffff;
       border-left: 3px solid var(--gb-primary);
@@ -788,35 +818,6 @@
       padding: 5px 8px;
       font-size: 12px;
     }
-    .gb-lang-keyboard {
-      background-color: #f0fdfa;
-      border: 1.5px solid var(--gb-primary);
-      border-radius: var(--gb-radius-md);
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .gb-kb-keys-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      max-height: 110px;
-      overflow-y: auto;
-    }
-    .gb-kb-key-btn {
-      min-width: 28px;
-      height: 28px;
-      padding: 0 6px;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      background-color: #ffffff;
-      color: var(--gb-text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .gb-kb-key-btn:hover { background-color: var(--gb-surface-soft); }
 
     .gb-fb-entity-card {
       border: 1.5px solid var(--gb-text);
@@ -973,6 +974,17 @@
     </div>
   </div>
 
+  <!-- LIKES & REACTIONS LIST MODAL -->
+  <div id="reactionsListModal" class="gb-modal-backdrop hidden">
+    <div class="gb-modal-box" style="max-width:340px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cbd5e1;padding-bottom:6px;">
+        <strong style="font-size:14px;">Likes &amp; Reactions</strong>
+        <button type="button" id="closeReactionsListBtn" class="gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:11px;">✕</button>
+      </div>
+      <div id="reactionsListBody" style="display:flex;flex-direction:column;gap:8px;font-size:13px;"></div>
+    </div>
+  </div>
+
   <!-- DELETE CONFIRMATION MODAL -->
   <div id="profileDeleteConfirmModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:320px;display:flex;flex-direction:column;gap:12px;">
@@ -1031,7 +1043,6 @@
 
     <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:16px;">
       <div class="gb-modal-box" style="max-width:450px;display:flex;flex-direction:column;gap:14px;">
-        <!-- Live Auth Status Box so no message is ever silent -->
         <div id="authLiveStatusBox" class="gb-inline-status-box">Ready for Gmail 6-Digit OTP or Sign In.</div>
 
         <div id="auth-panel-login" class="auth-panel" style="display:flex;flex-direction:column;gap:11px;">
@@ -1548,13 +1559,13 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v31';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v31';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v31';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v31';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v31';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v31';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v31';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v32';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v32';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v32';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v32';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v32';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v32';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v32';
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
@@ -1571,24 +1582,6 @@
         { id: 'su-5', name: 'Zain Abbas', city: 'Faisalabad' },
         { id: 'su-6', name: 'Mariam Ali', city: 'Rawalpindi' }
       ];
-
-      const LANGUAGE_KEYBOARDS = {
-        ur: {
-          label: 'اردو (Urdu)',
-          dir: 'rtl',
-          keys: ['ا','ب','پ','ت','ٹ','ث','ج','چ','ح','خ','د','ڈ','ذ','ر','ڑ','ز','ژ','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ک','گ','ل','م','ن','ں','و','ؤ','ہ','ھ','ء','ی','ے','۔','،','؟','!',' ']
-        },
-        en: {
-          label: 'English',
-          dir: 'ltr',
-          keys: ['q','w','e','r','t','y','u','i','o','p','a','s','d','f','g','h','j','k','l','z','x','c','v','b','n','m','.',',','?','!',' ']
-        },
-        ar: {
-          label: 'العربية (Arabic)',
-          dir: 'rtl',
-          keys: ['ا','أ','إ','آ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','ة','و','ؤ','ي','ئ','ى','ء','،','؛','؟','!',' ']
-        }
-      };
 
       function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
       function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
@@ -1687,7 +1680,6 @@
 
       let openTrayPostKey = '';
       let openCommentBoxPostKey = '';
-      let activeCommentLang = 'ur';
       let activeReplyTargetCommentId = null;
       let pendingSharePostId = null;
       let pendingProfileDeletePostId = null;
@@ -1718,6 +1710,10 @@
         document.getElementById('emailAlertBanner').classList.add('hidden');
       });
 
+      document.getElementById('closeReactionsListBtn').addEventListener('click', () => {
+        document.getElementById('reactionsListModal').classList.add('hidden');
+      });
+
       (function populateDobSelects() {
         const daySel = document.getElementById('signupDobDay');
         daySel.innerHTML = `<option value="">Day</option>` + Array.from({ length: 31 }, (_, i) => {
@@ -1745,9 +1741,6 @@
         });
       });
 
-      // =========================================================================
-      // EMAILJS 6-DIGIT OTP SENDER & VERIFIER FOR GREAT BOOK
-      // =========================================================================
       async function sendEmailJsOtpCode(draft, isResend = false) {
         generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
         otpExpiresAt = Date.now() + 10 * 60 * 1000;
@@ -2002,7 +1995,7 @@
       });
 
       // =========================================================================
-      // GREAT MESSENGER (TEXT + PHOTO + VOICE NOTE BETWEEN GREAT BOOK USERS)
+      // GREAT MESSENGER
       // =========================================================================
       function getGreatBookChatPeers() {
         const myEmail = normalizeEmail(currentUser.email);
@@ -2204,7 +2197,7 @@
       });
 
       // =========================================================================
-      // SHARED HELPER: PUBLISH POST/REEL INTO HOME FEED + USER PROFILE
+      // PUBLISH POST/REEL INTO HOME FEED + USER PROFILE
       // =========================================================================
       function publishToHomeFeedAndProfile({ id, authorName, sourceLabel, body, media, privacy }) {
         const postRecord = {
@@ -2223,6 +2216,7 @@
           picFilter: studioPicFilter,
           privacy: privacy || 'public',
           userReaction: '',
+          reactionsList: [],
           comments: []
         };
 
@@ -2411,7 +2405,7 @@
         publishToHomeFeedAndProfile({
           id: entryId,
           authorName: pg.name,
-          sourceLabel: `Page: ${pg.name}`,
+          sourceLabel: '',
           body: text,
           media: mediaArr,
           privacy: 'public'
@@ -2603,7 +2597,7 @@
         publishToHomeFeedAndProfile({
           id: entryId,
           authorName: currentUser.name,
-          sourceLabel: `Group: ${grp.name}`,
+          sourceLabel: '',
           body: text,
           media: mediaArr,
           privacy: grp.privacy === 'Private' ? 'friends' : 'public'
@@ -2832,7 +2826,7 @@
 
         publishToHomeFeedAndProfile({
           authorName: currentUser.name,
-          sourceLabel: 'Home',
+          sourceLabel: '',
           body: text,
           media: studioMediaList.slice(),
           privacy: studioMarkedAudience
@@ -2952,26 +2946,18 @@
         }).join('');
       }
 
-      function buildMultiLanguageKeyboardHtml() {
-        const langObj = LANGUAGE_KEYBOARDS[activeCommentLang] || LANGUAGE_KEYBOARDS.ur;
-        const langOptions = Object.keys(LANGUAGE_KEYBOARDS).map(code =>
-          `<option value="${escapeHtml(code)}" ${code === activeCommentLang ? 'selected' : ''}>${escapeHtml(LANGUAGE_KEYBOARDS[code].label)}</option>`
-        ).join('');
-
-        return `
-          <div class="gb-lang-keyboard">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <label style="font-size:11px;font-weight:800;color:var(--gb-primary-dark);">
-                Language:
-                <select class="comment-lang-select gb-select" style="width:auto;padding:3px 8px;font-size:11px;font-weight:700;margin-left:4px;">${langOptions}</select>
-              </label>
-              <button type="button" class="kb-backspace-btn gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">⌫</button>
-            </div>
-            <div class="gb-kb-keys-wrap" dir="${langObj.dir}">
-              ${langObj.keys.map(ch => `<button type="button" data-kb-key="${escapeHtml(ch)}" class="kb-insert-key-btn gb-kb-key-btn">${ch === ' ' ? '␣' : escapeHtml(ch)}</button>`).join('')}
-            </div>
-          </div>
-        `;
+      function getPostReactionsList(postObj) {
+        if (Array.isArray(postObj.reactionsList) && postObj.reactionsList.length) {
+          return postObj.reactionsList;
+        }
+        if (postObj.userReaction) {
+          return [{
+            userKey: normalizeEmail(currentUser.email) || 'me',
+            userName: currentUser.name || 'GREAT BOOK Member',
+            emoji: postObj.userReaction
+          }];
+        }
+        return [];
       }
 
       function buildCommentsAndRepliesHtml(postObj, boxKey) {
@@ -2990,16 +2976,14 @@
           const replyingNow = (String(activeReplyTargetCommentId) === String(c.id));
           return `
             <div class="gb-comment-item">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <strong style="font-size:12px;">${escapeHtml(c.author || currentUser.name)}</strong>
-                <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:10px;">Reply</button>
-              </div>
-              <div style="font-size:13px;">${escapeHtml(c.text || '')}</div>
+              <strong style="font-size:12px;">${escapeHtml(c.author || currentUser.name)}</strong>
+              <div style="font-size:13px;white-space:pre-line;">${escapeHtml(c.text || '')}</div>
+              <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-small-reply-link-btn">reply</button>
               ${repliesHtml}
               ${replyingNow ? `
                 <div style="display:flex;gap:6px;margin-top:6px;">
                   <input type="text" data-reply-comment-id="${escapeHtml(c.id)}" placeholder="Write reply..." class="reply-text-input gb-input" style="padding:5px 8px;font-size:12px;" />
-                  <button type="button" data-submit-reply-comment-id="${escapeHtml(c.id)}" class="submit-reply-btn gb-btn gb-btn-primary" style="padding:5px 10px;font-size:11px;">Reply</button>
+                  <button type="button" data-submit-reply-comment-id="${escapeHtml(c.id)}" class="submit-reply-btn gb-btn gb-btn-primary" style="padding:5px 10px;font-size:11px;">reply</button>
                 </div>
               ` : ''}
             </div>
@@ -3010,10 +2994,9 @@
           <div class="gb-comment-thread-box ${isOpen ? '' : 'hidden'}">
             ${commentsHtml ? `<div style="display:flex;flex-direction:column;gap:6px;">${commentsHtml}</div>` : ''}
             <div style="display:flex;gap:6px;">
-              <input type="text" placeholder="Write a comment..." class="active-comment-input gb-input" style="padding:6px 10px;font-size:12px;" />
+              <input type="text" placeholder="Write a comment..." class="active-comment-input gb-input" style="padding:6px 10px;font-size:13px;" />
               <button type="button" class="submit-new-comment-btn gb-btn gb-btn-primary" style="padding:6px 12px;font-size:11px;">Comment</button>
             </div>
-            ${buildMultiLanguageKeyboardHtml()}
           </div>
         `;
       }
@@ -3034,7 +3017,11 @@
       function renderPostCardHtml(item, showCrossDelete = false) {
         const boxKey = `post:${item.id}`;
         const trayOpen = (openTrayPostKey === boxKey);
-        const chosenReaction = item.userReaction || '';
+        const reactionsArr = getPostReactionsList(item);
+        const likeCount = reactionsArr.length;
+        const myKey = normalizeEmail(currentUser.email) || 'me';
+        const myEntry = reactionsArr.find(r => r.userKey === myKey);
+        const chosenReaction = (myEntry && myEntry.emoji) || item.userReaction || '';
         const commentsCount = Array.isArray(item.comments) ? item.comments.length : 0;
 
         const trayEmojis = [...LIKE_TRAY_EMOJIS, '+'];
@@ -3047,11 +3034,7 @@
         return `
           <article class="gb-sketch-post-card ${escapeHtml(item.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(item.bgColor || '#ffffff')};color:${escapeHtml(item.textColor || '#042f2e')};font-family:${escapeHtml(item.fontFamily || 'inherit')};">
             <div class="gb-sketch-post-top">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="gb-sketch-public-pill">${escapeHtml(item.privacy || 'public')}</span>
-                ${item.source_label ? `<span class="gb-sketch-public-pill">${escapeHtml(item.source_label)}</span>` : ''}
-                <strong style="font-size:12px;">${escapeHtml(item.author_name || currentUser.name)}</strong>
-              </div>
+              <strong style="font-size:12px;">${escapeHtml(item.author_name || currentUser.name)}</strong>
               ${showCrossDelete
                 ? `<button type="button" data-profile-del-id="${escapeHtml(item.id)}" title="Delete post" class="profile-cross-del-btn gb-cross-delete-btn">✕</button>`
                 : ''
@@ -3062,12 +3045,17 @@
             ${renderPostMediaHtml(item.media, item.picFilter || 'none')}
 
             <div class="gb-post-like-share-row">
-              <div class="gb-like-wrap">
-                ${trayHtml}
-                ${chosenReaction ? `<div class="gb-active-reaction-above-like">${chosenReaction}</div>` : ''}
-                <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
-                  <span>${chosenReaction || '👍'}</span>
-                  <span>Like</span>
+              <div class="gb-like-group-wrap">
+                <div class="gb-like-wrap">
+                  ${trayHtml}
+                  ${chosenReaction ? `<div class="gb-active-reaction-above-like">${chosenReaction}</div>` : ''}
+                  <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
+                    <span>${chosenReaction || '👍'}</span>
+                    <span>Like</span>
+                  </button>
+                </div>
+                <button type="button" data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-like-count-link-btn" title="See who liked or reacted">
+                  ${likeCount}
                 </button>
               </div>
 
@@ -3151,15 +3139,45 @@
 
         publishToHomeFeedAndProfile({
           authorName: currentUser.name,
-          sourceLabel: orig.source_label || 'Shared',
+          sourceLabel: '',
           body: orig.body || '',
           media: orig.media || [],
           privacy: chosen.value
         });
       });
 
+      function openReactionsModalForPost(postId) {
+        const item = posts.find(p => String(p.id) === String(postId));
+        const bodyEl = document.getElementById('reactionsListBody');
+        const list = item ? getPostReactionsList(item) : [];
+        if (!list.length) {
+          bodyEl.innerHTML = `<div style="color:var(--gb-text-muted);text-align:center;">No likes or reactions yet.</div>`;
+        } else {
+          bodyEl.innerHTML = list.map(entry => `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
+              <strong style="font-size:13px;">${escapeHtml(entry.userName || 'GREAT BOOK Member')}</strong>
+              <span style="font-size:18px;">${escapeHtml(entry.emoji || '👍')}</span>
+            </div>
+          `).join('');
+        }
+        document.getElementById('reactionsListModal').classList.remove('hidden');
+      }
+
       function applyPostReaction(postId, nextEmoji) {
-        posts = posts.map(item => String(item.id) === String(postId) ? Object.assign({}, item, { userReaction: nextEmoji }) : item);
+        const myKey = normalizeEmail(currentUser.email) || 'me';
+        const myName = currentUser.name || 'GREAT BOOK Member';
+
+        posts = posts.map(item => {
+          if (String(item.id) !== String(postId)) return item;
+          let list = getPostReactionsList(item).filter(r => r.userKey !== myKey);
+          if (nextEmoji) {
+            list.push({ userKey: myKey, userName: myName, emoji: nextEmoji });
+          }
+          return Object.assign({}, item, {
+            userReaction: nextEmoji,
+            reactionsList: list
+          });
+        });
         saveJsonArray(STORAGE_POSTS_KEY, posts);
         openTrayPostKey = '';
         renderHomeFeedStream();
@@ -3237,18 +3255,39 @@
           };
           r.readAsDataURL(file);
           reelInput.value = '';
-          return;
         }
+      });
 
-        const langSel = e.target.closest('.comment-lang-select');
-        if (langSel) {
-          activeCommentLang = langSel.value || 'ur';
-          renderHomeFeedStream();
-          renderProfilePosts();
+      document.body.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          const cmtInp = e.target.closest('.active-comment-input');
+          if (cmtInp) {
+            e.preventDefault();
+            const card = cmtInp.closest('[data-post-card-id]');
+            if (card && cmtInp.value.trim()) {
+              addComment(card.getAttribute('data-post-card-id'), cmtInp.value.trim());
+            }
+            return;
+          }
+          const repInp = e.target.closest('.reply-text-input');
+          if (repInp) {
+            e.preventDefault();
+            const card = repInp.closest('[data-post-card-id]');
+            const cid = repInp.getAttribute('data-reply-comment-id');
+            if (card && cid && repInp.value.trim()) {
+              addReply(card.getAttribute('data-post-card-id'), cid, repInp.value.trim());
+            }
+          }
         }
       });
 
       document.body.addEventListener('click', e => {
+        const viewReactBtn = e.target.closest('.view-reactions-count-btn');
+        if (viewReactBtn) {
+          openReactionsModalForPost(viewReactBtn.getAttribute('data-view-reactions-post-id'));
+          return;
+        }
+
         const peerBtn = e.target.closest('.select-messenger-peer-btn');
         if (peerBtn) {
           selectedMessengerPeerId = peerBtn.getAttribute('data-msg-peer-id') || '';
@@ -3338,7 +3377,10 @@
           const key = `post:${pid}`;
           if (openTrayPostKey === key) { openTrayPostKey = ''; renderHomeFeedStream(); renderProfilePosts(); return; }
           const postObj = posts.find(item => String(item.id) === String(pid));
-          applyPostReaction(pid, (postObj && postObj.userReaction) ? '' : '👍');
+          const myKey = normalizeEmail(currentUser.email) || 'me';
+          const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
+          const already = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
+          applyPostReaction(pid, already ? '' : '👍');
           return;
         }
 
@@ -3348,7 +3390,10 @@
           const em = trayBtn.getAttribute('data-tray-emoji') || '👍';
           const chosen = em === '+' ? ['🤗', '🔥', '👏', '😢'][Math.floor(Math.random() * 4)] : em;
           const postObj = posts.find(item => String(item.id) === String(pid));
-          applyPostReaction(pid, (postObj && postObj.userReaction === chosen) ? '' : chosen);
+          const myKey = normalizeEmail(currentUser.email) || 'me';
+          const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
+          const currentEmo = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
+          applyPostReaction(pid, currentEmo === chosen ? '' : chosen);
           return;
         }
 
@@ -3360,23 +3405,9 @@
           activeReplyTargetCommentId = null;
           renderHomeFeedStream();
           renderProfilePosts();
-          return;
-        }
-
-        const kbKeyBtn = e.target.closest('.kb-insert-key-btn');
-        if (kbKeyBtn) {
-          const ch = kbKeyBtn.getAttribute('data-kb-key') || '';
-          const card = kbKeyBtn.closest('[data-post-card-id]');
+          const card = document.querySelector(`[data-post-card-id="${CSS.escape(pid)}"]`);
           const inp = card && card.querySelector('.active-comment-input');
-          if (inp) { inp.value += ch; inp.focus(); }
-          return;
-        }
-
-        const kbBackBtn = e.target.closest('.kb-backspace-btn');
-        if (kbBackBtn) {
-          const card = kbBackBtn.closest('[data-post-card-id]');
-          const inp = card && card.querySelector('.active-comment-input');
-          if (inp) { inp.value = inp.value.slice(0, -1); inp.focus(); }
+          if (inp) inp.focus();
           return;
         }
 
@@ -3396,6 +3427,8 @@
           activeReplyTargetCommentId = (String(activeReplyTargetCommentId) === String(cid)) ? null : cid;
           renderHomeFeedStream();
           renderProfilePosts();
+          const repInp = document.querySelector(`.reply-text-input[data-reply-comment-id="${CSS.escape(cid)}"]`);
+          if (repInp) repInp.focus();
           return;
         }
 
