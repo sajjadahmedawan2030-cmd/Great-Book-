@@ -766,20 +766,20 @@
       color: var(--gb-danger);
     }
 
-    /* BOTTOM ACTION BAR RIGHT-TO-LEFT (RTL) LIKE SCREENSHOT */
+    /* BOTTOM ACTION BAR: THUMB (👍), MESSAGE/COMMENT, SHARE */
     .gb-post-like-share-row {
       display: flex;
-      flex-direction: row-reverse;
+      flex-direction: row;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1.5px solid var(--gb-text);
     }
     .gb-like-group-wrap {
       display: inline-flex;
-      flex-direction: row-reverse;
-      align-items: flex-end;
+      flex-direction: row;
+      align-items: center;
       gap: 6px;
     }
     .gb-like-count-link-btn {
@@ -797,19 +797,17 @@
       background-color: var(--gb-surface-soft);
     }
     .gb-comment-strip-btn {
-      width: 100%;
       border: 1.5px solid var(--gb-text);
       border-radius: 6px;
       background-color: #f8fafc;
       color: var(--gb-text);
-      padding: 6px 10px;
+      padding: 5px 12px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      text-align: left;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 5px;
     }
     .gb-comment-strip-btn:hover { background-color: var(--gb-surface-soft); }
 
@@ -817,7 +815,7 @@
       position: relative;
       display: inline-flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: flex-start;
     }
     @keyframes gbReactionPopIn {
       0% { opacity: 0; transform: translateY(8px) scale(0.82); }
@@ -826,7 +824,7 @@
     .gb-reaction-tray {
       position: absolute;
       bottom: 40px;
-      right: 0;
+      left: 0;
       z-index: 45;
       background-color: #ffffff;
       border: 2px solid var(--gb-primary);
@@ -861,7 +859,7 @@
       font-size: 21px;
       line-height: 1.1;
       margin-bottom: 2px;
-      padding-right: 4px;
+      padding-left: 4px;
     }
 
     .gb-midfeed-suggest-bar {
@@ -1313,13 +1311,15 @@
               <button type="button" id="closePostStudioBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
             </div>
 
-            <!-- GALLERY & CAMERA CHOICES FOR WHAT'S ON YOUR MIND CAMERA -->
-            <div id="studioCameraPanel" class="hidden" style="background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" id="studioGalleryUploadBtn" class="gb-btn gb-btn-primary" style="padding:8px 10px;font-size:12px;">🖼 Gallery</button>
-                <button type="button" id="studioDirectCameraBtn" class="gb-btn gb-btn-soft" style="padding:8px 10px;font-size:12px;">📷 Camera</button>
+            <!-- PROFILE-STYLE CAMERA & GALLERY PANEL (MULTI-SELECT IMAGES & VIDEOS) -->
+            <div id="studioCameraPanel" class="hidden" style="background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <strong style="font-size:12px;font-weight:800;">Choose Photo or Video</strong>
+                <button type="button" id="studioCloseCameraPanelBtn" class="gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:11px;">✕</button>
               </div>
-              <input id="studioGallerySingleInput" type="file" accept="image/*,video/*" class="hidden" />
+              <button type="button" id="studioGalleryUploadBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:9px 12px;font-size:12px;">Upload from Gallery (Photos &amp; Videos)</button>
+              <button type="button" id="studioDirectCameraBtn" class="gb-btn gb-btn-ghost" style="width:100%;padding:9px 12px;font-size:12px;">Camera</button>
+              <input id="studioGalleryMultiInput" type="file" accept="image/*,video/*" multiple class="hidden" />
               <input id="studioCameraCaptureInput" type="file" accept="image/*,video/*" capture="environment" class="hidden" />
             </div>
 
@@ -1377,6 +1377,10 @@
             </div>
 
             <div id="studioCanvasBox" class="gb-canvas-writing-area gb-frame-none" style="background-color:#ffffff;color:#042f2e;">
+              <div id="studioPrePublishBackBar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid #cbd5e1;">
+                <button type="button" id="studioPrePublishBackBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">← Back</button>
+                <span id="studioSelectedMediaCount" style="font-size:11px;font-weight:800;color:var(--gb-primary-dark);"></span>
+              </div>
               <textarea id="studioPostTextarea" placeholder="Write your post..." style="font-family:'Poppins', sans-serif;font-size:16px;font-weight:400;color:#042f2e;"></textarea>
               <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
             </div>
@@ -1668,15 +1672,15 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v35';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v35';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v35';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v35';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v35';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v35';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v35';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v35';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v35';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v36';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v36';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v36';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v36';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v36';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v36';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v36';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v36';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v36';
 
       const IDB_NAME = 'GREATBOOK_DB_v1';
       const IDB_STORE = 'kv_store';
@@ -2218,7 +2222,19 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => { currentUser.avatarPhoto = String(reader.result || ''); persistAccount(); syncUserAndCoverUI(); };
+        reader.onload = () => {
+          const photoData = String(reader.result || '');
+          currentUser.avatarPhoto = photoData;
+          persistAccount();
+          syncUserAndCoverUI();
+          publishToHomeFeedAndProfile({
+            authorName: currentUser.name,
+            sourceLabel: '',
+            body: 'Updated profile photo',
+            media: photoData ? [{ type: 'image', url: photoData }] : [],
+            privacy: loadPersistentPrivacy()
+          });
+        };
         reader.readAsDataURL(file);
         e.target.value = '';
       }
@@ -2229,7 +2245,19 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => { currentUser.coverPhoto = String(reader.result || ''); persistAccount(); syncUserAndCoverUI(); };
+        reader.onload = () => {
+          const coverData = String(reader.result || '');
+          currentUser.coverPhoto = coverData;
+          persistAccount();
+          syncUserAndCoverUI();
+          publishToHomeFeedAndProfile({
+            authorName: currentUser.name,
+            sourceLabel: '',
+            body: 'Updated cover photo',
+            media: coverData ? [{ type: 'image', url: coverData }] : [],
+            privacy: loadPersistentPrivacy()
+          });
+        };
         reader.readAsDataURL(file);
         e.target.value = '';
       });
@@ -2509,7 +2537,7 @@
       }
 
       // =========================================================================
-      // SHARED INTERACTIVE POST WIDGET (••• MENU, LIKE/REACTIONS, COMMENTS, SHARE)
+      // SHARED INTERACTIVE POST WIDGET (••• MENU, THUMB 👍, COMMENT, SHARE)
       // =========================================================================
       function getPostReactionsList(postObj) {
         if (Array.isArray(postObj.reactionsList) && postObj.reactionsList.length) {
@@ -2653,15 +2681,15 @@
               </button>
             </div>
 
+            <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-comment-strip-btn">
+              <span>💬 Comment</span>
+              <span>(${commentsCount})</span>
+            </button>
+
             <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-btn gb-btn-soft" style="padding:5px 12px;font-size:12px;">
               Share
             </button>
           </div>
-
-          <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-comment-strip-btn">
-            <span>Comment</span>
-            <span>(${commentsCount})</span>
-          </button>
 
           ${buildCommentsAndRepliesHtml(item, boxKey)}
         `;
@@ -3096,7 +3124,7 @@
       }
 
       // =========================================================================
-      // STUDIO, GREAT REELS, SUGGEST FRIENDS, REACTIONS & COMMENTS
+      // STUDIO, PRE-PUBLISH BACK BUTTON, GREAT REELS, SUGGEST FRIENDS, REACTIONS
       // =========================================================================
       (function buildBgRangeSwatches() {
         const grid = document.getElementById('studioBgRangePanel');
@@ -3120,7 +3148,25 @@
 
       function renderStudioMediaPreview() {
         const box = document.getElementById('studioMediaPreview');
-        if (!studioMediaList.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+        const backBar = document.getElementById('studioPrePublishBackBar');
+        const countLabel = document.getElementById('studioSelectedMediaCount');
+
+        if (!studioMediaList.length) {
+          backBar.classList.add('hidden');
+          countLabel.textContent = '';
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+
+        backBar.classList.remove('hidden');
+        const imgCount = studioMediaList.filter(m => m.type !== 'video').length;
+        const vidCount = studioMediaList.filter(m => m.type === 'video').length;
+        const labelParts = [];
+        if (imgCount) labelParts.push(`${imgCount} photo${imgCount > 1 ? 's' : ''}`);
+        if (vidCount) labelParts.push(`${vidCount} video${vidCount > 1 ? 's' : ''}`);
+        countLabel.textContent = labelParts.join(' • ');
+
         box.classList.remove('hidden');
         box.innerHTML = studioMediaList.map(m =>
           m.type === 'video'
@@ -3129,11 +3175,18 @@
         ).join('');
       }
 
+      document.getElementById('studioPrePublishBackBtn').addEventListener('click', () => {
+        studioMediaList = [];
+        renderStudioMediaPreview();
+        document.getElementById('studioCameraPanel').classList.remove('hidden');
+      });
+
       document.getElementById('openMindComposerBar').addEventListener('click', () => {
         const box = document.getElementById('postStudioWindow');
         box.classList.toggle('hidden');
         syncPrivacySelectionUI();
         applyStudioCanvasStyles();
+        renderStudioMediaPreview();
         if (!box.classList.contains('hidden')) document.getElementById('studioPostTextarea').focus();
       });
 
@@ -3150,32 +3203,50 @@
       }
 
       document.getElementById('studioCamBtn').addEventListener('click', () => toggleStudioSubPanel('studioCameraPanel'));
+      document.getElementById('studioCloseCameraPanelBtn').addEventListener('click', () => {
+        document.getElementById('studioCameraPanel').classList.add('hidden');
+      });
       document.getElementById('studioBgRangeBtn').addEventListener('click', () => toggleStudioSubPanel('studioBgRangePanel'));
       document.getElementById('studioFrameBtn').addEventListener('click', () => toggleStudioSubPanel('studioFramesPanel'));
       document.getElementById('studioEditPicBtn').addEventListener('click', () => toggleStudioSubPanel('studioEditPicPanel'));
 
       document.getElementById('studioGalleryUploadBtn').addEventListener('click', () => {
-        document.getElementById('studioGallerySingleInput').click();
+        document.getElementById('studioGalleryMultiInput').click();
       });
       document.getElementById('studioDirectCameraBtn').addEventListener('click', () => {
         document.getElementById('studioCameraCaptureInput').click();
       });
 
-      function ingestSingleStudioFile(fileList) {
-        const file = fileList && fileList[0];
-        if (!file) return;
-        const isVid = String(file.type || '').startsWith('video/');
-        const reader = new FileReader();
-        reader.onload = () => {
-          studioMediaList = [{ type: isVid ? 'video' : 'image', url: String(reader.result || '') }];
-          renderStudioMediaPreview();
-        };
-        reader.readAsDataURL(file);
-        document.getElementById('studioCameraPanel').classList.add('hidden');
+      function ingestStudioFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        const nextItems = [];
+        let doneCount = 0;
+
+        files.forEach((file, idx) => {
+          const isVid = String(file.type || '').startsWith('video/');
+          const reader = new FileReader();
+          reader.onload = () => {
+            nextItems[idx] = { type: isVid ? 'video' : 'image', url: String(reader.result || '') };
+            doneCount += 1;
+            if (doneCount === files.length) {
+              studioMediaList = nextItems.filter(Boolean);
+              renderStudioMediaPreview();
+              document.getElementById('studioCameraPanel').classList.add('hidden');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
       }
 
-      document.getElementById('studioGallerySingleInput').addEventListener('change', e => { ingestSingleStudioFile(e.target.files); e.target.value = ''; });
-      document.getElementById('studioCameraCaptureInput').addEventListener('change', e => { ingestSingleStudioFile(e.target.files); e.target.value = ''; });
+      document.getElementById('studioGalleryMultiInput').addEventListener('change', e => {
+        ingestStudioFiles(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('studioCameraCaptureInput').addEventListener('change', e => {
+        ingestStudioFiles(e.target.files);
+        e.target.value = '';
+      });
 
       document.getElementById('studioBgRangePanel').addEventListener('click', e => {
         const sw = e.target.closest('.studio-bg-range-btn');
