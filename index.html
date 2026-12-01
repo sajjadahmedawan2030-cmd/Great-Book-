@@ -2276,10 +2276,9 @@
         publicKey: 'COcrs9v_ohD0x3_yj'
       };
 
-      // Optional Supabase REST config for cross-device / cloud retention of gb_users, gb_pages, gb_groups
       const SUPABASE_CONFIG = {
-        url: '', // e.g. 'https://xxxx.supabase.co'
-        anonKey: '' // e.g. 'eyJ...'
+        url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
+        anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
       };
 
       if (window.emailjs && EMAILJS_CONFIG.publicKey) {
@@ -2343,7 +2342,6 @@
         });
       }
 
-      // Supabase helper (never deletes user/page/group on logout; only on explicit user delete)
       function isSupabaseReady() {
         return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && SUPABASE_CONFIG.url.startsWith('https://'));
       }
@@ -2605,7 +2603,6 @@
         setSessionUrlMarker(clean);
       }
 
-      // Logout ONLY clears active session markers; NEVER deletes user IDs, pages, or groups
       function clearActiveSessionOnly() {
         try {
           localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY);
@@ -2713,7 +2710,6 @@
         saveJsonArray(STORAGE_STORIES_KEY, topStories);
       }
 
-      /* OFFICE-STYLE FONT SIZE SYNC */
       function setOfficeFontSize(prefix, pxVal) {
         const clamped = Math.max(14, Math.min(42, Number(pxVal) || 18));
         if (prefix === 'studio') {
@@ -2753,7 +2749,6 @@
       document.getElementById('groupSizeIncBtn').addEventListener('click', () => setOfficeFontSize('group', parseInt(groupComposerStyle.fontSize, 10) + 2));
       document.getElementById('groupSizeRangeInput').addEventListener('input', e => setOfficeFontSize('group', e.target.value));
 
-      /* BUILT-IN PHOTO TRIM / CROP / FILTER / OVERLAY TEXT EDITOR */
       function syncPhotoEditorFiltersAndCropBox() {
         const img = document.getElementById('photoEditorSourceImg');
         const box = document.getElementById('photoCropBox');
@@ -3198,7 +3193,6 @@
         enterApp();
       });
 
-      // Logout ONLY ends current active session; User ID, Pages, Groups, Posts stay intact forever
       document.getElementById('headerLogoutBtn').addEventListener('click', () => {
         persistAllPermanentData();
         clearActiveSessionOnly();
@@ -3277,7 +3271,6 @@
         renderHomeFeedStream();
       });
 
-      /* AVATAR MODAL FOR USER PROFILE, ACTIVE PAGE, OR ACTIVE GROUP */
       const avatarModal = document.getElementById('headerAvatarModal');
       function openAvatarModalForTarget(target) {
         avatarPickerTarget = target || 'user';
@@ -3370,7 +3363,6 @@
         e.target.value = '';
       });
 
-      /* SWITCH VIEW */
       function switchView(viewName) {
         document.querySelectorAll('.view-section').forEach(v => v.classList.add('hidden'));
         const target = document.getElementById('view-' + viewName);
@@ -3887,7 +3879,6 @@
         if (e.key === 'Enter') { e.preventDefault(); document.getElementById('messengerSendBtn').click(); }
       });
 
-      /* PUBLISH TO BOTH HOME FEED AND USER PROFILE */
       function publishToHomeFeedAndProfile({
         id, authorName, authorEmail, sourceLabel, body, media, privacy,
         bgColor, textColor, isBold, fontSize, fontFamily, frameClass
@@ -4122,7 +4113,6 @@
         `;
       }
 
-      /* ENTITY COMPOSERS (PAGES & GROUPS) */
       function applyEntityComposerStyle(prefix) {
         const st = prefix === 'page' ? pageComposerStyle : groupComposerStyle;
         const surface = document.getElementById(prefix === 'page' ? 'pagePostComposerSurface' : 'groupPostComposerSurface');
@@ -4218,7 +4208,7 @@
         document.getElementById('groupEmojiFullGrid').classList.toggle('hidden');
       });
 
-      /* PAGES SYSTEM (PERMANENTLY SAVED UNTIL EXPLICIT USER DELETE) */
+      /* PAGES SYSTEM */
       function updatePageBuilderMediaLabel() {
         const parts = [];
         if (draftPageAvatar) parts.push('Profile Photo set');
@@ -4612,7 +4602,7 @@
         }).join('');
       }
 
-      /* GROUPS SYSTEM (PERMANENTLY SAVED UNTIL EXPLICIT USER DELETE) */
+      /* GROUPS SYSTEM */
       document.getElementById('toggleCreateGroupBuilderBtn').addEventListener('click', () => {
         document.getElementById('createGroupBuilderBox').classList.toggle('hidden');
       });
@@ -4932,7 +4922,7 @@
           id: entryId,
           authorName: currentUser.name,
           authorEmail: ownerEm,
-          sourceLabel: `Group: ${grp.name}`,
+          sourceLabel: 'Group Media',
           body: text,
           media: mediaArr,
           bgColor: st.bgColor,
@@ -4952,6 +4942,7 @@
         document.getElementById('groupFontFamilySelect').value = 'inherit';
         document.getElementById('groupFrameSelect').value = 'gb-frame-none';
         applyEntityComposerStyle('group');
+        syncActiveGroupHeaderUI(updatedGrp);
         renderGroupsBox();
         renderActiveGroupPosts();
       });
@@ -4980,7 +4971,7 @@
               <div class="gb-sketch-post-top">
                 <div>
                   <strong style="font-size:13px;">${escapeHtml(p.author || currentUser.name)}</strong>
-                  <span style="font-size:11px;color:var(--gb-text-muted);margin-left:6px;">${escapeHtml(p.createdAt || '')} • ${escapeHtml(grp.privacy)}</span>
+                  <span style="font-size:11px;color:var(--gb-text-muted);margin-left:6px;">${escapeHtml(p.createdAt || '')} • ${escapeHtml(p.privacy || 'public')}</span>
                 </div>
                 ${buildThreeDotsMenuHtml(p, boxKey, true)}
               </div>
@@ -4992,99 +4983,55 @@
         }).join('');
       }
 
-      /* STUDIO COMPOSER */
-      function setStudioBackground(colorHex) {
-        studioBgColor = colorHex || '#ffffff';
-        studioTextColor = '#050505';
-        const box = document.getElementById('studioCanvasBox');
-        const ta = document.getElementById('studioPostTextarea');
-        box.style.backgroundColor = studioBgColor;
-        box.style.color = studioTextColor;
-        ta.style.color = studioTextColor;
-        if (studioBgColor !== '#ffffff') {
-          box.style.minHeight = '195px';
-          box.style.justifyContent = 'center';
-          ta.style.textAlign = 'center';
-          ta.style.fontWeight = '800';
-        } else {
-          box.style.minHeight = '115px';
-          box.style.justifyContent = 'flex-start';
-          ta.style.textAlign = 'left';
-          ta.style.fontWeight = '400';
-        }
-      }
-
-      (function buildStudioSwatches() {
+      /* POST STUDIO COMPOSER */
+      (function buildBgSwatches() {
         const panel = document.getElementById('studioBgRangePanel');
         panel.innerHTML = BG_COLOR_RANGE.map(hex =>
           `<button type="button" data-bg="${escapeHtml(hex)}" class="studio-bg-swatch gb-fb-bg-dot" style="background:${escapeHtml(hex)};" title="${escapeHtml(hex)}"></button>`
         ).join('');
-        panel.addEventListener('click', e => {
-          const sw = e.target.closest('.studio-bg-swatch');
-          if (!sw) return;
-          setStudioBackground(sw.getAttribute('data-bg') || '#ffffff');
-          panel.classList.add('hidden');
-        });
       })();
 
-      function updateStudioPrePublishBackBar() {
-        const backBar = document.getElementById('studioPrePublishBackBar');
-        const countEl = document.getElementById('studioSelectedMediaCount');
-        if (!backBar) return;
-        if (studioMediaList.length > 0) {
-          backBar.classList.remove('hidden');
-          if (countEl) countEl.textContent = `${studioMediaList.length} media item selected`;
-        } else {
-          backBar.classList.add('hidden');
-          if (countEl) countEl.textContent = '';
-        }
-      }
-
       function renderStudioMediaPreview() {
-        const prev = document.getElementById('studioMediaPreview');
+        const box = document.getElementById('studioMediaPreview');
+        const backBar = document.getElementById('studioPrePublishBackBar');
+        const countLbl = document.getElementById('studioSelectedMediaCount');
         if (!studioMediaList.length) {
-          prev.classList.add('hidden');
-          prev.innerHTML = '';
-          updateStudioPrePublishBackBar();
+          box.innerHTML = '';
+          box.classList.add('hidden');
+          backBar.classList.add('hidden');
+          countLbl.textContent = '';
           return;
         }
-        prev.classList.remove('hidden');
-        prev.innerHTML = studioMediaList.map((m, idx) => `
+        backBar.classList.remove('hidden');
+        countLbl.textContent = `${studioMediaList.length} item(s) selected`;
+        box.classList.remove('hidden');
+        box.innerHTML = studioMediaList.map((m, idx) => `
           <div style="position:relative;">
-            <button type="button" data-remove-studio-media-idx="${idx}" class="remove-studio-media-btn gb-btn gb-btn-ghost" style="position:absolute;top:6px;right:6px;z-index:2;padding:2px 7px;font-size:11px;background:#ffffff;">✕</button>
             ${m.type === 'video'
               ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video"></video>`
-              : `<img src="${escapeHtml(m.url)}" alt="Selected media" class="gb-full-media-img" />`
+              : `<img src="${escapeHtml(m.url)}" alt="Selected" class="gb-full-media-img" />`
             }
+            <div style="position:absolute;top:8px;right:8px;display:flex;gap:6px;">
+              ${m.type !== 'video' ? `<button type="button" data-edit-idx="${idx}" class="studio-edit-single-img-btn gb-btn gb-btn-soft" style="padding:3px 8px;font-size:11px;">✂️ Edit</button>` : ''}
+              <button type="button" data-remove-idx="${idx}" class="studio-remove-single-media-btn gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;color:#dc2626;">✕</button>
+            </div>
           </div>
         `).join('');
-        updateStudioPrePublishBackBar();
       }
 
-      function resetStudioEditor() {
-        document.getElementById('studioPostTextarea').value = '';
-        studioMediaList = [];
-        setStudioBackground('#ffffff');
-        setOfficeFontSize('studio', 18);
-        renderStudioMediaPreview();
-        document.getElementById('studioPhotoEditorPanel').classList.add('hidden');
-        document.getElementById('studioBgRangePanel').classList.add('hidden');
-        document.getElementById('studioEmojiPanel').classList.add('hidden');
-        document.getElementById('studioCameraPanel').classList.add('hidden');
-        updateStudioPrePublishBackBar();
-      }
-
-      document.getElementById('openMindComposerBar').addEventListener('click', () => {
-        syncHomeSettingsControlsUI();
-        document.getElementById('openMindComposerBar').classList.add('hidden');
-        document.getElementById('postStudioWindow').classList.remove('hidden');
-        document.getElementById('studioPostTextarea').focus();
-      });
-
-      document.getElementById('closePostStudioBtn').addEventListener('click', () => {
-        resetStudioEditor();
-        document.getElementById('postStudioWindow').classList.add('hidden');
-        document.getElementById('openMindComposerBar').classList.remove('hidden');
+      document.getElementById('studioMediaPreview').addEventListener('click', e => {
+        const editBtn = e.target.closest('.studio-edit-single-img-btn');
+        if (editBtn) {
+          const idx = Number(editBtn.getAttribute('data-edit-idx'));
+          if (studioMediaList[idx] && studioMediaList[idx].url) openPhotoEditorWithImage(studioMediaList[idx].url);
+          return;
+        }
+        const remBtn = e.target.closest('.studio-remove-single-media-btn');
+        if (remBtn) {
+          const idx = Number(remBtn.getAttribute('data-remove-idx'));
+          studioMediaList.splice(idx, 1);
+          renderStudioMediaPreview();
+        }
       });
 
       document.getElementById('studioPrePublishBackBtn').addEventListener('click', () => {
@@ -5092,8 +5039,54 @@
         renderStudioMediaPreview();
       });
 
+      function openPostStudio() {
+        syncHomeSettingsControlsUI();
+        document.getElementById('openMindComposerBar').classList.add('hidden');
+        document.getElementById('postStudioWindow').classList.remove('hidden');
+        document.getElementById('studioPostTextarea').focus();
+      }
+
+      function closePostStudio() {
+        document.getElementById('postStudioWindow').classList.add('hidden');
+        document.getElementById('studioBgRangePanel').classList.add('hidden');
+        document.getElementById('studioEmojiPanel').classList.add('hidden');
+        document.getElementById('studioCameraPanel').classList.add('hidden');
+        document.getElementById('studioPhotoEditorPanel').classList.add('hidden');
+        document.getElementById('openMindComposerBar').classList.remove('hidden');
+      }
+
+      document.getElementById('openMindComposerBar').addEventListener('click', openPostStudio);
+      document.getElementById('closePostStudioBtn').addEventListener('click', closePostStudio);
+
       document.getElementById('composerPrivacySelect').addEventListener('change', e => {
         updateDefaultPrivacyFromSetting(e.target.value);
+      });
+
+      document.getElementById('studioBgRangeBtn').addEventListener('click', () => {
+        document.getElementById('studioBgRangePanel').classList.toggle('hidden');
+        document.getElementById('studioEmojiPanel').classList.add('hidden');
+      });
+      document.getElementById('studioBgRangePanel').addEventListener('click', e => {
+        const sw = e.target.closest('.studio-bg-swatch');
+        if (!sw) return;
+        const hex = sw.getAttribute('data-bg') || '#ffffff';
+        studioBgColor = hex;
+        studioTextColor = '#050505';
+        const box = document.getElementById('studioCanvasBox');
+        box.style.backgroundColor = studioBgColor;
+        box.style.color = studioTextColor;
+      });
+
+      document.getElementById('studioEmojiBtn').addEventListener('click', () => {
+        document.getElementById('studioEmojiPanel').classList.toggle('hidden');
+        document.getElementById('studioBgRangePanel').classList.add('hidden');
+      });
+      document.getElementById('studioEmojiPanel').addEventListener('click', e => {
+        const btn = e.target.closest('.fb-insert-emoji-btn');
+        if (!btn) return;
+        const ta = document.getElementById('studioPostTextarea');
+        ta.value = (ta.value || '') + (btn.getAttribute('data-emoji') || '');
+        ta.focus();
       });
 
       document.getElementById('studioCamBtn').addEventListener('click', () => {
@@ -5109,95 +5102,104 @@
         document.getElementById('studioCameraCaptureInput').click();
       });
 
-      function handleStudioFilesSelection(files) {
-        const arr = Array.from(files || []);
-        if (!arr.length) return;
-        let remaining = arr.length;
-        arr.forEach(file => {
+      function handleStudioFilesSelected(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        files.forEach(file => {
           const isVid = String(file.type || '').startsWith('video/');
           const r = new FileReader();
           r.onload = () => {
             studioMediaList.push({ type: isVid ? 'video' : 'image', url: String(r.result || '') });
-            remaining -= 1;
-            if (remaining <= 0) renderStudioMediaPreview();
+            renderStudioMediaPreview();
           };
           r.readAsDataURL(file);
         });
       }
-
-      document.getElementById('studioGalleryMultiInput').addEventListener('change', e => {
-        handleStudioFilesSelection(e.target.files);
-        e.target.value = '';
-      });
-      document.getElementById('studioCameraCaptureInput').addEventListener('change', e => {
-        handleStudioFilesSelection(e.target.files);
-        e.target.value = '';
-      });
-
-      document.getElementById('studioEmojiBtn').addEventListener('click', () => {
-        document.getElementById('studioEmojiPanel').classList.toggle('hidden');
-      });
-      document.getElementById('studioBgRangeBtn').addEventListener('click', () => {
-        document.getElementById('studioBgRangePanel').classList.toggle('hidden');
-      });
-
-      document.querySelectorAll('.fb-insert-emoji-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ta = document.getElementById('studioPostTextarea');
-          ta.value = (ta.value || '') + (btn.getAttribute('data-emoji') || '');
-          ta.focus();
-        });
-      });
+      document.getElementById('studioGalleryMultiInput').addEventListener('change', e => { handleStudioFilesSelected(e.target.files); e.target.value = ''; });
+      document.getElementById('studioCameraCaptureInput').addEventListener('change', e => { handleStudioFilesSelected(e.target.files); e.target.value = ''; });
 
       document.getElementById('studioConfirmPostBtn').addEventListener('click', () => {
-        const bodyText = document.getElementById('studioPostTextarea').value.trim();
-        if (!bodyText && !studioMediaList.length) { showNotice('Empty Post', 'Please write something or attach a photo/video first.'); return; }
+        const text = document.getElementById('studioPostTextarea').value.trim();
+        if (!text && !studioMediaList.length) { showNotice('Empty Post', 'Write text or add photo/video before posting.'); return; }
 
-        const selectedPriv = document.getElementById('composerPrivacySelect').value || activePrivacy || 'public';
-        updateDefaultPrivacyFromSetting(selectedPriv);
-
+        const chosenPrivacy = document.getElementById('composerPrivacySelect').value || activePrivacy || 'public';
         publishToHomeFeedAndProfile({
           authorName: currentUser.name,
           authorEmail: ensureActiveAccountEmail(),
-          body: bodyText,
+          sourceLabel: 'Post',
+          body: text,
           media: studioMediaList.slice(),
+          privacy: chosenPrivacy,
           bgColor: studioBgColor,
           textColor: studioTextColor,
-          fontSize: studioFontSizePx + 'px',
-          privacy: selectedPriv
+          fontSize: studioFontSizePx + 'px'
         });
 
-        resetStudioEditor();
-        document.getElementById('postStudioWindow').classList.add('hidden');
-        document.getElementById('openMindComposerBar').classList.remove('hidden');
+        document.getElementById('studioPostTextarea').value = '';
+        studioMediaList = [];
+        studioBgColor = '#ffffff';
+        studioTextColor = '#050505';
+        const box = document.getElementById('studioCanvasBox');
+        box.style.backgroundColor = '#ffffff';
+        box.style.color = '#050505';
+        setOfficeFontSize('studio', 18);
+        renderStudioMediaPreview();
+        closePostStudio();
       });
 
-      function renderPostCardHtml(p, boxKey, allowDelete = false) {
+      function renderGreatReelsBarHtml() {
+        if (!greatReels.length) return '';
+        return `
+          <div class="gb-great-reels-box">
+            <strong style="font-size:14px;font-weight:900;">Great Reels</strong>
+            <div class="gb-reels-row">
+              ${greatReels.map(r => `
+                <div class="gb-reel-card">
+                  <video src="${escapeHtml(r.videoUrl)}" controls playsinline class="gb-reel-video"></video>
+                  <div class="gb-reel-meta">
+                    <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.caption || 'Great Reel')}</strong>
+                    <span style="color:var(--gb-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.author || currentUser.name)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function canCurrentUserSeePost(postObj) {
+        const priv = postObj.privacy || 'public';
+        if (priv === 'public') return true;
+        const myEmail = ensureActiveAccountEmail();
+        const authorEm = normalizeEmail(postObj.author_email);
+        if (!authorEm || authorEm === myEmail) return true;
+        if (priv === 'onlyme') return false;
+        if (priv === 'friends') {
+          const friends = (currentUser.social.friends || []).map(normalizeEmail);
+          return friends.includes(authorEm);
+        }
+        return true;
+      }
+
+      function renderSingleFeedCardHtml(p) {
+        const boxKey = `post:${p.id}`;
         const hasStyledBg = p.bgColor && p.bgColor !== '#ffffff';
-        const textStyle = `font-weight:${p.isBold ? '800' : (hasStyledBg ? '800' : '400')};font-size:${p.fontSize || '18px'};font-family:${p.fontFamily || 'inherit'};`;
+        const textStyle = `font-weight:${p.isBold ? '800' : '400'};font-size:${p.fontSize || '18px'};font-family:${p.fontFamily || 'inherit'};`;
         const bodyHtml = p.body
           ? (hasStyledBg
               ? `<div class="gb-full-styled-post-banner ${escapeHtml(p.frameClass || 'gb-frame-none')}" style="background-color:${escapeHtml(p.bgColor)};color:${escapeHtml(p.textColor || '#050505')};${textStyle}">${escapeHtml(p.body)}</div>`
               : `<div style="width:100%;line-height:1.5;white-space:pre-line;padding:4px 2px;${textStyle}">${escapeHtml(p.body)}</div>`)
           : '';
 
-        const authorName = p.author_name || p.author || currentUser.name;
-        const isOwn = normalizeEmail(p.author_email) === ensureActiveAccountEmail();
-        const avatarHtml = (isOwn && currentUser.avatarPhoto)
-          ? `<img src="${escapeHtml(currentUser.avatarPhoto)}" alt="User" />`
-          : escapeHtml(makeFirstLastInitials(authorName));
-
         return `
           <article class="gb-sketch-post-card ${hasStyledBg ? 'gb-frame-none' : escapeHtml(p.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(p.id)}" style="background-color:#ffffff;color:${escapeHtml(p.textColor || '#050505')};">
             <div class="gb-sketch-post-top">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="gb-avatar-circle" style="width:34px;height:34px;font-size:11px;cursor:default;">${avatarHtml}</div>
-                <div>
-                  <strong style="font-size:13px;">${escapeHtml(authorName)}</strong>
-                  <div style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(p.source_label ? p.source_label + ' • ' : '')}${escapeHtml(p.privacy || 'public')}</div>
-                </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:13px;">${escapeHtml(p.author_name || currentUser.name)}</strong>
+                ${p.source_label ? `<span class="gb-vivid-teal-badge">${escapeHtml(p.source_label)}</span>` : ''}
+                <span class="gb-sketch-public-pill">${escapeHtml(p.privacy || 'public')}</span>
               </div>
-              ${buildThreeDotsMenuHtml(p, boxKey, allowDelete)}
+              ${buildThreeDotsMenuHtml(p, boxKey, false)}
             </div>
             ${bodyHtml}
             ${renderPostMediaHtml(p.media)}
@@ -5206,146 +5208,130 @@
         `;
       }
 
-      function renderGreatReelsRowHtml() {
-        if (!greatReels.length) return '';
-        return `
-          <section class="gb-great-reels-box">
-            <strong style="font-size:14px;font-weight:900;">Great Reels</strong>
-            <div class="gb-reels-row">
-              ${greatReels.map(r => `
-                <div class="gb-reel-card">
-                  <video src="${escapeHtml(r.videoUrl)}" controls playsinline class="gb-reel-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(r.videoUrl)}"></video>
-                  <div class="gb-reel-meta">
-                    <strong>${escapeHtml(r.author || currentUser.name)}</strong>
-                    <span>${escapeHtml(r.caption || 'Great Reel')}</span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-        `;
-      }
-
-      function isPostVisibleToCurrentUser(p) {
-        const myEmail = ensureActiveAccountEmail();
-        const authorEm = normalizeEmail(p.author_email);
-        const priv = p.privacy || 'public';
-        if (priv === 'onlyme') return Boolean(myEmail && authorEm && authorEm === myEmail);
-        if (priv === 'friends') {
-          if (!myEmail || !authorEm) return true;
-          if (authorEm === myEmail) return true;
-          const friends = (currentUser.social.friends || []).map(normalizeEmail);
-          return friends.includes(authorEm);
-        }
-        return true;
-      }
-
       function renderHomeFeedStream() {
-        const hiddenIds = new Set(currentUser.social.hiddenPosts || []);
-        const visiblePosts = posts.filter(p => !hiddenIds.has(String(p.id)) && isPostVisibleToCurrentUser(p));
-
-        const chunks = [];
-        const reelsHtml = renderGreatReelsRowHtml();
-        if (reelsHtml) chunks.push(reelsHtml);
+        const streamEl = document.getElementById('homeFeedStream');
+        const hiddenSet = new Set((currentUser.social.hiddenPosts || []).map(String));
+        const visiblePosts = posts.filter(p => !hiddenSet.has(String(p.id)) && canCurrentUserSeePost(p));
 
         if (!visiblePosts.length) {
-          chunks.push(`<div class="gb-card" style="text-align:center;font-size:13px;color:var(--gb-text-muted);">No posts yet. Tap Create your post to publish.</div>`);
-          const sBar = buildMidFeedSuggestBarHtml();
-          if (sBar) chunks.push(sBar);
-        } else {
-          visiblePosts.forEach((p, idx) => {
-            chunks.push(renderPostCardHtml(p, `post:${p.id}`, false));
-            if (idx === 1) {
-              const sBar = buildMidFeedSuggestBarHtml();
-              if (sBar) chunks.push(sBar);
-            }
-          });
-          if (visiblePosts.length <= 1) {
-            const sBar = buildMidFeedSuggestBarHtml();
-            if (sBar) chunks.push(sBar);
-          }
+          streamEl.innerHTML = `
+            ${renderGreatReelsBarHtml()}
+            ${buildMidFeedSuggestBarHtml()}
+            <div class="gb-card" style="text-align:center;color:var(--gb-text-muted);font-size:13px;">
+              Your feed is ready. Create a post, upload a Story, or create a Page or Group.
+            </div>
+          `;
+          return;
         }
 
-        document.getElementById('homeFeedStream').innerHTML = chunks.join('');
+        const reelsBlock = renderGreatReelsBarHtml();
+        const midSuggestBlock = buildMidFeedSuggestBarHtml();
+        const parts = [];
+        let insertedReels = false;
+        let insertedSuggest = false;
+
+        visiblePosts.forEach((p, idx) => {
+          parts.push(renderSingleFeedCardHtml(p));
+          if (!insertedReels && reelsBlock && (idx === 0 || visiblePosts.length === 1)) {
+            parts.push(reelsBlock);
+            insertedReels = true;
+          }
+          if (!insertedSuggest && midSuggestBlock && (idx === 1 || (idx === 0 && !reelsBlock))) {
+            parts.push(midSuggestBlock);
+            insertedSuggest = true;
+          }
+        });
+
+        if (!insertedReels && reelsBlock) parts.push(reelsBlock);
+        if (!insertedSuggest && midSuggestBlock) parts.push(midSuggestBlock);
+
+        streamEl.innerHTML = parts.join('');
       }
 
       function renderProfilePosts() {
-        const myEmail = ensureActiveAccountEmail();
-        const myPosts = posts.filter(p => !myEmail || !p.author_email || normalizeEmail(p.author_email) === myEmail);
         const listEl = document.getElementById('profilePostsList');
+        const myEmail = ensureActiveAccountEmail();
+        const myPosts = posts.filter(p => !p.author_email || normalizeEmail(p.author_email) === myEmail);
+
         if (!myPosts.length) {
-          listEl.innerHTML = `<div class="gb-card" style="text-align:center;font-size:13px;color:var(--gb-text-muted);">No profile posts yet.</div>`;
+          listEl.innerHTML = `<div class="gb-card" style="text-align:center;color:var(--gb-text-muted);font-size:13px;">No profile posts yet.</div>`;
           return;
         }
-        listEl.innerHTML = myPosts.map(p => renderPostCardHtml(p, `post:${p.id}`, true)).join('');
+        listEl.innerHTML = myPosts.map(p => {
+          const boxKey = `post:${p.id}`;
+          const hasStyledBg = p.bgColor && p.bgColor !== '#ffffff';
+          const textStyle = `font-weight:${p.isBold ? '800' : '400'};font-size:${p.fontSize || '18px'};font-family:${p.fontFamily || 'inherit'};`;
+          const bodyHtml = p.body
+            ? (hasStyledBg
+                ? `<div class="gb-full-styled-post-banner ${escapeHtml(p.frameClass || 'gb-frame-none')}" style="background-color:${escapeHtml(p.bgColor)};color:${escapeHtml(p.textColor || '#050505')};${textStyle}">${escapeHtml(p.body)}</div>`
+                : `<div style="width:100%;line-height:1.5;white-space:pre-line;padding:4px 2px;${textStyle}">${escapeHtml(p.body)}</div>`)
+            : '';
+
+          return `
+            <article class="gb-sketch-post-card ${hasStyledBg ? 'gb-frame-none' : escapeHtml(p.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(p.id)}" style="background-color:#ffffff;color:${escapeHtml(p.textColor || '#050505')};">
+              <div class="gb-sketch-post-top">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:13px;">${escapeHtml(p.author_name || currentUser.name)}</strong>
+                  ${p.source_label ? `<span class="gb-vivid-teal-badge">${escapeHtml(p.source_label)}</span>` : ''}
+                  <span class="gb-sketch-public-pill">${escapeHtml(p.privacy || 'public')}</span>
+                </div>
+                ${buildThreeDotsMenuHtml(p, boxKey, true)}
+              </div>
+              ${bodyHtml}
+              ${renderPostMediaHtml(p.media)}
+              ${buildPostActionBarAndCommentsHtml(p, boxKey)}
+            </article>
+          `;
+        }).join('');
       }
 
       function findPostLikeEntryById(postId) {
-        const idStr = String(postId);
-        const direct = posts.find(p => String(p.id) === idStr);
-        if (direct) return direct;
+        const sid = String(postId);
+        const mainP = posts.find(p => String(p.id) === sid);
+        if (mainP) return mainP;
         for (const pg of pages) {
-          const found = (pg.posts || []).find(p => String(p.id) === idStr);
-          if (found) return found;
+          const hit = (pg.posts || []).find(p => String(p.id) === sid);
+          if (hit) return hit;
         }
         for (const grp of groups) {
-          const found = (grp.posts || []).find(p => String(p.id) === idStr);
-          if (found) return found;
+          const hit = (grp.posts || []).find(p => String(p.id) === sid);
+          if (hit) return hit;
         }
         return null;
       }
 
-      function mutatePostEverywhere(postId, updaterFn) {
-        const idStr = String(postId);
-        let touchedPageOwner = '';
-        let touchedGroupOwner = '';
-
-        posts = posts.map(p => String(p.id) === idStr ? updaterFn(p) : p);
+      function mutatePostEverywhere(postId, fn) {
+        const sid = String(postId);
+        posts = posts.map(p => String(p.id) === sid ? fn(p) : p);
         saveJsonArray(STORAGE_POSTS_KEY, posts);
 
+        let touchedPage = null;
         pages = pages.map(pg => {
-          const arr = Array.isArray(pg.posts) ? pg.posts : [];
-          if (!arr.some(item => String(item.id) === idStr)) return pg;
-          touchedPageOwner = pg.owner_email || currentUser.email;
-          const updatedPg = { ...pg, posts: arr.map(item => String(item.id) === idStr ? updaterFn(item) : item) };
-          syncPageToSupabase(updatedPg, touchedPageOwner);
-          return updatedPg;
+          const nextPosts = (pg.posts || []).map(p => String(p.id) === sid ? fn(p) : p);
+          if (nextPosts !== pg.posts) {
+            touchedPage = { ...pg, posts: nextPosts };
+            return touchedPage;
+          }
+          return pg;
         });
-        saveJsonArray(STORAGE_PAGES_KEY, pages);
+        if (touchedPage) {
+          saveJsonArray(STORAGE_PAGES_KEY, pages);
+          syncPageToSupabase(touchedPage, currentUser.email);
+        }
 
+        let touchedGroup = null;
         groups = groups.map(grp => {
-          const arr = Array.isArray(grp.posts) ? grp.posts : [];
-          if (!arr.some(item => String(item.id) === idStr)) return grp;
-          touchedGroupOwner = grp.owner_email || currentUser.email;
-          const updatedGrp = { ...grp, posts: arr.map(item => String(item.id) === idStr ? updaterFn(item) : item) };
-          syncGroupToSupabase(updatedGrp, touchedGroupOwner);
-          return updatedGrp;
+          const nextPosts = (grp.posts || []).map(p => String(p.id) === sid ? fn(p) : p);
+          if (nextPosts !== grp.posts) {
+            touchedGroup = { ...grp, posts: nextPosts };
+            return touchedGroup;
+          }
+          return grp;
         });
-        saveJsonArray(STORAGE_GROUPS_KEY, groups);
-      }
-
-      function deletePostEverywhere(postId) {
-        const idStr = String(postId);
-        posts = posts.filter(p => String(p.id) !== idStr);
-        saveJsonArray(STORAGE_POSTS_KEY, posts);
-
-        pages = pages.map(pg => {
-          const arr = Array.isArray(pg.posts) ? pg.posts : [];
-          if (!arr.some(item => String(item.id) === idStr)) return pg;
-          const updatedPg = { ...pg, posts: arr.filter(item => String(item.id) !== idStr) };
-          syncPageToSupabase(updatedPg, pg.owner_email || currentUser.email);
-          return updatedPg;
-        });
-        saveJsonArray(STORAGE_PAGES_KEY, pages);
-
-        groups = groups.map(grp => {
-          const arr = Array.isArray(grp.posts) ? grp.posts : [];
-          if (!arr.some(item => String(item.id) === idStr)) return grp;
-          const updatedGrp = { ...grp, posts: arr.filter(item => String(item.id) !== idStr) };
-          syncGroupToSupabase(updatedGrp, grp.owner_email || currentUser.email);
-          return updatedGrp;
-        });
-        saveJsonArray(STORAGE_GROUPS_KEY, groups);
+        if (touchedGroup) {
+          saveJsonArray(STORAGE_GROUPS_KEY, groups);
+          syncGroupToSupabase(touchedGroup, currentUser.email);
+        }
       }
 
       function refreshAllPostViews() {
@@ -5355,196 +5341,79 @@
         if (activeGroupId) renderActiveGroupPosts();
       }
 
-      function toggleOrSetPostReaction(postId, emojiOrDefault = '👍') {
-        const idStr = String(postId);
-        const myKey = ensureActiveAccountEmail() || 'me';
-        const myName = currentUser.name || 'GREAT BOOK Member';
+      function applyPostReactionEmoji(postId, emoji) {
+        if (!postId) return;
+        const chosen = emoji || '👍';
+        const userKey = ensureActiveAccountEmail() || 'me';
+        const userName = currentUser.name || 'GREAT BOOK Member';
 
-        mutatePostEverywhere(idStr, item => {
-          const list = getPostReactionsList(item).slice();
-          const idx = list.findIndex(r => r.userKey === myKey);
-          let nextEmoji = '';
-
-          if (emojiOrDefault === '__TOGGLE_DEFAULT__') {
-            if (idx >= 0) {
-              list.splice(idx, 1);
-              nextEmoji = '';
-            } else {
-              nextEmoji = '👍';
-              list.push({ userKey: myKey, userName: myName, emoji: nextEmoji });
-              playFacebookReactionSound();
-            }
-          } else {
-            if (idx >= 0 && list[idx].emoji === emojiOrDefault) {
-              list.splice(idx, 1);
-              nextEmoji = '';
-            } else {
-              nextEmoji = emojiOrDefault || '👍';
-              const entry = { userKey: myKey, userName: myName, emoji: nextEmoji };
-              if (idx >= 0) list[idx] = entry;
-              else list.push(entry);
-              playFacebookReactionSound();
-            }
+        mutatePostEverywhere(postId, item => {
+          const existingList = getPostReactionsList(item).slice();
+          const idx = existingList.findIndex(r => r.userKey === userKey);
+          if (idx >= 0 && existingList[idx].emoji === chosen) {
+            existingList.splice(idx, 1);
+            return { ...item, reactionsList: existingList, userReaction: '' };
           }
-
-          return {
-            ...item,
-            reactionsList: list,
-            userReaction: nextEmoji
-          };
+          const nextEntry = { userKey, userName, emoji: chosen };
+          if (idx >= 0) existingList[idx] = nextEntry;
+          else existingList.push(nextEntry);
+          return { ...item, reactionsList: existingList, userReaction: chosen };
         });
 
-        poppedReactionPostId = idStr;
         openTrayPostKey = '';
         openAllEmojisPostKey = '';
+        poppedReactionPostId = String(postId);
+        playFacebookReactionSound();
         refreshAllPostViews();
+
         setTimeout(() => {
-          if (poppedReactionPostId === idStr) {
+          if (String(poppedReactionPostId) === String(postId)) {
             poppedReactionPostId = '';
             refreshAllPostViews();
           }
         }, 560);
       }
 
-      function openReactionsModalForPost(postId) {
+      function openReactionsListModalForPost(postId) {
         const postObj = findPostLikeEntryById(postId);
         const bodyEl = document.getElementById('reactionsListBody');
-        if (!postObj) { bodyEl.innerHTML = '<div>No reactions yet.</div>'; }
-        else {
-          const list = getPostReactionsList(postObj);
-          bodyEl.innerHTML = list.length
-            ? list.map(r => `<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#f8fafc;border-radius:8px;"><strong>${escapeHtml(r.userName || 'GREAT BOOK Member')}</strong><span style="font-size:18px;">${escapeHtml(r.emoji || '👍')}</span></div>`).join('')
-            : `<div style="color:var(--gb-text-muted);">No reactions yet.</div>`;
+        if (!postObj || !bodyEl) return;
+        const list = getPostReactionsList(postObj);
+        if (!list.length) {
+          bodyEl.innerHTML = `<div style="color:var(--gb-text-muted);text-align:center;padding:8px;">No reactions yet.</div>`;
+        } else {
+          bodyEl.innerHTML = list.map(r => `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+              <strong style="font-size:13px;">${escapeHtml(r.userName || 'GREAT BOOK Member')}</strong>
+              <span style="font-size:18px;">${escapeHtml(r.emoji || '👍')}</span>
+            </div>
+          `).join('');
         }
         document.getElementById('reactionsListModal').classList.remove('hidden');
       }
 
-      function addCommentToPost(postId, text) {
-        const clean = String(text || '').trim();
-        if (!clean) return;
-        const newComment = {
-          id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-          author: currentUser.name,
-          text: clean,
-          userReaction: '',
-          reactionsList: [],
-          replies: []
-        };
-        mutatePostEverywhere(postId, item => ({
-          ...item,
-          comments: [...(Array.isArray(item.comments) ? item.comments : []), newComment]
-        }));
-        openCommentBoxPostKey = `post:${postId}`;
-        refreshAllPostViews();
-      }
-
       function toggleCommentReaction(postId, commentId) {
-        const myKey = ensureActiveAccountEmail() || 'me';
-        const myName = currentUser.name || 'GREAT BOOK Member';
+        const userKey = ensureActiveAccountEmail() || 'me';
+        const userName = currentUser.name || 'GREAT BOOK Member';
 
-        mutatePostEverywhere(postId, item => ({
-          ...item,
-          comments: (Array.isArray(item.comments) ? item.comments : []).map(c => {
+        mutatePostEverywhere(postId, item => {
+          const nextComments = (item.comments || []).map(c => {
             if (String(c.id) !== String(commentId)) return c;
             const list = getCommentReactionsList(c).slice();
-            const idx = list.findIndex(r => r.userKey === myKey);
-            let nextReac = '';
+            const idx = list.findIndex(r => r.userKey === userKey);
             if (idx >= 0) {
               list.splice(idx, 1);
-              nextReac = '';
-            } else {
-              nextReac = '👍';
-              list.push({ userKey: myKey, userName: myName, emoji: nextReac });
-              playFacebookReactionSound();
+              return { ...c, reactionsList: list, userReaction: '' };
             }
-            return { ...c, reactionsList: list, userReaction: nextReac };
-          })
-        }));
-        openCommentBoxPostKey = `post:${postId}`;
-        refreshAllPostViews();
-      }
-
-      function addReplyToComment(postId, commentId, replyText) {
-        const clean = String(replyText || '').trim();
-        if (!clean) return;
-        const newReply = {
-          id: 'rep-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-          author: currentUser.name,
-          text: clean
-        };
-        mutatePostEverywhere(postId, item => ({
-          ...item,
-          comments: (Array.isArray(item.comments) ? item.comments : []).map(c => {
-            if (String(c.id) !== String(commentId)) return c;
-            return { ...c, replies: [...(Array.isArray(c.replies) ? c.replies : []), newReply] };
-          })
-        }));
-        activeReplyTargetCommentId = null;
-        openCommentBoxPostKey = `post:${postId}`;
-        refreshAllPostViews();
-      }
-
-      function openShareOrAudienceModal(postId, mode = 'share') {
-        pendingSharePostId = String(postId);
-        shareModalMode = mode;
-        const postObj = findPostLikeEntryById(postId);
-        const currentPriv = (postObj && postObj.privacy) || 'public';
-        document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === currentPriv); });
-
-        const titleEl = document.getElementById('shareAudienceModalTitle');
-        const confirmBtn = document.getElementById('confirmShareModalBtn');
-        if (mode === 'audience') {
-          titleEl.textContent = 'Edit Audience';
-          confirmBtn.textContent = 'Save Audience';
-          confirmBtn.classList.remove('hidden');
-        } else {
-          titleEl.textContent = 'Share';
-          confirmBtn.textContent = 'Post';
-          confirmBtn.classList.remove('hidden');
-        }
-        document.getElementById('shareAudienceModal').classList.remove('hidden');
-      }
-
-      document.getElementById('cancelShareAudienceBtn').addEventListener('click', () => {
-        pendingSharePostId = null;
-        document.getElementById('shareAudienceModal').classList.add('hidden');
-      });
-
-      document.getElementById('confirmShareModalBtn').addEventListener('click', () => {
-        if (!pendingSharePostId) return;
-        const chosenRadio = document.querySelector('.existing-share-radio:checked');
-        const chosenAudience = chosenRadio ? chosenRadio.value : 'public';
-        const targetId = pendingSharePostId;
-        const mode = shareModalMode;
-        pendingSharePostId = null;
-        document.getElementById('shareAudienceModal').classList.add('hidden');
-
-        if (mode === 'audience') {
-          mutatePostEverywhere(targetId, item => ({ ...item, privacy: chosenAudience }));
-          refreshAllPostViews();
-          return;
-        }
-
-        const sourcePost = findPostLikeEntryById(targetId);
-        if (!sourcePost) return;
-
-        mutatePostEverywhere(targetId, item => ({ ...item, shareCount: Number(item.shareCount || 0) + 1 }));
-
-        publishToHomeFeedAndProfile({
-          authorName: currentUser.name,
-          authorEmail: ensureActiveAccountEmail(),
-          sourceLabel: `Shared from ${sourcePost.author_name || sourcePost.author || 'GREAT BOOK'}`,
-          body: sourcePost.body || '',
-          media: Array.isArray(sourcePost.media) ? sourcePost.media.slice() : [],
-          bgColor: sourcePost.bgColor || '#ffffff',
-          textColor: sourcePost.textColor || '#050505',
-          isBold: Boolean(sourcePost.isBold),
-          fontSize: sourcePost.fontSize || '18px',
-          fontFamily: sourcePost.fontFamily || 'inherit',
-          frameClass: sourcePost.frameClass || 'gb-frame-none',
-          privacy: chosenAudience
+            list.push({ userKey, userName, emoji: '👍' });
+            return { ...c, reactionsList: list, userReaction: '👍' };
+          });
+          return { ...item, comments: nextComments };
         });
-      });
+
+        playFacebookReactionSound();
+        refreshAllPostViews();
+      }
 
       document.getElementById('cancelProfileDeleteBtn').addEventListener('click', () => {
         pendingDeleteTarget = null;
@@ -5553,92 +5422,102 @@
 
       document.getElementById('confirmProfileDeleteBtn').addEventListener('click', () => {
         if (!pendingDeleteTarget) return;
-        const target = pendingDeleteTarget;
-        pendingDeleteTarget = null;
-        document.getElementById('profileDeleteConfirmModal').classList.add('hidden');
+        const { kind, id } = pendingDeleteTarget;
 
-        if (target.kind === 'post') {
-          deletePostEverywhere(target.id);
-          refreshAllPostViews();
-          showNotice('Post Deleted', 'Post removed.', 3000, 'info');
-        } else if (target.kind === 'page') {
-          pages = pages.filter(pg => String(pg.id) !== String(target.id));
+        if (kind === 'page') {
+          pages = pages.filter(pg => String(pg.id) !== String(id));
           saveJsonArray(STORAGE_PAGES_KEY, pages);
-          deletePageFromSupabase(target.id);
-          currentUser.social.followedPages = (currentUser.social.followedPages || []).filter(id => String(id) !== String(target.id));
-          persistAccount();
-          activePageId = pages.length ? pages[0].id : null;
-          if (activePageId) {
-            openPageWorkspace(activePageId);
-          } else {
+          deletePageFromSupabase(id);
+          if (String(activePageId) === String(id)) {
+            activePageId = null;
             document.getElementById('activePageWorkspace').classList.add('hidden');
             document.getElementById('pagesDirectoryCard').classList.remove('hidden');
-            document.getElementById('createPageBuilderBox').classList.remove('hidden');
           }
           renderPagesBox();
-          showNotice('Page Deleted', 'Page permanently deleted.', 3500, 'info');
-        } else if (target.kind === 'group') {
-          groups = groups.filter(grp => String(grp.id) !== String(target.id));
+        } else if (kind === 'group') {
+          groups = groups.filter(grp => String(grp.id) !== String(id));
           saveJsonArray(STORAGE_GROUPS_KEY, groups);
-          deleteGroupFromSupabase(target.id);
-          currentUser.social.joinedGroups = (currentUser.social.joinedGroups || []).filter(id => String(id) !== String(target.id));
-          persistAccount();
-          activeGroupId = groups.length ? groups[0].id : null;
-          if (activeGroupId) {
-            openGroupWorkspace(activeGroupId);
-          } else {
+          deleteGroupFromSupabase(id);
+          if (String(activeGroupId) === String(id)) {
+            activeGroupId = null;
             document.getElementById('activeGroupWorkspace').classList.add('hidden');
             document.getElementById('groupsDirectoryCard').classList.remove('hidden');
-            document.getElementById('createGroupBuilderBox').classList.remove('hidden');
           }
           renderGroupsBox();
-          showNotice('Group Deleted', 'Group permanently deleted.', 3500, 'info');
-        }
-      });
+        } else {
+          posts = posts.filter(p => String(p.id) !== String(id));
+          saveJsonArray(STORAGE_POSTS_KEY, posts);
+          pages = pages.map(pg => ({ ...pg, posts: (pg.posts || []).filter(p => String(p.id) !== String(id)) }));
+          saveJsonArray(STORAGE_PAGES_KEY, pages);
+          const touchedPg = pages.find(pg => String(pg.id) === String(activePageId));
+          if (touchedPg) syncPageToSupabase(touchedPg, currentUser.email);
 
-      document.addEventListener('pointerdown', e => {
-        const likeBtn = e.target.closest('.like-action-btn');
-        if (!likeBtn) return;
-        const postId = likeBtn.getAttribute('data-like-post-id');
-        if (!postId) return;
-        const boxKey = `post:${postId}`;
-        longPressFiredForKey = '';
-        if (longPressTimer) clearTimeout(longPressTimer);
-        longPressTimer = setTimeout(() => {
-          longPressFiredForKey = boxKey;
-          openTrayPostKey = boxKey;
-          openAllEmojisPostKey = '';
-          openThreeDotsPostKey = '';
+          groups = groups.map(grp => ({ ...grp, posts: (grp.posts || []).filter(p => String(p.id) !== String(id)) }));
+          saveJsonArray(STORAGE_GROUPS_KEY, groups);
+          const touchedGrp = groups.find(grp => String(grp.id) === String(activeGroupId));
+          if (touchedGrp) syncGroupToSupabase(touchedGrp, currentUser.email);
+
           refreshAllPostViews();
-        }, 420);
+        }
+
+        pendingDeleteTarget = null;
+        document.getElementById('profileDeleteConfirmModal').classList.add('hidden');
       });
 
-      document.addEventListener('pointerup', () => { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } });
-      document.addEventListener('pointercancel', () => { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } });
+      document.getElementById('cancelShareAudienceBtn').addEventListener('click', () => {
+        pendingSharePostId = null;
+        document.getElementById('shareAudienceModal').classList.add('hidden');
+      });
+
+      document.getElementById('confirmShareModalBtn').addEventListener('click', () => {
+        if (!pendingSharePostId) return;
+        const checked = document.querySelector('.existing-share-radio:checked');
+        const audVal = checked ? checked.value : 'public';
+
+        if (shareModalMode === 'audience') {
+          mutatePostEverywhere(pendingSharePostId, item => ({ ...item, privacy: audVal }));
+          pendingSharePostId = null;
+          document.getElementById('shareAudienceModal').classList.add('hidden');
+          refreshAllPostViews();
+          return;
+        }
+
+        const srcPost = findPostLikeEntryById(pendingSharePostId);
+        if (srcPost) {
+          mutatePostEverywhere(pendingSharePostId, item => ({ ...item, shareCount: Number(item.shareCount || 0) + 1 }));
+          publishToHomeFeedAndProfile({
+            authorName: currentUser.name,
+            authorEmail: ensureActiveAccountEmail(),
+            sourceLabel: 'Shared Post',
+            body: srcPost.body || '',
+            media: Array.isArray(srcPost.media) ? srcPost.media.slice() : [],
+            bgColor: srcPost.bgColor || '#ffffff',
+            textColor: srcPost.textColor || '#050505',
+            isBold: Boolean(srcPost.isBold),
+            fontSize: srcPost.fontSize || '18px',
+            fontFamily: srcPost.fontFamily || 'inherit',
+            frameClass: srcPost.frameClass || 'gb-frame-none',
+            privacy: audVal
+          });
+        }
+        pendingSharePostId = null;
+        document.getElementById('shareAudienceModal').classList.add('hidden');
+        refreshAllPostViews();
+      });
 
       document.addEventListener('click', e => {
-        const storyDelBtn = e.target.closest('.delete-story-item-btn');
-        if (storyDelBtn) {
-          const sid = storyDelBtn.getAttribute('data-delete-story-id');
+        const delStoryBtn = e.target.closest('.delete-story-item-btn');
+        if (delStoryBtn) {
+          const sid = delStoryBtn.getAttribute('data-delete-story-id');
           topStories = topStories.filter(s => String(s.id) !== String(sid));
           saveJsonArray(STORAGE_STORIES_KEY, topStories);
           renderTopStories();
           return;
         }
 
-        const mediaEl = e.target.closest('.lightbox-trigger-media');
-        if (mediaEl) {
-          openMediaLightbox(mediaEl.getAttribute('data-media-type') || 'image', mediaEl.getAttribute('data-media-url') || '');
-          return;
-        }
-
-        const rmStudioMediaBtn = e.target.closest('.remove-studio-media-btn');
-        if (rmStudioMediaBtn) {
-          const idx = Number(rmStudioMediaBtn.getAttribute('data-remove-studio-media-idx'));
-          if (!Number.isNaN(idx)) {
-            studioMediaList.splice(idx, 1);
-            renderStudioMediaPreview();
-          }
+        const lbTrigger = e.target.closest('.lightbox-trigger-media');
+        if (lbTrigger) {
+          openMediaLightbox(lbTrigger.getAttribute('data-media-type') || 'image', lbTrigger.getAttribute('data-media-url') || '');
           return;
         }
 
@@ -5654,16 +5533,17 @@
         const deleteReqBtn = e.target.closest('.delete-friend-req-btn');
         if (deleteReqBtn) { deleteIncomingFriendRequest(deleteReqBtn.getAttribute('data-delete-req-email')); return; }
 
-        const removeSuggBtn = e.target.closest('.remove-suggest-btn');
-        if (removeSuggBtn) { removeSuggestionCard(removeSuggBtn.getAttribute('data-remove-sugg-email')); return; }
+        const remSuggBtn = e.target.closest('.remove-suggest-btn');
+        if (remSuggBtn) { removeSuggestionCard(remSuggBtn.getAttribute('data-remove-sugg-email')); return; }
 
         const unfriendBtn = e.target.closest('.unfriend-user-btn');
         if (unfriendBtn) { unfriendUser(unfriendBtn.getAttribute('data-unfriend-email')); return; }
 
-        const peerBtn = e.target.closest('.select-messenger-peer-btn');
-        if (peerBtn) {
-          selectedMessengerPeerId = peerBtn.getAttribute('data-msg-peer-id') || '';
+        const msgPeerBtn = e.target.closest('.select-messenger-peer-btn');
+        if (msgPeerBtn) {
+          selectedMessengerPeerId = msgPeerBtn.getAttribute('data-msg-peer-id') || '';
           switchView('messenger');
+          renderGreatMessengerView();
           return;
         }
 
@@ -5675,7 +5555,7 @@
 
         const followPageBtn = e.target.closest('.toggle-follow-page-btn');
         if (followPageBtn) {
-          const pid = followPageBtn.getAttribute('data-follow-page-id');
+          const pid = String(followPageBtn.getAttribute('data-follow-page-id'));
           const arr = currentUser.social.followedPages || [];
           currentUser.social.followedPages = arr.includes(pid) ? arr.filter(x => x !== pid) : [...arr, pid];
           persistAccount();
@@ -5691,7 +5571,7 @@
 
         const joinGroupBtn = e.target.closest('.toggle-join-group-btn');
         if (joinGroupBtn) {
-          const gid = joinGroupBtn.getAttribute('data-join-group-id');
+          const gid = String(joinGroupBtn.getAttribute('data-join-group-id'));
           const arr = currentUser.social.joinedGroups || [];
           currentUser.social.joinedGroups = arr.includes(gid) ? arr.filter(x => x !== gid) : [...arr, gid];
           persistAccount();
@@ -5702,8 +5582,8 @@
         const dotsBtn = e.target.closest('.three-dots-menu-btn');
         if (dotsBtn) {
           const pid = dotsBtn.getAttribute('data-dots-post-id');
-          const key = `post:${pid}`;
-          openThreeDotsPostKey = (openThreeDotsPostKey === key) ? '' : key;
+          const boxKey = `post:${pid}`;
+          openThreeDotsPostKey = (openThreeDotsPostKey === boxKey) ? '' : boxKey;
           openTrayPostKey = '';
           openAllEmojisPostKey = '';
           refreshAllPostViews();
@@ -5715,20 +5595,29 @@
           const act = menuActionBtn.getAttribute('data-menu-action');
           const pid = menuActionBtn.getAttribute('data-menu-post-id');
           openThreeDotsPostKey = '';
+
           if (act === 'save') {
-            const saved = currentUser.social.savedPosts || [];
-            currentUser.social.savedPosts = saved.includes(String(pid)) ? saved.filter(x => x !== String(pid)) : [...saved, String(pid)];
+            const saved = new Set((currentUser.social.savedPosts || []).map(String));
+            if (saved.has(String(pid))) saved.delete(String(pid));
+            else saved.add(String(pid));
+            currentUser.social.savedPosts = Array.from(saved);
             persistAccount();
             refreshAllPostViews();
           } else if (act === 'copy') {
-            try { navigator.clipboard.writeText(window.location.href); } catch (err) {}
+            const linkUrl = `${window.location.origin}${window.location.pathname}#post-${pid}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(linkUrl).catch(() => {});
             refreshAllPostViews();
           } else if (act === 'edit') {
             openEditPostModalForId(pid);
           } else if (act === 'audience') {
-            openShareOrAudienceModal(pid, 'audience');
+            pendingSharePostId = pid;
+            shareModalMode = 'audience';
+            document.getElementById('shareAudienceModalTitle').textContent = 'Edit Audience';
+            document.getElementById('confirmShareModalBtn').textContent = 'Save Audience';
+            document.getElementById('confirmShareModalBtn').classList.remove('hidden');
+            document.getElementById('shareAudienceModal').classList.remove('hidden');
           } else if (act === 'hide') {
-            const hidden = new Set(currentUser.social.hiddenPosts || []);
+            const hidden = new Set((currentUser.social.hiddenPosts || []).map(String));
             hidden.add(String(pid));
             currentUser.social.hiddenPosts = Array.from(hidden);
             persistAccount();
@@ -5736,49 +5625,61 @@
           } else if (act === 'delete') {
             pendingDeleteTarget = { kind: 'post', id: String(pid) };
             document.getElementById('deleteConfirmTitle').textContent = 'Delete Post?';
-            document.getElementById('deleteConfirmDesc').textContent = 'This post will be removed.';
+            document.getElementById('deleteConfirmDesc').textContent = 'This post will only be removed because you chose Delete post.';
             document.getElementById('profileDeleteConfirmModal').classList.remove('hidden');
           }
-          return;
-        }
-
-        const likeBtn = e.target.closest('.like-action-btn');
-        if (likeBtn) {
-          const postId = likeBtn.getAttribute('data-like-post-id');
-          const boxKey = `post:${postId}`;
-          if (longPressFiredForKey === boxKey) {
-            longPressFiredForKey = '';
-            return;
-          }
-          toggleOrSetPostReaction(postId, '__TOGGLE_DEFAULT__');
-          return;
-        }
-
-        const trayEmojiBtn = e.target.closest('.tray-pick-emoji-btn');
-        if (trayEmojiBtn) {
-          toggleOrSetPostReaction(trayEmojiBtn.getAttribute('data-tray-post-id'), trayEmojiBtn.getAttribute('data-tray-emoji') || '👍');
           return;
         }
 
         const openAllBtn = e.target.closest('.open-all-emojis-btn');
         if (openAllBtn) {
           const pid = openAllBtn.getAttribute('data-open-all-emojis-post-id');
-          openAllEmojisPostKey = (openAllEmojisPostKey === `post:${pid}`) ? '' : `post:${pid}`;
+          const boxKey = `post:${pid}`;
+          openAllEmojisPostKey = (openAllEmojisPostKey === boxKey) ? '' : boxKey;
           refreshAllPostViews();
+          return;
+        }
+
+        const trayPickBtn = e.target.closest('.tray-pick-emoji-btn');
+        if (trayPickBtn) {
+          applyPostReactionEmoji(trayPickBtn.getAttribute('data-tray-post-id'), trayPickBtn.getAttribute('data-tray-emoji'));
+          return;
+        }
+
+        const likeBtn = e.target.closest('.like-action-btn');
+        if (likeBtn) {
+          const pid = likeBtn.getAttribute('data-like-post-id');
+          const boxKey = `post:${pid}`;
+          if (longPressFiredForKey === boxKey) {
+            longPressFiredForKey = '';
+            return;
+          }
+          if (openTrayPostKey === boxKey) {
+            openTrayPostKey = '';
+            openAllEmojisPostKey = '';
+            refreshAllPostViews();
+            return;
+          }
+          const postObj = findPostLikeEntryById(pid);
+          const reactionsArr = postObj ? getPostReactionsList(postObj) : [];
+          const myKey = ensureActiveAccountEmail() || 'me';
+          const myEntry = reactionsArr.find(r => r.userKey === myKey);
+          const curEmoji = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
+          applyPostReactionEmoji(pid, curEmoji || '👍');
           return;
         }
 
         const viewReacBtn = e.target.closest('.view-reactions-count-btn');
         if (viewReacBtn) {
-          openReactionsModalForPost(viewReacBtn.getAttribute('data-view-reactions-post-id'));
+          openReactionsListModalForPost(viewReacBtn.getAttribute('data-view-reactions-post-id'));
           return;
         }
 
         const cmtBtn = e.target.closest('.comment-strip-btn');
         if (cmtBtn) {
           const pid = cmtBtn.getAttribute('data-comment-post-id');
-          const key = `post:${pid}`;
-          openCommentBoxPostKey = (openCommentBoxPostKey === key) ? '' : key;
+          const boxKey = `post:${pid}`;
+          openCommentBoxPostKey = (openCommentBoxPostKey === boxKey) ? '' : boxKey;
           refreshAllPostViews();
           return;
         }
@@ -5787,38 +5688,74 @@
         if (submitCmtBtn) {
           const card = submitCmtBtn.closest('[data-post-card-id]');
           const inp = card && card.querySelector('.active-comment-input');
-          if (card && inp) { addCommentToPost(card.getAttribute('data-post-card-id'), inp.value); inp.value = ''; }
+          const txt = inp ? inp.value.trim() : '';
+          if (!card || !txt) return;
+          const pid = card.getAttribute('data-post-card-id');
+          mutatePostEverywhere(pid, item => {
+            const nextC = Array.isArray(item.comments) ? item.comments.slice() : [];
+            nextC.push({ id: 'cmt-' + Date.now(), author: currentUser.name, text: txt, reactionsList: [], replies: [] });
+            return { ...item, comments: nextC };
+          });
+          openCommentBoxPostKey = `post:${pid}`;
+          refreshAllPostViews();
           return;
         }
 
         const cmtReactBtn = e.target.closest('.comment-react-btn');
         if (cmtReactBtn) {
           const card = cmtReactBtn.closest('[data-post-card-id]');
-          if (card) toggleCommentReaction(card.getAttribute('data-post-card-id'), cmtReactBtn.getAttribute('data-react-comment-id'));
+          const cid = cmtReactBtn.getAttribute('data-react-comment-id');
+          if (card && cid) {
+            toggleCommentReaction(card.getAttribute('data-post-card-id'), cid);
+          }
           return;
         }
 
         const openReplyBtn = e.target.closest('.open-reply-input-btn');
         if (openReplyBtn) {
-          const cid = openReplyBtn.getAttribute('data-reply-to-comment-id');
           const card = openReplyBtn.closest('[data-post-card-id]');
-          activeReplyTargetCommentId = (String(activeReplyTargetCommentId) === String(cid)) ? null : cid;
-          if (card) openCommentBoxPostKey = `post:${card.getAttribute('data-post-card-id')}`;
-          refreshAllPostViews();
+          const cid = openReplyBtn.getAttribute('data-reply-to-comment-id');
+          if (card && cid) {
+            activeReplyTargetCommentId = cid;
+            openCommentBoxPostKey = `post:${card.getAttribute('data-post-card-id')}`;
+            refreshAllPostViews();
+          }
           return;
         }
 
         const submitReplyBtn = e.target.closest('.submit-reply-btn');
         if (submitReplyBtn) {
-          const cid = submitReplyBtn.getAttribute('data-submit-reply-comment-id');
           const card = submitReplyBtn.closest('[data-post-card-id]');
-          const inp = card && card.querySelector(`.reply-text-input[data-reply-comment-id="${cid}"]`);
-          if (card && inp) { addReplyToComment(card.getAttribute('data-post-card-id'), cid, inp.value); inp.value = ''; }
+          const cid = submitReplyBtn.getAttribute('data-submit-reply-comment-id');
+          const repInp = card && card.querySelector(`.reply-text-input[data-reply-comment-id="${cid}"]`);
+          const repTxt = repInp ? repInp.value.trim() : '';
+          if (!card || !cid || !repTxt) return;
+          const pid = card.getAttribute('data-post-card-id');
+          mutatePostEverywhere(pid, item => {
+            const nextC = (item.comments || []).map(c => {
+              if (String(c.id) !== String(cid)) return c;
+              const nextR = Array.isArray(c.replies) ? c.replies.slice() : [];
+              nextR.push({ id: 'rep-' + Date.now(), author: currentUser.name, text: repTxt });
+              return { ...c, replies: nextR };
+            });
+            return { ...item, comments: nextC };
+          });
+          activeReplyTargetCommentId = null;
+          openCommentBoxPostKey = `post:${pid}`;
+          refreshAllPostViews();
           return;
         }
 
         const shareBtn = e.target.closest('.share-any-post-btn');
-        if (shareBtn) { openShareOrAudienceModal(shareBtn.getAttribute('data-share-post-id'), 'share'); return; }
+        if (shareBtn) {
+          pendingSharePostId = shareBtn.getAttribute('data-share-post-id');
+          shareModalMode = 'share';
+          document.getElementById('shareAudienceModalTitle').textContent = 'Share Post';
+          document.getElementById('confirmShareModalBtn').textContent = 'Share Now';
+          document.getElementById('confirmShareModalBtn').classList.remove('hidden');
+          document.getElementById('shareAudienceModal').classList.remove('hidden');
+          return;
+        }
 
         if (!e.target.closest('.gb-post-more-wrap') && !e.target.closest('.gb-like-wrap') && !e.target.closest('.gb-reaction-tray') && !e.target.closest('.gb-all-emojis-picker')) {
           if (openThreeDotsPostKey || openTrayPostKey || openAllEmojisPostKey) {
@@ -5830,25 +5767,39 @@
         }
       });
 
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('active-comment-input')) {
-          e.preventDefault();
-          const card = e.target.closest('[data-post-card-id]');
-          if (card) { addCommentToPost(card.getAttribute('data-post-card-id'), e.target.value); e.target.value = ''; }
-        }
-        if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('reply-text-input')) {
-          e.preventDefault();
-          const cid = e.target.getAttribute('data-reply-comment-id');
-          const card = e.target.closest('[data-post-card-id]');
-          if (card && cid) { addReplyToComment(card.getAttribute('data-post-card-id'), cid, e.target.value); e.target.value = ''; }
-        }
-      });
+      function startLikeLongPress(likeBtn) {
+        const pid = likeBtn.getAttribute('data-like-post-id');
+        if (!pid) return;
+        const boxKey = `post:${pid}`;
+        if (longPressTimer) clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          longPressFiredForKey = boxKey;
+          openTrayPostKey = boxKey;
+          openAllEmojisPostKey = '';
+          openThreeDotsPostKey = '';
+          refreshAllPostViews();
+        }, 420);
+      }
 
-      (async function initSession() {
+      function cancelLikeLongPress() {
+        if (longPressTimer) {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
+        }
+      }
+
+      document.addEventListener('pointerdown', e => {
+        const likeBtn = e.target.closest('.like-action-btn');
+        if (likeBtn) startLikeLongPress(likeBtn);
+      });
+      document.addEventListener('pointerup', cancelLikeLongPress);
+      document.addEventListener('pointercancel', cancelLikeLongPress);
+
+      async function restoreSavedStateFromAllStores() {
         accountsRegistry = loadAccountsRegistry();
         if (!Object.keys(accountsRegistry).length) {
           const idbAcc = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
-          if (idbAcc && typeof idbAcc === 'object' && Object.keys(idbAcc).length) {
+          if (idbAcc && typeof idbAcc === 'object') {
             accountsRegistry = idbAcc;
             saveAccountsRegistry(accountsRegistry);
           }
@@ -5856,120 +5807,140 @@
 
         if (!pages.length) {
           const idbPages = await gbIdbGet(STORAGE_PAGES_KEY);
-          if (Array.isArray(idbPages) && idbPages.length) { pages = idbPages; saveJsonArray(STORAGE_PAGES_KEY, pages); }
-        }
-        if (!groups.length) {
-          const idbGroups = await gbIdbGet(STORAGE_GROUPS_KEY);
-          if (Array.isArray(idbGroups) && idbGroups.length) { groups = idbGroups; saveJsonArray(STORAGE_GROUPS_KEY, groups); }
-        }
-        if (!posts.length) {
-          const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
-          if (Array.isArray(idbPosts) && idbPosts.length) { posts = idbPosts; saveJsonArray(STORAGE_POSTS_KEY, posts); }
-        }
-        if (!greatReels.length) {
-          const idbReels = await gbIdbGet(STORAGE_REELS_KEY);
-          if (Array.isArray(idbReels) && idbReels.length) { greatReels = idbReels; saveJsonArray(STORAGE_REELS_KEY, greatReels); }
-        }
-        if (!topStories.length) {
-          const idbStories = await gbIdbGet(STORAGE_STORIES_KEY);
-          if (Array.isArray(idbStories) && idbStories.length) { topStories = idbStories; saveJsonArray(STORAGE_STORIES_KEY, topStories); }
-        }
-        if (!Object.keys(messengerThreads).length) {
-          const idbMsgs = await gbIdbGet(STORAGE_MESSAGES_KEY);
-          if (idbMsgs && typeof idbMsgs === 'object') { messengerThreads = idbMsgs; saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads); }
+          if (Array.isArray(idbPages) && idbPages.length) {
+            pages = idbPages;
+            saveJsonArray(STORAGE_PAGES_KEY, pages);
+          }
         }
 
-        // If Supabase is configured, hydrate permanent users, pages, and groups
+        if (!groups.length) {
+          const idbGroups = await gbIdbGet(STORAGE_GROUPS_KEY);
+          if (Array.isArray(idbGroups) && idbGroups.length) {
+            groups = idbGroups;
+            saveJsonArray(STORAGE_GROUPS_KEY, groups);
+          }
+        }
+
+        if (!posts.length) {
+          const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
+          if (Array.isArray(idbPosts) && idbPosts.length) {
+            posts = idbPosts;
+            saveJsonArray(STORAGE_POSTS_KEY, posts);
+          }
+        }
+
+        if (!greatReels.length) {
+          const idbReels = await gbIdbGet(STORAGE_REELS_KEY);
+          if (Array.isArray(idbReels) && idbReels.length) {
+            greatReels = idbReels;
+            saveJsonArray(STORAGE_REELS_KEY, greatReels);
+          }
+        }
+
+        if (!topStories.length) {
+          const idbStories = await gbIdbGet(STORAGE_STORIES_KEY);
+          if (Array.isArray(idbStories) && idbStories.length) {
+            topStories = idbStories;
+            saveJsonArray(STORAGE_STORIES_KEY, topStories);
+          }
+        }
+
+        if (!Object.keys(messengerThreads).length) {
+          const idbMsgs = await gbIdbGet(STORAGE_MESSAGES_KEY);
+          if (idbMsgs && typeof idbMsgs === 'object') {
+            messengerThreads = idbMsgs;
+            saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
+          }
+        }
+
         if (isSupabaseReady()) {
-          const sbUsers = await sbRequest('gb_users', 'GET', '?select=*');
-          if (Array.isArray(sbUsers) && sbUsers.length) {
-            sbUsers.forEach(u => {
-              const em = normalizeEmail(u.email);
+          const remoteUsers = await sbRequest('gb_users', 'GET', '?select=*');
+          if (Array.isArray(remoteUsers) && remoteUsers.length) {
+            remoteUsers.forEach(ru => {
+              const em = normalizeEmail(ru.email);
               if (!em) return;
+              const existingLocal = accountsRegistry[em] ? makeUserRecord(accountsRegistry[em]) : makeUserRecord({ email: em });
               accountsRegistry[em] = makeUserRecord({
-                id: u.id,
+                id: ru.id || existingLocal.id,
+                name: ru.full_name || existingLocal.name,
                 email: em,
-                name: u.full_name || em,
-                password: u.password_hash || (accountsRegistry[em] && accountsRegistry[em].password) || '',
-                dob: u.dob || '',
-                gender: u.gender || '',
-                avatarPhoto: u.avatar_photo || '',
-                coverPhoto: u.cover_photo || '',
-                social: u.social_json || {}
+                password: ru.password_hash || existingLocal.password,
+                dob: ru.dob || existingLocal.dob,
+                gender: ru.gender || existingLocal.gender,
+                avatarPhoto: ru.avatar_photo || existingLocal.avatarPhoto,
+                coverPhoto: ru.cover_photo || existingLocal.coverPhoto,
+                social: (ru.social_json && typeof ru.social_json === 'object') ? ru.social_json : existingLocal.social
               });
             });
             saveAccountsRegistry(accountsRegistry);
           }
 
-          const sbPages = await sbRequest('gb_pages', 'GET', '?select=*&order=created_at.desc');
-          if (Array.isArray(sbPages) && sbPages.length) {
-            const byId = new Map();
-            pages.forEach(p => byId.set(String(p.id), p));
-            sbPages.forEach(sp => {
-              const existing = byId.get(String(sp.id));
-              byId.set(String(sp.id), Object.assign({}, existing || {}, {
-                id: sp.id,
-                owner_email: sp.owner_email,
-                name: sp.name,
-                category: sp.category,
-                bio: sp.bio || '',
-                phone: sp.phone || '',
-                website: sp.website || '',
-                avatarPhoto: sp.avatar_photo || (existing && existing.avatarPhoto) || '',
-                coverPhoto: sp.cover_photo || (existing && existing.coverPhoto) || '',
-                posts: Array.isArray(sp.posts_json) && sp.posts_json.length ? sp.posts_json : ((existing && existing.posts) || [])
-              }));
+          const remotePages = await sbRequest('gb_pages', 'GET', '?select=*');
+          if (Array.isArray(remotePages) && remotePages.length) {
+            const pageMap = new Map();
+            pages.forEach(p => pageMap.set(String(p.id), p));
+            remotePages.forEach(rp => {
+              const prev = pageMap.get(String(rp.id)) || {};
+              pageMap.set(String(rp.id), {
+                id: rp.id,
+                owner_email: normalizeEmail(rp.owner_email || prev.owner_email || ''),
+                name: rp.name || prev.name || 'Page',
+                category: rp.category || prev.category || 'Community',
+                bio: rp.bio || prev.bio || '',
+                phone: rp.phone || prev.phone || '',
+                website: rp.website || prev.website || '',
+                avatarPhoto: rp.avatar_photo || prev.avatarPhoto || '',
+                coverPhoto: rp.cover_photo || prev.coverPhoto || '',
+                owner: prev.owner || 'GREAT BOOK Member',
+                posts: Array.isArray(rp.posts_json) && rp.posts_json.length ? rp.posts_json : (prev.posts || [])
+              });
             });
-            pages = Array.from(byId.values());
+            pages = Array.from(pageMap.values());
             saveJsonArray(STORAGE_PAGES_KEY, pages);
           }
 
-          const sbGroups = await sbRequest('gb_groups', 'GET', '?select=*&order=created_at.desc');
-          if (Array.isArray(sbGroups) && sbGroups.length) {
-            const byId = new Map();
-            groups.forEach(g => byId.set(String(g.id), g));
-            sbGroups.forEach(sg => {
-              const existing = byId.get(String(sg.id));
-              byId.set(String(sg.id), Object.assign({}, existing || {}, {
-                id: sg.id,
-                owner_email: sg.owner_email,
-                name: sg.name,
-                privacy: sg.privacy || 'Public',
-                desc: sg.description || '',
-                memberApproval: Boolean(sg.member_approval),
-                postApproval: Boolean(sg.post_approval),
-                avatarPhoto: sg.avatar_photo || (existing && existing.avatarPhoto) || '',
-                coverPhoto: sg.cover_photo || (existing && existing.coverPhoto) || '',
-                posts: Array.isArray(sg.posts_json) && sg.posts_json.length ? sg.posts_json : ((existing && existing.posts) || [])
-              }));
+          const remoteGroups = await sbRequest('gb_groups', 'GET', '?select=*');
+          if (Array.isArray(remoteGroups) && remoteGroups.length) {
+            const groupMap = new Map();
+            groups.forEach(g => groupMap.set(String(g.id), g));
+            remoteGroups.forEach(rg => {
+              const prev = groupMap.get(String(rg.id)) || {};
+              groupMap.set(String(rg.id), {
+                id: rg.id,
+                owner_email: normalizeEmail(rg.owner_email || prev.owner_email || ''),
+                name: rg.name || prev.name || 'Group',
+                privacy: rg.privacy || prev.privacy || 'Public',
+                desc: rg.description || prev.desc || '',
+                memberApproval: typeof rg.member_approval === 'boolean' ? rg.member_approval : Boolean(prev.memberApproval),
+                postApproval: typeof rg.post_approval === 'boolean' ? rg.post_approval : Boolean(prev.postApproval),
+                avatarPhoto: rg.avatar_photo || prev.avatarPhoto || '',
+                coverPhoto: rg.cover_photo || prev.coverPhoto || '',
+                admin: prev.admin || 'GREAT BOOK Member',
+                posts: Array.isArray(rg.posts_json) && rg.posts_json.length ? rg.posts_json : (prev.posts || [])
+              });
             });
-            groups = Array.from(byId.values());
+            groups = Array.from(groupMap.values());
             saveJsonArray(STORAGE_GROUPS_KEY, groups);
           }
         }
 
-        const savedPrivacy = await gbIdbGet(STORAGE_PERSISTENT_PRIVACY_KEY);
-        if (savedPrivacy === 'public' || savedPrivacy === 'friends' || savedPrivacy === 'onlyme') {
-          activePrivacy = savedPrivacy;
-          savePersistentPrivacy(savedPrivacy);
-        }
-
         const sessionFlag = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY) || (await gbIdbGet(STORAGE_SESSION_ACTIVE_KEY));
-        const savedEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '')
-          || normalizeEmail((await gbIdbGet(STORAGE_SESSION_EMAIL_KEY)) || '')
-          || getSessionUrlMarker();
+        const savedSessionEmail = normalizeEmail(
+          localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) ||
+          (await gbIdbGet(STORAGE_SESSION_EMAIL_KEY)) ||
+          getSessionUrlMarker()
+        );
 
-        if (sessionFlag === '1' && savedEmail && accountsRegistry[savedEmail]) {
-          currentUser = makeUserRecord(accountsRegistry[savedEmail]);
-          saveActiveSession(savedEmail);
+        if (sessionFlag === '1' && savedSessionEmail && accountsRegistry[savedSessionEmail]) {
+          currentUser = makeUserRecord(accountsRegistry[savedSessionEmail]);
+          saveActiveSession(savedSessionEmail);
           enterApp();
-          return;
+        } else {
+          setAuthLiveStatus('Connected to Supabase. Sign in or create a new account to begin.', 'success');
         }
+      }
 
-        document.getElementById('mainApp').classList.add('hidden');
-        document.getElementById('authScreen').classList.remove('hidden');
-        showAuthPanel('login');
-      })();
+      restoreSavedStateFromAllStores();
     });
   </script>
 </body>
