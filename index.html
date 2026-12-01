@@ -1421,7 +1421,7 @@
                     <input type="radio" name="studioAudRadio" value="friends" class="studio-aud-radio" />
                     <span>friends</span>
                   </label>
-                  <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                  <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
                     <input type="radio" name="studioAudRadio" value="onlyme" class="studio-aud-radio" />
                     <span>onlyme</span>
                   </label>
@@ -1692,14 +1692,56 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v34';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v34';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v34';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v34';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v34';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v34';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v34';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v34';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v35';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v35';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v35';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v35';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v35';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v35';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v35';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v35';
+
+      const IDB_NAME = 'GREATBOOK_DB_v1';
+      const IDB_STORE = 'kv_store';
+
+      function openGbIdb() {
+        return new Promise(resolve => {
+          if (!window.indexedDB) { resolve(null); return; }
+          try {
+            const req = window.indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      async function gbIdbSet(key, val) {
+        const db = await openGbIdb();
+        if (!db) return;
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(val, key);
+        } catch (e) {}
+      }
+
+      async function gbIdbGet(key) {
+        const db = await openGbIdb();
+        if (!db) return undefined;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(undefined);
+          } catch (e) { resolve(undefined); }
+        });
+      }
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
@@ -1758,6 +1800,21 @@
         });
       }
 
+      function writeStorageSafe(key, serializedVal) {
+        try {
+          localStorage.setItem(key, serializedVal);
+          return true;
+        } catch (e) {
+          showNotice(
+            'Storage Notice',
+            'Browser localStorage limit reached for large media; saving in IndexedDB so data stays on refresh.',
+            7500,
+            'info'
+          );
+          return false;
+        }
+      }
+
       function loadJsonArray(key) {
         try {
           const raw = JSON.parse(localStorage.getItem(key) || '[]');
@@ -1765,7 +1822,9 @@
         } catch (e) { return []; }
       }
       function saveJsonArray(key, arr) {
-        try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+        const safeArr = Array.isArray(arr) ? arr : [];
+        gbIdbSet(key, safeArr);
+        writeStorageSafe(key, JSON.stringify(safeArr));
       }
 
       function loadJsonObject(key) {
@@ -1775,7 +1834,9 @@
         } catch (e) { return {}; }
       }
       function saveJsonObject(key, obj) {
-        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+        const safeObj = (obj && typeof obj === 'object') ? obj : {};
+        gbIdbSet(key, safeObj);
+        writeStorageSafe(key, JSON.stringify(safeObj));
       }
 
       function loadPersistentPrivacy() {
@@ -1786,7 +1847,8 @@
       }
       function savePersistentPrivacy(val) {
         if (val !== 'public' && val !== 'friends' && val !== 'onlyme') return;
-        try { localStorage.setItem(STORAGE_PERSISTENT_PRIVACY_KEY, val); } catch (e) {}
+        gbIdbSet(STORAGE_PERSISTENT_PRIVACY_KEY, val);
+        writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
       }
 
       function loadAccountsRegistry() { return loadJsonObject(STORAGE_ACCOUNTS_KEY); }
@@ -1834,7 +1896,7 @@
       let openCommentBoxPostKey = '';
       let activeReplyTargetCommentId = null;
       let pendingSharePostId = null;
-      let shareModalMode = 'share'; // 'share' or 'audience'
+      let shareModalMode = 'share';
       let pendingProfileDeletePostId = null;
       let rightSuggestExpanded = false;
       let longPressTimer = null;
@@ -2059,6 +2121,7 @@
 
       document.getElementById('headerLogoutBtn').addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY); } catch (e) {}
+        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, '');
         currentUser = makeUserRecord();
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
@@ -2072,7 +2135,8 @@
         currentUser.email = em;
         accountsRegistry[em] = makeUserRecord(currentUser);
         saveAccountsRegistry(accountsRegistry);
-        try { localStorage.setItem(STORAGE_SESSION_EMAIL_KEY, em); } catch (e) {}
+        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, em);
+        writeStorageSafe(STORAGE_SESSION_EMAIL_KEY, em);
       }
 
       function renderUserCircleEl(el, initials, photo = '') {
@@ -3826,11 +3890,62 @@
         }
       });
 
-      const savedEm = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
-      if (savedEm && accountsRegistry[savedEm]) {
-        currentUser = makeUserRecord(accountsRegistry[savedEm]);
-        enterApp();
+      async function hydrateStateFromPersistence() {
+        const [
+          idbAccounts,
+          idbSession,
+          idbPosts,
+          idbPages,
+          idbGroups,
+          idbReels,
+          idbMessages,
+          idbPrivacy
+        ] = await Promise.all([
+          gbIdbGet(STORAGE_ACCOUNTS_KEY),
+          gbIdbGet(STORAGE_SESSION_EMAIL_KEY),
+          gbIdbGet(STORAGE_POSTS_KEY),
+          gbIdbGet(STORAGE_PAGES_KEY),
+          gbIdbGet(STORAGE_GROUPS_KEY),
+          gbIdbGet(STORAGE_REELS_KEY),
+          gbIdbGet(STORAGE_MESSAGES_KEY),
+          gbIdbGet(STORAGE_PERSISTENT_PRIVACY_KEY)
+        ]);
+
+        if (idbAccounts && typeof idbAccounts === 'object' && Object.keys(idbAccounts).length > Object.keys(accountsRegistry).length) {
+          accountsRegistry = idbAccounts;
+        }
+        if (Array.isArray(idbPosts) && idbPosts.length > posts.length) {
+          posts = idbPosts;
+        }
+        if (Array.isArray(idbPages) && idbPages.length > pages.length) {
+          pages = idbPages;
+        }
+        if (Array.isArray(idbGroups) && idbGroups.length > groups.length) {
+          groups = idbGroups;
+        }
+        if (Array.isArray(idbReels) && idbReels.length > greatReels.length) {
+          greatReels = idbReels;
+        }
+        if (idbMessages && typeof idbMessages === 'object' && Object.keys(idbMessages).length > Object.keys(messengerThreads).length) {
+          messengerThreads = idbMessages;
+        }
+        if (idbPrivacy === 'public' || idbPrivacy === 'friends' || idbPrivacy === 'onlyme') {
+          activePrivacy = idbPrivacy;
+          writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, activePrivacy);
+        }
+
+        let savedEm = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
+        if (!savedEm && typeof idbSession === 'string') {
+          savedEm = normalizeEmail(idbSession);
+        }
+
+        if (savedEm && accountsRegistry[savedEm]) {
+          currentUser = makeUserRecord(accountsRegistry[savedEm]);
+          enterApp();
+        }
       }
+
+      hydrateStateFromPersistence();
     });
   </script>
 </body>
