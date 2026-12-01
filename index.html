@@ -461,87 +461,167 @@
       flex-wrap: wrap;
     }
 
+    /* FACEBOOK-STYLE "CREATE YOUR POST" TRIGGER & COMPOSER */
     .gb-mind-trigger-bar {
-      border: 2px solid var(--gb-text);
-      border-radius: var(--gb-radius-md);
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--gb-radius-lg);
       background-color: var(--gb-surface);
       padding: 10px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
+      box-shadow: var(--gb-shadow-sm);
     }
-    .gb-mind-trigger-bar:hover { background-color: var(--gb-surface-muted); }
+    .gb-mind-trigger-bar:hover { background-color: #f8fafc; }
     .gb-mind-fake-pill {
       flex: 1;
-      border: 1.5px solid #94a3b8;
       border-radius: var(--gb-radius-pill);
-      padding: 7px 14px;
-      font-size: 13px;
-      color: var(--gb-text-muted);
-      background-color: #ffffff;
+      padding: 9px 14px;
+      font-size: 14px;
+      color: #475569;
+      background-color: #f1f5f9;
       text-align: left;
     }
 
-    .gb-studio-composer-box {
-      border: 2px solid var(--gb-text);
+    .gb-fb-composer-box {
+      border: 1.5px solid #cbd5e1;
       border-radius: var(--gb-radius-lg);
-      background-color: var(--gb-surface);
-      padding: 12px;
+      background-color: #ffffff;
+      padding: 14px;
       box-shadow: var(--gb-shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .gb-studio-toolbar {
+    .gb-fb-composer-header {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      background-color: #f8fafc;
-      border: 1.5px solid var(--gb-text);
-      border-radius: 8px;
-      padding: 8px;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
     }
-    .gb-color-range-grid {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 6px;
-      padding: 8px;
-      border: 1.5px solid var(--gb-text);
-      border-radius: 8px;
-      background-color: #ffffff;
+    .gb-fb-composer-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .gb-range-swatch {
-      height: 24px;
+    .gb-fb-privacy-select {
+      border: 1px solid #cbd5e1;
+      background-color: #f1f5f9;
+      color: var(--gb-text);
       border-radius: 6px;
-      border: 1.5px solid var(--gb-text);
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 0;
+      outline: none;
     }
-    .gb-frame-none { border: 1.5px solid #cbd5e1; border-radius: 8px; }
-    .gb-frame-classic { border: 3px double var(--gb-text); border-radius: 8px; }
-    .gb-frame-turquoise { border: 3px solid var(--gb-turquoise-vivid); border-radius: 12px; }
-    .gb-frame-gold { border: 3px dashed #d97706; border-radius: 10px; }
-    .gb-frame-shadow { border: 2px solid var(--gb-text); border-radius: 10px; box-shadow: 4px 4px 0 var(--gb-primary); }
+    .gb-fb-close-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--gb-radius-pill);
+      border: none;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gb-fb-close-circle:hover { background-color: #e2e8f0; }
 
-    .gb-canvas-writing-area {
-      min-height: 110px;
-      padding: 12px;
-      border-radius: 8px;
+    .gb-fb-writing-area {
+      min-height: 115px;
+      padding: 10px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .gb-canvas-writing-area textarea {
+    .gb-fb-writing-area textarea {
       width: 100%;
       border: none;
       background: transparent;
       resize: none;
       outline: none;
-      min-height: 84px;
+      min-height: 92px;
+      font-size: 16px;
+      line-height: 1.45;
     }
+    .gb-fb-bg-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .gb-fb-bg-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1.5px solid #64748b;
+      cursor: pointer;
+      padding: 0;
+    }
+    .gb-fb-emoji-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .gb-fb-emoji-chip {
+      border: none;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .gb-fb-emoji-chip:hover { background-color: #f1f5f9; }
+
+    .gb-fb-add-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background-color: #ffffff;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gb-fb-add-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .gb-fb-tool-btn {
+      border: none;
+      background: #f8fafc;
+      color: var(--gb-text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .gb-fb-tool-btn:hover { background-color: #e2e8f0; }
 
     /* FULL SIZE MEDIA ACROSS FEED, PROFILE, PAGES & GROUPS */
     .gb-media-stack {
@@ -766,7 +846,7 @@
       color: var(--gb-danger);
     }
 
-    /* NEW WHITE ACTION STRIP: LEFT (THUMB+COUNT, COMMENT+COUNT, SHARE+COUNT) & RIGHT VIVID TURQUOISE BADGES */
+    /* WHITE ACTION STRIP: LEFT (THUMB+COUNT, COMMENT+COUNT, SHARE+COUNT) & RIGHT VIVID TURQUOISE BADGES */
     .gb-post-like-share-row {
       position: relative;
       display: flex;
@@ -1139,15 +1219,15 @@
       <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
           <input type="radio" name="existingShareAud" value="public" class="existing-share-radio" />
-          <span>public</span>
+          <span>Public</span>
         </label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
           <input type="radio" name="existingShareAud" value="friends" class="existing-share-radio" />
-          <span>friends</span>
+          <span>Friends</span>
         </label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
           <input type="radio" name="existingShareAud" value="onlyme" class="existing-share-radio" />
-          <span>onlyme</span>
+          <span>Only me</span>
         </label>
       </div>
       <button type="button" id="confirmShareModalBtn" class="gb-btn gb-btn-primary hidden">Post</button>
@@ -1315,124 +1395,82 @@
       <section id="appCenterCol" class="gb-center-feed-col">
         <!-- HOME FEED VIEW -->
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- FACEBOOK-STYLE "CREATE YOUR POST" TRIGGER BAR -->
           <div id="openMindComposerBar" class="gb-mind-trigger-bar">
-            <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:32px;height:32px;font-size:11px;">GB</div>
-            <strong id="mindUserNameText" style="font-size:12px;font-weight:800;white-space:nowrap;">Member</strong>
-            <div class="gb-mind-fake-pill">What's on your mind</div>
+            <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:36px;height:36px;font-size:11px;">GB</div>
+            <div id="mindFakePillText" class="gb-mind-fake-pill">Create your post</div>
           </div>
 
-          <div id="postStudioWindow" class="hidden gb-studio-composer-box">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--gb-text);padding-bottom:6px;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="studioCamBtn" class="gb-btn gb-btn-soft" style="padding:6px 10px;font-size:13px;">📷 Camera</button>
-                <button type="button" id="studioBgRangeBtn" class="gb-btn gb-btn-soft" style="padding:6px 10px;font-size:12px;">Background</button>
-                <button type="button" id="studioFrameBtn" class="gb-btn gb-btn-soft" style="padding:6px 10px;font-size:12px;">Frames</button>
-                <button type="button" id="studioEditPicBtn" class="gb-btn gb-btn-soft" style="padding:6px 10px;font-size:12px;">Edit Picture</button>
-              </div>
-              <button type="button" id="closePostStudioBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
+          <!-- FACEBOOK-STYLE COMPOSER -->
+          <div id="postStudioWindow" class="hidden gb-fb-composer-box">
+            <div class="gb-fb-composer-header">
+              <strong style="font-size:16px;font-weight:800;color:var(--gb-text);">Create your post</strong>
+              <button type="button" id="closePostStudioBtn" class="gb-fb-close-circle" title="Close">✕</button>
             </div>
 
-            <!-- PROFILE-STYLE CAMERA & GALLERY PANEL (MULTI-SELECT IMAGES & VIDEOS) -->
-            <div id="studioCameraPanel" class="hidden" style="background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+            <div class="gb-fb-composer-user-row">
+              <div id="composerUserAvatar" class="gb-avatar-circle" style="width:40px;height:40px;font-size:12px;cursor:default;">GB</div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <strong id="composerUserName" style="font-size:14px;font-weight:800;">Member</strong>
+                <select id="composerPrivacySelect" class="gb-fb-privacy-select">
+                  <option value="public">Public</option>
+                  <option value="friends">Friends</option>
+                  <option value="onlyme">Only me</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="studioCanvasBox" class="gb-fb-writing-area" style="background-color:#ffffff;color:#042f2e;">
+              <div id="studioPrePublishBackBar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;">
+                <button type="button" id="studioPrePublishBackBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">← Remove Media</button>
+                <span id="studioSelectedMediaCount" style="font-size:11px;font-weight:700;color:var(--gb-primary-dark);"></span>
+              </div>
+              <textarea id="studioPostTextarea" placeholder="Create your post"></textarea>
+              <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
+            </div>
+
+            <!-- BACKGROUND COLOR STRIP -->
+            <div id="studioBgRangePanel" class="hidden gb-fb-bg-strip"></div>
+
+            <!-- QUICK EMOJI STRIP -->
+            <div id="studioEmojiPanel" class="hidden gb-fb-emoji-strip">
+              <button type="button" data-emoji="😊" class="fb-insert-emoji-btn gb-fb-emoji-chip">😊</button>
+              <button type="button" data-emoji="❤️" class="fb-insert-emoji-btn gb-fb-emoji-chip">❤️</button>
+              <button type="button" data-emoji="😂" class="fb-insert-emoji-btn gb-fb-emoji-chip">😂</button>
+              <button type="button" data-emoji="🔥" class="fb-insert-emoji-btn gb-fb-emoji-chip">🔥</button>
+              <button type="button" data-emoji="🎉" class="fb-insert-emoji-btn gb-fb-emoji-chip">🎉</button>
+              <button type="button" data-emoji="😍" class="fb-insert-emoji-btn gb-fb-emoji-chip">😍</button>
+              <button type="button" data-emoji="🤲" class="fb-insert-emoji-btn gb-fb-emoji-chip">🤲</button>
+              <button type="button" data-emoji="👍" class="fb-insert-emoji-btn gb-fb-emoji-chip">👍</button>
+            </div>
+
+            <!-- PHOTO / VIDEO PICKER PANEL -->
+            <div id="studioCameraPanel" class="hidden" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;align-items:center;justify-content:space-between;">
-                <strong style="font-size:12px;font-weight:800;">Choose Photo or Video</strong>
+                <strong style="font-size:12px;font-weight:800;">Add Photos or Videos</strong>
                 <button type="button" id="studioCloseCameraPanelBtn" class="gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:11px;">✕</button>
               </div>
-              <button type="button" id="studioGalleryUploadBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:9px 12px;font-size:12px;">Upload from Gallery (Photos &amp; Videos)</button>
-              <button type="button" id="studioDirectCameraBtn" class="gb-btn gb-btn-ghost" style="width:100%;padding:9px 12px;font-size:12px;">Camera</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="studioGalleryUploadBtn" class="gb-btn gb-btn-primary" style="flex:1;padding:8px 12px;font-size:12px;">Photo / Video Gallery</button>
+                <button type="button" id="studioDirectCameraBtn" class="gb-btn gb-btn-ghost" style="flex:1;padding:8px 12px;font-size:12px;">Camera</button>
+              </div>
               <input id="studioGalleryMultiInput" type="file" accept="image/*,video/*" multiple class="hidden" />
               <input id="studioCameraCaptureInput" type="file" accept="image/*,video/*" capture="environment" class="hidden" />
             </div>
 
-            <div id="studioBgRangePanel" class="hidden gb-color-range-grid"></div>
-
-            <div id="studioFramesPanel" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap;background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:8px;">
-              <button type="button" data-frame="gb-frame-none" class="studio-frame-btn gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">None</button>
-              <button type="button" data-frame="gb-frame-classic" class="studio-frame-btn gb-btn gb-btn-soft" style="padding:4px 10px;font-size:11px;">Classic</button>
-              <button type="button" data-frame="gb-frame-turquoise" class="studio-frame-btn gb-btn gb-btn-soft" style="padding:4px 10px;font-size:11px;">Turquoise</button>
-              <button type="button" data-frame="gb-frame-gold" class="studio-frame-btn gb-btn gb-btn-soft" style="padding:4px 10px;font-size:11px;">Gold Dash</button>
-              <button type="button" data-frame="gb-frame-shadow" class="studio-frame-btn gb-btn gb-btn-soft" style="padding:4px 10px;font-size:11px;">Shadow</button>
-            </div>
-
-            <div id="studioEditPicPanel" class="hidden" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:8px;">
-              <span style="font-size:11px;font-weight:800;">Filter:</span>
-              <button type="button" data-pfilter="none" class="studio-filter-btn gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:11px;">Normal</button>
-              <button type="button" data-pfilter="grayscale(100%)" class="studio-filter-btn gb-btn gb-btn-soft" style="padding:4px 9px;font-size:11px;">B&amp;W</button>
-              <button type="button" data-pfilter="contrast(135%) saturate(130%)" class="studio-filter-btn gb-btn gb-btn-soft" style="padding:4px 9px;font-size:11px;">Vivid</button>
-              <button type="button" data-pfilter="sepia(65%)" class="studio-filter-btn gb-btn gb-btn-soft" style="padding:4px 9px;font-size:11px;">Warm</button>
-            </div>
-
-            <div class="gb-studio-toolbar">
-              <select id="studioEnglishFontSelect" class="gb-select" style="width:auto;padding:4px 8px;font-size:11px;font-weight:700;">
-                <option value="'Poppins', sans-serif">Poppins</option>
-                <option value="Arial, Helvetica, sans-serif">Arial</option>
-                <option value="'Times New Roman', Times, serif">Times New Roman</option>
-                <option value="Georgia, serif">Georgia</option>
-                <option value="'Courier New', Courier, monospace">Courier New</option>
-                <option value="Verdana, Geneva, sans-serif">Verdana</option>
-                <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
-                <option value="Impact, Charcoal, sans-serif">Impact</option>
-                <option value="'Comic Sans MS', cursive, sans-serif">Comic Sans MS</option>
-                <option value="'Lucida Console', Monaco, monospace">Lucida Console</option>
-                <option value="Palatino, 'Book Antiqua', serif">Palatino</option>
-                <option value="Garamond, serif">Garamond</option>
-              </select>
-
-              <button type="button" id="studioFontDecBtn" title="Smaller text" class="gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:12px;">A-</button>
-              <span id="studioFontSizeLabel" style="font-size:11px;font-weight:800;">16px</span>
-              <button type="button" id="studioFontIncBtn" title="Larger text" class="gb-btn gb-btn-ghost" style="padding:4px 9px;font-size:12px;">A+</button>
-
-              <button type="button" id="studioBoldBtn" title="Bold text" class="gb-btn gb-btn-soft" style="padding:4px 10px;font-size:12px;font-weight:900;">B</button>
-
-              <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;">
-                <span>Text Color</span>
-                <input id="studioTextColorInput" type="color" value="#042f2e" style="width:26px;height:24px;border:none;background:transparent;cursor:pointer;" />
-              </label>
-
-              <button type="button" id="studioDownloadFontBtn" class="gb-btn gb-btn-soft" style="padding:4px 10px;font-size:11px;">Download Font</button>
-            </div>
-
-            <div id="studioGoogleFontBox" class="hidden" style="display:flex;gap:6px;align-items:center;background:#f0fdfa;border:1px solid var(--gb-primary);border-radius:8px;padding:6px 8px;">
-              <input id="studioGoogleFontNameInput" type="text" placeholder="Google Font name (e.g. Roboto, Pacifico, Lobster)" class="gb-input" style="padding:5px 8px;font-size:12px;" />
-              <button type="button" id="studioApplyGoogleFontBtn" class="gb-btn gb-btn-primary" style="padding:5px 10px;font-size:11px;white-space:nowrap;">Load &amp; Download</button>
-            </div>
-
-            <div id="studioCanvasBox" class="gb-canvas-writing-area gb-frame-none" style="background-color:#ffffff;color:#042f2e;">
-              <div id="studioPrePublishBackBar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid #cbd5e1;">
-                <button type="button" id="studioPrePublishBackBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">← Back</button>
-                <span id="studioSelectedMediaCount" style="font-size:11px;font-weight:800;color:var(--gb-primary-dark);"></span>
+            <!-- FACEBOOK-STYLE "ADD TO YOUR POST" BAR -->
+            <div class="gb-fb-add-bar">
+              <strong style="font-size:12px;font-weight:800;">Add to your post</strong>
+              <div class="gb-fb-add-tools">
+                <button type="button" id="studioCamBtn" class="gb-fb-tool-btn">📷 Photo/video</button>
+                <button type="button" id="studioEmojiBtn" class="gb-fb-tool-btn">😊 Feeling</button>
+                <button type="button" id="studioBgRangeBtn" class="gb-fb-tool-btn">🎨 Color</button>
               </div>
-              <textarea id="studioPostTextarea" placeholder="Write your post..." style="font-family:'Poppins', sans-serif;font-size:16px;font-weight:400;color:#042f2e;"></textarea>
-              <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
             </div>
 
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;">
-              <div style="display:flex;flex-direction:column;gap:6px;">
-                <button type="button" id="studioShareBtn" class="gb-btn gb-btn-soft" style="padding:7px 14px;font-size:12px;">
-                  <span id="studioShareBtnLabel">Share</span>
-                  <span>▾</span>
-                </button>
-
-                <div id="studioAudienceChoices" class="hidden" style="display:flex;align-items:center;gap:12px;background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;">
-                  <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-                    <input type="radio" name="studioAudRadio" value="public" class="studio-aud-radio" />
-                    <span>public</span>
-                  </label>
-                  <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-                    <input type="radio" name="studioAudRadio" value="friends" class="studio-aud-radio" />
-                    <span>friends</span>
-                  </label>
-                  <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-                    <input type="radio" name="studioAudRadio" value="onlyme" class="studio-aud-radio" />
-                    <span>onlyme</span>
-                  </label>
-                </div>
-              </div>
-
-              <button type="button" id="studioConfirmPostBtn" class="gb-btn gb-btn-primary" style="padding:8px 20px;font-size:13px;">
-                Post
-              </button>
-            </div>
+            <button type="button" id="studioConfirmPostBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:10px 16px;font-size:14px;">
+              Post
+            </button>
           </div>
 
           <div id="homeFeedStream" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -1748,8 +1786,7 @@
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
       const BG_COLOR_RANGE = [
-        '#ffffff', '#f8fafc', '#ccfbf1', '#99f6e4', '#5eead4', '#2dd4bf', '#14b8a6', '#0d9488',
-        '#e0f2fe', '#bae6fd', '#7dd3fc', '#fef3c7', '#fde68a', '#fbcfe8', '#e9d5ff', '#1e293b'
+        '#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'
       ];
 
       const SUGGESTED_USERS_POOL = [
@@ -1921,11 +1958,6 @@
 
       let studioBgColor = '#ffffff';
       let studioTextColor = '#042f2e';
-      let studioFontFamily = "'Poppins', sans-serif";
-      let studioFontSize = 16;
-      let studioBold = false;
-      let studioFrameClass = 'gb-frame-none';
-      let studioPicFilter = 'none';
       let studioMediaList = [];
       let activePrivacy = loadPersistentPrivacy();
 
@@ -1942,17 +1974,17 @@
       let alertTimer = null;
 
       // =========================================================================
-      // FACEBOOK-LIKE FULLSCREEN MEDIA LIGHTBOX
+      // FACEBOOK-STYLE FULLSCREEN MEDIA LIGHTBOX
       // =========================================================================
       const lightboxModal = document.getElementById('mediaLightboxModal');
       const lightboxStage = document.getElementById('mediaLightboxStage');
 
-      function openMediaLightbox(type, url, filterVal = 'none') {
+      function openMediaLightbox(type, url) {
         if (!url) return;
         if (type === 'video') {
-          lightboxStage.innerHTML = `<video src="${escapeHtml(url)}" controls autoplay playsinline class="gb-lightbox-media-video" style="filter:${escapeHtml(filterVal)};"></video>`;
+          lightboxStage.innerHTML = `<video src="${escapeHtml(url)}" controls autoplay playsinline class="gb-lightbox-media-video"></video>`;
         } else {
-          lightboxStage.innerHTML = `<img src="${escapeHtml(url)}" alt="Full view" class="gb-lightbox-media-img" style="filter:${escapeHtml(filterVal)};" />`;
+          lightboxStage.innerHTML = `<img src="${escapeHtml(url)}" alt="Full view" class="gb-lightbox-media-img" />`;
         }
         lightboxModal.classList.remove('hidden');
       }
@@ -2184,21 +2216,20 @@
 
       function syncPrivacySelectionUI() {
         activePrivacy = loadPersistentPrivacy();
-        document.querySelectorAll('.studio-aud-radio').forEach(r => {
-          r.checked = (r.value === activePrivacy);
-        });
-        document.getElementById('studioShareBtnLabel').textContent = `Share (${activePrivacy})`;
+        const sel = document.getElementById('composerPrivacySelect');
+        if (sel) sel.value = activePrivacy;
       }
 
       function syncUserAndCoverUI() {
         const initials = makeFirstLastInitials(currentUser.name);
         renderUserCircleEl(document.getElementById('homeCoverLargeCircle'), initials);
         renderUserCircleEl(document.getElementById('mindSmallCircleAvatar'), initials);
+        renderUserCircleEl(document.getElementById('composerUserAvatar'), initials);
         renderUserCircleEl(document.getElementById('headerAvatar'), initials);
         renderUserCircleEl(document.getElementById('fbProfileAvatar'), initials);
 
         document.getElementById('homeHeroUsernameLabel').textContent = currentUser.name;
-        document.getElementById('mindUserNameText').textContent = currentUser.name;
+        document.getElementById('composerUserName').textContent = currentUser.name;
         document.getElementById('headerUserName').textContent = (currentUser.name || 'Member').split(/\s+/)[0];
         document.getElementById('fbProfileName').textContent = currentUser.name;
         document.getElementById('fbProfileBio').textContent = currentUser.email || '';
@@ -2527,11 +2558,6 @@
           media: Array.isArray(media) ? media.slice() : [],
           bgColor: studioBgColor,
           textColor: studioTextColor,
-          fontFamily: studioFontFamily,
-          fontSize: studioFontSize,
-          fontWeight: studioBold ? '800' : '400',
-          frameClass: studioFrameClass,
-          picFilter: studioPicFilter,
           privacy: chosenPrivacy,
           shareCount: 0,
           userReaction: '',
@@ -2658,14 +2684,14 @@
         `;
       }
 
-      function renderPostMediaHtml(mediaList, filterVal = 'none') {
+      function renderPostMediaHtml(mediaList) {
         if (!Array.isArray(mediaList) || !mediaList.length) return '';
         return `
           <div class="gb-media-stack">
             ${mediaList.map(m =>
               m.type === 'video'
-                ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(filterVal)}" style="filter:${escapeHtml(filterVal)};"></video>`
-                : `<img src="${escapeHtml(m.url)}" alt="Post media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(filterVal)}" style="filter:${escapeHtml(filterVal)};" />`
+                ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}"></video>`
+                : `<img src="${escapeHtml(m.url)}" alt="Post media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" />`
             ).join('')}
           </div>
         `;
@@ -2935,7 +2961,7 @@
                 ${buildThreeDotsMenuHtml(p, boxKey, true)}
               </div>
               ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
-              ${renderPostMediaHtml(p.media, 'none')}
+              ${renderPostMediaHtml(p.media)}
               ${buildPostActionBarAndCommentsHtml(p, boxKey)}
             </article>
           `;
@@ -3145,7 +3171,7 @@
                 </div>
               </div>
               ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
-              ${renderPostMediaHtml(p.media, 'none')}
+              ${renderPostMediaHtml(p.media)}
               ${buildPostActionBarAndCommentsHtml(p, boxKey)}
             </article>
           `;
@@ -3153,26 +3179,21 @@
       }
 
       // =========================================================================
-      // STUDIO, PRE-PUBLISH BACK BUTTON, GREAT REELS, SUGGEST FRIENDS, REACTIONS
+      // FACEBOOK-LIKE "CREATE YOUR POST" COMPOSER LOGIC
       // =========================================================================
       (function buildBgRangeSwatches() {
         const grid = document.getElementById('studioBgRangePanel');
         grid.innerHTML = BG_COLOR_RANGE.map(hex =>
-          `<button type="button" data-bghex="${escapeHtml(hex)}" class="studio-bg-range-btn gb-range-swatch" style="background:${escapeHtml(hex)};"></button>`
+          `<button type="button" data-bghex="${escapeHtml(hex)}" class="studio-bg-range-btn gb-fb-bg-dot" style="background:${escapeHtml(hex)};" title="${escapeHtml(hex)}"></button>`
         ).join('');
       })();
 
       function applyStudioCanvasStyles() {
         const canvas = document.getElementById('studioCanvasBox');
         const ta = document.getElementById('studioPostTextarea');
-        canvas.className = `gb-canvas-writing-area ${studioFrameClass}`;
         canvas.style.backgroundColor = studioBgColor;
         canvas.style.color = studioTextColor;
-        ta.style.fontFamily = studioFontFamily;
-        ta.style.fontSize = `${studioFontSize}px`;
-        ta.style.fontWeight = studioBold ? '800' : '400';
         ta.style.color = studioTextColor;
-        document.getElementById('studioFontSizeLabel').textContent = `${studioFontSize}px`;
       }
 
       function renderStudioMediaPreview() {
@@ -3199,15 +3220,14 @@
         box.classList.remove('hidden');
         box.innerHTML = studioMediaList.map(m =>
           m.type === 'video'
-            ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(studioPicFilter)}" style="filter:${escapeHtml(studioPicFilter)};"></video>`
-            : `<img src="${escapeHtml(m.url)}" alt="Selected media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" data-media-filter="${escapeHtml(studioPicFilter)}" style="filter:${escapeHtml(studioPicFilter)};" />`
+            ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}"></video>`
+            : `<img src="${escapeHtml(m.url)}" alt="Selected media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" />`
         ).join('');
       }
 
       document.getElementById('studioPrePublishBackBtn').addEventListener('click', () => {
         studioMediaList = [];
         renderStudioMediaPreview();
-        document.getElementById('studioCameraPanel').classList.remove('hidden');
       });
 
       document.getElementById('openMindComposerBar').addEventListener('click', () => {
@@ -3223,21 +3243,34 @@
         document.getElementById('postStudioWindow').classList.add('hidden');
       });
 
-      function toggleStudioSubPanel(targetId) {
-        ['studioCameraPanel', 'studioBgRangePanel', 'studioFramesPanel', 'studioEditPicPanel'].forEach(id => {
+      document.getElementById('composerPrivacySelect').addEventListener('change', e => {
+        activePrivacy = e.target.value || 'public';
+        savePersistentPrivacy(activePrivacy);
+      });
+
+      function toggleComposerPanel(targetId) {
+        ['studioCameraPanel', 'studioBgRangePanel', 'studioEmojiPanel'].forEach(id => {
           const el = document.getElementById(id);
           if (id === targetId) el.classList.toggle('hidden');
           else el.classList.add('hidden');
         });
       }
 
-      document.getElementById('studioCamBtn').addEventListener('click', () => toggleStudioSubPanel('studioCameraPanel'));
+      document.getElementById('studioCamBtn').addEventListener('click', () => toggleComposerPanel('studioCameraPanel'));
       document.getElementById('studioCloseCameraPanelBtn').addEventListener('click', () => {
         document.getElementById('studioCameraPanel').classList.add('hidden');
       });
-      document.getElementById('studioBgRangeBtn').addEventListener('click', () => toggleStudioSubPanel('studioBgRangePanel'));
-      document.getElementById('studioFrameBtn').addEventListener('click', () => toggleStudioSubPanel('studioFramesPanel'));
-      document.getElementById('studioEditPicBtn').addEventListener('click', () => toggleStudioSubPanel('studioEditPicPanel'));
+      document.getElementById('studioBgRangeBtn').addEventListener('click', () => toggleComposerPanel('studioBgRangePanel'));
+      document.getElementById('studioEmojiBtn').addEventListener('click', () => toggleComposerPanel('studioEmojiPanel'));
+
+      document.querySelectorAll('.fb-insert-emoji-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const em = btn.getAttribute('data-emoji') || '';
+          const ta = document.getElementById('studioPostTextarea');
+          ta.value = (ta.value || '') + em;
+          ta.focus();
+        });
+      });
 
       document.getElementById('studioGalleryUploadBtn').addEventListener('click', () => {
         document.getElementById('studioGalleryMultiInput').click();
@@ -3284,96 +3317,27 @@
         applyStudioCanvasStyles();
       });
 
-      document.querySelectorAll('.studio-frame-btn').forEach(btn => {
-        btn.addEventListener('click', () => { studioFrameClass = btn.getAttribute('data-frame') || 'gb-frame-none'; applyStudioCanvasStyles(); });
-      });
-
-      document.querySelectorAll('.studio-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => { studioPicFilter = btn.getAttribute('data-pfilter') || 'none'; renderStudioMediaPreview(); });
-      });
-
-      document.getElementById('studioEnglishFontSelect').addEventListener('change', e => {
-        studioFontFamily = e.target.value || "'Poppins', sans-serif";
-        applyStudioCanvasStyles();
-      });
-
-      document.getElementById('studioFontDecBtn').addEventListener('click', () => { studioFontSize = Math.max(12, studioFontSize - 2); applyStudioCanvasStyles(); });
-      document.getElementById('studioFontIncBtn').addEventListener('click', () => { studioFontSize = Math.min(34, studioFontSize + 2); applyStudioCanvasStyles(); });
-
-      document.getElementById('studioBoldBtn').addEventListener('click', () => {
-        studioBold = !studioBold;
-        document.getElementById('studioBoldBtn').classList.toggle('gb-btn-primary', studioBold);
-        applyStudioCanvasStyles();
-      });
-
-      document.getElementById('studioTextColorInput').addEventListener('input', e => {
-        studioTextColor = e.target.value || '#042f2e';
-        applyStudioCanvasStyles();
-      });
-
-      document.getElementById('studioDownloadFontBtn').addEventListener('click', () => {
-        document.getElementById('studioGoogleFontBox').classList.toggle('hidden');
-      });
-
-      document.getElementById('studioApplyGoogleFontBtn').addEventListener('click', () => {
-        const rawFont = document.getElementById('studioGoogleFontNameInput').value.trim();
-        if (!rawFont) return;
-        const encoded = encodeURIComponent(rawFont.replace(/\s+/g, '+'));
-        document.getElementById('dynamicGoogleFontLink').href = `https://fonts.googleapis.com/css2?family=${encoded}:wght@400;700;900&display=swap`;
-        const sel = document.getElementById('studioEnglishFontSelect');
-        const exists = Array.from(sel.options).some(o => o.value.includes(rawFont));
-        const cssVal = `'${rawFont.replace(/'/g, '')}', sans-serif`;
-        if (!exists) {
-          const opt = document.createElement('option');
-          opt.value = cssVal;
-          opt.textContent = rawFont;
-          sel.appendChild(opt);
-        }
-        sel.value = cssVal;
-        studioFontFamily = cssVal;
-        applyStudioCanvasStyles();
-
-        const blob = new Blob([`@import url('https://fonts.googleapis.com/css2?family=${encoded}:wght@400;700;900&display=swap');\n`], { type: 'text/css' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${rawFont.toLowerCase().replace(/\s+/g, '-')}-font.css`;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      document.getElementById('studioShareBtn').addEventListener('click', () => {
-        syncPrivacySelectionUI();
-        document.getElementById('studioAudienceChoices').classList.toggle('hidden');
-      });
-
-      document.querySelectorAll('.studio-aud-radio').forEach(radio => {
-        radio.addEventListener('change', () => {
-          if (radio.checked) {
-            activePrivacy = radio.value;
-            savePersistentPrivacy(activePrivacy);
-            document.getElementById('studioShareBtnLabel').textContent = `Share (${activePrivacy})`;
-            document.getElementById('studioAudienceChoices').classList.add('hidden');
-          }
-        });
-      });
-
       document.getElementById('studioConfirmPostBtn').addEventListener('click', () => {
         const text = document.getElementById('studioPostTextarea').value.trim();
-        if (!text && !studioMediaList.length) { showNotice('Empty Post', 'Write text or choose media first.'); return; }
+        if (!text && !studioMediaList.length) { showNotice('Empty Post', 'Please write something or choose a photo/video first.'); return; }
+
+        const chosenPriv = (document.getElementById('composerPrivacySelect').value) || loadPersistentPrivacy();
+        savePersistentPrivacy(chosenPriv);
 
         publishToHomeFeedAndProfile({
           authorName: currentUser.name,
           sourceLabel: '',
           body: text,
           media: studioMediaList.slice(),
-          privacy: loadPersistentPrivacy()
+          privacy: chosenPriv
         });
 
         document.getElementById('studioPostTextarea').value = '';
         studioMediaList = [];
+        studioBgColor = '#ffffff';
+        applyStudioCanvasStyles();
         renderStudioMediaPreview();
-        document.getElementById('studioAudienceChoices').classList.add('hidden');
+        ['studioCameraPanel', 'studioBgRangePanel', 'studioEmojiPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
         document.getElementById('postStudioWindow').classList.add('hidden');
       });
 
@@ -3486,14 +3450,14 @@
       function renderPostCardHtml(item, showCrossDelete = false) {
         const boxKey = `post:${item.id}`;
         return `
-          <article class="gb-sketch-post-card ${escapeHtml(item.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(item.bgColor || '#ffffff')};color:${escapeHtml(item.textColor || '#042f2e')};font-family:${escapeHtml(item.fontFamily || 'inherit')};">
+          <article class="gb-sketch-post-card" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(item.bgColor || '#ffffff')};color:${escapeHtml(item.textColor || '#042f2e')};">
             <div class="gb-sketch-post-top">
               <strong style="font-size:12px;">${escapeHtml(item.author_name || currentUser.name)}</strong>
               ${buildThreeDotsMenuHtml(item, boxKey, showCrossDelete)}
             </div>
 
-            ${item.body ? `<div style="font-size:${escapeHtml(item.fontSize || 14)}px;font-weight:${escapeHtml(item.fontWeight || '400')};line-height:1.45;white-space:pre-line;padding:2px;">${escapeHtml(item.body)}</div>` : ''}
-            ${renderPostMediaHtml(item.media, item.picFilter || 'none')}
+            ${item.body ? `<div style="font-size:14px;line-height:1.45;white-space:pre-line;padding:2px;">${escapeHtml(item.body)}</div>` : ''}
+            ${renderPostMediaHtml(item.media)}
             ${buildPostActionBarAndCommentsHtml(item, boxKey)}
           </article>
         `;
@@ -3505,7 +3469,7 @@
         const visiblePosts = posts.filter(p => !hiddenIds.includes(String(p.id)));
         let html = '';
         if (!visiblePosts.length) {
-          html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts yet. Tap What's on your mind to create a post.</div>`;
+          html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts yet. Tap Create your post to start.</div>`;
         } else {
           visiblePosts.forEach((p, idx) => {
             html += renderPostCardHtml(p, false);
@@ -3850,8 +3814,7 @@
         if (lbMedia && lbMedia.tagName === 'IMG') {
           openMediaLightbox(
             lbMedia.getAttribute('data-media-type') || 'image',
-            lbMedia.getAttribute('data-media-url') || '',
-            lbMedia.getAttribute('data-media-filter') || 'none'
+            lbMedia.getAttribute('data-media-url') || ''
           );
           return;
         }
