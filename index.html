@@ -137,29 +137,37 @@
       display: block;
     }
 
-    /* FACEBOOK-STYLE STICKY TOP HEADER */
+    /* TOP BAR MATCHING REFERENCE LAYOUT */
     .gb-header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: #ffffff;
       box-shadow: var(--gb-shadow-sm);
-      border-bottom: 2px solid var(--gb-accent-border);
+      border-bottom: 1px solid var(--gb-border-light);
       padding-top: env(safe-area-inset-top);
     }
     .gb-header-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 8px 14px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+    }
+    .gb-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 0 1 270px;
     }
     .gb-brand-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .gb-logo-badge {
       width: 36px;
@@ -179,17 +187,39 @@
       background: none;
       border: none;
       padding: 0;
-      font-size: 19px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--gb-primary-dark);
       cursor: pointer;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .gb-header-search-wrap {
+      flex: 1;
+      min-width: 110px;
+      position: relative;
+    }
+    .gb-header-search-input {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      background: #f0f2f5;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--gb-text);
+      outline: none;
+    }
+    .gb-header-search-input:focus {
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.22);
+      background: #ffffff;
     }
 
     .gb-nav-desktop {
       display: none;
       align-items: center;
+      justify-content: center;
       gap: 4px;
+      flex: 1 1 auto;
     }
     .gb-nav-btn {
       background: none;
@@ -200,11 +230,64 @@
       font-weight: 700;
       color: var(--gb-text-muted);
       cursor: pointer;
+      position: relative;
     }
     .gb-nav-btn.is-active {
+      color: var(--gb-primary-dark);
+      background: #f0fdfa;
+    }
+    .gb-nav-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: -6px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--gb-primary);
+    }
+
+    .gb-header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+    .gb-create-pill-btn {
+      background: #e4e6eb;
+      color: var(--gb-text);
+      border: none;
+      border-radius: 18px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gb-create-pill-btn:hover {
       background: var(--gb-surface-soft);
       color: var(--gb-primary-dark);
-      border-bottom: 3px solid var(--gb-primary);
+    }
+    .gb-icon-circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #e4e6eb;
+      color: var(--gb-text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .gb-icon-circle-btn:hover {
+      background: var(--gb-surface-soft);
+      color: var(--gb-primary-dark);
     }
 
     .gb-mobile-tabs {
@@ -337,7 +420,7 @@
       display: block;
     }
 
-    /* FACEBOOK 3-COLUMN RESPONSIVE GRID FOR DESKTOP, ANDROID & IPHONE */
+    /* 3-COLUMN RESPONSIVE GRID MATCHING IMAGE */
     .gb-main-grid {
       max-width: 1440px;
       width: 100%;
@@ -361,42 +444,69 @@
       }
     }
 
-    /* LEFT SIDEBAR COLUMN (Visible on Desktop & Tablet, Cleanly Structured) */
+    /* LEFT SIDEBAR COLUMN WITH COLORED BADGES LIKE IMAGE */
     .gb-left-rail-box {
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       align-self: start;
       position: sticky;
       top: 66px;
     }
+    .gb-left-profile-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gb-text);
+    }
+    .gb-left-profile-row:hover {
+      background: #e4e6eb;
+    }
     .gb-rail-nav-btn {
       width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--gb-border-light);
+      background: transparent;
+      border: none;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 8px 10px;
       font-size: 13px;
       font-weight: 700;
       color: var(--gb-text);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
-      box-shadow: var(--gb-shadow-sm);
     }
     .gb-rail-nav-btn:hover {
-      background: #f0fdfa;
-      border-color: var(--gb-accent-border);
+      background: #e4e6eb;
     }
     .gb-rail-nav-btn.is-active {
       background: var(--gb-surface-soft);
       color: var(--gb-primary-dark);
-      border-color: var(--gb-primary);
+      font-weight: 800;
+    }
+    .gb-left-badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
     .gb-home-settings-card {
-      margin-top: 2px;
+      margin-top: 4px;
       padding: 10px;
       border-radius: 10px;
       background: #ffffff;
@@ -415,11 +525,11 @@
       gap: 12px;
     }
 
-    /* RIGHT SIDEBAR COLUMN (Options, Quick Shortcuts & Friend Suggestions) */
+    /* RIGHT SIDEBAR COLUMN (CONTACTS / ONLINE FRIENDS + SPONSORED + SUGGESTIONS) */
     .gb-right-suggest-rail {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       align-self: start;
     }
     @media (min-width: 900px) {
@@ -428,22 +538,77 @@
         top: 66px;
       }
     }
-    .gb-right-options-card {
+    .gb-right-panel-card {
       background: #ffffff;
       border: 1px solid var(--gb-border-light);
       border-radius: 10px;
       box-shadow: var(--gb-shadow-sm);
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
     @media (max-width: 639px) {
-      .gb-right-options-card {
+      .gb-right-panel-card {
         border-radius: 0;
         border-left: none;
         border-right: none;
       }
+    }
+    .gb-contacts-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .gb-contacts-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--gb-text-muted);
+    }
+    .gb-contact-item-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .gb-contact-item-btn:hover {
+      background: #f0f2f5;
+    }
+    .gb-avatar-status-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .gb-online-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #16a34a;
+      border: 2px solid #ffffff;
+    }
+    .gb-sponsored-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .gb-sponsored-banner {
+      width: 100%;
+      height: 84px;
+      object-fit: cover;
+      display: block;
     }
 
     @media (min-width: 900px) {
@@ -461,24 +626,29 @@
       }
     }
 
-    /* FACEBOOK "WHAT'S ON YOUR MIND" BAR */
-    .gb-mind-trigger-bar {
+    /* FACEBOOK COMPOSER CARD ("WHAT'S ON YOUR MIND" + PHOTO/VIDEO + FEELING/ACTIVITY) */
+    .gb-mind-composer-card {
       background: #ffffff;
       border-radius: 10px;
       border: 1px solid var(--gb-border-light);
-      padding: 10px 12px;
+      padding: 12px;
       box-shadow: var(--gb-shadow-sm);
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
-      cursor: pointer;
     }
     @media (max-width: 639px) {
-      .gb-mind-trigger-bar {
+      .gb-mind-composer-card {
         border-radius: 0;
         border-left: none;
         border-right: none;
       }
+    }
+    .gb-mind-trigger-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
     }
     .gb-mind-fake-pill {
       flex: 1;
@@ -486,8 +656,33 @@
       border-radius: 20px;
       padding: 10px 14px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--gb-text-muted);
+    }
+    .gb-mind-quick-actions {
+      border-top: 1px solid #e4e6eb;
+      padding-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .gb-mind-quick-btn {
+      background: none;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gb-text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .gb-mind-quick-btn:hover {
+      background: #f0f2f5;
+      color: var(--gb-text);
     }
 
     .gb-fb-composer-header {
@@ -654,11 +849,11 @@
       display: block;
     }
 
-    /* VIVID TURQUOISE ACTION BAR ALIGNED TO THE RIGHT */
+    /* POST ACTION BAR WITH TURQUOISE THEME + COUNTS */
     .gb-post-like-share-row {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
       background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
@@ -721,7 +916,7 @@
     .gb-white-strip-right-badges {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       cursor: pointer;
     }
     .gb-vivid-teal-badge {
@@ -732,6 +927,11 @@
       padding: 3px 8px;
       font-size: 12px;
       font-weight: 800;
+    }
+    .gb-post-summary-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e6fffa;
     }
 
     .gb-comment-thread-box {
@@ -1283,24 +1483,31 @@
   <div id="mainApp" class="gb-app-shell hidden">
     <header class="gb-header">
       <div class="gb-header-inner">
-        <div class="gb-brand-row">
-          <button type="button" data-tab="feed" class="tab-trigger gb-logo-badge">GB</button>
-          <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
+        <div class="gb-header-left">
+          <div class="gb-brand-row">
+            <button type="button" data-tab="feed" class="tab-trigger gb-logo-badge">GB</button>
+            <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
+          </div>
+          <div class="gb-header-search-wrap">
+            <input id="headerFeedSearchInput" type="search" placeholder="Search GREAT BOOK..." class="gb-header-search-input" />
+          </div>
         </div>
 
         <nav class="gb-nav-desktop">
-          <button type="button" data-tab="feed" class="tab-trigger gb-nav-btn is-active">Home</button>
-          <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn">Profile</button>
-          <button type="button" data-tab="friends" class="tab-trigger gb-nav-btn">Friends</button>
-          <button type="button" data-tab="pages" class="tab-trigger gb-nav-btn">Pages</button>
-          <button type="button" data-tab="groups" class="tab-trigger gb-nav-btn">Groups</button>
-          <button type="button" data-tab="messenger" class="tab-trigger gb-nav-btn">Great Messenger</button>
+          <button type="button" data-tab="feed" class="tab-trigger gb-nav-btn is-active" title="Home">⌂ Home</button>
+          <button type="button" data-tab="groups" class="tab-trigger gb-nav-btn" title="Groups">👥 Groups</button>
+          <button type="button" data-tab="pages" class="tab-trigger gb-nav-btn" title="Pages">⚑ Pages</button>
+          <button type="button" data-tab="friends" class="tab-trigger gb-nav-btn" title="Friends">🤝 Friends</button>
+          <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn" title="Profile">◉ Profile</button>
         </nav>
 
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span id="headerAvatar" class="gb-avatar-circle" style="width:28px;height:28px;font-size:11px;">GB</span>
+        <div class="gb-header-right">
+          <button type="button" id="headerCreatePostBtn" class="gb-create-pill-btn">+ Create</button>
+          <button type="button" data-tab="messenger" class="tab-trigger gb-icon-circle-btn" title="Great Messenger">💬</button>
+          <button type="button" id="headerToggleSettingsBtn" class="gb-icon-circle-btn" title="Options">⚙</button>
+          <span id="headerAvatar" class="gb-avatar-circle" style="width:30px;height:30px;font-size:11px;">GB</span>
           <span id="headerUserName" style="font-size:12px;font-weight:700;">Member</span>
-          <button type="button" id="headerLogoutBtn" class="gb-btn gb-btn-ghost" style="padding:5px 10px;font-size:11px;color:#dc2626;">Log Out</button>
+          <button type="button" id="headerLogoutBtn" class="gb-btn gb-btn-ghost" style="padding:5px 9px;font-size:11px;color:#dc2626;">Log Out</button>
         </div>
       </div>
 
@@ -1328,16 +1535,47 @@
     </div>
 
     <main id="appMainGrid" class="gb-main-grid">
-      <!-- LEFT SIDEBAR COLUMN WITH OPTIONS -->
+      <!-- LEFT SIDEBAR COLUMN MATCHING IMAGE (PROFILE + SHORTCUTS + OPTIONS) -->
       <aside id="appLeftCol" class="gb-left-rail-box no-scrollbar">
-        <button type="button" data-tab="feed" class="tab-trigger gb-rail-nav-btn is-active"><span>Home Feed</span></button>
-        <button type="button" data-tab="profile" class="tab-trigger gb-rail-nav-btn"><span>Profile</span></button>
-        <button type="button" data-tab="friends" class="tab-trigger gb-rail-nav-btn"><span>Friends</span></button>
-        <button type="button" data-tab="pages" class="tab-trigger gb-rail-nav-btn"><span>Pages</span></button>
-        <button type="button" data-tab="groups" class="tab-trigger gb-rail-nav-btn"><span>Groups</span></button>
-        <button type="button" data-tab="messenger" class="tab-trigger gb-rail-nav-btn"><span>Great Messenger</span></button>
+        <button type="button" data-tab="profile" class="tab-trigger gb-left-profile-row">
+          <span id="leftRailAvatarCircle" class="gb-avatar-circle" style="width:28px;height:28px;font-size:11px;">GB</span>
+          <span id="leftRailUserName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Member</span>
+        </button>
 
-        <div class="gb-home-settings-card">
+        <button type="button" data-tab="friends" class="tab-trigger gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#e0f2fe;color:#0284c7;">👥</span>
+          <span>Friends</span>
+        </button>
+        <button type="button" id="leftRailMemoriesBtn" class="gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#ede9fe;color:#7c3aed;">🕒</span>
+          <span>Memories</span>
+        </button>
+        <button type="button" id="leftRailSavedBtn" class="gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#ffedd5;color:#ea580c;">🔖</span>
+          <span>Saved</span>
+        </button>
+        <button type="button" data-tab="groups" class="tab-trigger gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#dcfce7;color:#16a34a;">👨‍👩‍👧‍👦</span>
+          <span>Groups</span>
+        </button>
+        <button type="button" id="leftRailVideoReelsBtn" class="gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#dbeafe;color:#2563eb;">▶</span>
+          <span>Video</span>
+        </button>
+        <button type="button" data-tab="pages" class="tab-trigger gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#fef3c7;color:#d97706;">⚑</span>
+          <span>Pages</span>
+        </button>
+        <button type="button" data-tab="messenger" class="tab-trigger gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#ccfbf1;color:#0f766e;">💬</span>
+          <span>Great Messenger</span>
+        </button>
+        <button type="button" id="leftRailSeeMoreBtn" class="gb-rail-nav-btn">
+          <span class="gb-left-badge-icon" style="background:#e2e8f0;color:#334155;">•••</span>
+          <span id="leftRailSeeMoreLabel">See More</span>
+        </button>
+
+        <div id="leftRailExtraOptions" class="gb-home-settings-card hidden">
           <strong style="font-size:12px;font-weight:800;">Feed Options</strong>
           <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--gb-text-muted);font-weight:700;">
             <span>Default Post Privacy</span>
@@ -1367,10 +1605,22 @@
             <div id="topStoriesRow" class="gb-stories-row"></div>
           </section>
 
-          <!-- CREATE POST BAR -->
-          <div id="openMindComposerBar" class="gb-mind-trigger-bar">
-            <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:38px;height:38px;font-size:11px;">GB</div>
-            <div id="mindFakePillText" class="gb-mind-fake-pill">Create your post</div>
+          <!-- FACEBOOK COMPOSER CARD ("WHAT'S ON YOUR MIND" + PHOTO/VIDEO + FEELING/ACTIVITY) -->
+          <div id="mindComposerWrapper" class="gb-mind-composer-card">
+            <div id="openMindComposerBar" class="gb-mind-trigger-bar">
+              <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:38px;height:38px;font-size:11px;">GB</div>
+              <div id="mindFakePillText" class="gb-mind-fake-pill">What's on your mind?</div>
+            </div>
+            <div class="gb-mind-quick-actions">
+              <button type="button" id="quickOpenPhotoVideoBtn" class="gb-mind-quick-btn">
+                <span style="color:#16a34a;">🖼</span>
+                <span>Photo/Video</span>
+              </button>
+              <button type="button" id="quickOpenFeelingBtn" class="gb-mind-quick-btn">
+                <span style="color:#eab308;">☺</span>
+                <span>Feeling/Activity</span>
+              </button>
+            </div>
           </div>
 
           <div id="postStudioWindow" class="hidden gb-fb-composer-box">
@@ -1396,7 +1646,7 @@
                 <button type="button" id="studioPrePublishBackBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">← Remove Media</button>
                 <span id="studioSelectedMediaCount" style="font-size:11px;font-weight:700;color:var(--gb-primary-dark);"></span>
               </div>
-              <textarea id="studioPostTextarea" placeholder="Create your post"></textarea>
+              <textarea id="studioPostTextarea" placeholder="What's on your mind?"></textarea>
               <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
             </div>
 
@@ -1430,7 +1680,7 @@
               <strong style="font-size:12px;font-weight:800;">Add to your post</strong>
               <div class="gb-fb-add-tools">
                 <button type="button" id="studioCamBtn" class="gb-fb-tool-btn">📷 Photo/video</button>
-                <button type="button" id="studioEmojiBtn" class="gb-fb-tool-btn">😊 Feeling</button>
+                <button type="button" id="studioEmojiBtn" class="gb-fb-tool-btn">😊 Feeling/Activity</button>
                 <button type="button" id="studioBgRangeBtn" class="gb-fb-tool-btn">🎨 Color</button>
               </div>
             </div>
@@ -1696,20 +1946,42 @@
         </div>
       </section>
 
-      <!-- RIGHT SIDEBAR COLUMN WITH OPTIONS & FRIEND SUGGESTIONS -->
+      <!-- RIGHT SIDEBAR COLUMN MATCHING IMAGE (CONTACTS / ONLINE FRIENDS + SPONSORED + SUGGESTIONS) -->
       <aside id="appRightCol" class="gb-right-suggest-rail">
-        <div class="gb-right-options-card">
-          <strong style="font-size:12px;font-weight:800;color:var(--gb-primary-dark);">Quick Options</strong>
-          <button type="button" data-tab="friends" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Friend Requests &amp; List</span></button>
-          <button type="button" data-tab="pages" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Create or Browse Pages</span></button>
-          <button type="button" data-tab="groups" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Create or Join Groups</span></button>
-          <button type="button" data-tab="messenger" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Open Great Messenger</span></button>
+        <div class="gb-right-panel-card">
+          <div class="gb-contacts-header-row">
+            <div>
+              <strong style="font-size:14px;font-weight:800;display:block;">Contacts</strong>
+              <span style="font-size:11px;color:var(--gb-text-muted);font-weight:600;">Online Friends</span>
+            </div>
+            <div class="gb-contacts-tools">
+              <button type="button" id="rightContactsSearchToggleBtn" title="Search contacts" class="gb-btn gb-btn-ghost" style="padding:4px 7px;font-size:11px;border-radius:50%;">🔍</button>
+              <button type="button" data-tab="messenger" title="Open Great Messenger" class="tab-trigger gb-btn gb-btn-ghost" style="padding:4px 7px;font-size:11px;border-radius:50%;">⚙</button>
+            </div>
+          </div>
+
+          <input id="rightContactsFilterInput" type="search" placeholder="Filter contacts..." class="gb-input hidden" style="padding:6px 10px;font-size:12px;" />
+          <div id="rightContactsOnlineList" style="display:flex;flex-direction:column;gap:2px;"></div>
         </div>
 
-        <div id="rightSuggestSection" style="display:flex;flex-direction:column;gap:8px;">
-          <strong style="font-size:13px;font-weight:800;color:var(--gb-text-muted);padding:0 4px;">Suggest Friends</strong>
+        <div class="gb-right-panel-card">
+          <strong style="font-size:13px;font-weight:800;color:var(--gb-text-muted);">Sponsored</strong>
+          <div class="gb-sponsored-card">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=70" alt="GREAT BOOK Community" class="gb-sponsored-banner lightbox-trigger-media" data-media-type="image" data-media-url="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" />
+            <div style="padding:8px 10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <strong style="font-size:12px;font-weight:800;">GREAT BOOK</strong>
+                <span style="font-size:10px;color:var(--gb-text-muted);">Ad</span>
+              </div>
+              <div style="font-size:11px;color:var(--gb-text-muted);margin-top:2px;">Discover new stories, pages &amp; groups</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="rightSuggestSection" class="gb-right-panel-card" style="gap:8px;">
+          <strong style="font-size:13px;font-weight:800;color:var(--gb-text-muted);">Suggest Friends</strong>
           <div id="rightSuggestFriendsList" style="display:flex;flex-direction:column;gap:8px;"></div>
-          <button type="button" id="rightSuggestSeeMoreBtn" class="gb-rail-nav-btn hidden" style="justify-content:center;background:#ffffff;box-shadow:var(--gb-shadow-sm);">
+          <button type="button" id="rightSuggestSeeMoreBtn" class="gb-rail-nav-btn hidden" style="justify-content:center;background:#f0f2f5;">
             See more
           </button>
         </div>
@@ -1813,6 +2085,11 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeHexColor(hex, fallback = '#ffffff') {
+        const clean = String(hex || '').trim();
+        return /^#[0-9a-f]{3,8}$/i.test(clean) ? clean : fallback;
       }
 
       function makeUserRecord(override = {}) {
@@ -1966,6 +2243,9 @@
       let studioTextColor = '#050505';
       let studioMediaList = [];
       let activePrivacy = loadPersistentPrivacy();
+      let feedFilterMode = 'all';
+      let headerSearchQuery = '';
+      let contactsFilterQuery = '';
 
       let openThreeDotsPostKey = '';
       let openTrayPostKey = '';
@@ -2269,10 +2549,12 @@
         renderUserCircleEl(document.getElementById('composerUserAvatar'), initials);
         renderUserCircleEl(document.getElementById('headerAvatar'), initials);
         renderUserCircleEl(document.getElementById('fbProfileAvatar'), initials);
+        renderUserCircleEl(document.getElementById('leftRailAvatarCircle'), initials);
 
         document.getElementById('homeHeroUsernameLabel').textContent = currentUser.name;
         document.getElementById('composerUserName').textContent = currentUser.name;
         document.getElementById('headerUserName').textContent = (currentUser.name || 'Member').split(/\s+/)[0];
+        document.getElementById('leftRailUserName').textContent = currentUser.name;
         document.getElementById('fbProfileName').textContent = currentUser.name;
         document.getElementById('fbProfileBio').textContent = currentUser.email || '';
 
@@ -2291,6 +2573,7 @@
         renderTopStories();
         renderProfilePosts();
         renderFriendsSystem();
+        renderRightContactsSidebar();
         renderHomeFeedStream();
         renderPagesBox();
         renderGroupsBox();
@@ -2310,7 +2593,38 @@
       });
       document.getElementById('restoreHiddenPostsBtn').addEventListener('click', () => {
         currentUser.social.hiddenPosts = [];
+        feedFilterMode = 'all';
         persistAccount();
+        renderHomeFeedStream();
+      });
+
+      document.getElementById('leftRailSeeMoreBtn').addEventListener('click', () => {
+        const extra = document.getElementById('leftRailExtraOptions');
+        extra.classList.toggle('hidden');
+        document.getElementById('leftRailSeeMoreLabel').textContent = extra.classList.contains('hidden') ? 'See More' : 'See Less';
+      });
+      document.getElementById('headerToggleSettingsBtn').addEventListener('click', () => {
+        const extra = document.getElementById('leftRailExtraOptions');
+        extra.classList.remove('hidden');
+        document.getElementById('leftRailSeeMoreLabel').textContent = 'See Less';
+      });
+      document.getElementById('leftRailMemoriesBtn').addEventListener('click', () => {
+        feedFilterMode = (feedFilterMode === 'memories') ? 'all' : 'memories';
+        switchView('feed');
+        renderHomeFeedStream();
+      });
+      document.getElementById('leftRailSavedBtn').addEventListener('click', () => {
+        feedFilterMode = (feedFilterMode === 'saved') ? 'all' : 'saved';
+        switchView('feed');
+        renderHomeFeedStream();
+      });
+      document.getElementById('leftRailVideoReelsBtn').addEventListener('click', () => {
+        feedFilterMode = (feedFilterMode === 'video') ? 'all' : 'video';
+        switchView('feed');
+        renderHomeFeedStream();
+      });
+      document.getElementById('headerFeedSearchInput').addEventListener('input', e => {
+        headerSearchQuery = String(e.target.value || '').trim().toLowerCase();
         renderHomeFeedStream();
       });
 
@@ -2341,7 +2655,9 @@
             sourceLabel: 'Profile Photo',
             body: 'Updated profile photo',
             media: photoData ? [{ type: 'image', url: photoData }] : [],
-            privacy: loadPersistentPrivacy()
+            privacy: loadPersistentPrivacy(),
+            bgColor: '#ffffff',
+            textColor: '#050505'
           });
         };
         reader.readAsDataURL(file);
@@ -2364,7 +2680,9 @@
             sourceLabel: 'Cover Photo',
             body: 'Updated cover photo',
             media: coverData ? [{ type: 'image', url: coverData }] : [],
-            privacy: loadPersistentPrivacy()
+            privacy: loadPersistentPrivacy(),
+            bgColor: '#ffffff',
+            textColor: '#050505'
           });
         };
         reader.readAsDataURL(file);
@@ -2404,6 +2722,50 @@
         });
         return list;
       }
+
+      function renderRightContactsSidebar() {
+        const listEl = document.getElementById('rightContactsOnlineList');
+        if (!listEl) return;
+        const friendsSet = new Set((currentUser.social.friends || []).map(normalizeEmail));
+        let candidates = getRegisteredOtherAccounts().filter(acc => friendsSet.has(normalizeEmail(acc.email)));
+        if (!candidates.length) {
+          candidates = getRegisteredOtherAccounts().slice(0, 6);
+        }
+        if (contactsFilterQuery) {
+          candidates = candidates.filter(acc => (acc.name || acc.email).toLowerCase().includes(contactsFilterQuery));
+        }
+        if (!candidates.length) {
+          listEl.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);padding:4px 0;">No online contacts yet.</div>`;
+          return;
+        }
+        listEl.innerHTML = candidates.map(acc => {
+          const em = normalizeEmail(acc.email);
+          const name = acc.name || acc.email;
+          const avatarHtml = acc.avatarPhoto ? `<img src="${escapeHtml(acc.avatarPhoto)}" alt="Contact" />` : escapeHtml(makeFirstLastInitials(name));
+          return `
+            <button type="button" data-msg-peer-id="acc:${escapeHtml(em)}" class="select-messenger-peer-btn gb-contact-item-btn">
+              <span class="gb-avatar-status-wrap">
+                <span class="gb-avatar-circle" style="width:32px;height:32px;font-size:11px;cursor:pointer;">${avatarHtml}</span>
+                <span class="gb-online-dot"></span>
+              </span>
+              <span style="min-width:0;flex:1;">
+                <strong style="display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</strong>
+                <span style="display:block;font-size:10px;color:#16a34a;font-weight:700;">active</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('rightContactsSearchToggleBtn').addEventListener('click', () => {
+        const inp = document.getElementById('rightContactsFilterInput');
+        inp.classList.toggle('hidden');
+        if (!inp.classList.contains('hidden')) inp.focus();
+      });
+      document.getElementById('rightContactsFilterInput').addEventListener('input', e => {
+        contactsFilterQuery = String(e.target.value || '').trim().toLowerCase();
+        renderRightContactsSidebar();
+      });
 
       function getSuggestedAccountsForCurrentUser() {
         const friends = new Set((currentUser.social.friends || []).map(normalizeEmail));
@@ -2489,6 +2851,7 @@
         });
 
         renderFriendsSystem();
+        renderRightContactsSidebar();
         renderHomeFeedStream();
         renderGreatMessengerView();
       }
@@ -2542,6 +2905,7 @@
         }));
 
         renderFriendsSystem();
+        renderRightContactsSidebar();
         renderHomeFeedStream();
         renderGreatMessengerView();
       }
@@ -2862,9 +3226,11 @@
         if (e.key === 'Enter') { e.preventDefault(); document.getElementById('messengerSendBtn').click(); }
       });
 
-      function publishToHomeFeedAndProfile({ id, authorName, sourceLabel, body, media, privacy }) {
+      function publishToHomeFeedAndProfile({ id, authorName, sourceLabel, body, media, privacy, bgColor, textColor }) {
         const chosenPrivacy = privacy || loadPersistentPrivacy();
         const safeMedia = Array.isArray(media) ? media.slice() : [];
+        const safeBg = sanitizeHexColor(bgColor, '#ffffff');
+        const safeFg = sanitizeHexColor(textColor, '#050505');
         const postRecord = {
           id: id || ('post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
           author_name: authorName || currentUser.name,
@@ -2872,9 +3238,10 @@
           source_label: sourceLabel || '',
           body: body || '',
           media: safeMedia,
-          bgColor: studioBgColor,
-          textColor: studioTextColor,
+          bgColor: safeBg,
+          textColor: safeFg,
           privacy: chosenPrivacy,
+          createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           shareCount: 0,
           userReaction: '',
           reactionsList: [],
@@ -3016,7 +3383,7 @@
         const shareCount = Number(item.shareCount || 0);
 
         const uniqueEmojis = Array.from(new Set(reactionsArr.map(r => r.emoji).filter(Boolean)));
-        const badgeIcons = uniqueEmojis.length ? uniqueEmojis.slice(0, 2) : ['👍', '♡'];
+        const badgeIcons = uniqueEmojis.length ? uniqueEmojis.slice(0, 2) : ['👍', '❤️'];
 
         const trayEmojis = [...LIKE_TRAY_EMOJIS, '+'];
         const trayHtml = trayOpen ? `
@@ -3029,6 +3396,7 @@
           <div class="gb-post-like-share-row">
             <div data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-white-strip-right-badges" title="See likes & reactions">
               ${badgeIcons.map(b => `<span class="gb-vivid-teal-badge">${escapeHtml(b)}</span>`).join('')}
+              <span class="gb-post-summary-text">${commentsCount} Comments • ${shareCount} Shares</span>
             </div>
 
             <div class="gb-white-strip-left">
@@ -3036,18 +3404,18 @@
                 ${trayHtml}
                 <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-white-strip-item-btn">
                   <span class="gb-white-strip-icon">${chosenReaction || '👍'}</span>
-                  <span>${likeCount}</span>
+                  <span>Like (${likeCount})</span>
                 </button>
               </div>
 
               <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-white-strip-item-btn">
                 <span class="gb-white-strip-icon">💬</span>
-                <span>${commentsCount}</span>
+                <span>Comment</span>
               </button>
 
               <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-white-strip-item-btn">
                 <span class="gb-white-strip-icon">↪</span>
-                <span>${shareCount}</span>
+                <span>Share</span>
               </button>
             </div>
           </div>
@@ -3276,7 +3644,8 @@
         saveJsonArray(STORAGE_PAGES_KEY, pages);
 
         publishToHomeFeedAndProfile({
-          id: entryId, authorName: pg.name, sourceLabel: 'Page Media', body: text, media: mediaArr, privacy: currentPriv
+          id: entryId, authorName: pg.name, sourceLabel: 'Page Media', body: text, media: mediaArr,
+          privacy: currentPriv, bgColor: '#ffffff', textColor: '#050505'
         });
 
         draftPagePostMedia = null;
@@ -3452,7 +3821,8 @@
         saveJsonArray(STORAGE_GROUPS_KEY, groups);
 
         publishToHomeFeedAndProfile({
-          id: entryId, authorName: currentUser.name, sourceLabel: 'Group Media', body: text, media: mediaArr, privacy: currentPriv
+          id: entryId, authorName: currentUser.name, sourceLabel: 'Group Media', body: text, media: mediaArr,
+          privacy: currentPriv, bgColor: '#ffffff', textColor: '#050505'
         });
 
         draftGroupPostMedia = null;
@@ -3507,9 +3877,11 @@
       function applyStudioCanvasStyles() {
         const canvas = document.getElementById('studioCanvasBox');
         const ta = document.getElementById('studioPostTextarea');
-        canvas.style.backgroundColor = studioBgColor;
-        canvas.style.color = studioTextColor;
-        ta.style.color = studioTextColor;
+        const safeBg = sanitizeHexColor(studioBgColor, '#ffffff');
+        const safeFg = sanitizeHexColor(studioTextColor, '#050505');
+        canvas.style.backgroundColor = safeBg;
+        canvas.style.color = safeFg;
+        ta.style.color = safeFg;
       }
 
       function renderStudioMediaPreview() {
@@ -3546,13 +3918,31 @@
         renderStudioMediaPreview();
       });
 
-      document.getElementById('openMindComposerBar').addEventListener('click', () => {
+      function openPostStudioWithSubpanel(panelId = '') {
         const box = document.getElementById('postStudioWindow');
-        box.classList.toggle('hidden');
+        box.classList.remove('hidden');
         syncHomeSettingsControlsUI();
         applyStudioCanvasStyles();
         renderStudioMediaPreview();
-        if (!box.classList.contains('hidden')) document.getElementById('studioPostTextarea').focus();
+        ['studioCameraPanel', 'studioBgRangePanel', 'studioEmojiPanel'].forEach(id => {
+          document.getElementById(id).classList.toggle('hidden', id !== panelId);
+        });
+        document.getElementById('studioPostTextarea').focus();
+      }
+
+      document.getElementById('openMindComposerBar').addEventListener('click', () => {
+        const box = document.getElementById('postStudioWindow');
+        if (!box.classList.contains('hidden')) {
+          box.classList.add('hidden');
+        } else {
+          openPostStudioWithSubpanel('');
+        }
+      });
+      document.getElementById('quickOpenPhotoVideoBtn').addEventListener('click', () => openPostStudioWithSubpanel('studioCameraPanel'));
+      document.getElementById('quickOpenFeelingBtn').addEventListener('click', () => openPostStudioWithSubpanel('studioEmojiPanel'));
+      document.getElementById('headerCreatePostBtn').addEventListener('click', () => {
+        switchView('feed');
+        openPostStudioWithSubpanel('');
       });
 
       document.getElementById('closePostStudioBtn').addEventListener('click', () => {
@@ -3618,7 +4008,7 @@
       document.getElementById('studioBgRangePanel').addEventListener('click', e => {
         const sw = e.target.closest('.studio-bg-range-btn');
         if (!sw) return;
-        studioBgColor = sw.getAttribute('data-bghex') || '#ffffff';
+        studioBgColor = sanitizeHexColor(sw.getAttribute('data-bghex'), '#ffffff');
         applyStudioCanvasStyles();
       });
 
@@ -3634,7 +4024,9 @@
           sourceLabel: 'Post Media',
           body: text,
           media: studioMediaList.slice(),
-          privacy: chosenPriv
+          privacy: chosenPriv,
+          bgColor: studioBgColor,
+          textColor: studioTextColor
         });
 
         document.getElementById('studioPostTextarea').value = '';
@@ -3677,14 +4069,16 @@
       function renderPostCardHtml(item, showCrossDelete = false) {
         const boxKey = `post:${item.id}`;
         const authorInitials = makeFirstLastInitials(item.author_name || currentUser.name);
+        const safeBg = sanitizeHexColor(item.bgColor, '#ffffff');
+        const safeFg = sanitizeHexColor(item.textColor, '#050505');
         return `
-          <article class="gb-sketch-post-card" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(item.bgColor || '#ffffff')};color:${escapeHtml(item.textColor || '#050505')};">
+          <article class="gb-sketch-post-card" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${safeBg};color:${safeFg};">
             <div class="gb-sketch-post-top">
               <div style="display:flex;align-items:center;gap:8px;">
-                <span class="gb-avatar-circle" style="width:34px;height:34px;font-size:11px;cursor:default;">${escapeHtml(authorInitials)}</span>
+                <span class="gb-avatar-circle" style="width:36px;height:36px;font-size:11px;cursor:default;">${escapeHtml(authorInitials)}</span>
                 <div>
                   <strong style="font-size:13px;display:block;">${escapeHtml(item.author_name || currentUser.name)}</strong>
-                  <span style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(item.privacy || 'public')}</span>
+                  <span style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(item.createdAt ? item.createdAt + ' • ' : '')}${escapeHtml(item.privacy || 'public')}</span>
                 </div>
               </div>
               ${buildThreeDotsMenuHtml(item, boxKey, showCrossDelete)}
@@ -3700,13 +4094,38 @@
       function renderHomeFeedStream() {
         const stream = document.getElementById('homeFeedStream');
         const hiddenIds = currentUser.social.hiddenPosts || [];
-        const visiblePosts = posts.filter(p => !hiddenIds.includes(String(p.id)));
+        const savedIds = currentUser.social.savedPosts || [];
+        let visiblePosts = posts.filter(p => !hiddenIds.includes(String(p.id)));
+
+        if (feedFilterMode === 'saved') {
+          visiblePosts = visiblePosts.filter(p => savedIds.includes(String(p.id)));
+        } else if (feedFilterMode === 'video') {
+          visiblePosts = visiblePosts.filter(p => Array.isArray(p.media) && p.media.some(m => m.type === 'video'));
+        } else if (feedFilterMode === 'memories') {
+          visiblePosts = visiblePosts.slice(0, 5);
+        }
+
+        if (headerSearchQuery) {
+          visiblePosts = visiblePosts.filter(p =>
+            String(p.body || '').toLowerCase().includes(headerSearchQuery) ||
+            String(p.author_name || '').toLowerCase().includes(headerSearchQuery)
+          );
+        }
 
         const midSuggestHtml = buildMidFeedSuggestBarHtml();
         let html = '';
 
+        if (feedFilterMode !== 'all') {
+          html += `
+            <div class="gb-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;">
+              <span style="font-size:12px;font-weight:800;color:var(--gb-primary-dark);">Filter: ${escapeHtml(feedFilterMode.toUpperCase())}</span>
+              <button type="button" id="clearFeedFilterInlineBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">Show All Posts</button>
+            </div>
+          `;
+        }
+
         if (!visiblePosts.length) {
-          html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts in the news feed yet.</div>`;
+          html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No matching posts in the news feed yet.</div>`;
         } else {
           visiblePosts.forEach((p, idx) => {
             html += renderPostCardHtml(p, false);
@@ -3798,7 +4217,8 @@
         mutatePostEverywhere(targetId, item => ({ ...item, shareCount: Number(item.shareCount || 0) + 1 }));
 
         publishToHomeFeedAndProfile({
-          authorName: currentUser.name, sourceLabel: 'Shared Media', body: orig.body || '', media: orig.media || [], privacy: chosen.value
+          authorName: currentUser.name, sourceLabel: 'Shared Media', body: orig.body || '', media: orig.media || [],
+          privacy: chosen.value, bgColor: '#ffffff', textColor: '#050505'
         });
       });
 
@@ -4007,6 +4427,12 @@
       });
 
       document.body.addEventListener('click', e => {
+        if (e.target.closest('#clearFeedFilterInlineBtn')) {
+          feedFilterMode = 'all';
+          renderHomeFeedStream();
+          return;
+        }
+
         const delStoryBtn = e.target.closest('.delete-story-item-btn');
         if (delStoryBtn) {
           pendingDeleteTarget = { kind: 'story', id: delStoryBtn.getAttribute('data-delete-story-id') };
