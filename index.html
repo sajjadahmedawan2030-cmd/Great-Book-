@@ -263,14 +263,20 @@
       gap: 12px;
       padding: 12px 10px;
     }
+    .gb-main-grid.has-no-right-rail {
+      grid-template-columns: 1fr;
+    }
     @media (min-width: 820px) {
       .gb-nav-desktop { display: flex; }
       .gb-mobile-tabs { display: none; }
       .gb-home-hero-cover { min-height: 185px; }
       .gb-main-grid {
-        grid-template-columns: 175px minmax(0, 1fr) 180px;
+        grid-template-columns: 175px minmax(0, 1fr) 210px;
         gap: 12px;
         padding: 14px 16px;
+      }
+      .gb-main-grid.has-no-right-rail {
+        grid-template-columns: 175px minmax(0, 1fr);
       }
     }
 
@@ -308,6 +314,7 @@
 
     .gb-center-feed-col { display: flex; flex-direction: column; gap: 12px; }
 
+    /* FACEBOOK-STYLE SUGGEST FRIENDS CARDS */
     .gb-right-suggest-rail {
       background-color: var(--gb-surface);
       border: 2px solid var(--gb-text);
@@ -318,15 +325,29 @@
       gap: 8px;
       align-self: start;
     }
-    .gb-suggest-side-card {
-      border: 1.5px solid var(--gb-text);
-      border-radius: 8px;
-      padding: 7px 8px;
-      background-color: #f8fafc;
+    .gb-fb-suggest-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 2px rgba(4, 47, 46, 0.06);
       display: flex;
       flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .gb-fb-suggest-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gb-fb-suggest-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 5px;
-      font-size: 11px;
+    }
+    .gb-fb-suggest-actions.is-single {
+      grid-template-columns: 1fr;
     }
 
     /* GREAT MESSENGER LAYOUT */
@@ -623,7 +644,6 @@
     }
     .gb-fb-tool-btn:hover { background-color: #e2e8f0; }
 
-    /* FULL SIZE MEDIA ACROSS FEED, PROFILE, PAGES & GROUPS */
     .gb-media-stack {
       display: flex;
       flex-direction: column;
@@ -652,7 +672,6 @@
       }
     }
 
-    /* FACEBOOK-LIKE FULLSCREEN MEDIA LIGHTBOX */
     .gb-lightbox-backdrop {
       position: fixed;
       inset: 0;
@@ -773,7 +792,6 @@
       color: #042f2e;
     }
 
-    /* TOP-RIGHT THREE DOTS (•••) FACEBOOK-STYLE MENU */
     .gb-post-more-wrap {
       position: relative;
       display: inline-flex;
@@ -846,7 +864,6 @@
       color: var(--gb-danger);
     }
 
-    /* WHITE ACTION STRIP: LEFT (THUMB+COUNT, COMMENT+COUNT, SHARE+COUNT) & RIGHT VIVID TURQUOISE BADGES */
     .gb-post-like-share-row {
       position: relative;
       display: flex;
@@ -974,18 +991,8 @@
     }
     .gb-midfeed-suggest-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 8px;
-    }
-    .gb-midfeed-suggest-card {
-      border: 1.5px solid var(--gb-text);
-      border-radius: 8px;
-      padding: 8px;
-      background-color: var(--gb-surface-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
     }
 
     .gb-comment-thread-box {
@@ -1429,10 +1436,8 @@
               <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
             </div>
 
-            <!-- BACKGROUND COLOR STRIP -->
             <div id="studioBgRangePanel" class="hidden gb-fb-bg-strip"></div>
 
-            <!-- QUICK EMOJI STRIP -->
             <div id="studioEmojiPanel" class="hidden gb-fb-emoji-strip">
               <button type="button" data-emoji="😊" class="fb-insert-emoji-btn gb-fb-emoji-chip">😊</button>
               <button type="button" data-emoji="❤️" class="fb-insert-emoji-btn gb-fb-emoji-chip">❤️</button>
@@ -1444,7 +1449,6 @@
               <button type="button" data-emoji="👍" class="fb-insert-emoji-btn gb-fb-emoji-chip">👍</button>
             </div>
 
-            <!-- PHOTO / VIDEO PICKER PANEL -->
             <div id="studioCameraPanel" class="hidden" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;align-items:center;justify-content:space-between;">
                 <strong style="font-size:12px;font-weight:800;">Add Photos or Videos</strong>
@@ -1458,7 +1462,6 @@
               <input id="studioCameraCaptureInput" type="file" accept="image/*,video/*" capture="environment" class="hidden" />
             </div>
 
-            <!-- FACEBOOK-STYLE "ADD TO YOUR POST" BAR -->
             <div class="gb-fb-add-bar">
               <strong style="font-size:12px;font-weight:800;">Add to your post</strong>
               <div class="gb-fb-add-tools">
@@ -1550,11 +1553,23 @@
           </div>
         </div>
 
-        <!-- FRIENDS VIEW -->
+        <!-- FACEBOOK-STYLE FRIENDS VIEW -->
         <div id="view-friends" class="view-section hidden">
-          <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
-            <strong style="font-size:15px;font-weight:900;">Suggest Friends</strong>
-            <div id="allSuggestedFriendsGrid" class="gb-midfeed-suggest-grid"></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div id="incomingFriendRequestsBox" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
+              <strong style="font-size:15px;font-weight:900;">Friend Requests</strong>
+              <div id="incomingFriendRequestsGrid" class="gb-midfeed-suggest-grid"></div>
+            </div>
+
+            <div id="myFriendsSectionBox" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
+              <strong style="font-size:15px;font-weight:900;">Your Friends</strong>
+              <div id="myFriendsGrid" class="gb-midfeed-suggest-grid"></div>
+            </div>
+
+            <div id="friendsTabSuggestBox" class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+              <strong style="font-size:15px;font-weight:900;">People You May Know</strong>
+              <div id="allSuggestedFriendsGrid" class="gb-midfeed-suggest-grid"></div>
+            </div>
           </div>
         </div>
 
@@ -1602,7 +1617,6 @@
             <div id="pagesListBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
           </div>
 
-          <!-- OPEN PAGE DEDICATED POSTS & REELS WORKSPACE -->
           <div id="activePageWorkspace" class="hidden gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--gb-text);padding-bottom:8px;">
               <div>
@@ -1671,7 +1685,6 @@
             <div id="groupsListBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
           </div>
 
-          <!-- OPEN GROUP DEDICATED POSTS & REELS WORKSPACE -->
           <div id="activeGroupWorkspace" class="hidden gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--gb-text);padding-bottom:8px;">
               <div>
@@ -1698,10 +1711,10 @@
         </div>
       </section>
 
-      <aside id="appRightCol" class="gb-right-suggest-rail">
+      <aside id="appRightCol" class="gb-right-suggest-rail hidden">
         <strong style="font-size:13px;font-weight:900;border-bottom:1.5px solid var(--gb-text);padding-bottom:4px;">Suggest Friends</strong>
         <div id="rightSuggestFriendsList" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <button type="button" id="rightSuggestSeeMoreBtn" class="gb-rail-nav-btn" style="justify-content:center;border:1px solid var(--gb-text);background:#f8fafc;">
+        <button type="button" id="rightSuggestSeeMoreBtn" class="gb-rail-nav-btn hidden" style="justify-content:center;border:1px solid var(--gb-text);background:#f8fafc;">
           See more
         </button>
       </aside>
@@ -1731,15 +1744,15 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v37';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v37';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v37';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v37';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v37';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v37';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v37';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v37';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v37';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v38';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v38';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v38';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v38';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v38';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v38';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v38';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v38';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v38';
 
       const IDB_NAME = 'GREATBOOK_DB_v1';
       const IDB_STORE = 'kv_store';
@@ -1789,15 +1802,6 @@
         '#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'
       ];
 
-      const SUGGESTED_USERS_POOL = [
-        { id: 'su-1', name: 'Bilal Khan', city: 'Lahore' },
-        { id: 'su-2', name: 'Ayesha Noor', city: 'Islamabad' },
-        { id: 'su-3', name: 'Usman Tariq', city: 'Karachi' },
-        { id: 'su-4', name: 'Hina Raza', city: 'Multan' },
-        { id: 'su-5', name: 'Zain Abbas', city: 'Faisalabad' },
-        { id: 'su-6', name: 'Mariam Ali', city: 'Rawalpindi' }
-      ];
-
       function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
       function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
 
@@ -1827,10 +1831,22 @@
           gender: '',
           avatarPhoto: '',
           coverPhoto: '',
-          social: { sentRequests: [], followedPages: [], joinedGroups: [], savedPosts: [], hiddenPosts: [] }
+          social: {
+            friends: [],
+            sentRequests: [],
+            incomingRequests: [],
+            dismissedSuggestions: [],
+            followedPages: [],
+            joinedGroups: [],
+            savedPosts: [],
+            hiddenPosts: []
+          }
         }, override, {
           social: Object.assign({
+            friends: [],
             sentRequests: [],
+            incomingRequests: [],
+            dismissedSuggestions: [],
             followedPages: [],
             joinedGroups: [],
             savedPosts: [],
@@ -1973,9 +1989,6 @@
       let longPressFiredForKey = '';
       let alertTimer = null;
 
-      // =========================================================================
-      // FACEBOOK-STYLE FULLSCREEN MEDIA LIGHTBOX
-      // =========================================================================
       const lightboxModal = document.getElementById('mediaLightboxModal');
       const lightboxStage = document.getElementById('mediaLightboxStage');
 
@@ -2248,7 +2261,7 @@
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
         syncUserAndCoverUI();
-        renderSuggestFriendsRails();
+        renderFriendsSystem();
         renderHomeFeedStream();
         renderProfilePosts();
         renderPagesBox();
@@ -2326,7 +2339,7 @@
 
         if (viewName === 'profile') renderProfilePosts();
         if (viewName === 'messenger') renderGreatMessengerView();
-        if (viewName === 'friends') renderAllSuggestedFriendsGrid();
+        if (viewName === 'friends') renderFriendsSystem();
         if (viewName === 'pages') renderPagesBox();
         if (viewName === 'groups') renderGroupsBox();
       }
@@ -2343,6 +2356,360 @@
       });
 
       // =========================================================================
+      // REAL ACCOUNT-ONLY SUGGESTED FRIENDS & FACEBOOK FRIEND REQUEST SYSTEM
+      // =========================================================================
+      function getRegisteredOtherAccounts() {
+        const myEmail = normalizeEmail(currentUser.email);
+        const list = [];
+        Object.values(accountsRegistry || {}).forEach(acc => {
+          if (!acc || typeof acc !== 'object') return;
+          const em = normalizeEmail(acc.email);
+          if (!em || em === myEmail) return;
+          list.push(makeUserRecord(acc));
+        });
+        return list;
+      }
+
+      function getSuggestedAccountsForCurrentUser() {
+        const friends = new Set((currentUser.social.friends || []).map(normalizeEmail));
+        const incoming = new Set((currentUser.social.incomingRequests || []).map(normalizeEmail));
+        const dismissed = new Set((currentUser.social.dismissedSuggestions || []).map(normalizeEmail));
+        return getRegisteredOtherAccounts().filter(acc => {
+          const em = normalizeEmail(acc.email);
+          return !friends.has(em) && !incoming.has(em) && !dismissed.has(em);
+        });
+      }
+
+      function mutateAccountByEmail(targetEmail, updaterFn) {
+        const cleanTarget = normalizeEmail(targetEmail);
+        if (!cleanTarget) return;
+        const base = accountsRegistry[cleanTarget] ? makeUserRecord(accountsRegistry[cleanTarget]) : null;
+        if (!base) return;
+        const updated = makeUserRecord(updaterFn(base));
+        accountsRegistry[cleanTarget] = updated;
+        if (normalizeEmail(currentUser.email) === cleanTarget) {
+          currentUser = makeUserRecord(updated);
+        }
+        saveAccountsRegistry(accountsRegistry);
+      }
+
+      function sendFriendRequestToEmail(targetEmail) {
+        const target = normalizeEmail(targetEmail);
+        const me = normalizeEmail(currentUser.email);
+        if (!target || !me || target === me) return;
+
+        mutateAccountByEmail(me, u => {
+          const sent = new Set((u.social.sentRequests || []).map(normalizeEmail));
+          sent.add(target);
+          const dismissed = (u.social.dismissedSuggestions || []).map(normalizeEmail).filter(x => x !== target);
+          return Object.assign({}, u, {
+            social: Object.assign({}, u.social, {
+              sentRequests: Array.from(sent),
+              dismissedSuggestions: dismissed
+            })
+          });
+        });
+
+        mutateAccountByEmail(target, u => {
+          const inc = new Set((u.social.incomingRequests || []).map(normalizeEmail));
+          inc.add(me);
+          return Object.assign({}, u, {
+            social: Object.assign({}, u.social, {
+              incomingRequests: Array.from(inc)
+            })
+          });
+        });
+
+        renderFriendsSystem();
+        renderHomeFeedStream();
+      }
+
+      function cancelSentFriendRequestToEmail(targetEmail) {
+        const target = normalizeEmail(targetEmail);
+        const me = normalizeEmail(currentUser.email);
+        if (!target || !me) return;
+
+        mutateAccountByEmail(me, u => ({
+          ...u,
+          social: {
+            ...u.social,
+            sentRequests: (u.social.sentRequests || []).map(normalizeEmail).filter(x => x !== target)
+          }
+        }));
+
+        mutateAccountByEmail(target, u => ({
+          ...u,
+          social: {
+            ...u.social,
+            incomingRequests: (u.social.incomingRequests || []).map(normalizeEmail).filter(x => x !== me)
+          }
+        }));
+
+        renderFriendsSystem();
+        renderHomeFeedStream();
+      }
+
+      function confirmIncomingFriendRequest(requesterEmail) {
+        const reqEm = normalizeEmail(requesterEmail);
+        const me = normalizeEmail(currentUser.email);
+        if (!reqEm || !me) return;
+
+        mutateAccountByEmail(me, u => {
+          const inc = (u.social.incomingRequests || []).map(normalizeEmail).filter(x => x !== reqEm);
+          const sent = (u.social.sentRequests || []).map(normalizeEmail).filter(x => x !== reqEm);
+          const fr = new Set((u.social.friends || []).map(normalizeEmail));
+          fr.add(reqEm);
+          return {
+            ...u,
+            social: {
+              ...u.social,
+              incomingRequests: inc,
+              sentRequests: sent,
+              friends: Array.from(fr)
+            }
+          };
+        });
+
+        mutateAccountByEmail(reqEm, u => {
+          const sent = (u.social.sentRequests || []).map(normalizeEmail).filter(x => x !== me);
+          const inc = (u.social.incomingRequests || []).map(normalizeEmail).filter(x => x !== me);
+          const fr = new Set((u.social.friends || []).map(normalizeEmail));
+          fr.add(me);
+          return {
+            ...u,
+            social: {
+              ...u.social,
+              sentRequests: sent,
+              incomingRequests: inc,
+              friends: Array.from(fr)
+            }
+          };
+        });
+
+        renderFriendsSystem();
+        renderHomeFeedStream();
+        renderGreatMessengerView();
+      }
+
+      function deleteIncomingFriendRequest(requesterEmail) {
+        const reqEm = normalizeEmail(requesterEmail);
+        const me = normalizeEmail(currentUser.email);
+        if (!reqEm || !me) return;
+
+        mutateAccountByEmail(me, u => ({
+          ...u,
+          social: {
+            ...u.social,
+            incomingRequests: (u.social.incomingRequests || []).map(normalizeEmail).filter(x => x !== reqEm)
+          }
+        }));
+
+        mutateAccountByEmail(reqEm, u => ({
+          ...u,
+          social: {
+            ...u.social,
+            sentRequests: (u.social.sentRequests || []).map(normalizeEmail).filter(x => x !== me)
+          }
+        }));
+
+        renderFriendsSystem();
+      }
+
+      function removeSuggestionCard(targetEmail) {
+        const target = normalizeEmail(targetEmail);
+        const me = normalizeEmail(currentUser.email);
+        if (!target || !me) return;
+
+        mutateAccountByEmail(me, u => {
+          const dis = new Set((u.social.dismissedSuggestions || []).map(normalizeEmail));
+          dis.add(target);
+          return {
+            ...u,
+            social: {
+              ...u.social,
+              dismissedSuggestions: Array.from(dis)
+            }
+          };
+        });
+
+        renderFriendsSystem();
+        renderHomeFeedStream();
+      }
+
+      function unfriendUser(friendEmail) {
+        const frEm = normalizeEmail(friendEmail);
+        const me = normalizeEmail(currentUser.email);
+        if (!frEm || !me) return;
+
+        mutateAccountByEmail(me, u => ({
+          ...u,
+          social: {
+            ...u.social,
+            friends: (u.social.friends || []).map(normalizeEmail).filter(x => x !== frEm)
+          }
+        }));
+
+        mutateAccountByEmail(frEm, u => ({
+          ...u,
+          social: {
+            ...u.social,
+            friends: (u.social.friends || []).map(normalizeEmail).filter(x => x !== me)
+          }
+        }));
+
+        renderFriendsSystem();
+        renderHomeFeedStream();
+        renderGreatMessengerView();
+      }
+
+      function buildFacebookSuggestCardHtml(acc, compact = false) {
+        const em = normalizeEmail(acc.email);
+        const sentList = (currentUser.social.sentRequests || []).map(normalizeEmail);
+        const isSent = sentList.includes(em);
+        const name = acc.name || acc.email;
+        const avatarHtml = acc.avatarPhoto
+          ? `<img src="${escapeHtml(acc.avatarPhoto)}" alt="User" />`
+          : escapeHtml(makeFirstLastInitials(name));
+
+        return `
+          <div class="gb-fb-suggest-card">
+            <div class="gb-fb-suggest-header">
+              <div class="gb-avatar-circle" style="width:${compact ? '30px' : '36px'};height:${compact ? '30px' : '36px'};font-size:11px;cursor:default;">${avatarHtml}</div>
+              <div style="min-width:0;flex:1;">
+                <strong style="display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</strong>
+                <span style="display:block;font-size:10px;color:var(--gb-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">GREAT BOOK</span>
+              </div>
+            </div>
+            <div class="gb-fb-suggest-actions ${isSent ? 'is-single' : ''}">
+              ${isSent
+                ? `<button type="button" data-cancel-req-email="${escapeHtml(em)}" class="cancel-friend-req-btn gb-btn gb-btn-ghost" style="padding:5px 8px;font-size:11px;width:100%;">Cancel Request</button>`
+                : `<button type="button" data-req-email="${escapeHtml(em)}" class="send-friend-req-btn gb-btn gb-btn-primary" style="padding:5px 8px;font-size:11px;">Add Friend</button>
+                   <button type="button" data-remove-sugg-email="${escapeHtml(em)}" class="remove-suggest-btn gb-btn gb-btn-ghost" style="padding:5px 8px;font-size:11px;">Remove</button>`
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFriendsSystem() {
+        const suggested = getSuggestedAccountsForCurrentUser();
+        const hasSuggestions = suggested.length > 0;
+
+        const mainGrid = document.getElementById('appMainGrid');
+        const rightRail = document.getElementById('appRightCol');
+        const sideBox = document.getElementById('rightSuggestFriendsList');
+        const seeMoreBtn = document.getElementById('rightSuggestSeeMoreBtn');
+
+        if (!hasSuggestions) {
+          rightRail.classList.add('hidden');
+          mainGrid.classList.add('has-no-right-rail');
+          sideBox.innerHTML = '';
+        } else {
+          rightRail.classList.remove('hidden');
+          mainGrid.classList.remove('has-no-right-rail');
+          const visibleCount = rightSuggestExpanded ? suggested.length : Math.min(4, suggested.length);
+          sideBox.innerHTML = suggested.slice(0, visibleCount).map(u => buildFacebookSuggestCardHtml(u, true)).join('');
+          if (suggested.length > 4) {
+            seeMoreBtn.classList.remove('hidden');
+            seeMoreBtn.textContent = rightSuggestExpanded ? 'Show less' : 'See more';
+          } else {
+            seeMoreBtn.classList.add('hidden');
+          }
+        }
+
+        // Incoming requests in Friends tab
+        const incomingEmails = (currentUser.social.incomingRequests || []).map(normalizeEmail);
+        const incomingBox = document.getElementById('incomingFriendRequestsBox');
+        const incomingGrid = document.getElementById('incomingFriendRequestsGrid');
+        if (incomingEmails.length) {
+          incomingBox.classList.remove('hidden');
+          incomingGrid.innerHTML = incomingEmails.map(em => {
+            const acc = accountsRegistry[em] ? makeUserRecord(accountsRegistry[em]) : makeUserRecord({ name: em, email: em });
+            return `
+              <div class="gb-fb-suggest-card">
+                <div class="gb-fb-suggest-header">
+                  <div class="gb-avatar-circle" style="width:36px;height:36px;font-size:11px;cursor:default;">
+                    ${acc.avatarPhoto ? `<img src="${escapeHtml(acc.avatarPhoto)}" alt="User" />` : escapeHtml(makeFirstLastInitials(acc.name))}
+                  </div>
+                  <div style="min-width:0;flex:1;">
+                    <strong style="display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(acc.name)}</strong>
+                    <span style="display:block;font-size:10px;color:var(--gb-text-muted);">Friend Request</span>
+                  </div>
+                </div>
+                <div class="gb-fb-suggest-actions">
+                  <button type="button" data-confirm-req-email="${escapeHtml(em)}" class="confirm-friend-req-btn gb-btn gb-btn-primary" style="padding:5px 8px;font-size:11px;">Confirm</button>
+                  <button type="button" data-delete-req-email="${escapeHtml(em)}" class="delete-friend-req-btn gb-btn gb-btn-ghost" style="padding:5px 8px;font-size:11px;">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          incomingBox.classList.add('hidden');
+          incomingGrid.innerHTML = '';
+        }
+
+        // Current friends list in Friends tab
+        const friendEmails = (currentUser.social.friends || []).map(normalizeEmail);
+        const friendsBox = document.getElementById('myFriendsSectionBox');
+        const friendsGrid = document.getElementById('myFriendsGrid');
+        if (friendEmails.length) {
+          friendsBox.classList.remove('hidden');
+          friendsGrid.innerHTML = friendEmails.map(em => {
+            const acc = accountsRegistry[em] ? makeUserRecord(accountsRegistry[em]) : makeUserRecord({ name: em, email: em });
+            return `
+              <div class="gb-fb-suggest-card">
+                <div class="gb-fb-suggest-header">
+                  <div class="gb-avatar-circle" style="width:36px;height:36px;font-size:11px;cursor:default;">
+                    ${acc.avatarPhoto ? `<img src="${escapeHtml(acc.avatarPhoto)}" alt="User" />` : escapeHtml(makeFirstLastInitials(acc.name))}
+                  </div>
+                  <div style="min-width:0;flex:1;">
+                    <strong style="display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(acc.name)}</strong>
+                    <span style="display:block;font-size:10px;color:var(--gb-primary-dark);font-weight:700;">Friends</span>
+                  </div>
+                </div>
+                <div class="gb-fb-suggest-actions">
+                  <button type="button" data-msg-peer-id="acc:${escapeHtml(em)}" class="select-messenger-peer-btn gb-btn gb-btn-soft" style="padding:5px 8px;font-size:11px;">Message</button>
+                  <button type="button" data-unfriend-email="${escapeHtml(em)}" class="unfriend-user-btn gb-btn gb-btn-ghost" style="padding:5px 8px;font-size:11px;">Unfriend</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          friendsBox.classList.add('hidden');
+          friendsGrid.innerHTML = '';
+        }
+
+        // Friends tab suggested accounts (only if real accounts exist)
+        const tabSuggestBox = document.getElementById('friendsTabSuggestBox');
+        const tabSuggestGrid = document.getElementById('allSuggestedFriendsGrid');
+        if (hasSuggestions) {
+          tabSuggestBox.classList.remove('hidden');
+          tabSuggestGrid.innerHTML = suggested.map(u => buildFacebookSuggestCardHtml(u, false)).join('');
+        } else {
+          tabSuggestBox.classList.add('hidden');
+          tabSuggestGrid.innerHTML = '';
+        }
+      }
+
+      document.getElementById('rightSuggestSeeMoreBtn').addEventListener('click', () => {
+        rightSuggestExpanded = !rightSuggestExpanded;
+        renderFriendsSystem();
+      });
+
+      function buildMidFeedSuggestBarHtml() {
+        const suggested = getSuggestedAccountsForCurrentUser();
+        if (!suggested.length) return '';
+        return `
+          <div class="gb-midfeed-suggest-bar">
+            <strong style="font-size:13px;font-weight:900;">Suggest Friends</strong>
+            <div class="gb-midfeed-suggest-grid">
+              ${suggested.slice(0, 4).map(u => buildFacebookSuggestCardHtml(u, false)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
       // GREAT MESSENGER
       // =========================================================================
       function getGreatBookChatPeers() {
@@ -2355,14 +2722,6 @@
             name: acc.name || acc.email,
             subtitle: 'GREAT BOOK Member',
             avatar: acc.avatarPhoto || ''
-          });
-        });
-        SUGGESTED_USERS_POOL.forEach(su => {
-          peers.push({
-            id: su.id,
-            name: su.name,
-            subtitle: su.city || 'GREAT BOOK',
-            avatar: ''
           });
         });
         return peers;
@@ -2464,24 +2823,26 @@
         const activePeer = peers.find(p => String(p.id) === String(selectedMessengerPeerId)) || peers[0] || null;
 
         const contactsEl = document.getElementById('messengerContactsList');
-        contactsEl.innerHTML = peers.map(p => {
-          const sel = activePeer && String(p.id) === String(activePeer.id);
-          return `
-            <button type="button" data-msg-peer-id="${escapeHtml(p.id)}" class="select-messenger-peer-btn gb-messenger-user-btn ${sel ? 'is-selected' : ''}">
-              <div class="gb-avatar-circle" style="width:30px;height:30px;font-size:10px;cursor:default;">
-                ${p.avatar ? `<img src="${escapeHtml(p.avatar)}" alt="User" />` : escapeHtml(makeFirstLastInitials(p.name))}
-              </div>
-              <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                <div>${escapeHtml(p.name)}</div>
-                <div style="font-size:10px;font-weight:600;color:var(--gb-text-muted);">${escapeHtml(p.subtitle)}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
+        contactsEl.innerHTML = peers.length
+          ? peers.map(p => {
+              const sel = activePeer && String(p.id) === String(activePeer.id);
+              return `
+                <button type="button" data-msg-peer-id="${escapeHtml(p.id)}" class="select-messenger-peer-btn gb-messenger-user-btn ${sel ? 'is-selected' : ''}">
+                  <div class="gb-avatar-circle" style="width:30px;height:30px;font-size:10px;cursor:default;">
+                    ${p.avatar ? `<img src="${escapeHtml(p.avatar)}" alt="User" />` : escapeHtml(makeFirstLastInitials(p.name))}
+                  </div>
+                  <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                    <div>${escapeHtml(p.name)}</div>
+                    <div style="font-size:10px;font-weight:600;color:var(--gb-text-muted);">${escapeHtml(p.subtitle)}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')
+          : `<div style="font-size:12px;color:var(--gb-text-muted);padding:8px;">No other GREAT BOOK accounts yet.</div>`;
 
         if (!activePeer) {
           document.getElementById('messengerActiveName').textContent = 'Great Messenger';
-          document.getElementById('messengerActiveSub').textContent = 'No other users yet';
+          document.getElementById('messengerActiveSub').textContent = 'GREAT BOOK Chat';
           document.getElementById('messengerMessagesBox').innerHTML = '';
           return;
         }
@@ -2584,9 +2945,6 @@
         renderProfilePosts();
       }
 
-      // =========================================================================
-      // SHARED INTERACTIVE POST WIDGET (••• MENU, WHITE STRIP + VIVID TEAL BADGES)
-      // =========================================================================
       function getPostReactionsList(postObj) {
         if (Array.isArray(postObj.reactionsList) && postObj.reactionsList.length) {
           return postObj.reactionsList;
@@ -3369,84 +3727,6 @@
         `;
       }
 
-      function isRequestSent(userId) { return (currentUser.social.sentRequests || []).includes(String(userId)); }
-
-      function sendFriendRequest(userId) {
-        const idStr = String(userId);
-        if (!currentUser.social.sentRequests.includes(idStr)) {
-          currentUser.social.sentRequests.push(idStr);
-          persistAccount();
-        }
-        renderSuggestFriendsRails();
-        renderHomeFeedStream();
-        renderAllSuggestedFriendsGrid();
-      }
-
-      function renderSuggestFriendsRails() {
-        const sideBox = document.getElementById('rightSuggestFriendsList');
-        const count = rightSuggestExpanded ? SUGGESTED_USERS_POOL.length : 4;
-        sideBox.innerHTML = SUGGESTED_USERS_POOL.slice(0, count).map(u => {
-          const sent = isRequestSent(u.id);
-          return `
-            <div class="gb-suggest-side-card">
-              <div style="display:flex;align-items:center;gap:6px;">
-                <div class="gb-avatar-circle" style="width:26px;height:26px;font-size:10px;cursor:default;">${escapeHtml(makeFirstLastInitials(u.name))}</div>
-                <strong style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(u.name)}</strong>
-              </div>
-              <button type="button" data-req-uid="${escapeHtml(u.id)}" class="send-friend-req-btn gb-btn ${sent ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:4px 8px;font-size:10px;width:100%;">
-                ${sent ? 'Requested' : 'Add Friend'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      document.getElementById('rightSuggestSeeMoreBtn').addEventListener('click', () => {
-        rightSuggestExpanded = !rightSuggestExpanded;
-        document.getElementById('rightSuggestSeeMoreBtn').textContent = rightSuggestExpanded ? 'Show less' : 'See more';
-        renderSuggestFriendsRails();
-      });
-
-      function buildMidFeedSuggestBarHtml(startIndex = 0) {
-        const items = SUGGESTED_USERS_POOL.slice(startIndex, startIndex + 4);
-        return `
-          <div class="gb-midfeed-suggest-bar">
-            <strong style="font-size:13px;font-weight:900;">Suggest Friends</strong>
-            <div class="gb-midfeed-suggest-grid">
-              ${items.map(u => {
-                const sent = isRequestSent(u.id);
-                return `
-                  <div class="gb-midfeed-suggest-card">
-                    <div style="display:flex;align-items:center;gap:6px;">
-                      <div class="gb-avatar-circle" style="width:28px;height:28px;font-size:10px;cursor:default;">${escapeHtml(makeFirstLastInitials(u.name))}</div>
-                      <strong style="font-size:12px;">${escapeHtml(u.name)}</strong>
-                    </div>
-                    <button type="button" data-req-uid="${escapeHtml(u.id)}" class="send-friend-req-btn gb-btn ${sent ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:5px 8px;font-size:11px;width:100%;">
-                      ${sent ? 'Requested' : 'Add Friend'}
-                    </button>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      function renderAllSuggestedFriendsGrid() {
-        document.getElementById('allSuggestedFriendsGrid').innerHTML = SUGGESTED_USERS_POOL.map(u => {
-          const sent = isRequestSent(u.id);
-          return `
-            <div class="gb-midfeed-suggest-card">
-              <strong style="font-size:12px;">${escapeHtml(u.name)}</strong>
-              <span style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(u.city)}</span>
-              <button type="button" data-req-uid="${escapeHtml(u.id)}" class="send-friend-req-btn gb-btn ${sent ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:5px 8px;font-size:11px;width:100%;">
-                ${sent ? 'Requested' : 'Add Friend'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      }
-
       function renderPostCardHtml(item, showCrossDelete = false) {
         const boxKey = `post:${item.id}`;
         return `
@@ -3467,7 +3747,9 @@
         const stream = document.getElementById('homeFeedStream');
         const hiddenIds = currentUser.social.hiddenPosts || [];
         const visiblePosts = posts.filter(p => !hiddenIds.includes(String(p.id)));
+        const midSuggestHtml = buildMidFeedSuggestBarHtml();
         let html = '';
+
         if (!visiblePosts.length) {
           html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts yet. Tap Create your post to start.</div>`;
         } else {
@@ -3475,13 +3757,13 @@
             html += renderPostCardHtml(p, false);
             if ((idx + 1) % 2 === 0) {
               html += buildGreatReelsSectionHtml();
-              html += buildMidFeedSuggestBarHtml((idx + 1) % 4);
+              if (midSuggestHtml) html += midSuggestHtml;
             }
           });
         }
         if (visiblePosts.length < 2) {
           html += buildGreatReelsSectionHtml();
-          html += buildMidFeedSuggestBarHtml(0);
+          if (midSuggestHtml) html += midSuggestHtml;
         }
         stream.innerHTML = html;
       }
@@ -3828,7 +4110,7 @@
         const peerBtn = e.target.closest('.select-messenger-peer-btn');
         if (peerBtn) {
           selectedMessengerPeerId = peerBtn.getAttribute('data-msg-peer-id') || '';
-          renderGreatMessengerView();
+          switchView('messenger');
           return;
         }
 
@@ -3872,7 +4154,22 @@
         }
 
         const reqBtn = e.target.closest('.send-friend-req-btn');
-        if (reqBtn) { sendFriendRequest(reqBtn.getAttribute('data-req-uid')); return; }
+        if (reqBtn) { sendFriendRequestToEmail(reqBtn.getAttribute('data-req-email')); return; }
+
+        const cancelReqBtn = e.target.closest('.cancel-friend-req-btn');
+        if (cancelReqBtn) { cancelSentFriendRequestToEmail(cancelReqBtn.getAttribute('data-cancel-req-email')); return; }
+
+        const removeSuggBtn = e.target.closest('.remove-suggest-btn');
+        if (removeSuggBtn) { removeSuggestionCard(removeSuggBtn.getAttribute('data-remove-sugg-email')); return; }
+
+        const confirmReqBtn = e.target.closest('.confirm-friend-req-btn');
+        if (confirmReqBtn) { confirmIncomingFriendRequest(confirmReqBtn.getAttribute('data-confirm-req-email')); return; }
+
+        const deleteReqBtn = e.target.closest('.delete-friend-req-btn');
+        if (deleteReqBtn) { deleteIncomingFriendRequest(deleteReqBtn.getAttribute('data-delete-req-email')); return; }
+
+        const unfriendBtn = e.target.closest('.unfriend-user-btn');
+        if (unfriendBtn) { unfriendUser(unfriendBtn.getAttribute('data-unfriend-email')); return; }
 
         const likeBtn = e.target.closest('.like-action-btn');
         if (likeBtn) {
