@@ -543,26 +543,6 @@
       min-height: 84px;
     }
 
-    .gb-multi-circle-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: var(--gb-radius-pill);
-      border: 2px solid var(--gb-primary);
-      background-color: #ffffff;
-      color: var(--gb-primary-dark);
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-    .gb-multi-circle-btn.is-active {
-      background-color: var(--gb-primary);
-      color: #ffffff;
-    }
-
     /* FULL SIZE MEDIA ACROSS FEED, PROFILE, PAGES & GROUPS */
     .gb-media-stack {
       display: flex;
@@ -1333,17 +1313,13 @@
               <button type="button" id="closePostStudioBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
             </div>
 
+            <!-- GALLERY & CAMERA CHOICES FOR WHAT'S ON YOUR MIND CAMERA -->
             <div id="studioCameraPanel" class="hidden" style="background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span style="font-size:11px;font-weight:800;">Multi Select</span>
-                <button type="button" id="studioMultiCircleBtn" title="Select multiple photos/videos" class="gb-multi-circle-btn">○</button>
-              </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" id="studioGalleryUploadBtn" class="gb-btn gb-btn-primary" style="padding:7px 10px;font-size:12px;">Gallery Upload</button>
-                <button type="button" id="studioDirectCameraBtn" class="gb-btn gb-btn-soft" style="padding:7px 10px;font-size:12px;">Camera</button>
+                <button type="button" id="studioGalleryUploadBtn" class="gb-btn gb-btn-primary" style="padding:8px 10px;font-size:12px;">🖼 Gallery</button>
+                <button type="button" id="studioDirectCameraBtn" class="gb-btn gb-btn-soft" style="padding:8px 10px;font-size:12px;">📷 Camera</button>
               </div>
               <input id="studioGallerySingleInput" type="file" accept="image/*,video/*" class="hidden" />
-              <input id="studioGalleryMultiInput" type="file" accept="image/*,video/*" multiple class="hidden" />
               <input id="studioCameraCaptureInput" type="file" accept="image/*,video/*" capture="environment" class="hidden" />
             </div>
 
@@ -1694,6 +1670,7 @@
 
       const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v35';
       const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v35';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v35';
       const STORAGE_POSTS_KEY = 'gb_live_posts_v35';
       const STORAGE_PAGES_KEY = 'gb_live_pages_v35';
       const STORAGE_GROUPS_KEY = 'gb_live_groups_v35';
@@ -1854,6 +1831,43 @@
       function loadAccountsRegistry() { return loadJsonObject(STORAGE_ACCOUNTS_KEY); }
       function saveAccountsRegistry(reg) { saveJsonObject(STORAGE_ACCOUNTS_KEY, reg); }
 
+      function setSessionUrlMarker(email) {
+        try {
+          const clean = normalizeEmail(email);
+          const nextHash = clean ? `#gb-session=${encodeURIComponent(clean)}` : '';
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+          }
+        } catch (e) {}
+      }
+
+      function getSessionUrlMarker() {
+        try {
+          const m = String(window.location.hash || '').match(/gb-session=([^&]+)/i);
+          return m ? normalizeEmail(decodeURIComponent(m[1])) : '';
+        } catch (e) { return ''; }
+      }
+
+      function saveActiveSession(email) {
+        const clean = normalizeEmail(email);
+        if (!clean) return;
+        writeStorageSafe(STORAGE_SESSION_EMAIL_KEY, clean);
+        writeStorageSafe(STORAGE_SESSION_ACTIVE_KEY, '1');
+        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, clean);
+        gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '1');
+        setSessionUrlMarker(clean);
+      }
+
+      function clearActiveSession() {
+        try {
+          localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY);
+          localStorage.removeItem(STORAGE_SESSION_ACTIVE_KEY);
+        } catch (e) {}
+        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, '');
+        gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '');
+        setSessionUrlMarker('');
+      }
+
       let accountsRegistry = loadAccountsRegistry();
       let currentUser = makeUserRecord();
       let posts = loadJsonArray(STORAGE_POSTS_KEY);
@@ -1887,7 +1901,6 @@
       let studioBold = false;
       let studioFrameClass = 'gb-frame-none';
       let studioPicFilter = 'none';
-      let studioMultiMode = false;
       let studioMediaList = [];
       let activePrivacy = loadPersistentPrivacy();
 
@@ -2120,8 +2133,7 @@
       });
 
       document.getElementById('headerLogoutBtn').addEventListener('click', () => {
-        try { localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY); } catch (e) {}
-        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, '');
+        clearActiveSession();
         currentUser = makeUserRecord();
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
@@ -2135,8 +2147,7 @@
         currentUser.email = em;
         accountsRegistry[em] = makeUserRecord(currentUser);
         saveAccountsRegistry(accountsRegistry);
-        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, em);
-        writeStorageSafe(STORAGE_SESSION_EMAIL_KEY, em);
+        saveActiveSession(em);
       }
 
       function renderUserCircleEl(el, initials, photo = '') {
@@ -2175,6 +2186,9 @@
       }
 
       function enterApp() {
+        if (currentUser.email) {
+          saveActiveSession(currentUser.email);
+        }
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
         syncUserAndCoverUI();
@@ -3140,41 +3154,28 @@
       document.getElementById('studioFrameBtn').addEventListener('click', () => toggleStudioSubPanel('studioFramesPanel'));
       document.getElementById('studioEditPicBtn').addEventListener('click', () => toggleStudioSubPanel('studioEditPicPanel'));
 
-      document.getElementById('studioMultiCircleBtn').addEventListener('click', () => {
-        studioMultiMode = !studioMultiMode;
-        const btn = document.getElementById('studioMultiCircleBtn');
-        btn.classList.toggle('is-active', studioMultiMode);
-        btn.textContent = studioMultiMode ? '✓' : '○';
-      });
-
       document.getElementById('studioGalleryUploadBtn').addEventListener('click', () => {
-        if (studioMultiMode) document.getElementById('studioGalleryMultiInput').click();
-        else document.getElementById('studioGallerySingleInput').click();
+        document.getElementById('studioGallerySingleInput').click();
       });
       document.getElementById('studioDirectCameraBtn').addEventListener('click', () => {
         document.getElementById('studioCameraCaptureInput').click();
       });
 
-      function ingestStudioFiles(fileList, allowMulti) {
-        const files = Array.from(fileList || []);
-        if (!files.length) return;
-        if (!allowMulti) studioMediaList = [];
-        const picked = allowMulti ? files : [files[0]];
-        picked.forEach(file => {
-          const isVid = String(file.type || '').startsWith('video/');
-          const reader = new FileReader();
-          reader.onload = () => {
-            studioMediaList.push({ type: isVid ? 'video' : 'image', url: String(reader.result || '') });
-            renderStudioMediaPreview();
-          };
-          reader.readAsDataURL(file);
-        });
+      function ingestSingleStudioFile(fileList) {
+        const file = fileList && fileList[0];
+        if (!file) return;
+        const isVid = String(file.type || '').startsWith('video/');
+        const reader = new FileReader();
+        reader.onload = () => {
+          studioMediaList = [{ type: isVid ? 'video' : 'image', url: String(reader.result || '') }];
+          renderStudioMediaPreview();
+        };
+        reader.readAsDataURL(file);
         document.getElementById('studioCameraPanel').classList.add('hidden');
       }
 
-      document.getElementById('studioGallerySingleInput').addEventListener('change', e => { ingestStudioFiles(e.target.files, false); e.target.value = ''; });
-      document.getElementById('studioGalleryMultiInput').addEventListener('change', e => { ingestStudioFiles(e.target.files, true); e.target.value = ''; });
-      document.getElementById('studioCameraCaptureInput').addEventListener('change', e => { ingestStudioFiles(e.target.files, false); e.target.value = ''; });
+      document.getElementById('studioGallerySingleInput').addEventListener('change', e => { ingestSingleStudioFile(e.target.files); e.target.value = ''; });
+      document.getElementById('studioCameraCaptureInput').addEventListener('change', e => { ingestSingleStudioFile(e.target.files); e.target.value = ''; });
 
       document.getElementById('studioBgRangePanel').addEventListener('click', e => {
         const sw = e.target.closest('.studio-bg-range-btn');
@@ -3894,6 +3895,7 @@
         const [
           idbAccounts,
           idbSession,
+          idbSessionActive,
           idbPosts,
           idbPages,
           idbGroups,
@@ -3903,6 +3905,7 @@
         ] = await Promise.all([
           gbIdbGet(STORAGE_ACCOUNTS_KEY),
           gbIdbGet(STORAGE_SESSION_EMAIL_KEY),
+          gbIdbGet(STORAGE_SESSION_ACTIVE_KEY),
           gbIdbGet(STORAGE_POSTS_KEY),
           gbIdbGet(STORAGE_PAGES_KEY),
           gbIdbGet(STORAGE_GROUPS_KEY),
@@ -3934,13 +3937,25 @@
           writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, activePrivacy);
         }
 
+        const lsSessionActive = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY) === '1';
         let savedEm = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
-        if (!savedEm && typeof idbSession === 'string') {
+        if (!savedEm && (idbSessionActive === '1' || lsSessionActive) && typeof idbSession === 'string') {
           savedEm = normalizeEmail(idbSession);
+        }
+        if (!savedEm) {
+          savedEm = getSessionUrlMarker();
         }
 
         if (savedEm && accountsRegistry[savedEm]) {
           currentUser = makeUserRecord(accountsRegistry[savedEm]);
+          enterApp();
+        } else if (savedEm) {
+          currentUser = makeUserRecord({
+            id: 'u-' + Date.now(),
+            name: savedEm.split('@')[0] || 'GREAT BOOK Member',
+            email: savedEm
+          });
+          persistAccount();
           enterApp();
         }
       }
