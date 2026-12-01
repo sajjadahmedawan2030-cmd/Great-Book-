@@ -77,6 +77,21 @@
       }
     }
 
+    .gb-full-styled-post-banner {
+      width: 100%;
+      min-height: 190px;
+      border-radius: 10px;
+      padding: 22px 16px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.55;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
     .gb-btn {
       border: none;
       border-radius: 8px;
@@ -509,11 +524,12 @@
     .gb-fb-writing-area {
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 10px;
+      width: 100%;
     }
     #studioPostTextarea {
       width: 100%;
@@ -575,7 +591,6 @@
       cursor: pointer;
     }
 
-    /* ENTITY RICH COMPOSER TOOLBAR (PAGES & GROUPS) */
     .gb-rich-style-toolbar {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -584,6 +599,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      width: 100%;
     }
     .gb-rich-style-row {
       display: flex;
@@ -630,12 +646,13 @@
       padding: 4px 8px;
       border-radius: 6px;
     }
+    .gb-three-dots-btn:hover { background: #f0f2f5; color: #050505; }
     .gb-three-dots-menu {
       position: absolute;
       right: 0;
       top: 28px;
       z-index: 30;
-      min-width: 180px;
+      min-width: 195px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
@@ -644,6 +661,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      color: #050505;
     }
     .gb-three-dots-item {
       background: none;
@@ -652,7 +670,7 @@
       padding: 8px 10px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--gb-text);
+      color: #050505;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -707,7 +725,7 @@
       border-top: 1px solid #e4e6eb;
       border-bottom: 1px solid #e4e6eb;
       padding: 9px 10px;
-      margin-top: 8px;
+      margin-top: 10px;
       width: 100%;
       position: relative;
       color: #050505;
@@ -1313,6 +1331,25 @@
     </div>
   </div>
 
+  <!-- EDIT POST MODAL (FACEBOOK STYLE) -->
+  <div id="editPostModal" class="gb-modal-backdrop hidden">
+    <div class="gb-modal-box" style="max-width:440px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-size:14px;font-weight:800;">Edit Post</strong>
+        <button type="button" id="closeEditPostModalBtn" class="gb-btn gb-btn-ghost" style="padding:2px 7px;font-size:11px;">✕</button>
+      </div>
+      <textarea id="editPostTextarea" rows="4" class="gb-textarea"></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:12px;font-weight:700;">Background:</span>
+        <div id="editPostBgSwatches" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="cancelEditPostBtn" class="gb-btn gb-btn-ghost" style="padding:6px 12px;font-size:12px;">Cancel</button>
+        <button type="button" id="saveEditPostBtn" class="gb-btn gb-btn-primary" style="padding:6px 14px;font-size:12px;">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
   <!-- DELETE POST CONFIRM MODAL -->
   <div id="profileDeleteConfirmModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:340px;display:flex;flex-direction:column;gap:12px;">
@@ -1487,7 +1524,6 @@
     </div>
 
     <main id="appMainGrid" class="gb-main-grid">
-      <!-- LEFT SIDEBAR COLUMN WITH OPTIONS -->
       <aside id="appLeftCol" class="gb-left-rail-box no-scrollbar">
         <button type="button" data-tab="feed" class="tab-trigger gb-rail-nav-btn is-active"><span>Home Feed</span></button>
         <button type="button" data-tab="profile" class="tab-trigger gb-rail-nav-btn"><span>Profile</span></button>
@@ -1510,7 +1546,6 @@
         </div>
       </aside>
 
-      <!-- CENTER SINGLE UNIFIED FEED COLUMN -->
       <section id="appCenterCol" class="gb-center-feed-col">
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:12px;width:100%;">
           <section class="gb-top-stories-strip">
@@ -1715,17 +1750,17 @@
 
             <div id="activePageTabPosts" style="display:flex;flex-direction:column;gap:12px;width:100%;">
               <div class="gb-card" style="display:flex;flex-direction:column;gap:8px;">
-                <div id="pagePostComposerSurface" class="gb-fb-writing-area gb-frame-none" style="background-color:#ffffff;color:#050505;margin-bottom:0;">
-                  <textarea id="pagePostTextarea" rows="3" placeholder="Write a post or short reel caption on this Page..." class="gb-textarea" style="border:none;background:transparent;padding:0;resize:none;box-shadow:none;"></textarea>
+                <div id="pagePostComposerSurface" class="gb-fb-writing-area gb-frame-none" style="background-color:#ffffff;color:#050505;margin-bottom:0;min-height:140px;">
+                  <textarea id="pagePostTextarea" rows="4" placeholder="Write a post or short reel caption on this Page..." class="gb-textarea" style="border:none;background:transparent;padding:0;resize:vertical;box-shadow:none;min-height:110px;"></textarea>
                 </div>
 
                 <div class="gb-rich-style-toolbar">
                   <div class="gb-rich-style-row">
                     <button type="button" id="pageBoldBtn" class="gb-style-mini-btn" title="Bold"><strong>B</strong></button>
                     <select id="pageFontSizeSelect" class="gb-style-mini-btn" title="Text Size">
-                      <option value="14px">Small</option>
-                      <option value="16px" selected>Medium</option>
-                      <option value="21px">Large</option>
+                      <option value="15px">Small</option>
+                      <option value="18px" selected>Medium</option>
+                      <option value="24px">Large</option>
                     </select>
                     <select id="pageFontFamilySelect" class="gb-style-mini-btn" title="English & Urdu Fonts">
                       <option value='inherit'>Default Font</option>
@@ -1819,17 +1854,17 @@
             </div>
 
             <div style="display:flex;flex-direction:column;gap:8px;background:#f0f2f5;border-radius:8px;padding:10px;">
-              <div id="groupPostComposerSurface" class="gb-fb-writing-area gb-frame-none" style="background-color:#ffffff;color:#050505;margin-bottom:0;">
-                <textarea id="groupPostTextarea" rows="3" placeholder="Write a post or short reel caption in this Group..." class="gb-textarea" style="border:none;background:transparent;padding:0;resize:none;box-shadow:none;"></textarea>
+              <div id="groupPostComposerSurface" class="gb-fb-writing-area gb-frame-none" style="background-color:#ffffff;color:#050505;margin-bottom:0;min-height:130px;">
+                <textarea id="groupPostTextarea" rows="4" placeholder="Write a post or short reel caption in this Group..." class="gb-textarea" style="border:none;background:transparent;padding:0;resize:vertical;box-shadow:none;min-height:100px;"></textarea>
               </div>
 
               <div class="gb-rich-style-toolbar">
                 <div class="gb-rich-style-row">
                   <button type="button" id="groupBoldBtn" class="gb-style-mini-btn" title="Bold"><strong>B</strong></button>
                   <select id="groupFontSizeSelect" class="gb-style-mini-btn" title="Text Size">
-                    <option value="14px">Small</option>
-                    <option value="16px" selected>Medium</option>
-                    <option value="21px">Large</option>
+                    <option value="15px">Small</option>
+                    <option value="18px" selected>Medium</option>
+                    <option value="24px">Large</option>
                   </select>
                   <select id="groupFontFamilySelect" class="gb-style-mini-btn" title="English & Urdu Fonts">
                     <option value='inherit'>Default Font</option>
@@ -1914,7 +1949,6 @@
         </div>
       </section>
 
-      <!-- RIGHT SIDEBAR COLUMN WITH OPTIONS & FRIEND SUGGESTIONS -->
       <aside id="appRightCol" class="gb-right-suggest-rail">
         <div class="gb-right-options-card">
           <strong style="font-size:12px;font-weight:800;color:var(--gb-primary-dark);">Quick Options</strong>
@@ -1958,18 +1992,18 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v45';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v45';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v45';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v45';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v45';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v45';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v45';
-      const STORAGE_STORIES_KEY = 'gb_top_stories_v45';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v45';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v45';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v46';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v46';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v46';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v46';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v46';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v46';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v46';
+      const STORAGE_STORIES_KEY = 'gb_top_stories_v46';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v46';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v46';
 
-      const IDB_NAME = 'GREATBOOK_DB_v5';
+      const IDB_NAME = 'GREATBOOK_DB_v6';
       const IDB_STORE = 'kv_store';
 
       function openGbIdb() {
@@ -2225,14 +2259,14 @@
 
       let pageComposerStyle = {
         bold: false,
-        fontSize: '16px',
+        fontSize: '18px',
         fontFamily: 'inherit',
         frameClass: 'gb-frame-none',
         bgColor: '#ffffff'
       };
       let groupComposerStyle = {
         bold: false,
-        fontSize: '16px',
+        fontSize: '18px',
         fontFamily: 'inherit',
         frameClass: 'gb-frame-none',
         bgColor: '#ffffff'
@@ -2252,6 +2286,8 @@
       let pendingSharePostId = null;
       let shareModalMode = 'share';
       let pendingDeleteTarget = null;
+      let editingPostId = null;
+      let editingPostBg = '#ffffff';
       let rightSuggestExpanded = false;
       let longPressTimer = null;
       let longPressFiredForKey = '';
@@ -2315,7 +2351,55 @@
         saveActiveSession(em);
       }
 
-      /* STORIES: ALWAYS PERSISTED IN FEED & PROFILE */
+      /* EDIT POST MODAL (FACEBOOK STYLE) */
+      (function buildEditSwatches() {
+        const wrap = document.getElementById('editPostBgSwatches');
+        wrap.innerHTML = BG_COLOR_RANGE.map(hex =>
+          `<button type="button" data-edit-bg="${escapeHtml(hex)}" class="edit-post-bg-btn gb-fb-bg-dot" style="width:24px;height:24px;background:${escapeHtml(hex)};"></button>`
+        ).join('');
+        wrap.addEventListener('click', e => {
+          const btn = e.target.closest('.edit-post-bg-btn');
+          if (!btn) return;
+          editingPostBg = btn.getAttribute('data-edit-bg') || '#ffffff';
+          document.getElementById('editPostTextarea').style.backgroundColor = editingPostBg;
+        });
+      })();
+
+      function openEditPostModalForId(postId) {
+        const postObj = findPostLikeEntryById(postId);
+        if (!postObj) return;
+        editingPostId = String(postId);
+        editingPostBg = postObj.bgColor || '#ffffff';
+        const ta = document.getElementById('editPostTextarea');
+        ta.value = postObj.body || '';
+        ta.style.backgroundColor = editingPostBg;
+        document.getElementById('editPostModal').classList.remove('hidden');
+        ta.focus();
+      }
+
+      document.getElementById('closeEditPostModalBtn').addEventListener('click', () => {
+        editingPostId = null;
+        document.getElementById('editPostModal').classList.add('hidden');
+      });
+      document.getElementById('cancelEditPostBtn').addEventListener('click', () => {
+        editingPostId = null;
+        document.getElementById('editPostModal').classList.add('hidden');
+      });
+      document.getElementById('saveEditPostBtn').addEventListener('click', () => {
+        if (!editingPostId) return;
+        const nextText = document.getElementById('editPostTextarea').value;
+        mutatePostEverywhere(editingPostId, item => ({
+          ...item,
+          body: nextText,
+          bgColor: editingPostBg
+        }));
+        editingPostId = null;
+        document.getElementById('editPostModal').classList.add('hidden');
+        refreshAllPostViews();
+        showNotice('Post Updated', 'Your post changes have been saved.', 4000, 'success');
+      });
+
+      /* STORIES */
       document.getElementById('storyMediaUploadInput').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -3224,14 +3308,18 @@
             ${isOpen ? `
               <div class="gb-three-dots-menu">
                 <button type="button" data-menu-action="save" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
-                  <span>${isSaved ? 'Remove from Saved' : 'Save post'}</span>
-                  <span>${isSaved ? '✓' : '🔖'}</span>
+                  <span>${isSaved ? 'Saved ✓' : 'Save post'}</span>
+                  <span>🔖</span>
                 </button>
                 <button type="button" data-menu-action="copy" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
                   <span>Copy link</span>
                   <span>🔗</span>
                 </button>
                 ${isOwnPost ? `
+                  <button type="button" data-menu-action="edit" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
+                    <span>Edit post</span>
+                    <span>✏️</span>
+                  </button>
                   <button type="button" data-menu-action="audience" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
                     <span>Edit audience (${escapeHtml(item.privacy || 'public')})</span>
                     <span>🔒</span>
@@ -3440,7 +3528,7 @@
         applyEntityComposerStyle('page');
       });
       document.getElementById('pageFontSizeSelect').addEventListener('change', e => {
-        pageComposerStyle.fontSize = e.target.value || '16px';
+        pageComposerStyle.fontSize = e.target.value || '18px';
         applyEntityComposerStyle('page');
       });
       document.getElementById('pageFontFamilySelect').addEventListener('change', e => {
@@ -3463,7 +3551,7 @@
         applyEntityComposerStyle('group');
       });
       document.getElementById('groupFontSizeSelect').addEventListener('change', e => {
-        groupComposerStyle.fontSize = e.target.value || '16px';
+        groupComposerStyle.fontSize = e.target.value || '18px';
         applyEntityComposerStyle('group');
       });
       document.getElementById('groupFontFamilySelect').addEventListener('change', e => {
@@ -3737,8 +3825,8 @@
         draftPagePostMedia = null;
         document.getElementById('pagePostTextarea').value = '';
         document.getElementById('pagePostMediaStatus').textContent = '';
-        pageComposerStyle = { bold: false, fontSize: '16px', fontFamily: 'inherit', frameClass: 'gb-frame-none', bgColor: '#ffffff' };
-        document.getElementById('pageFontSizeSelect').value = '16px';
+        pageComposerStyle = { bold: false, fontSize: '18px', fontFamily: 'inherit', frameClass: 'gb-frame-none', bgColor: '#ffffff' };
+        document.getElementById('pageFontSizeSelect').value = '18px';
         document.getElementById('pageFontFamilySelect').value = 'inherit';
         document.getElementById('pageFrameSelect').value = 'gb-frame-none';
         applyEntityComposerStyle('page');
@@ -3758,17 +3846,24 @@
         }
         box.innerHTML = list.map(p => {
           const boxKey = `post:${p.id}`;
-          const textStyle = `font-weight:${p.isBold ? '800' : '400'};font-size:${p.fontSize || '14px'};font-family:${p.fontFamily || 'inherit'};`;
+          const hasStyledBg = p.bgColor && p.bgColor !== '#ffffff';
+          const textStyle = `font-weight:${p.isBold ? '800' : '400'};font-size:${p.fontSize || '18px'};font-family:${p.fontFamily || 'inherit'};`;
+          const bodyHtml = p.body
+            ? (hasStyledBg
+                ? `<div class="gb-full-styled-post-banner ${escapeHtml(p.frameClass || 'gb-frame-none')}" style="background-color:${escapeHtml(p.bgColor)};color:${escapeHtml(p.textColor || '#050505')};${textStyle}">${escapeHtml(p.body)}</div>`
+                : `<div style="width:100%;line-height:1.5;white-space:pre-line;padding:4px 2px;${textStyle}">${escapeHtml(p.body)}</div>`)
+            : '';
+
           return `
-            <article class="gb-sketch-post-card ${escapeHtml(p.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(p.id)}" style="background-color:${escapeHtml(p.bgColor || '#ffffff')};color:${escapeHtml(p.textColor || '#050505')};">
+            <article class="gb-sketch-post-card ${hasStyledBg ? 'gb-frame-none' : escapeHtml(p.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(p.id)}" style="background-color:#ffffff;color:${escapeHtml(p.textColor || '#050505')};">
               <div class="gb-sketch-post-top">
                 <div>
                   <strong style="font-size:13px;">${escapeHtml(p.author || pg.name)}</strong>
-                  <span style="font-size:11px;color:var(--gb-text-muted);margin-left:6px;">${escapeHtml(p.createdAt || '')}</span>
+                  <span style="font-size:11px;color:var(--gb-text-muted);margin-left:6px;">${escapeHtml(p.createdAt || '')} • ${escapeHtml(p.privacy || 'public')}</span>
                 </div>
                 ${buildThreeDotsMenuHtml(p, boxKey, true)}
               </div>
-              ${p.body ? `<div style="line-height:1.5;white-space:pre-line;${textStyle}">${escapeHtml(p.body)}</div>` : ''}
+              ${bodyHtml}
               ${renderPostMediaHtml(p.media)}
               ${buildPostActionBarAndCommentsHtml(p, boxKey)}
             </article>
@@ -3950,8 +4045,8 @@
         draftGroupPostMedia = null;
         document.getElementById('groupPostTextarea').value = '';
         document.getElementById('groupPostMediaStatus').textContent = '';
-        groupComposerStyle = { bold: false, fontSize: '16px', fontFamily: 'inherit', frameClass: 'gb-frame-none', bgColor: '#ffffff' };
-        document.getElementById('groupFontSizeSelect').value = '16px';
+        groupComposerStyle = { bold: false, fontSize: '18px', fontFamily: 'inherit', frameClass: 'gb-frame-none', bgColor: '#ffffff' };
+        document.getElementById('groupFontSizeSelect').value = '18px';
         document.getElementById('groupFontFamilySelect').value = 'inherit';
         document.getElementById('groupFrameSelect').value = 'gb-frame-none';
         applyEntityComposerStyle('group');
@@ -3970,9 +4065,16 @@
         }
         box.innerHTML = list.map(p => {
           const boxKey = `post:${p.id}`;
-          const textStyle = `font-weight:${p.isBold ? '800' : '400'};font-size:${p.fontSize || '14px'};font-family:${p.fontFamily || 'inherit'};`;
+          const hasStyledBg = p.bgColor && p.bgColor !== '#ffffff';
+          const textStyle = `font-weight:${p.isBold ? '800' : '400'};font-size:${p.fontSize || '18px'};font-family:${p.fontFamily || 'inherit'};`;
+          const bodyHtml = p.body
+            ? (hasStyledBg
+                ? `<div class="gb-full-styled-post-banner ${escapeHtml(p.frameClass || 'gb-frame-none')}" style="background-color:${escapeHtml(p.bgColor)};color:${escapeHtml(p.textColor || '#050505')};${textStyle}">${escapeHtml(p.body)}</div>`
+                : `<div style="width:100%;line-height:1.5;white-space:pre-line;padding:4px 2px;${textStyle}">${escapeHtml(p.body)}</div>`)
+            : '';
+
           return `
-            <article class="gb-sketch-post-card ${escapeHtml(p.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(p.id)}" style="background-color:${escapeHtml(p.bgColor || '#ffffff')};color:${escapeHtml(p.textColor || '#050505')};">
+            <article class="gb-sketch-post-card ${hasStyledBg ? 'gb-frame-none' : escapeHtml(p.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(p.id)}" style="background-color:#ffffff;color:${escapeHtml(p.textColor || '#050505')};">
               <div class="gb-sketch-post-top">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <strong style="font-size:13px;">${escapeHtml(p.author || currentUser.name)}</strong>
@@ -3987,7 +4089,7 @@
                   ${buildThreeDotsMenuHtml(p, boxKey, true)}
                 </div>
               </div>
-              ${p.body ? `<div style="line-height:1.5;white-space:pre-line;${textStyle}">${escapeHtml(p.body)}</div>` : ''}
+              ${bodyHtml}
               ${renderPostMediaHtml(p.media)}
               ${buildPostActionBarAndCommentsHtml(p, boxKey)}
             </article>
@@ -4175,9 +4277,16 @@
       function renderPostCardHtml(item, showCrossDelete = false) {
         const boxKey = `post:${item.id}`;
         const authorInitials = makeFirstLastInitials(item.author_name || currentUser.name);
+        const hasStyledBg = item.bgColor && item.bgColor !== '#ffffff';
         const textStyle = `font-weight:${item.isBold ? '800' : '400'};font-size:${item.fontSize || '14px'};font-family:${item.fontFamily || 'inherit'};`;
+        const bodyHtml = item.body
+          ? (hasStyledBg
+              ? `<div class="gb-full-styled-post-banner ${escapeHtml(item.frameClass || 'gb-frame-none')}" style="background-color:${escapeHtml(item.bgColor)};color:${escapeHtml(item.textColor || '#050505')};${textStyle}">${escapeHtml(item.body)}</div>`
+              : `<div style="width:100%;line-height:1.5;white-space:pre-line;padding:2px;${textStyle}">${escapeHtml(item.body)}</div>`)
+          : '';
+
         return `
-          <article class="gb-sketch-post-card ${escapeHtml(item.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(item.bgColor || '#ffffff')};color:${escapeHtml(item.textColor || '#050505')};">
+          <article class="gb-sketch-post-card ${hasStyledBg ? 'gb-frame-none' : escapeHtml(item.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(item.id)}" style="background-color:#ffffff;color:${escapeHtml(item.textColor || '#050505')};">
             <div class="gb-sketch-post-top">
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="gb-avatar-circle" style="width:34px;height:34px;font-size:11px;cursor:default;">${escapeHtml(authorInitials)}</span>
@@ -4189,7 +4298,7 @@
               ${buildThreeDotsMenuHtml(item, boxKey, showCrossDelete)}
             </div>
 
-            ${item.body ? `<div style="line-height:1.5;white-space:pre-line;padding:2px;${textStyle}">${escapeHtml(item.body)}</div>` : ''}
+            ${bodyHtml}
             ${renderPostMediaHtml(item.media)}
             ${buildPostActionBarAndCommentsHtml(item, boxKey)}
           </article>
@@ -4546,6 +4655,12 @@
           const linkText = `${window.location.href.split('#')[0]}#post-${pid}`;
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(linkText).catch(() => {});
           showNotice('Link Copied', 'Post link copied.');
+          refreshAllPostViews();
+          return;
+        }
+
+        if (action === 'edit') {
+          openEditPostModalForId(pid);
           refreshAllPostViews();
           return;
         }
