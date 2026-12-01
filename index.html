@@ -58,7 +58,6 @@
       width: 100%;
     }
 
-    /* FULL-SIZE POSTS ON MOBILE MODE */
     @media (max-width: 639px) {
       .gb-card,
       .gb-fb-composer-box,
@@ -141,7 +140,6 @@
       display: block;
     }
 
-    /* STICKY TOP HEADER */
     .gb-header {
       position: sticky;
       top: 0;
@@ -336,7 +334,6 @@
     .gb-story-media-img { cursor: pointer; }
     .gb-story-media-video { background: #000000; }
 
-    /* RESPONSIVE GRID FOR MOBILE & PC FULL-SIZE POSTS */
     .gb-main-grid {
       max-width: 1520px;
       width: 100%;
@@ -361,7 +358,6 @@
       }
     }
 
-    /* LEFT SIDEBAR COLUMN */
     .gb-left-rail-box {
       display: none;
       flex-direction: column;
@@ -407,7 +403,6 @@
       gap: 8px;
     }
 
-    /* CENTER FULL-WIDTH FEED COLUMN */
     .gb-center-feed-col {
       min-width: 0;
       width: 100%;
@@ -416,7 +411,6 @@
       gap: 12px;
     }
 
-    /* RIGHT SIDEBAR COLUMN */
     .gb-right-suggest-rail {
       display: flex;
       flex-direction: column;
@@ -447,7 +441,6 @@
       }
     }
 
-    /* PC MODE: FULL-SIZE WIDE POST FEED */
     @media (min-width: 900px) {
       .gb-mobile-tabs { display: none; }
       .gb-nav-desktop { display: flex; }
@@ -456,13 +449,8 @@
         grid-template-columns: 220px minmax(0, 1fr) 250px;
         gap: 14px;
       }
-      .gb-main-grid.has-no-right-rail {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 18px;
-      }
     }
 
-    /* "CREATE YOUR POST" BAR */
     .gb-mind-trigger-bar {
       background: #ffffff;
       border-radius: 10px;
@@ -634,7 +622,6 @@
     .gb-three-dots-item:hover { background: #f1f5f9; }
     .gb-three-dots-item.is-danger { color: #dc2626; }
 
-    /* FULL-SIZE MEDIA STACK FOR MOBILE & PC */
     .gb-media-stack {
       display: flex;
       flex-direction: column;
@@ -670,19 +657,20 @@
       }
     }
 
-    /* WHITE ACTION BAR WITH OPTIONS ALIGNED TO THE RIGHT */
+    /* WHITE ACTION BAR: RIGHT SIDE -> 👍, 💬, ↪, AND CORNER 👍 */
     .gb-post-like-share-row {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       background: #ffffff;
       border-top: 1px solid #e4e6eb;
       border-bottom: 1px solid #e4e6eb;
       padding: 9px 10px;
       margin-top: 8px;
       width: 100%;
+      position: relative;
     }
     @media (max-width: 639px) {
       .gb-post-like-share-row {
@@ -692,7 +680,7 @@
         padding: 9px 12px;
       }
     }
-    .gb-white-strip-left {
+    .gb-white-strip-right-group {
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -700,7 +688,11 @@
       gap: 14px;
       margin-left: auto;
     }
-    .gb-like-wrap { position: relative; }
+    .gb-like-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
     .gb-white-strip-item-btn {
       background: transparent;
       border: none;
@@ -713,64 +705,123 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.14s ease;
     }
     .gb-white-strip-item-btn:hover {
       background: #f0f2f5;
       color: #050505;
     }
-    .gb-white-strip-item-btn:active { transform: scale(0.97); }
+    .gb-white-strip-item-btn.is-active-reaction {
+      color: var(--gb-primary-dark);
+      font-weight: 800;
+    }
     .gb-white-strip-icon {
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    @keyframes gbBigEmojiPop {
+      0% { transform: scale(0.75); }
+      45% { transform: scale(2.15) translateY(-6px); }
+      75% { transform: scale(1.45) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .gb-emoji-big-pop {
+      animation: gbBigEmojiPop 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-block;
+    }
+
     .gb-reaction-tray {
       position: absolute;
-      bottom: 38px;
+      bottom: 42px;
       right: 0;
-      z-index: 25;
+      z-index: 35;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 24px;
-      padding: 5px 8px;
+      border-radius: 26px;
+      padding: 6px 9px;
       box-shadow: var(--gb-shadow-md);
       display: flex;
-      gap: 4px;
+      flex-wrap: wrap;
+      max-width: 290px;
+      gap: 5px;
     }
     .gb-tray-emoji-btn {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      font-size: 16px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .gb-tray-emoji-btn:hover {
+      transform: scale(1.28) translateY(-3px);
+      background: #ccfbf1;
+    }
+
+    .gb-all-emojis-picker {
+      position: absolute;
+      bottom: 84px;
+      right: 0;
+      z-index: 36;
+      background: #ffffff;
+      border: 1px solid #14b8a6;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: var(--gb-shadow-md);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      width: 240px;
+    }
+    .gb-all-emoji-choice-btn {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      height: 34px;
+      font-size: 18px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 0;
     }
-    .gb-white-strip-right-badges {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
+    .gb-all-emoji-choice-btn:hover {
+      background: #ccfbf1;
+      transform: scale(1.15);
     }
-    .gb-reaction-circle-badge {
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
+
+    .gb-white-strip-corner-thumb {
       background: #f0f2f5;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
-      font-size: 11px;
-      line-height: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 13px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #050505;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .gb-white-strip-corner-thumb:hover {
+      background: #ccfbf1;
+      border-color: #14b8a6;
     }
     .gb-vivid-teal-badge {
       background: #ccfbf1;
@@ -796,6 +847,12 @@
       border-radius: 8px;
       padding: 8px 10px;
     }
+    .gb-comment-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
     .gb-reply-item {
       margin-top: 6px;
       margin-left: 14px;
@@ -808,11 +865,18 @@
     .gb-small-reply-link-btn {
       background: none;
       border: none;
-      padding: 2px 0;
+      padding: 2px 4px;
       font-size: 11px;
       font-weight: 700;
       color: var(--gb-primary-dark);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border-radius: 4px;
+    }
+    .gb-small-reply-link-btn:hover {
+      background: #e2e8f0;
     }
 
     .gb-reels-row {
@@ -1406,9 +1470,7 @@
 
       <!-- CENTER SINGLE UNIFIED FEED COLUMN -->
       <section id="appCenterCol" class="gb-center-feed-col">
-        <!-- SINGLE UNIFIED HOME FEED VIEW -->
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:12px;width:100%;">
-          <!-- TOP STORIES INSIDE SINGLE UNIFIED FEED -->
           <section class="gb-top-stories-strip">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <strong style="font-size:14px;font-weight:800;">Top stories</strong>
@@ -1420,7 +1482,6 @@
             <div id="topStoriesRow" class="gb-stories-row"></div>
           </section>
 
-          <!-- CREATE POST BAR -->
           <div id="openMindComposerBar" class="gb-mind-trigger-bar">
             <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:38px;height:38px;font-size:11px;">GB</div>
             <div id="mindFakePillText" class="gb-mind-fake-pill">Create your post</div>
@@ -1493,11 +1554,9 @@
             </button>
           </div>
 
-          <!-- SINGLE CONTINUOUS TOP-TO-BOTTOM NEWS FEED -->
           <div id="homeFeedStream" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
         </div>
 
-        <!-- PROFILE VIEW -->
         <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;width:100%;">
           <div class="fb-profile-hero">
             <div id="fbProfileCover" class="fb-profile-cover">
@@ -1525,7 +1584,6 @@
           <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
         </div>
 
-        <!-- FRIENDS VIEW -->
         <div id="view-friends" class="view-section hidden" style="width:100%;">
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div id="incomingFriendRequestsBox" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
@@ -1545,7 +1603,6 @@
           </div>
         </div>
 
-        <!-- PAGES VIEW -->
         <div id="view-pages" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;width:100%;">
           <div id="pagesDirectoryCard" class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -1634,7 +1691,6 @@
           </div>
         </div>
 
-        <!-- GROUPS VIEW -->
         <div id="view-groups" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;width:100%;">
           <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -1702,7 +1758,6 @@
           </div>
         </div>
 
-        <!-- GREAT MESSENGER VIEW -->
         <div id="view-messenger" class="view-section hidden" style="width:100%;">
           <div class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e4e6eb;padding-bottom:8px;">
@@ -1793,16 +1848,16 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v43';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v43';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v43';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v43';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v43';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v43';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v43';
-      const STORAGE_STORIES_KEY = 'gb_top_stories_v43';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v43';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v43';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v44';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v44';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v44';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v44';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v44';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v44';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v44';
+      const STORAGE_STORIES_KEY = 'gb_top_stories_v44';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v44';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v44';
 
       const IDB_NAME = 'GREATBOOK_DB_v4';
       const IDB_STORE = 'kv_store';
@@ -1847,7 +1902,47 @@
       }
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
+      const ALL_REACTION_EMOJIS = ['👍', '❤️', '😍', '😂', '😡', '🤗', '🔥', '👏', '😢', '🎉', '🤲', '😊'];
       const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
+
+      function playFacebookReactionSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          const osc1 = ctx.createOscillator();
+          const gain1 = ctx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(520, now);
+          osc1.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain1.gain.setValueAtTime(0.001, now);
+          gain1.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
+          gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc1.connect(gain1);
+          gain1.connect(ctx.destination);
+          osc1.start(now);
+          osc1.stop(now + 0.12);
+
+          const osc2 = ctx.createOscillator();
+          const gain2 = ctx.createGain();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(780, now + 0.06);
+          osc2.frequency.exponentialRampToValueAtTime(1046, now + 0.18);
+          gain2.gain.setValueAtTime(0.001, now + 0.06);
+          gain2.gain.exponentialRampToValueAtTime(0.12, now + 0.08);
+          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc2.connect(gain2);
+          gain2.connect(ctx.destination);
+          osc2.start(now + 0.06);
+          osc2.stop(now + 0.23);
+
+          setTimeout(() => {
+            try { ctx.close(); } catch (e) {}
+          }, 320);
+        } catch (e) {}
+      }
 
       function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
       function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
@@ -2022,6 +2117,8 @@
 
       let openThreeDotsPostKey = '';
       let openTrayPostKey = '';
+      let openAllEmojisPostKey = '';
+      let poppedReactionPostId = '';
       let openCommentBoxPostKey = '';
       let activeReplyTargetCommentId = null;
       let pendingSharePostId = null;
@@ -2962,6 +3059,14 @@
         return [];
       }
 
+      function getCommentReactionsList(cmtObj) {
+        if (Array.isArray(cmtObj.reactionsList) && cmtObj.reactionsList.length) return cmtObj.reactionsList;
+        if (cmtObj.userReaction) {
+          return [{ userKey: normalizeEmail(currentUser.email) || 'me', userName: currentUser.name || 'GREAT BOOK Member', emoji: cmtObj.userReaction }];
+        }
+        return [];
+      }
+
       function buildThreeDotsMenuHtml(item, boxKey, allowDelete = false) {
         const isOpen = (openThreeDotsPostKey === boxKey);
         const savedList = currentUser.social.savedPosts || [];
@@ -3007,9 +3112,15 @@
       function buildCommentsAndRepliesHtml(postObj, boxKey) {
         const comments = Array.isArray(postObj.comments) ? postObj.comments : [];
         const isOpen = (openCommentBoxPostKey === boxKey);
+        const myKey = normalizeEmail(currentUser.email) || 'me';
 
         const commentsHtml = comments.map(c => {
           const replies = Array.isArray(c.replies) ? c.replies : [];
+          const cReactions = getCommentReactionsList(c);
+          const myCmtReac = cReactions.find(r => r.userKey === myKey);
+          const cmtEmoji = (myCmtReac && myCmtReac.emoji) || c.userReaction || '👍';
+          const hasCmtReac = Boolean(myCmtReac || c.userReaction);
+
           const repliesHtml = replies.map(r => `
             <div class="gb-reply-item">
               <strong style="font-size:11px;color:var(--gb-primary-dark);">${escapeHtml(r.author || currentUser.name)}</strong>
@@ -3022,7 +3133,13 @@
             <div class="gb-comment-item">
               <strong style="font-size:12px;">${escapeHtml(c.author || currentUser.name)}</strong>
               <div style="font-size:13px;white-space:pre-line;">${escapeHtml(c.text || '')}</div>
-              <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-small-reply-link-btn">reply</button>
+              <div class="gb-comment-actions-row">
+                <button type="button" data-react-comment-id="${escapeHtml(c.id)}" class="comment-react-btn gb-small-reply-link-btn" style="${hasCmtReac ? 'color:var(--gb-primary-dark);font-weight:900;' : ''}">
+                  <span>${escapeHtml(cmtEmoji)}</span>
+                  <span>${cReactions.length > 0 ? cReactions.length : 'Like'}</span>
+                </button>
+                <button type="button" data-reply-to-comment-id="${escapeHtml(c.id)}" class="open-reply-input-btn gb-small-reply-link-btn">reply</button>
+              </div>
               ${repliesHtml}
               ${replyingNow ? `
                 <div style="display:flex;gap:6px;margin-top:6px;">
@@ -3060,6 +3177,8 @@
 
       function buildPostActionBarAndCommentsHtml(item, boxKey) {
         const trayOpen = (openTrayPostKey === boxKey);
+        const allPickerOpen = (openAllEmojisPostKey === boxKey);
+        const isPopped = (String(poppedReactionPostId) === String(item.id));
         const reactionsArr = getPostReactionsList(item);
         const likeCount = reactionsArr.length;
         const myKey = normalizeEmail(currentUser.email) || 'me';
@@ -3068,23 +3187,28 @@
         const commentsCount = Array.isArray(item.comments) ? item.comments.length : 0;
         const shareCount = Number(item.shareCount || 0);
 
-        const uniqueEmojis = Array.from(new Set(reactionsArr.map(r => r.emoji).filter(Boolean)));
-        const badgeIcons = uniqueEmojis.length ? uniqueEmojis.slice(0, 2) : ['👍', '❤️'];
-
-        const trayEmojis = [...LIKE_TRAY_EMOJIS, '+'];
         const trayHtml = trayOpen ? `
           <div class="gb-reaction-tray">
-            ${trayEmojis.map(em => `<button type="button" data-tray-post-id="${escapeHtml(item.id)}" data-tray-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-tray-emoji-btn">${em}</button>`).join('')}
+            ${LIKE_TRAY_EMOJIS.map(em => `<button type="button" data-tray-post-id="${escapeHtml(item.id)}" data-tray-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-tray-emoji-btn">${em}</button>`).join('')}
+            <button type="button" data-open-all-emojis-post-id="${escapeHtml(item.id)}" class="open-all-emojis-btn gb-tray-emoji-btn" title="More emojis">+</button>
+          </div>
+        ` : '';
+
+        const allPickerHtml = allPickerOpen ? `
+          <div class="gb-all-emojis-picker">
+            ${ALL_REACTION_EMOJIS.map(em => `<button type="button" data-tray-post-id="${escapeHtml(item.id)}" data-tray-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-all-emoji-choice-btn">${em}</button>`).join('')}
           </div>
         ` : '';
 
         return `
           <div class="gb-post-like-share-row">
-            <div class="gb-white-strip-left">
+            ${trayHtml}
+            ${allPickerHtml}
+
+            <div class="gb-white-strip-right-group">
               <div class="gb-like-wrap">
-                ${trayHtml}
-                <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-white-strip-item-btn">
-                  <span class="gb-white-strip-icon">${chosenReaction || '👍'}</span>
+                <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-white-strip-item-btn ${chosenReaction ? 'is-active-reaction' : ''}" title="Tap or press and hold to react">
+                  <span class="gb-white-strip-icon ${isPopped ? 'gb-emoji-big-pop' : ''}">${escapeHtml(chosenReaction || '👍')}</span>
                   <span>${likeCount}</span>
                 </button>
               </div>
@@ -3099,9 +3223,9 @@
                 <span>${shareCount}</span>
               </button>
 
-              <div data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-white-strip-right-badges" title="See likes & reactions">
-                ${badgeIcons.map(b => `<span class="gb-reaction-circle-badge">${escapeHtml(b)}</span>`).join('')}
-              </div>
+              <button type="button" data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-white-strip-corner-thumb" title="See likes &amp; reactions">
+                <span>👍</span>
+              </button>
             </div>
           </div>
 
@@ -3905,7 +4029,7 @@
         saveJsonArray(STORAGE_GROUPS_KEY, groups);
       }
 
-      function applyPostReaction(postId, nextEmoji) {
+      function applyPostReaction(postId, nextEmoji, playSound = true) {
         const myKey = normalizeEmail(currentUser.email) || 'me';
         const myName = currentUser.name || 'GREAT BOOK Member';
 
@@ -3916,7 +4040,20 @@
         });
 
         openTrayPostKey = '';
+        openAllEmojisPostKey = '';
+        poppedReactionPostId = nextEmoji ? String(postId) : '';
+        if (nextEmoji && playSound) {
+          playFacebookReactionSound();
+        }
         refreshAllPostViews();
+        if (poppedReactionPostId) {
+          setTimeout(() => {
+            if (poppedReactionPostId === String(postId)) {
+              poppedReactionPostId = '';
+              refreshAllPostViews();
+            }
+          }, 560);
+        }
       }
 
       document.body.addEventListener('pointerdown', e => {
@@ -3927,8 +4064,10 @@
         longPressTimer = setTimeout(() => {
           longPressFiredForKey = pid;
           openTrayPostKey = `post:${pid}`;
+          openAllEmojisPostKey = '';
+          playFacebookReactionSound();
           refreshAllPostViews();
-        }, 380);
+        }, 360);
       });
 
       function clearHoldTimer() { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } }
@@ -3938,12 +4077,46 @@
       function addComment(postId, text) {
         const clean = String(text || '').trim();
         if (!clean) return;
-        const newCmt = { id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), author: currentUser.name, text: clean, replies: [] };
+        const newCmt = {
+          id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          author: currentUser.name,
+          text: clean,
+          userReaction: '',
+          reactionsList: [],
+          replies: []
+        };
         mutatePostEverywhere(postId, item => {
           const list = Array.isArray(item.comments) ? item.comments.slice() : [];
           list.push(newCmt);
           return { ...item, comments: list };
         });
+        refreshAllPostViews();
+      }
+
+      function toggleCommentReaction(postId, commentId) {
+        const myKey = normalizeEmail(currentUser.email) || 'me';
+        const myName = currentUser.name || 'GREAT BOOK Member';
+        let added = false;
+
+        mutatePostEverywhere(postId, item => {
+          const list = (item.comments || []).map(c => {
+            if (String(c.id) !== String(commentId)) return c;
+            const existing = getCommentReactionsList(c);
+            const already = existing.some(r => r.userKey === myKey);
+            const nextList = already
+              ? existing.filter(r => r.userKey !== myKey)
+              : [...existing.filter(r => r.userKey !== myKey), { userKey: myKey, userName: myName, emoji: '👍' }];
+            if (!already) added = true;
+            return {
+              ...c,
+              userReaction: already ? '' : '👍',
+              reactionsList: nextList
+            };
+          });
+          return { ...item, comments: list };
+        });
+
+        if (added) playFacebookReactionSound();
         refreshAllPostViews();
       }
 
@@ -4089,6 +4262,12 @@
           refreshAllPostViews();
         }
 
+        if ((openTrayPostKey || openAllEmojisPostKey) && !e.target.closest('.gb-like-wrap') && !e.target.closest('.gb-reaction-tray') && !e.target.closest('.gb-all-emojis-picker')) {
+          openTrayPostKey = '';
+          openAllEmojisPostKey = '';
+          refreshAllPostViews();
+        }
+
         const lbMedia = e.target.closest('.lightbox-trigger-media');
         if (lbMedia && lbMedia.tagName === 'IMG') {
           openMediaLightbox(lbMedia.getAttribute('data-media-type') || 'image', lbMedia.getAttribute('data-media-url') || '');
@@ -4163,25 +4342,50 @@
           const pid = likeBtn.getAttribute('data-like-post-id');
           if (longPressFiredForKey === pid) { longPressFiredForKey = ''; return; }
           const key = `post:${pid}`;
-          if (openTrayPostKey === key) { openTrayPostKey = ''; refreshAllPostViews(); return; }
+          if (openTrayPostKey === key || openAllEmojisPostKey === key) {
+            openTrayPostKey = '';
+            openAllEmojisPostKey = '';
+            refreshAllPostViews();
+            return;
+          }
           const postObj = findPostLikeEntryById(pid);
           const myKey = normalizeEmail(currentUser.email) || 'me';
           const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
           const already = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
-          applyPostReaction(pid, already ? '' : '👍');
+          applyPostReaction(pid, already ? '' : '👍', !already);
+          return;
+        }
+
+        const openAllBtn = e.target.closest('.open-all-emojis-btn');
+        if (openAllBtn) {
+          e.stopPropagation();
+          const pid = openAllBtn.getAttribute('data-open-all-emojis-post-id');
+          const key = `post:${pid}`;
+          openAllEmojisPostKey = (openAllEmojisPostKey === key) ? '' : key;
+          refreshAllPostViews();
           return;
         }
 
         const trayBtn = e.target.closest('.tray-pick-emoji-btn');
         if (trayBtn) {
           const pid = trayBtn.getAttribute('data-tray-post-id');
-          const em = trayBtn.getAttribute('data-tray-emoji') || '👍';
-          const chosen = em === '+' ? ['🤗', '🔥', '👏', '😢'][Math.floor(Math.random() * 4)] : em;
+          const chosen = trayBtn.getAttribute('data-tray-emoji') || '👍';
           const postObj = findPostLikeEntryById(pid);
           const myKey = normalizeEmail(currentUser.email) || 'me';
           const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
           const currentEmo = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
-          applyPostReaction(pid, currentEmo === chosen ? '' : chosen);
+          const nextEmo = (currentEmo === chosen) ? '' : chosen;
+          applyPostReaction(pid, nextEmo, Boolean(nextEmo));
+          return;
+        }
+
+        const cmtReactBtn = e.target.closest('.comment-react-btn');
+        if (cmtReactBtn) {
+          const card = cmtReactBtn.closest('[data-post-card-id]');
+          const cid = cmtReactBtn.getAttribute('data-react-comment-id');
+          if (card && cid) {
+            toggleCommentReaction(card.getAttribute('data-post-card-id'), cid);
+          }
           return;
         }
 
