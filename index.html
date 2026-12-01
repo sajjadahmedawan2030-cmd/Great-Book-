@@ -685,6 +685,7 @@
     }
 
     .gb-sketch-post-card {
+      position: relative;
       border: 2px solid var(--gb-text);
       border-radius: var(--gb-radius-md);
       background-color: #ffffff;
@@ -711,24 +712,84 @@
       background-color: #f8fafc;
       color: #042f2e;
     }
-    .gb-cross-delete-btn {
-      width: 26px;
-      height: 26px;
+
+    /* TOP-RIGHT THREE DOTS (•••) FACEBOOK-STYLE MENU */
+    .gb-post-more-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .gb-three-dots-btn {
+      width: 30px;
+      height: 28px;
       border-radius: var(--gb-radius-pill);
       border: 1.5px solid var(--gb-text);
       background-color: #ffffff;
       color: var(--gb-text);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
+      letter-spacing: 1px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      line-height: 1;
+      padding: 0 5px;
     }
-    .gb-cross-delete-btn:hover { background-color: #fef2f2; color: var(--gb-danger); border-color: var(--gb-danger); }
+    .gb-three-dots-btn:hover {
+      background-color: var(--gb-surface-soft);
+      border-color: var(--gb-primary);
+      color: var(--gb-primary-dark);
+    }
+    .gb-three-dots-menu {
+      position: absolute;
+      top: 34px;
+      right: 0;
+      z-index: 55;
+      min-width: 190px;
+      background-color: #ffffff;
+      border: 2px solid var(--gb-text);
+      border-radius: var(--gb-radius-md);
+      box-shadow: var(--gb-shadow-md);
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--gb-text);
+    }
+    .gb-three-dots-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gb-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gb-three-dots-item:hover {
+      background-color: var(--gb-surface-soft);
+      color: var(--gb-primary-dark);
+    }
+    .gb-three-dots-item.is-danger {
+      color: var(--gb-danger);
+    }
+    .gb-three-dots-item.is-danger:hover {
+      background-color: #fef2f2;
+      color: var(--gb-danger);
+    }
 
+    /* BOTTOM ACTION BAR RIGHT-TO-LEFT (RTL) LIKE SCREENSHOT */
     .gb-post-like-share-row {
       display: flex;
+      flex-direction: row-reverse;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -737,6 +798,7 @@
     }
     .gb-like-group-wrap {
       display: inline-flex;
+      flex-direction: row-reverse;
       align-items: flex-end;
       gap: 6px;
     }
@@ -775,7 +837,7 @@
       position: relative;
       display: inline-flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: flex-end;
     }
     @keyframes gbReactionPopIn {
       0% { opacity: 0; transform: translateY(8px) scale(0.82); }
@@ -784,7 +846,7 @@
     .gb-reaction-tray {
       position: absolute;
       bottom: 40px;
-      left: 0;
+      right: 0;
       z-index: 45;
       background-color: #ffffff;
       border: 2px solid var(--gb-primary);
@@ -819,7 +881,7 @@
       font-size: 21px;
       line-height: 1.1;
       margin-bottom: 2px;
-      padding-left: 4px;
+      padding-right: 4px;
     }
 
     .gb-midfeed-suggest-bar {
@@ -1068,11 +1130,11 @@
     </div>
   </div>
 
-  <!-- SHARE MODAL FOR EXISTING POSTS -->
+  <!-- SHARE / AUDIENCE MODAL FOR EXISTING POSTS -->
   <div id="shareAudienceModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:290px;padding:14px;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <strong style="font-size:13px;">Share</strong>
+        <strong id="shareAudienceModalTitle" style="font-size:13px;">Share</strong>
         <button type="button" id="cancelShareAudienceBtn" class="gb-btn gb-btn-ghost" style="padding:2px 7px;font-size:11px;">✕</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;">
@@ -1379,7 +1441,7 @@
         <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;">
           <div class="fb-profile-hero">
             <div id="fbProfileCover" class="fb-profile-cover">
-              <label class="gb-cover-btn" style="padding:6px 12px;font-size:11px;">
+              <label class="gb-btn gb-btn-soft" style="padding:6px 12px;font-size:11px;cursor:pointer;">
                 Cover Photo
                 <input id="profileCoverInput" type="file" accept="image/*" class="hidden" />
               </label>
@@ -1630,14 +1692,14 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v33';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v33';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v33';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v33';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v33';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v33';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v33';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v33';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v34';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v34';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v34';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v34';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v34';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v34';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v34';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v34';
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
 
@@ -1684,9 +1746,15 @@
           gender: '',
           avatarPhoto: '',
           coverPhoto: '',
-          social: { sentRequests: [], followedPages: [], joinedGroups: [] }
+          social: { sentRequests: [], followedPages: [], joinedGroups: [], savedPosts: [], hiddenPosts: [] }
         }, override, {
-          social: Object.assign({ sentRequests: [], followedPages: [], joinedGroups: [] }, (override && override.social) || {})
+          social: Object.assign({
+            sentRequests: [],
+            followedPages: [],
+            joinedGroups: [],
+            savedPosts: [],
+            hiddenPosts: []
+          }, (override && override.social) || {})
         });
       }
 
@@ -1761,10 +1829,12 @@
       let studioMediaList = [];
       let activePrivacy = loadPersistentPrivacy();
 
+      let openThreeDotsPostKey = '';
       let openTrayPostKey = '';
       let openCommentBoxPostKey = '';
       let activeReplyTargetCommentId = null;
       let pendingSharePostId = null;
+      let shareModalMode = 'share'; // 'share' or 'audience'
       let pendingProfileDeletePostId = null;
       let rightSuggestExpanded = false;
       let longPressTimer = null;
@@ -2361,7 +2431,7 @@
       }
 
       // =========================================================================
-      // SHARED INTERACTIVE POST WIDGET (LIKE, REACTIONS, COMMENTS, REPLIES, SHARE)
+      // SHARED INTERACTIVE POST WIDGET (••• MENU, LIKE/REACTIONS, COMMENTS, SHARE)
       // =========================================================================
       function getPostReactionsList(postObj) {
         if (Array.isArray(postObj.reactionsList) && postObj.reactionsList.length) {
@@ -2375,6 +2445,48 @@
           }];
         }
         return [];
+      }
+
+      function buildThreeDotsMenuHtml(item, boxKey, allowDelete = false) {
+        const isOpen = (openThreeDotsPostKey === boxKey);
+        const savedList = currentUser.social.savedPosts || [];
+        const isSaved = savedList.includes(String(item.id));
+        const myEmail = normalizeEmail(currentUser.email);
+        const isOwnPost = !myEmail || !item.author_email || normalizeEmail(item.author_email) === myEmail;
+
+        return `
+          <div class="gb-post-more-wrap">
+            <button type="button" data-dots-post-id="${escapeHtml(item.id)}" title="More options" class="three-dots-menu-btn gb-three-dots-btn">•••</button>
+            ${isOpen ? `
+              <div class="gb-three-dots-menu">
+                <button type="button" data-menu-action="save" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
+                  <span>${isSaved ? 'Remove from Saved' : 'Save post'}</span>
+                  <span>${isSaved ? '✓' : '🔖'}</span>
+                </button>
+                <button type="button" data-menu-action="copy" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
+                  <span>Copy link</span>
+                  <span>🔗</span>
+                </button>
+                ${isOwnPost ? `
+                  <button type="button" data-menu-action="audience" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
+                    <span>Edit audience (${escapeHtml(item.privacy || 'public')})</span>
+                    <span>🔒</span>
+                  </button>
+                ` : ''}
+                <button type="button" data-menu-action="hide" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item">
+                  <span>Hide post</span>
+                  <span>🙈</span>
+                </button>
+                ${(allowDelete || isOwnPost) ? `
+                  <button type="button" data-menu-action="delete" data-menu-post-id="${escapeHtml(item.id)}" class="three-dots-action-btn gb-three-dots-item is-danger">
+                    <span>Delete post</span>
+                    <span>✕</span>
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
       }
 
       function buildCommentsAndRepliesHtml(postObj, boxKey) {
@@ -2562,7 +2674,7 @@
         const followed = currentUser.social.followedPages || [];
         el.innerHTML = pages.map(pg => {
           const isFollowing = followed.includes(String(pg.id));
-          const coverStyle = pg.coverPhoto ? `background-image:url("${escapeHtml(pg.coverPhoto)}");` : '';
+          const coverStyle = pg.coverPhoto ? `background-image:url("${pg.coverPhoto.replace(/"/g, '%22')}");` : '';
           const postCount = Array.isArray(pg.posts) ? pg.posts.length : 0;
           return `
             <div class="gb-fb-entity-card">
@@ -2639,6 +2751,7 @@
           list.unshift({
             id: entryId,
             author: pg.name,
+            author_email: currentUser.email,
             body: text,
             media: mediaArr,
             createdAt: timeStr,
@@ -2685,7 +2798,7 @@
                   <strong style="font-size:13px;">${escapeHtml(p.author || pg.name)}</strong>
                   <span style="font-size:11px;color:var(--gb-text-muted);margin-left:6px;">${escapeHtml(p.createdAt || '')}</span>
                 </div>
-                <button type="button" data-del-page-post-id="${escapeHtml(p.id)}" class="del-page-post-btn gb-cross-delete-btn">✕</button>
+                ${buildThreeDotsMenuHtml(p, boxKey, true)}
               </div>
               ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
               ${renderPostMediaHtml(p.media, 'none')}
@@ -2764,7 +2877,7 @@
         const joined = currentUser.social.joinedGroups || [];
         el.innerHTML = groups.map(g => {
           const isJoined = joined.includes(String(g.id));
-          const coverStyle = g.coverPhoto ? `background-image:url("${escapeHtml(g.coverPhoto)}");` : '';
+          const coverStyle = g.coverPhoto ? `background-image:url("${g.coverPhoto.replace(/"/g, '%22')}");` : '';
           const postCount = Array.isArray(g.posts) ? g.posts.length : 0;
           return `
             <div class="gb-fb-entity-card">
@@ -2839,6 +2952,7 @@
           list.unshift({
             id: entryId,
             author: currentUser.name,
+            author_email: currentUser.email,
             body: text,
             media: mediaArr,
             approved: !item.postApproval,
@@ -2892,7 +3006,7 @@
                     ? `<button type="button" data-approve-group-post-id="${escapeHtml(p.id)}" class="approve-group-post-btn gb-btn gb-btn-primary" style="padding:3px 9px;font-size:11px;">Approve</button>`
                     : ''
                   }
-                  <button type="button" data-del-group-post-id="${escapeHtml(p.id)}" class="del-group-post-btn gb-cross-delete-btn">✕</button>
+                  ${buildThreeDotsMenuHtml(p, boxKey, true)}
                 </div>
               </div>
               ${p.body ? `<div style="font-size:13px;white-space:pre-line;">${escapeHtml(p.body)}</div>` : ''}
@@ -3210,10 +3324,7 @@
           <article class="gb-sketch-post-card ${escapeHtml(item.frameClass || 'gb-frame-none')}" data-post-card-id="${escapeHtml(item.id)}" style="background-color:${escapeHtml(item.bgColor || '#ffffff')};color:${escapeHtml(item.textColor || '#042f2e')};font-family:${escapeHtml(item.fontFamily || 'inherit')};">
             <div class="gb-sketch-post-top">
               <strong style="font-size:12px;">${escapeHtml(item.author_name || currentUser.name)}</strong>
-              ${showCrossDelete
-                ? `<button type="button" data-profile-del-id="${escapeHtml(item.id)}" title="Delete post" class="profile-cross-del-btn gb-cross-delete-btn">✕</button>`
-                : ''
-              }
+              ${buildThreeDotsMenuHtml(item, boxKey, showCrossDelete)}
             </div>
 
             ${item.body ? `<div style="font-size:${escapeHtml(item.fontSize || 14)}px;font-weight:${escapeHtml(item.fontWeight || '400')};line-height:1.45;white-space:pre-line;padding:2px;">${escapeHtml(item.body)}</div>` : ''}
@@ -3225,11 +3336,13 @@
 
       function renderHomeFeedStream() {
         const stream = document.getElementById('homeFeedStream');
+        const hiddenIds = currentUser.social.hiddenPosts || [];
+        const visiblePosts = posts.filter(p => !hiddenIds.includes(String(p.id)));
         let html = '';
-        if (!posts.length) {
+        if (!visiblePosts.length) {
           html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts yet. Tap What's on your mind to create a post.</div>`;
         } else {
-          posts.forEach((p, idx) => {
+          visiblePosts.forEach((p, idx) => {
             html += renderPostCardHtml(p, false);
             if ((idx + 1) % 2 === 0) {
               html += buildGreatReelsSectionHtml();
@@ -3237,7 +3350,7 @@
             }
           });
         }
-        if (posts.length < 2) {
+        if (visiblePosts.length < 2) {
           html += buildGreatReelsSectionHtml();
           html += buildMidFeedSuggestBarHtml(0);
         }
@@ -3260,17 +3373,24 @@
       });
       document.getElementById('confirmProfileDeleteBtn').addEventListener('click', () => {
         if (!pendingProfileDeletePostId) return;
-        posts = posts.filter(p => String(p.id) !== String(pendingProfileDeletePostId));
+        const targetId = String(pendingProfileDeletePostId);
+        posts = posts.filter(p => String(p.id) !== targetId);
         saveJsonArray(STORAGE_POSTS_KEY, posts);
+        pages = pages.map(pg => ({ ...pg, posts: (pg.posts || []).filter(p => String(p.id) !== targetId) }));
+        saveJsonArray(STORAGE_PAGES_KEY, pages);
+        groups = groups.map(grp => ({ ...grp, posts: (grp.posts || []).filter(p => String(p.id) !== targetId) }));
+        saveJsonArray(STORAGE_GROUPS_KEY, groups);
         pendingProfileDeletePostId = null;
         delModal.classList.add('hidden');
-        renderProfilePosts();
-        renderHomeFeedStream();
+        refreshAllPostViews();
+        renderPagesBox();
+        renderGroupsBox();
       });
 
       const shareModal = document.getElementById('shareAudienceModal');
       document.getElementById('cancelShareAudienceBtn').addEventListener('click', () => {
         pendingSharePostId = null;
+        shareModalMode = 'share';
         shareModal.classList.add('hidden');
       });
       document.querySelectorAll('.existing-share-radio').forEach(r => {
@@ -3286,9 +3406,20 @@
       document.getElementById('confirmShareModalBtn').addEventListener('click', () => {
         const chosen = document.querySelector('input[name="existingShareAud"]:checked');
         if (!chosen) return;
-        const orig = posts.find(p => String(p.id) === String(pendingSharePostId));
+        const targetId = pendingSharePostId;
+        const mode = shareModalMode;
         pendingSharePostId = null;
+        shareModalMode = 'share';
         shareModal.classList.add('hidden');
+        if (!targetId) return;
+
+        if (mode === 'audience') {
+          mutatePostEverywhere(targetId, item => Object.assign({}, item, { privacy: chosen.value }));
+          refreshAllPostViews();
+          return;
+        }
+
+        const orig = findPostLikeEntryById(targetId);
         if (!orig) return;
 
         publishToHomeFeedAndProfile({
@@ -3420,6 +3551,61 @@
         refreshAllPostViews();
       }
 
+      function handleThreeDotsAction(action, postId) {
+        const pid = String(postId || '');
+        openThreeDotsPostKey = '';
+        if (!pid) return;
+
+        if (action === 'save') {
+          const saved = currentUser.social.savedPosts || [];
+          currentUser.social.savedPosts = saved.includes(pid) ? saved.filter(x => x !== pid) : [...saved, pid];
+          persistAccount();
+          showNotice('Saved', currentUser.social.savedPosts.includes(pid) ? 'Post saved to your account.' : 'Post removed from saved.');
+          refreshAllPostViews();
+          return;
+        }
+
+        if (action === 'copy') {
+          const linkText = `${window.location.href.split('#')[0]}#post-${pid}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(linkText).catch(() => {});
+          }
+          showNotice('Link Copied', 'Post link copied.');
+          refreshAllPostViews();
+          return;
+        }
+
+        if (action === 'audience') {
+          const postObj = findPostLikeEntryById(pid);
+          const curAud = (postObj && postObj.privacy) || loadPersistentPrivacy();
+          pendingSharePostId = pid;
+          shareModalMode = 'audience';
+          document.getElementById('shareAudienceModalTitle').textContent = 'Edit Audience';
+          document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === curAud); });
+          document.getElementById('confirmShareModalBtn').textContent = 'Save';
+          document.getElementById('confirmShareModalBtn').classList.remove('hidden');
+          shareModal.classList.remove('hidden');
+          refreshAllPostViews();
+          return;
+        }
+
+        if (action === 'hide') {
+          const hidden = currentUser.social.hiddenPosts || [];
+          if (!hidden.includes(pid)) {
+            currentUser.social.hiddenPosts = [...hidden, pid];
+            persistAccount();
+          }
+          refreshAllPostViews();
+          return;
+        }
+
+        if (action === 'delete') {
+          pendingProfileDeletePostId = pid;
+          delModal.classList.remove('hidden');
+          refreshAllPostViews();
+        }
+      }
+
       document.body.addEventListener('change', e => {
         const reelInput = e.target.closest('.quick-great-reel-input');
         if (reelInput && reelInput.files && reelInput.files[0]) {
@@ -3466,6 +3652,31 @@
       });
 
       document.body.addEventListener('click', e => {
+        const dotsBtn = e.target.closest('.three-dots-menu-btn');
+        if (dotsBtn) {
+          e.stopPropagation();
+          const pid = dotsBtn.getAttribute('data-dots-post-id') || '';
+          const key = `post:${pid}`;
+          openThreeDotsPostKey = (openThreeDotsPostKey === key) ? '' : key;
+          refreshAllPostViews();
+          return;
+        }
+
+        const dotsActionBtn = e.target.closest('.three-dots-action-btn');
+        if (dotsActionBtn) {
+          e.stopPropagation();
+          handleThreeDotsAction(
+            dotsActionBtn.getAttribute('data-menu-action') || '',
+            dotsActionBtn.getAttribute('data-menu-post-id') || ''
+          );
+          return;
+        }
+
+        if (openThreeDotsPostKey && !e.target.closest('.gb-post-more-wrap')) {
+          openThreeDotsPostKey = '';
+          refreshAllPostViews();
+        }
+
         const lbMedia = e.target.closest('.lightbox-trigger-media');
         if (lbMedia && lbMedia.tagName === 'IMG') {
           openMediaLightbox(
@@ -3492,19 +3703,6 @@
         const openPgBtn = e.target.closest('.open-page-workspace-btn');
         if (openPgBtn) { openPageWorkspace(openPgBtn.getAttribute('data-open-page-id')); return; }
 
-        const delPgPostBtn = e.target.closest('.del-page-post-btn');
-        if (delPgPostBtn && activePageId) {
-          const ppid = delPgPostBtn.getAttribute('data-del-page-post-id');
-          pages = pages.map(pg => String(pg.id) === String(activePageId)
-            ? Object.assign({}, pg, { posts: (pg.posts || []).filter(p => String(p.id) !== String(ppid)) })
-            : pg
-          );
-          saveJsonArray(STORAGE_PAGES_KEY, pages);
-          renderPagesBox();
-          renderActivePagePosts();
-          return;
-        }
-
         const openGrpBtn = e.target.closest('.open-group-workspace-btn');
         if (openGrpBtn) { openGroupWorkspace(openGrpBtn.getAttribute('data-open-group-id')); return; }
 
@@ -3513,19 +3711,6 @@
           const gpid = appGrpPostBtn.getAttribute('data-approve-group-post-id');
           groups = groups.map(grp => String(grp.id) === String(activeGroupId)
             ? Object.assign({}, grp, { posts: (grp.posts || []).map(p => String(p.id) === String(gpid) ? Object.assign({}, p, { approved: true }) : p) })
-            : grp
-          );
-          saveJsonArray(STORAGE_GROUPS_KEY, groups);
-          renderGroupsBox();
-          renderActiveGroupPosts();
-          return;
-        }
-
-        const delGrpPostBtn = e.target.closest('.del-group-post-btn');
-        if (delGrpPostBtn && activeGroupId) {
-          const gpid = delGrpPostBtn.getAttribute('data-del-group-post-id');
-          groups = groups.map(grp => String(grp.id) === String(activeGroupId)
-            ? Object.assign({}, grp, { posts: (grp.posts || []).filter(p => String(p.id) !== String(gpid)) })
             : grp
           );
           saveJsonArray(STORAGE_GROUPS_KEY, groups);
@@ -3556,13 +3741,6 @@
 
         const reqBtn = e.target.closest('.send-friend-req-btn');
         if (reqBtn) { sendFriendRequest(reqBtn.getAttribute('data-req-uid')); return; }
-
-        const profDelBtn = e.target.closest('.profile-cross-del-btn');
-        if (profDelBtn) {
-          pendingProfileDeletePostId = profDelBtn.getAttribute('data-profile-del-id');
-          delModal.classList.remove('hidden');
-          return;
-        }
 
         const likeBtn = e.target.closest('.like-action-btn');
         if (likeBtn) {
@@ -3638,8 +3816,11 @@
         const shBtn = e.target.closest('.share-any-post-btn');
         if (shBtn) {
           pendingSharePostId = shBtn.getAttribute('data-share-post-id');
+          shareModalMode = 'share';
           const currentPriv = loadPersistentPrivacy();
+          document.getElementById('shareAudienceModalTitle').textContent = 'Share';
           document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === currentPriv); });
+          document.getElementById('confirmShareModalBtn').textContent = 'Post';
           document.getElementById('confirmShareModalBtn').classList.remove('hidden');
           shareModal.classList.remove('hidden');
         }
