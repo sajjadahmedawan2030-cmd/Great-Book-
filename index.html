@@ -231,7 +231,6 @@
       border-color: var(--gb-primary);
     }
 
-    /* TOP HOME BAR & FILTERS */
     .gb-home-top-title-bar {
       max-width: 1440px;
       margin: 10px auto 0;
@@ -241,27 +240,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-    .gb-home-settings-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .gb-home-setting-chip {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 5px 11px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gb-text);
-      cursor: pointer;
-    }
-    .gb-home-setting-chip.is-active {
-      background: var(--gb-surface-soft);
-      color: var(--gb-primary-dark);
-      border-color: var(--gb-primary);
     }
     .gb-fb-privacy-select {
       border: 1px solid #cbd5e1;
@@ -276,7 +254,7 @@
     .gb-home-hero-cover {
       max-width: 1440px;
       margin: 8px auto 0;
-      min-height: 155px;
+      min-height: 150px;
       border-radius: 12px;
       background-size: cover;
       background-position: center;
@@ -287,13 +265,13 @@
       overflow: hidden;
     }
     .gb-cover-large-user-circle {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       border: 3px solid #ffffff;
       background: linear-gradient(135deg, #14b8a6, #0f766e);
       color: #ffffff;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -309,13 +287,18 @@
     }
 
     .gb-top-stories-strip {
-      max-width: 1440px;
-      margin: 10px auto 0;
-      padding: 10px 14px;
       background: #ffffff;
       border-radius: 10px;
       border: 1px solid var(--gb-border-light);
       box-shadow: var(--gb-shadow-sm);
+      padding: 10px 12px;
+    }
+    @media (max-width: 639px) {
+      .gb-top-stories-strip {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
     }
     .gb-stories-row {
       display: flex;
@@ -325,9 +308,9 @@
       -webkit-overflow-scrolling: touch;
     }
     .gb-story-chip-card {
-      width: 132px;
+      width: 126px;
       border-radius: 12px;
-      padding: 8px;
+      padding: 7px;
       background: linear-gradient(180deg, #ccfbf1 0%, #99f6e4 100%);
       border: 1px solid #14b8a6;
       color: #042f2e;
@@ -339,7 +322,7 @@
     }
     .gb-story-media-img {
       width: 100%;
-      height: 115px;
+      height: 120px;
       object-fit: cover;
       border-radius: 8px;
       cursor: pointer;
@@ -347,7 +330,7 @@
     }
     .gb-story-media-video {
       width: 100%;
-      height: 115px;
+      height: 120px;
       object-fit: cover;
       border-radius: 8px;
       background: #000000;
@@ -372,25 +355,25 @@
         gap: 10px;
       }
       .gb-home-top-title-bar,
-      .gb-home-hero-cover,
-      .gb-top-stories-strip {
+      .gb-home-hero-cover {
         margin-left: 8px;
         margin-right: 8px;
       }
     }
 
+    /* LEFT SIDEBAR COLUMN (Visible on Desktop & Tablet, Cleanly Structured) */
     .gb-left-rail-box {
       display: none;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
       align-self: start;
       position: sticky;
       top: 66px;
     }
     .gb-rail-nav-btn {
       width: 100%;
-      background: none;
-      border: none;
+      background: #ffffff;
+      border: 1px solid var(--gb-border-light);
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 13px;
@@ -401,16 +384,19 @@
       justify-content: space-between;
       cursor: pointer;
       text-align: left;
+      box-shadow: var(--gb-shadow-sm);
     }
     .gb-rail-nav-btn:hover {
-      background: #e4e6eb;
+      background: #f0fdfa;
+      border-color: var(--gb-accent-border);
     }
     .gb-rail-nav-btn.is-active {
       background: var(--gb-surface-soft);
       color: var(--gb-primary-dark);
+      border-color: var(--gb-primary);
     }
     .gb-home-settings-card {
-      margin-top: 6px;
+      margin-top: 2px;
       padding: 10px;
       border-radius: 10px;
       background: #ffffff;
@@ -421,6 +407,7 @@
       gap: 8px;
     }
 
+    /* CENTER SINGLE UNIFIED FEED COLUMN */
     .gb-center-feed-col {
       min-width: 0;
       display: flex;
@@ -428,11 +415,35 @@
       gap: 12px;
     }
 
+    /* RIGHT SIDEBAR COLUMN (Options, Quick Shortcuts & Friend Suggestions) */
     .gb-right-suggest-rail {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       align-self: start;
+    }
+    @media (min-width: 900px) {
+      .gb-right-suggest-rail {
+        position: sticky;
+        top: 66px;
+      }
+    }
+    .gb-right-options-card {
+      background: #ffffff;
+      border: 1px solid var(--gb-border-light);
+      border-radius: 10px;
+      box-shadow: var(--gb-shadow-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (max-width: 639px) {
+      .gb-right-options-card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
     }
 
     @media (min-width: 900px) {
@@ -440,11 +451,11 @@
       .gb-nav-desktop { display: flex; }
       .gb-left-rail-box { display: flex; }
       .gb-main-grid {
-        grid-template-columns: 240px minmax(0, 680px) 280px;
+        grid-template-columns: 235px minmax(0, 680px) 275px;
         justify-content: space-between;
       }
       .gb-main-grid.has-no-right-rail {
-        grid-template-columns: 240px minmax(0, 720px);
+        grid-template-columns: 235px minmax(0, 720px);
         justify-content: flex-start;
         gap: 24px;
       }
@@ -866,55 +877,6 @@
       cursor: pointer;
     }
 
-    .gb-profile-media-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-top: 1px solid #e4e6eb;
-      margin-top: 10px;
-      padding-top: 10px;
-    }
-    .gb-profile-subtab-btn {
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-      border-radius: 18px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #0f766e;
-      cursor: pointer;
-    }
-    .gb-profile-subtab-btn.is-active {
-      background: linear-gradient(135deg, #0d9488, #0f766e);
-      color: #ffffff;
-      border-color: #0d9488;
-    }
-
-    .gb-profile-vault-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .gb-profile-vault-card {
-      border: 1px solid #99f6e4;
-      background: #f0fdfa;
-      border-radius: 10px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .gb-profile-vault-img, .gb-profile-vault-video {
-      width: 100%;
-      height: 135px;
-      object-fit: cover;
-      border-radius: 8px;
-      cursor: pointer;
-      display: block;
-    }
-    .gb-profile-vault-video { background: #000000; }
-
     .gb-fb-entity-builder {
       background: #f0f2f5;
       border-radius: 10px;
@@ -1195,7 +1157,7 @@
   <!-- DELETE POST CONFIRM MODAL -->
   <div id="profileDeleteConfirmModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:340px;display:flex;flex-direction:column;gap:12px;">
-      <strong style="font-size:14px;font-weight:800;">Delete Item?</strong>
+      <strong style="font-size:14px;font-weight:800;">Delete Post?</strong>
       <div style="font-size:12px;color:var(--gb-text-muted);">This will only be removed when you confirm delete.</div>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button type="button" id="cancelProfileDeleteBtn" class="gb-btn gb-btn-ghost" style="padding:6px 12px;font-size:12px;">Cancel</button>
@@ -1358,38 +1320,17 @@
           <strong style="font-size:17px;font-weight:900;">Great Book</strong>
           <span id="homeHeroUsernameLabel" style="font-size:12px;font-weight:700;color:var(--gb-text-muted);"></span>
         </div>
-
-        <div class="gb-home-settings-strip">
-          <button type="button" data-feed-filter="all" class="home-feed-filter-btn gb-home-setting-chip is-active">All Posts</button>
-          <button type="button" data-feed-filter="mine" class="home-feed-filter-btn gb-home-setting-chip">My Posts</button>
-          <button type="button" data-feed-filter="reels" class="home-feed-filter-btn gb-home-setting-chip">Reels Only</button>
-          <select id="homeDefaultPrivacySelect" class="gb-fb-privacy-select" title="Default Post Audience">
-            <option value="public">Audience: Public</option>
-            <option value="friends">Audience: Friends</option>
-            <option value="onlyme">Audience: Only me</option>
-          </select>
-        </div>
       </div>
 
       <section id="homeCoverBanner" class="gb-home-hero-cover">
         <div id="homeCoverLargeCircle" title="User Profile" class="gb-cover-large-user-circle">GB</div>
       </section>
-
-      <section class="gb-top-stories-strip">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <strong style="font-size:14px;font-weight:800;">Top stories</strong>
-          <label class="gb-btn gb-btn-soft" style="padding:5px 11px;font-size:11px;cursor:pointer;">
-            <span>+ Story</span>
-            <input id="storyMediaUploadInput" type="file" accept="image/*,video/*" class="hidden" />
-          </label>
-        </div>
-        <div id="topStoriesRow" class="gb-stories-row"></div>
-      </section>
     </div>
 
     <main id="appMainGrid" class="gb-main-grid">
+      <!-- LEFT SIDEBAR COLUMN WITH OPTIONS -->
       <aside id="appLeftCol" class="gb-left-rail-box no-scrollbar">
-        <button type="button" data-tab="feed" class="tab-trigger gb-rail-nav-btn is-active"><span>Home</span></button>
+        <button type="button" data-tab="feed" class="tab-trigger gb-rail-nav-btn is-active"><span>Home Feed</span></button>
         <button type="button" data-tab="profile" class="tab-trigger gb-rail-nav-btn"><span>Profile</span></button>
         <button type="button" data-tab="friends" class="tab-trigger gb-rail-nav-btn"><span>Friends</span></button>
         <button type="button" data-tab="pages" class="tab-trigger gb-rail-nav-btn"><span>Pages</span></button>
@@ -1397,7 +1338,7 @@
         <button type="button" data-tab="messenger" class="tab-trigger gb-rail-nav-btn"><span>Great Messenger</span></button>
 
         <div class="gb-home-settings-card">
-          <strong style="font-size:12px;font-weight:800;">Home Feed Settings</strong>
+          <strong style="font-size:12px;font-weight:800;">Feed Options</strong>
           <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--gb-text-muted);font-weight:700;">
             <span>Default Post Privacy</span>
             <select id="sidebarDefaultPrivacySelect" class="gb-select" style="padding:6px 8px;font-size:12px;">
@@ -1408,19 +1349,25 @@
           </label>
           <button type="button" id="restoreHiddenPostsBtn" class="gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:11px;width:100%;">Show Hidden Posts</button>
         </div>
-
-        <div id="leftSeeMoreExtra" class="hidden" style="display:flex;flex-direction:column;gap:4px;padding-top:4px;">
-          <span style="font-size:11px;color:var(--gb-text-muted);padding:2px 6px;">GREAT BOOK</span>
-        </div>
-        <button type="button" id="leftSeeMoreBtn" class="gb-rail-nav-btn" style="color:var(--gb-text-muted);">
-          <span>See more</span>
-          <span id="leftSeeMoreArrow">▾</span>
-        </button>
       </aside>
 
+      <!-- CENTER SINGLE UNIFIED FEED COLUMN -->
       <section id="appCenterCol" class="gb-center-feed-col">
-        <!-- HOME FEED VIEW -->
+        <!-- SINGLE UNIFIED HOME FEED VIEW -->
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- TOP STORIES INSIDE SINGLE UNIFIED FEED -->
+          <section class="gb-top-stories-strip">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:14px;font-weight:800;">Top stories</strong>
+              <label class="gb-btn gb-btn-soft" style="padding:5px 11px;font-size:11px;cursor:pointer;">
+                <span>+ Story</span>
+                <input id="storyMediaUploadInput" type="file" accept="image/*,video/*" class="hidden" />
+              </label>
+            </div>
+            <div id="topStoriesRow" class="gb-stories-row"></div>
+          </section>
+
+          <!-- CREATE POST BAR -->
           <div id="openMindComposerBar" class="gb-mind-trigger-bar">
             <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:38px;height:38px;font-size:11px;">GB</div>
             <div id="mindFakePillText" class="gb-mind-fake-pill">Create your post</div>
@@ -1493,10 +1440,11 @@
             </button>
           </div>
 
+          <!-- SINGLE CONTINUOUS TOP-TO-BOTTOM NEWS FEED -->
           <div id="homeFeedStream" style="display:flex;flex-direction:column;gap:12px;"></div>
         </div>
 
-        <!-- PROFILE VIEW WITH DEDICATED TABS FOR POSTS, PHOTOS, VIDEOS & STORIES -->
+        <!-- PROFILE VIEW (SINGLE UNIFIED TIMELINE WITHOUT SEPARATE MEDIA TABS) -->
         <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;">
           <div class="fb-profile-hero">
             <div id="fbProfileCover" class="fb-profile-cover">
@@ -1518,34 +1466,10 @@
                   <p id="fbProfileBio" style="margin:2px 0 0;font-size:12px;color:var(--gb-text-muted);"></p>
                 </div>
               </div>
-
-              <div class="gb-profile-media-tabs no-scrollbar">
-                <button type="button" data-profile-tab="posts" class="profile-media-tab-btn gb-profile-subtab-btn is-active">Posts</button>
-                <button type="button" data-profile-tab="photos" class="profile-media-tab-btn gb-profile-subtab-btn">Photos</button>
-                <button type="button" data-profile-tab="videos" class="profile-media-tab-btn gb-profile-subtab-btn">Videos</button>
-                <button type="button" data-profile-tab="stories" class="profile-media-tab-btn gb-profile-subtab-btn">Stories</button>
-              </div>
             </div>
           </div>
 
-          <div id="profileSectionPosts" style="display:flex;flex-direction:column;gap:12px;">
-            <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
-          </div>
-
-          <div id="profileSectionPhotos" class="gb-card hidden" style="display:flex;flex-direction:column;gap:8px;">
-            <strong style="font-size:14px;font-weight:900;color:var(--gb-primary-dark);">Photos</strong>
-            <div id="profilePhotosGrid" class="gb-profile-vault-grid"></div>
-          </div>
-
-          <div id="profileSectionVideos" class="gb-card hidden" style="display:flex;flex-direction:column;gap:8px;">
-            <strong style="font-size:14px;font-weight:900;color:var(--gb-primary-dark);">Videos</strong>
-            <div id="profileVideosGrid" class="gb-profile-vault-grid"></div>
-          </div>
-
-          <div id="profileSectionStories" class="gb-card hidden" style="display:flex;flex-direction:column;gap:8px;">
-            <strong style="font-size:14px;font-weight:900;color:var(--gb-primary-dark);">Stories</strong>
-            <div id="profileStoriesGrid" class="gb-profile-vault-grid"></div>
-          </div>
+          <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
         </div>
 
         <!-- FRIENDS VIEW -->
@@ -1633,7 +1557,6 @@
                 <div class="gb-fb-page-subtabs no-scrollbar">
                   <button type="button" data-page-subtab="posts" class="page-subtab-btn gb-fb-page-subtab-btn is-active">Posts</button>
                   <button type="button" data-page-subtab="about" class="page-subtab-btn gb-fb-page-subtab-btn">About</button>
-                  <button type="button" data-page-subtab="media" class="page-subtab-btn gb-fb-page-subtab-btn">Photos &amp; Reels</button>
                 </div>
               </div>
             </div>
@@ -1655,7 +1578,6 @@
             </div>
 
             <div id="activePageTabAbout" class="gb-card hidden" style="display:flex;flex-direction:column;gap:8px;font-size:13px;"></div>
-            <div id="activePageTabMedia" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </div>
 
@@ -1774,12 +1696,23 @@
         </div>
       </section>
 
-      <aside id="appRightCol" class="gb-right-suggest-rail hidden">
-        <strong style="font-size:13px;font-weight:800;color:var(--gb-text-muted);padding:0 4px;">Suggest Friends</strong>
-        <div id="rightSuggestFriendsList" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <button type="button" id="rightSuggestSeeMoreBtn" class="gb-rail-nav-btn hidden" style="justify-content:center;background:#ffffff;box-shadow:var(--gb-shadow-sm);">
-          See more
-        </button>
+      <!-- RIGHT SIDEBAR COLUMN WITH OPTIONS & FRIEND SUGGESTIONS -->
+      <aside id="appRightCol" class="gb-right-suggest-rail">
+        <div class="gb-right-options-card">
+          <strong style="font-size:12px;font-weight:800;color:var(--gb-primary-dark);">Quick Options</strong>
+          <button type="button" data-tab="friends" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Friend Requests &amp; List</span></button>
+          <button type="button" data-tab="pages" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Create or Browse Pages</span></button>
+          <button type="button" data-tab="groups" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Create or Join Groups</span></button>
+          <button type="button" data-tab="messenger" class="tab-trigger gb-rail-nav-btn" style="padding:7px 10px;font-size:12px;"><span>Open Great Messenger</span></button>
+        </div>
+
+        <div id="rightSuggestSection" style="display:flex;flex-direction:column;gap:8px;">
+          <strong style="font-size:13px;font-weight:800;color:var(--gb-text-muted);padding:0 4px;">Suggest Friends</strong>
+          <div id="rightSuggestFriendsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <button type="button" id="rightSuggestSeeMoreBtn" class="gb-rail-nav-btn hidden" style="justify-content:center;background:#ffffff;box-shadow:var(--gb-shadow-sm);">
+            See more
+          </button>
+        </div>
       </aside>
     </main>
 
@@ -1807,19 +1740,18 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v42';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v42';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v42';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v42';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v42';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v42';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v42';
-      const STORAGE_STORIES_KEY = 'gb_top_stories_v42';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v42';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v42';
-      const STORAGE_FEED_FILTER_KEY = 'gb_home_feed_filter_v42';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v43';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v43';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v43';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v43';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v43';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v43';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v43';
+      const STORAGE_STORIES_KEY = 'gb_top_stories_v43';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v43';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v43';
 
-      const IDB_NAME = 'GREATBOOK_DB_v3';
+      const IDB_NAME = 'GREATBOOK_DB_v4';
       const IDB_STORE = 'kv_store';
 
       function openGbIdb() {
@@ -1901,8 +1833,7 @@
             followedPages: [],
             joinedGroups: [],
             savedPosts: [],
-            hiddenPosts: [],
-            profileVault: []
+            hiddenPosts: []
           }
         }, override, {
           social: Object.assign({
@@ -1913,8 +1844,7 @@
             followedPages: [],
             joinedGroups: [],
             savedPosts: [],
-            hiddenPosts: [],
-            profileVault: []
+            hiddenPosts: []
           }, (override && override.social) || {})
         });
       }
@@ -1962,18 +1892,6 @@
         if (val !== 'public' && val !== 'friends' && val !== 'onlyme') return;
         gbIdbSet(STORAGE_PERSISTENT_PRIVACY_KEY, val);
         writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
-      }
-
-      function loadFeedFilter() {
-        try {
-          const v = localStorage.getItem(STORAGE_FEED_FILTER_KEY);
-          return (v === 'all' || v === 'mine' || v === 'reels') ? v : 'all';
-        } catch (e) { return 'all'; }
-      }
-      function saveFeedFilter(val) {
-        if (val !== 'all' && val !== 'mine' && val !== 'reels') return;
-        gbIdbSet(STORAGE_FEED_FILTER_KEY, val);
-        writeStorageSafe(STORAGE_FEED_FILTER_KEY, val);
       }
 
       function loadAccountsRegistry() { return loadJsonObject(STORAGE_ACCOUNTS_KEY); }
@@ -2025,8 +1943,6 @@
       let topStories = loadJsonArray(STORAGE_STORIES_KEY);
       let messengerThreads = loadJsonObject(STORAGE_MESSAGES_KEY);
 
-      let activeProfileTab = 'posts';
-
       let selectedMessengerPeerId = '';
       let draftMessengerPhotoUrl = '';
       let draftMessengerVoiceUrl = '';
@@ -2050,7 +1966,6 @@
       let studioTextColor = '#050505';
       let studioMediaList = [];
       let activePrivacy = loadPersistentPrivacy();
-      let activeFeedFilter = loadFeedFilter();
 
       let openThreeDotsPostKey = '';
       let openTrayPostKey = '';
@@ -2122,113 +2037,6 @@
         saveActiveSession(em);
       }
 
-      function saveMediaToUserProfileVault(mediaItems, kindLabel = 'Media', captionText = '') {
-        const myEmail = normalizeEmail(currentUser.email);
-        if (!myEmail || !Array.isArray(mediaItems) || !mediaItems.length) return;
-        const existingVault = Array.isArray(currentUser.social.profileVault) ? currentUser.social.profileVault.slice() : [];
-        let changed = false;
-
-        mediaItems.forEach(m => {
-          if (!m || !m.url) return;
-          const already = existingVault.some(v => v.url === m.url && v.kind === kindLabel);
-          if (!already) {
-            existingVault.unshift({
-              id: 'vault-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-              type: m.type === 'video' ? 'video' : 'image',
-              url: m.url,
-              kind: kindLabel,
-              caption: captionText || '',
-              createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            });
-            changed = true;
-          }
-        });
-
-        if (changed) {
-          currentUser.social.profileVault = existingVault;
-          persistAccount();
-          renderProfileMediaSections();
-        }
-      }
-
-      function switchProfileTab(tabName) {
-        activeProfileTab = tabName || 'posts';
-        document.querySelectorAll('.profile-media-tab-btn').forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-profile-tab') === activeProfileTab);
-        });
-        document.getElementById('profileSectionPosts').classList.toggle('hidden', activeProfileTab !== 'posts');
-        document.getElementById('profileSectionPhotos').classList.toggle('hidden', activeProfileTab !== 'photos');
-        document.getElementById('profileSectionVideos').classList.toggle('hidden', activeProfileTab !== 'videos');
-        document.getElementById('profileSectionStories').classList.toggle('hidden', activeProfileTab !== 'stories');
-        renderProfileMediaSections();
-      }
-
-      document.querySelectorAll('.profile-media-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchProfileTab(btn.getAttribute('data-profile-tab') || 'posts'));
-      });
-
-      function buildMediaCardHtml(item, badgeText, deleteId, deleteClass) {
-        return `
-          <div class="gb-profile-vault-card">
-            ${item.type === 'video'
-              ? `<video src="${escapeHtml(item.url)}" controls playsinline class="gb-profile-vault-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(item.url)}"></video>`
-              : `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(badgeText)}" class="gb-profile-vault-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(item.url)}" />`
-            }
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-              <span style="font-size:10px;font-weight:800;color:var(--gb-primary-dark);">${escapeHtml(badgeText)}</span>
-              <button type="button" ${deleteId ? `data-${deleteClass.includes('story') ? 'delete-story-id' : 'delete-vault-id'}="${escapeHtml(deleteId)}"` : ''} class="${deleteClass} gb-btn gb-btn-ghost" style="padding:2px 6px;font-size:10px;color:#dc2626;">Delete</button>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderProfileMediaSections() {
-        const myEmail = normalizeEmail(currentUser.email);
-        const vault = Array.isArray(currentUser.social.profileVault) ? currentUser.social.profileVault : [];
-
-        const ownPostPhotos = [];
-        const ownPostVideos = [];
-        posts.forEach(p => {
-          if (myEmail && normalizeEmail(p.author_email) !== myEmail) return;
-          (p.media || []).forEach(m => {
-            if (!m || !m.url) return;
-            if (m.type === 'video') ownPostVideos.push({ id: p.id, type: 'video', url: m.url, label: 'Video' });
-            else ownPostPhotos.push({ id: p.id, type: 'image', url: m.url, label: 'Photo' });
-          });
-        });
-
-        vault.forEach(v => {
-          if (v.kind === 'Story') return;
-          if (v.type === 'video' && !ownPostVideos.some(x => x.url === v.url)) {
-            ownPostVideos.push({ id: v.id, type: 'video', url: v.url, label: v.kind || 'Video' });
-          } else if (v.type !== 'video' && !ownPostPhotos.some(x => x.url === v.url)) {
-            ownPostPhotos.push({ id: v.id, type: 'image', url: v.url, label: v.kind || 'Photo' });
-          }
-        });
-
-        const photosGrid = document.getElementById('profilePhotosGrid');
-        if (photosGrid) {
-          photosGrid.innerHTML = ownPostPhotos.length
-            ? ownPostPhotos.map(ph => buildMediaCardHtml(ph, ph.label, ph.id, 'delete-vault-item-btn')).join('')
-            : `<div style="font-size:12px;color:var(--gb-text-muted);">No photos in your profile yet.</div>`;
-        }
-
-        const videosGrid = document.getElementById('profileVideosGrid');
-        if (videosGrid) {
-          videosGrid.innerHTML = ownPostVideos.length
-            ? ownPostVideos.map(vd => buildMediaCardHtml(vd, vd.label, vd.id, 'delete-vault-item-btn')).join('')
-            : `<div style="font-size:12px;color:var(--gb-text-muted);">No videos in your profile yet.</div>`;
-        }
-
-        const userStories = topStories.filter(s => !myEmail || !s.author_email || normalizeEmail(s.author_email) === myEmail);
-        const storiesGrid = document.getElementById('profileStoriesGrid');
-        if (storiesGrid) {
-          storiesGrid.innerHTML = userStories.length
-            ? userStories.map(st => buildMediaCardHtml(st, st.type === 'video' ? 'Story Video' : 'Story Photo', st.id, 'delete-story-item-btn')).join('')
-            : `<div style="font-size:12px;color:var(--gb-text-muted);">No stories in your profile yet.</div>`;
-        }
-      }
-
       document.getElementById('storyMediaUploadInput').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -2246,9 +2054,7 @@
           };
           topStories.unshift(storyItem);
           saveJsonArray(STORAGE_STORIES_KEY, topStories);
-          saveMediaToUserProfileVault([mediaObj], 'Story', 'Top Story');
           renderTopStories();
-          renderProfileMediaSections();
         };
         reader.readAsDataURL(file);
         e.target.value = '';
@@ -2260,7 +2066,7 @@
         const myEmail = normalizeEmail(currentUser.email);
         const visibleStories = topStories.filter(s => !myEmail || !s.author_email || normalizeEmail(s.author_email) === myEmail);
         if (!visibleStories.length) {
-          row.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);padding:4px 0;">Tap + Story to add a photo or video story.</div>`;
+          row.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);padding:4px 0;">Tap + Story to add a photo or video story to the feed.</div>`;
           return;
         }
         row.innerHTML = visibleStories.map(st => `
@@ -2437,7 +2243,7 @@
         currentUser = makeUserRecord();
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
-        setAuthLiveStatus('Signed out. All photos, videos, stories, and posts remain saved in your profile.', 'info');
+        setAuthLiveStatus('Signed out. All posts, photos, videos, and stories remain saved.', 'info');
         showAuthPanel('login');
       });
 
@@ -2450,18 +2256,10 @@
 
       function syncHomeSettingsControlsUI() {
         activePrivacy = loadPersistentPrivacy();
-        activeFeedFilter = loadFeedFilter();
-
         const compSel = document.getElementById('composerPrivacySelect');
-        const topSel = document.getElementById('homeDefaultPrivacySelect');
         const sideSel = document.getElementById('sidebarDefaultPrivacySelect');
         if (compSel) compSel.value = activePrivacy;
-        if (topSel) topSel.value = activePrivacy;
         if (sideSel) sideSel.value = activePrivacy;
-
-        document.querySelectorAll('.home-feed-filter-btn').forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-feed-filter') === activeFeedFilter);
-        });
       }
 
       function syncUserAndCoverUI() {
@@ -2492,7 +2290,6 @@
         syncUserAndCoverUI();
         renderTopStories();
         renderProfilePosts();
-        renderProfileMediaSections();
         renderFriendsSystem();
         renderHomeFeedStream();
         renderPagesBox();
@@ -2501,15 +2298,6 @@
         switchView('feed');
       }
 
-      document.querySelectorAll('.home-feed-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeFeedFilter = btn.getAttribute('data-feed-filter') || 'all';
-          saveFeedFilter(activeFeedFilter);
-          syncHomeSettingsControlsUI();
-          renderHomeFeedStream();
-        });
-      });
-
       function updateDefaultPrivacyFromSetting(val) {
         if (val !== 'public' && val !== 'friends' && val !== 'onlyme') return;
         activePrivacy = val;
@@ -2517,9 +2305,6 @@
         syncHomeSettingsControlsUI();
       }
 
-      document.getElementById('homeDefaultPrivacySelect').addEventListener('change', e => {
-        updateDefaultPrivacyFromSetting(e.target.value);
-      });
       document.getElementById('sidebarDefaultPrivacySelect').addEventListener('change', e => {
         updateDefaultPrivacyFromSetting(e.target.value);
       });
@@ -2596,10 +2381,7 @@
         document.querySelectorAll('.gb-mobile-tab-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === viewName));
         document.querySelectorAll('.gb-rail-nav-btn[data-tab]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === viewName));
 
-        if (viewName === 'profile') {
-          renderProfilePosts();
-          renderProfileMediaSections();
-        }
+        if (viewName === 'profile') renderProfilePosts();
         if (viewName === 'messenger') renderGreatMessengerView();
         if (viewName === 'friends') renderFriendsSystem();
         if (viewName === 'pages') renderPagesBox();
@@ -2610,12 +2392,6 @@
         btn.addEventListener('click', () => switchView(btn.getAttribute('data-tab')));
       });
       document.getElementById('homeCoverLargeCircle').addEventListener('click', () => switchView('profile'));
-
-      document.getElementById('leftSeeMoreBtn').addEventListener('click', () => {
-        const box = document.getElementById('leftSeeMoreExtra');
-        const hidden = box.classList.toggle('hidden');
-        document.getElementById('leftSeeMoreArrow').textContent = hidden ? '▾' : '▴';
-      });
 
       function getRegisteredOtherAccounts() {
         const myEmail = normalizeEmail(currentUser.email);
@@ -2801,18 +2577,15 @@
         const suggested = getSuggestedAccountsForCurrentUser();
         const hasSuggestions = suggested.length > 0;
 
-        const mainGrid = document.getElementById('appMainGrid');
-        const rightRail = document.getElementById('appRightCol');
+        const suggestSection = document.getElementById('rightSuggestSection');
         const sideBox = document.getElementById('rightSuggestFriendsList');
         const seeMoreBtn = document.getElementById('rightSuggestSeeMoreBtn');
 
         if (!hasSuggestions) {
-          rightRail.classList.add('hidden');
-          mainGrid.classList.add('has-no-right-rail');
+          suggestSection.classList.add('hidden');
           sideBox.innerHTML = '';
         } else {
-          rightRail.classList.remove('hidden');
-          mainGrid.classList.remove('has-no-right-rail');
+          suggestSection.classList.remove('hidden');
           const visibleCount = rightSuggestExpanded ? suggested.length : Math.min(4, suggested.length);
           sideBox.innerHTML = suggested.slice(0, visibleCount).map(u => buildFacebookSuggestCardHtml(u, true)).join('');
           if (suggested.length > 4) {
@@ -3111,10 +2884,6 @@
         posts.unshift(postRecord);
         saveJsonArray(STORAGE_POSTS_KEY, posts);
 
-        if (safeMedia.length) {
-          saveMediaToUserProfileVault(safeMedia, sourceLabel || 'Post Media', body || '');
-        }
-
         const firstVideo = safeMedia.find(m => m.type === 'video');
         if (firstVideo) {
           greatReels.unshift({
@@ -3130,7 +2899,6 @@
 
         renderHomeFeedStream();
         renderProfilePosts();
-        renderProfileMediaSections();
       }
 
       function getPostReactionsList(postObj) {
@@ -3397,10 +3165,7 @@
         });
         document.getElementById('activePageTabPosts').classList.toggle('hidden', activePageSubtab !== 'posts');
         document.getElementById('activePageTabAbout').classList.toggle('hidden', activePageSubtab !== 'about');
-        document.getElementById('activePageTabMedia').classList.toggle('hidden', activePageSubtab !== 'media');
-
         if (activePageSubtab === 'about') renderActivePageAbout();
-        if (activePageSubtab === 'media') renderActivePageMedia();
       }
 
       function syncActivePageHeaderUI(pg) {
@@ -3437,23 +3202,6 @@
           ${pg.phone ? `<div><strong>Phone:</strong> ${escapeHtml(pg.phone)}</div>` : ''}
           ${pg.website ? `<div><strong>Website:</strong> ${escapeHtml(pg.website)}</div>` : ''}
         `;
-      }
-
-      function renderActivePageMedia() {
-        const pg = pages.find(item => String(item.id) === String(activePageId));
-        const box = document.getElementById('activePageTabMedia');
-        if (!pg) { box.innerHTML = ''; return; }
-        const mediaItems = [];
-        (pg.posts || []).forEach(p => { (p.media || []).forEach(m => mediaItems.push(m)); });
-        if (!mediaItems.length) {
-          box.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No photos or reels on this Page yet.</div>`;
-          return;
-        }
-        box.innerHTML = `<div class="gb-media-stack">${mediaItems.map(m =>
-          m.type === 'video'
-            ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}"></video>`
-            : `<img src="${escapeHtml(m.url)}" alt="Page media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" />`
-        ).join('')}</div>`;
       }
 
       function openPageWorkspace(pageId) {
@@ -3910,7 +3658,7 @@
                 </div>
               </div>
             `).join('')
-          : `<div style="font-size:12px;color:var(--gb-text-muted);">No short reels yet. Tap + Reel or upload a video in any Page or Group to add to Great Reels.</div>`;
+          : `<div style="font-size:12px;color:var(--gb-text-muted);">No short reels yet. Tap + Reel or post a video in the feed to add to Great Reels.</div>`;
 
         return `
           <div class="gb-great-reels-box">
@@ -3952,20 +3700,13 @@
       function renderHomeFeedStream() {
         const stream = document.getElementById('homeFeedStream');
         const hiddenIds = currentUser.social.hiddenPosts || [];
-        const myEmail = normalizeEmail(currentUser.email);
-
-        let visiblePosts = posts.filter(p => !hiddenIds.includes(String(p.id)));
-        if (activeFeedFilter === 'mine') {
-          visiblePosts = visiblePosts.filter(p => !myEmail || normalizeEmail(p.author_email) === myEmail);
-        } else if (activeFeedFilter === 'reels') {
-          visiblePosts = visiblePosts.filter(p => Array.isArray(p.media) && p.media.some(m => m.type === 'video'));
-        }
+        const visiblePosts = posts.filter(p => !hiddenIds.includes(String(p.id)));
 
         const midSuggestHtml = buildMidFeedSuggestBarHtml();
         let html = '';
 
         if (!visiblePosts.length) {
-          html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts in this view yet.</div>`;
+          html += `<div class="gb-card" style="text-align:center;font-size:12px;color:var(--gb-text-muted);">No posts in the news feed yet.</div>`;
         } else {
           visiblePosts.forEach((p, idx) => {
             html += renderPostCardHtml(p, false);
@@ -4002,18 +3743,10 @@
         pendingDeleteTarget = null;
         delModal.classList.add('hidden');
 
-        if (target.kind === 'vault') {
-          currentUser.social.profileVault = (currentUser.social.profileVault || []).filter(v => String(v.id) !== String(target.id));
-          persistAccount();
-          renderProfileMediaSections();
-          return;
-        }
-
         if (target.kind === 'story') {
           topStories = topStories.filter(s => String(s.id) !== String(target.id));
           saveJsonArray(STORAGE_STORIES_KEY, topStories);
           renderTopStories();
-          renderProfileMediaSections();
           return;
         }
 
@@ -4086,12 +3819,8 @@
       function refreshAllPostViews() {
         renderHomeFeedStream();
         renderProfilePosts();
-        renderProfileMediaSections();
         renderTopStories();
-        if (activePageId) {
-          renderActivePagePosts();
-          if (activePageSubtab === 'media') renderActivePageMedia();
-        }
+        if (activePageId) renderActivePagePosts();
         if (activeGroupId) renderActiveGroupPosts();
       }
 
@@ -4190,12 +3919,8 @@
         if (action === 'save') {
           const saved = currentUser.social.savedPosts || [];
           currentUser.social.savedPosts = saved.includes(pid) ? saved.filter(x => x !== pid) : [...saved, pid];
-          const postObj = findPostLikeEntryById(pid);
-          if (postObj && Array.isArray(postObj.media) && postObj.media.length) {
-            saveMediaToUserProfileVault(postObj.media, 'Saved Media', postObj.body || '');
-          }
           persistAccount();
-          showNotice('Saved', currentUser.social.savedPosts.includes(pid) ? 'Post and media saved to your profile.' : 'Post removed from saved.');
+          showNotice('Saved', currentUser.social.savedPosts.includes(pid) ? 'Post saved.' : 'Post removed from saved.');
           refreshAllPostViews();
           return;
         }
@@ -4255,9 +3980,7 @@
               videoUrl
             });
             saveJsonArray(STORAGE_REELS_KEY, greatReels);
-            saveMediaToUserProfileVault([{ type: 'video', url: videoUrl }], 'Great Reel', file.name || 'Short Reel');
             renderHomeFeedStream();
-            renderProfileMediaSections();
           };
           r.readAsDataURL(file);
           reelInput.value = '';
@@ -4284,13 +4007,6 @@
       });
 
       document.body.addEventListener('click', e => {
-        const delVaultBtn = e.target.closest('.delete-vault-item-btn');
-        if (delVaultBtn) {
-          pendingDeleteTarget = { kind: 'vault', id: delVaultBtn.getAttribute('data-delete-vault-id') };
-          delModal.classList.remove('hidden');
-          return;
-        }
-
         const delStoryBtn = e.target.closest('.delete-story-item-btn');
         if (delStoryBtn) {
           pendingDeleteTarget = { kind: 'story', id: delStoryBtn.getAttribute('data-delete-story-id') };
@@ -4476,12 +4192,12 @@
       async function hydrateStateFromPersistence() {
         const [
           idbAccounts, idbSession, idbSessionActive, idbPosts, idbPages,
-          idbGroups, idbReels, idbStories, idbMessages, idbPrivacy, idbFilter
+          idbGroups, idbReels, idbStories, idbMessages, idbPrivacy
         ] = await Promise.all([
           gbIdbGet(STORAGE_ACCOUNTS_KEY), gbIdbGet(STORAGE_SESSION_EMAIL_KEY), gbIdbGet(STORAGE_SESSION_ACTIVE_KEY),
           gbIdbGet(STORAGE_POSTS_KEY), gbIdbGet(STORAGE_PAGES_KEY), gbIdbGet(STORAGE_GROUPS_KEY),
           gbIdbGet(STORAGE_REELS_KEY), gbIdbGet(STORAGE_STORIES_KEY), gbIdbGet(STORAGE_MESSAGES_KEY),
-          gbIdbGet(STORAGE_PERSISTENT_PRIVACY_KEY), gbIdbGet(STORAGE_FEED_FILTER_KEY)
+          gbIdbGet(STORAGE_PERSISTENT_PRIVACY_KEY)
         ]);
 
         if (idbAccounts && typeof idbAccounts === 'object' && Object.keys(idbAccounts).length > Object.keys(accountsRegistry).length) accountsRegistry = idbAccounts;
@@ -4494,10 +4210,6 @@
         if (idbPrivacy === 'public' || idbPrivacy === 'friends' || idbPrivacy === 'onlyme') {
           activePrivacy = idbPrivacy;
           writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, activePrivacy);
-        }
-        if (idbFilter === 'all' || idbFilter === 'mine' || idbFilter === 'reels') {
-          activeFeedFilter = idbFilter;
-          writeStorageSafe(STORAGE_FEED_FILTER_KEY, activeFeedFilter);
         }
 
         const lsSessionActive = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY) === '1';
