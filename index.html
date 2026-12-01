@@ -766,50 +766,77 @@
       color: var(--gb-danger);
     }
 
-    /* BOTTOM ACTION BAR: THUMB (👍), MESSAGE/COMMENT, SHARE */
+    /* NEW WHITE ACTION STRIP: LEFT (THUMB+COUNT, COMMENT+COUNT, SHARE+COUNT) & RIGHT VIVID TURQUOISE BADGES */
     .gb-post-like-share-row {
+      position: relative;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1.5px solid var(--gb-text);
+      gap: 10px;
+      padding: 8px 10px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #334155;
     }
-    .gb-like-group-wrap {
-      display: inline-flex;
+    .gb-white-strip-left {
+      display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 6px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .gb-like-count-link-btn {
-      background: #f0fdfa;
-      border: 1px solid #0f766e;
-      border-radius: var(--gb-radius-pill);
-      color: #042f2e;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 3px 9px;
-      cursor: pointer;
-      line-height: 1.2;
-    }
-    .gb-like-count-link-btn:hover {
-      background-color: var(--gb-surface-soft);
-    }
-    .gb-comment-strip-btn {
-      border: 1.5px solid var(--gb-text);
+    .gb-white-strip-item-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
       border-radius: 6px;
-      background-color: #f8fafc;
-      color: var(--gb-text);
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      cursor: pointer;
+      line-height: 1.2;
     }
-    .gb-comment-strip-btn:hover { background-color: var(--gb-surface-soft); }
+    .gb-white-strip-item-btn:hover {
+      background-color: #f1f5f9;
+      color: var(--gb-turquoise-vivid-dark);
+    }
+    .gb-white-strip-icon {
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+    .gb-white-strip-right-badges {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      margin-left: auto;
+      cursor: pointer;
+    }
+    .gb-vivid-teal-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--gb-radius-pill);
+      background-color: var(--gb-turquoise-vivid-dark);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(13, 148, 136, 0.35);
+    }
+    .gb-vivid-teal-badge + .gb-vivid-teal-badge {
+      margin-left: -6px;
+      background-color: var(--gb-turquoise-vivid);
+    }
 
     .gb-like-wrap {
       position: relative;
@@ -823,11 +850,11 @@
     }
     .gb-reaction-tray {
       position: absolute;
-      bottom: 40px;
+      bottom: 38px;
       left: 0;
       z-index: 45;
       background-color: #ffffff;
-      border: 2px solid var(--gb-primary);
+      border: 2px solid var(--gb-turquoise-vivid-dark);
       border-radius: var(--gb-radius-pill);
       padding: 6px 10px;
       box-shadow: var(--gb-shadow-md);
@@ -841,7 +868,7 @@
       height: 34px;
       border-radius: var(--gb-radius-pill);
       border: none;
-      background: #f8fafc;
+      background: #f0fdfa;
       font-size: 20px;
       cursor: pointer;
       display: inline-flex;
@@ -854,12 +881,6 @@
       transform: scale(1.48) translateY(-6px);
       background-color: var(--gb-surface-soft);
       z-index: 2;
-    }
-    .gb-active-reaction-above-like {
-      font-size: 21px;
-      line-height: 1.1;
-      margin-bottom: 2px;
-      padding-left: 4px;
     }
 
     .gb-midfeed-suggest-bar {
@@ -1672,15 +1693,15 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v36';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v36';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v36';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v36';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v36';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v36';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v36';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v36';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v36';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v37';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v37';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v37';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v37';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v37';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v37';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v37';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v37';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v37';
 
       const IDB_NAME = 'GREATBOOK_DB_v1';
       const IDB_STORE = 'kv_store';
@@ -2512,6 +2533,7 @@
           frameClass: studioFrameClass,
           picFilter: studioPicFilter,
           privacy: chosenPrivacy,
+          shareCount: 0,
           userReaction: '',
           reactionsList: [],
           comments: []
@@ -2537,7 +2559,7 @@
       }
 
       // =========================================================================
-      // SHARED INTERACTIVE POST WIDGET (••• MENU, THUMB 👍, COMMENT, SHARE)
+      // SHARED INTERACTIVE POST WIDGET (••• MENU, WHITE STRIP + VIVID TEAL BADGES)
       // =========================================================================
       function getPostReactionsList(postObj) {
         if (Array.isArray(postObj.reactionsList) && postObj.reactionsList.length) {
@@ -2657,6 +2679,10 @@
         const myEntry = reactionsArr.find(r => r.userKey === myKey);
         const chosenReaction = (myEntry && myEntry.emoji) || item.userReaction || '';
         const commentsCount = Array.isArray(item.comments) ? item.comments.length : 0;
+        const shareCount = Number(item.shareCount || 0);
+
+        const uniqueEmojis = Array.from(new Set(reactionsArr.map(r => r.emoji).filter(Boolean)));
+        const badgeIcons = uniqueEmojis.length ? uniqueEmojis.slice(0, 2) : ['👍', '♡'];
 
         const trayEmojis = [...LIKE_TRAY_EMOJIS, '+'];
         const trayHtml = trayOpen ? `
@@ -2667,28 +2693,29 @@
 
         return `
           <div class="gb-post-like-share-row">
-            <div class="gb-like-group-wrap">
+            <div class="gb-white-strip-left">
               <div class="gb-like-wrap">
                 ${trayHtml}
-                ${chosenReaction ? `<div class="gb-active-reaction-above-like">${chosenReaction}</div>` : ''}
-                <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-btn gb-btn-ghost" style="padding:5px 12px;font-size:12px;">
-                  <span>${chosenReaction || '👍'}</span>
-                  <span>Like</span>
+                <button type="button" data-like-post-id="${escapeHtml(item.id)}" class="like-action-btn gb-white-strip-item-btn">
+                  <span class="gb-white-strip-icon">${chosenReaction || '👍'}</span>
+                  <span>${likeCount}</span>
                 </button>
               </div>
-              <button type="button" data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-like-count-link-btn" title="See who liked or reacted">
-                ${likeCount}
+
+              <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-white-strip-item-btn">
+                <span class="gb-white-strip-icon">💬</span>
+                <span>${commentsCount}</span>
+              </button>
+
+              <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-white-strip-item-btn">
+                <span class="gb-white-strip-icon">↪</span>
+                <span>${shareCount}</span>
               </button>
             </div>
 
-            <button type="button" data-comment-post-id="${escapeHtml(item.id)}" class="comment-strip-btn gb-comment-strip-btn">
-              <span>💬 Comment</span>
-              <span>(${commentsCount})</span>
-            </button>
-
-            <button type="button" data-share-post-id="${escapeHtml(item.id)}" class="share-any-post-btn gb-btn gb-btn-soft" style="padding:5px 12px;font-size:12px;">
-              Share
-            </button>
+            <div data-view-reactions-post-id="${escapeHtml(item.id)}" class="view-reactions-count-btn gb-white-strip-right-badges" title="See likes & reactions">
+              ${badgeIcons.map(b => `<span class="gb-vivid-teal-badge">${escapeHtml(b)}</span>`).join('')}
+            </div>
           </div>
 
           ${buildCommentsAndRepliesHtml(item, boxKey)}
@@ -2862,6 +2889,7 @@
             media: mediaArr,
             createdAt: timeStr,
             privacy: currentPriv,
+            shareCount: 0,
             userReaction: '',
             reactionsList: [],
             comments: []
@@ -3064,6 +3092,7 @@
             approved: !item.postApproval,
             createdAt: timeStr,
             privacy: currentPriv,
+            shareCount: 0,
             userReaction: '',
             reactionsList: [],
             comments: []
@@ -3558,6 +3587,10 @@
         const orig = findPostLikeEntryById(targetId);
         if (!orig) return;
 
+        mutatePostEverywhere(targetId, item => Object.assign({}, item, {
+          shareCount: Number(item.shareCount || 0) + 1
+        }));
+
         publishToHomeFeedAndProfile({
           authorName: currentUser.name,
           sourceLabel: '',
@@ -3599,7 +3632,7 @@
           bodyEl.innerHTML = list.map(entry => `
             <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
               <strong style="font-size:13px;">${escapeHtml(entry.userName || 'GREAT BOOK Member')}</strong>
-              <span style="font-size:18px;">${escapeHtml(entry.emoji || '👍')}</span>
+              <span class="gb-vivid-teal-badge">${escapeHtml(entry.emoji || '👍')}</span>
             </div>
           `).join('');
         }
