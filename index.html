@@ -128,8 +128,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      height: 54px;
+      height: 56px;
       padding: 0 14px;
+      max-width: 1440px;
+      margin: 0 auto;
     }
     .gb-brand-row { display: flex; align-items: center; gap: 10px; }
     .gb-logo-text {
@@ -143,9 +145,9 @@
     }
     .gb-nav-desktop { display: none; align-items: center; gap: 4px; }
     .gb-nav-btn {
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: var(--gb-radius-md);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       background: transparent;
       color: var(--gb-text-muted);
@@ -173,7 +175,7 @@
       flex: 1;
       padding: 6px 8px;
       border-radius: 8px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       background: transparent;
       color: var(--gb-text-muted);
@@ -254,49 +256,84 @@
       padding-top: 8px;
     }
 
+    /* FACEBOOK-LIKE MOBILE & DESKTOP COLUMNS (WIDTHS & LENGTHS) */
     .gb-app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
     .gb-main-grid {
       flex: 1;
       width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding: 12px 10px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px 8px 24px;
+      align-items: start;
     }
     .gb-main-grid.has-no-right-rail {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
+
     @media (min-width: 820px) {
       .gb-nav-desktop { display: flex; }
       .gb-mobile-tabs { display: none; }
-      .gb-home-hero-cover { min-height: 185px; }
+      .gb-home-hero-cover { min-height: 190px; }
       .gb-main-grid {
-        grid-template-columns: 175px minmax(0, 1fr) 210px;
-        gap: 12px;
-        padding: 14px 16px;
+        max-width: 1380px;
+        grid-template-columns: 240px minmax(0, 620px) 260px;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 18px 32px;
       }
       .gb-main-grid.has-no-right-rail {
-        grid-template-columns: 175px minmax(0, 1fr);
+        max-width: 980px;
+        grid-template-columns: 240px minmax(0, 660px);
+        justify-content: center;
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .gb-main-grid {
+        max-width: 1440px;
+        grid-template-columns: 270px minmax(0, 640px) 290px;
+        gap: 20px;
+        padding: 18px 24px 36px;
+      }
+      .gb-main-grid.has-no-right-rail {
+        max-width: 1040px;
+        grid-template-columns: 270px minmax(0, 680px);
+        gap: 24px;
       }
     }
 
     .gb-left-rail-box {
       background-color: var(--gb-surface);
-      border: 2px solid var(--gb-text);
-      border-radius: var(--gb-radius-md);
-      padding: 10px 8px;
+      border: 1.5px solid var(--gb-text);
+      border-radius: var(--gb-radius-lg);
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      width: 100%;
       align-self: start;
     }
+    @media (min-width: 820px) {
+      .gb-left-rail-box {
+        position: sticky;
+        top: 72px;
+        min-height: 460px;
+        padding: 14px 10px;
+      }
+    }
+
     .gb-rail-nav-btn {
       width: 100%;
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 7px 8px;
+      border-radius: 8px;
+      padding: 9px 10px;
       font-size: 13px;
       font-weight: 800;
       color: var(--gb-text);
@@ -312,19 +349,35 @@
       color: var(--gb-primary-dark);
     }
 
-    .gb-center-feed-col { display: flex; flex-direction: column; gap: 12px; }
+    .gb-center-feed-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
 
     /* FACEBOOK-STYLE SUGGEST FRIENDS CARDS */
     .gb-right-suggest-rail {
       background-color: var(--gb-surface);
-      border: 2px solid var(--gb-text);
-      border-radius: var(--gb-radius-md);
-      padding: 10px 8px;
+      border: 1.5px solid var(--gb-text);
+      border-radius: var(--gb-radius-lg);
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      width: 100%;
       align-self: start;
     }
+    @media (min-width: 820px) {
+      .gb-right-suggest-rail {
+        position: sticky;
+        top: 72px;
+        min-height: 460px;
+        padding: 14px 10px;
+      }
+    }
+
     .gb-fb-suggest-card {
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -348,6 +401,114 @@
     }
     .gb-fb-suggest-actions.is-single {
       grid-template-columns: 1fr;
+    }
+
+    /* FACEBOOK-STYLE PAGE VIEW (MOBILE & DESKTOP) */
+    .gb-fb-page-hero {
+      background-color: var(--gb-surface);
+      border: 1.5px solid var(--gb-text);
+      border-radius: var(--gb-radius-lg);
+      box-shadow: var(--gb-shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gb-fb-page-cover {
+      width: 100%;
+      height: 150px;
+      background-color: var(--gb-primary-dark);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    @media (min-width: 820px) {
+      .gb-fb-page-cover {
+        height: 215px;
+      }
+    }
+    .gb-fb-page-identity-wrap {
+      padding: 0 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .gb-fb-page-identity-wrap {
+        padding: 0 18px 14px;
+      }
+    }
+    .gb-fb-page-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .gb-fb-page-top-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .gb-fb-page-avatar-lg {
+      width: 84px;
+      height: 84px;
+      margin-top: -36px;
+      border-radius: var(--gb-radius-pill);
+      border: 4px solid #ffffff;
+      background-color: var(--gb-primary);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: var(--gb-shadow-md);
+      flex-shrink: 0;
+    }
+    @media (min-width: 820px) {
+      .gb-fb-page-avatar-lg {
+        width: 104px;
+        height: 104px;
+        margin-top: -46px;
+        font-size: 28px;
+      }
+    }
+    .gb-fb-page-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gb-fb-page-action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gb-fb-page-subtabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      overflow-x: auto;
+    }
+    .gb-fb-page-subtab-btn {
+      padding: 7px 14px;
+      border-radius: var(--gb-radius-md);
+      border: none;
+      background: transparent;
+      color: var(--gb-text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gb-fb-page-subtab-btn.is-active {
+      background-color: var(--gb-surface-soft);
+      color: var(--gb-primary-dark);
+      border-bottom: 3px solid var(--gb-primary);
     }
 
     /* GREAT MESSENGER LAYOUT */
@@ -1041,7 +1202,7 @@
       flex-direction: column;
     }
     .gb-fb-entity-cover {
-      height: 92px;
+      height: 110px;
       background-color: var(--gb-primary);
       background-size: cover;
       background-position: center;
@@ -1573,9 +1734,9 @@
           </div>
         </div>
 
-        <!-- PAGES VIEW + INSIDE PAGE POSTS WORKSPACE -->
+        <!-- FACEBOOK-STYLE PAGES VIEW + PAGE VIEW WORKSPACE -->
         <div id="view-pages" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div id="pagesDirectoryCard" class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <strong style="font-size:16px;font-weight:900;">Pages</strong>
               <button type="button" id="toggleCreatePageBuilderBtn" class="gb-btn gb-btn-primary" style="padding:7px 14px;font-size:12px;">Create Page</button>
@@ -1617,28 +1778,52 @@
             <div id="pagesListBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
           </div>
 
-          <div id="activePageWorkspace" class="hidden gb-card" style="display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--gb-text);padding-bottom:8px;">
-              <div>
-                <strong id="activePageTitle" style="font-size:16px;font-weight:900;">Page</strong>
-                <div id="activePageMeta" style="font-size:11px;color:var(--gb-text-muted);"></div>
+          <!-- FACEBOOK-STYLE SINGLE PAGE VIEW -->
+          <div id="activePageWorkspace" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="gb-fb-page-hero">
+              <div id="activePageCoverBanner" class="gb-fb-page-cover"></div>
+              <div class="gb-fb-page-identity-wrap">
+                <div class="gb-fb-page-top-row">
+                  <div style="display:flex;align-items:flex-end;gap:12px;">
+                    <div id="activePageAvatarCircle" class="gb-fb-page-avatar-lg">GB</div>
+                    <div style="padding-top:6px;">
+                      <strong id="activePageTitle" style="font-size:20px;font-weight:900;display:block;">Page</strong>
+                      <div id="activePageMeta" style="font-size:12px;color:var(--gb-text-muted);font-weight:600;"></div>
+                    </div>
+                  </div>
+                  <div class="gb-fb-page-action-row">
+                    <button type="button" id="activePageFollowBtn" class="gb-btn gb-btn-primary" style="padding:7px 14px;font-size:12px;">Follow</button>
+                    <button type="button" id="closeActivePageWorkspaceBtn" class="gb-btn gb-btn-ghost" style="padding:7px 12px;font-size:12px;">← All Pages</button>
+                  </div>
+                </div>
+
+                <div class="gb-fb-page-subtabs no-scrollbar">
+                  <button type="button" data-page-subtab="posts" class="page-subtab-btn gb-fb-page-subtab-btn is-active">Posts</button>
+                  <button type="button" data-page-subtab="about" class="page-subtab-btn gb-fb-page-subtab-btn">About</button>
+                  <button type="button" data-page-subtab="media" class="page-subtab-btn gb-fb-page-subtab-btn">Photos &amp; Reels</button>
+                </div>
               </div>
-              <button type="button" id="closeActivePageWorkspaceBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">← All Pages</button>
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:8px;background:#f8fafc;border:1.5px solid var(--gb-text);border-radius:8px;padding:10px;">
-              <textarea id="pagePostTextarea" rows="3" placeholder="Write a post or short reel caption on this Page..." class="gb-textarea" style="resize:none;"></textarea>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <label class="gb-btn gb-btn-soft" style="padding:6px 12px;font-size:11px;cursor:pointer;">
-                  <span>📷 Photo / Video / Reel</span>
-                  <input id="pagePostMediaInput" type="file" accept="image/*,video/*" class="hidden" />
-                </label>
-                <span id="pagePostMediaStatus" style="font-size:11px;color:var(--gb-text-muted);"></span>
-                <button type="button" id="publishPagePostBtn" class="gb-btn gb-btn-primary" style="padding:7px 16px;font-size:12px;">Post on Page</button>
+            <div id="activePageTabPosts" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="gb-card" style="display:flex;flex-direction:column;gap:8px;">
+                <textarea id="pagePostTextarea" rows="3" placeholder="Write a post or short reel caption on this Page..." class="gb-textarea" style="resize:none;"></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <label class="gb-btn gb-btn-soft" style="padding:6px 12px;font-size:11px;cursor:pointer;">
+                    <span>📷 Photo / Video / Reel</span>
+                    <input id="pagePostMediaInput" type="file" accept="image/*,video/*" class="hidden" />
+                  </label>
+                  <span id="pagePostMediaStatus" style="font-size:11px;color:var(--gb-text-muted);"></span>
+                  <button type="button" id="publishPagePostBtn" class="gb-btn gb-btn-primary" style="padding:7px 16px;font-size:12px;">Post on Page</button>
+                </div>
               </div>
+
+              <div id="activePagePostsList" style="display:flex;flex-direction:column;gap:10px;"></div>
             </div>
 
-            <div id="activePagePostsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            <div id="activePageTabAbout" class="gb-card hidden" style="display:flex;flex-direction:column;gap:8px;font-size:13px;"></div>
+
+            <div id="activePageTabMedia" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </div>
 
@@ -1744,15 +1929,15 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v38';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v38';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v38';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v38';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v38';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v38';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v38';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v38';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v38';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v39';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v39';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v39';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v39';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v39';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v39';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v39';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v39';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v39';
 
       const IDB_NAME = 'GREATBOOK_DB_v1';
       const IDB_STORE = 'kv_store';
@@ -1968,6 +2153,7 @@
       let draftPageCover = '';
       let draftGroupCover = '';
       let activePageId = null;
+      let activePageSubtab = 'posts';
       let activeGroupId = null;
       let draftPagePostMedia = null;
       let draftGroupPostMedia = null;
@@ -2617,7 +2803,6 @@
           }
         }
 
-        // Incoming requests in Friends tab
         const incomingEmails = (currentUser.social.incomingRequests || []).map(normalizeEmail);
         const incomingBox = document.getElementById('incomingFriendRequestsBox');
         const incomingGrid = document.getElementById('incomingFriendRequestsGrid');
@@ -2648,7 +2833,6 @@
           incomingGrid.innerHTML = '';
         }
 
-        // Current friends list in Friends tab
         const friendEmails = (currentUser.social.friends || []).map(normalizeEmail);
         const friendsBox = document.getElementById('myFriendsSectionBox');
         const friendsGrid = document.getElementById('myFriendsGrid');
@@ -2679,7 +2863,6 @@
           friendsGrid.innerHTML = '';
         }
 
-        // Friends tab suggested accounts (only if real accounts exist)
         const tabSuggestBox = document.getElementById('friendsTabSuggestBox');
         const tabSuggestGrid = document.getElementById('allSuggestedFriendsGrid');
         if (hasSuggestions) {
@@ -3107,7 +3290,7 @@
       }
 
       // =========================================================================
-      // PAGES BUILDER + DEDICATED PAGE POSTS & SHORT REELS
+      // FACEBOOK-LIKE PAGES BUILDER + FACEBOOK PAGE VIEW (MOBILE & DESKTOP)
       // =========================================================================
       function updatePageBuilderMediaLabel() {
         const parts = [];
@@ -3219,6 +3402,78 @@
         }).join('');
       }
 
+      function setActivePageSubtab(subtab) {
+        activePageSubtab = subtab || 'posts';
+        document.querySelectorAll('.page-subtab-btn').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-page-subtab') === activePageSubtab);
+        });
+        document.getElementById('activePageTabPosts').classList.toggle('hidden', activePageSubtab !== 'posts');
+        document.getElementById('activePageTabAbout').classList.toggle('hidden', activePageSubtab !== 'about');
+        document.getElementById('activePageTabMedia').classList.toggle('hidden', activePageSubtab !== 'media');
+
+        if (activePageSubtab === 'about') renderActivePageAbout();
+        if (activePageSubtab === 'media') renderActivePageMedia();
+      }
+
+      function syncActivePageHeaderUI(pg) {
+        if (!pg) return;
+        const defaultPgCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
+        const covEl = document.getElementById('activePageCoverBanner');
+        covEl.style.backgroundImage = pg.coverPhoto
+          ? `url("${pg.coverPhoto.replace(/"/g, '%22')}")`
+          : defaultPgCover;
+
+        const avEl = document.getElementById('activePageAvatarCircle');
+        if (pg.avatarPhoto) {
+          avEl.innerHTML = `<img src="${escapeHtml(pg.avatarPhoto)}" alt="Page" />`;
+        } else {
+          avEl.textContent = makeFirstLastInitials(pg.name);
+        }
+
+        const postCount = Array.isArray(pg.posts) ? pg.posts.length : 0;
+        document.getElementById('activePageTitle').textContent = pg.name;
+        document.getElementById('activePageMeta').textContent = `${pg.category} • ${postCount} posts`;
+
+        const isFollowing = (currentUser.social.followedPages || []).includes(String(pg.id));
+        const followBtn = document.getElementById('activePageFollowBtn');
+        followBtn.textContent = isFollowing ? 'Following ✓' : 'Follow';
+        followBtn.className = `gb-btn ${isFollowing ? 'gb-btn-soft' : 'gb-btn-primary'}`;
+        followBtn.style.padding = '7px 14px';
+        followBtn.style.fontSize = '12px';
+      }
+
+      function renderActivePageAbout() {
+        const pg = pages.find(item => String(item.id) === String(activePageId));
+        const box = document.getElementById('activePageTabAbout');
+        if (!pg) { box.innerHTML = ''; return; }
+        box.innerHTML = `
+          <strong style="font-size:14px;font-weight:900;">About ${escapeHtml(pg.name)}</strong>
+          <div><strong>Category:</strong> ${escapeHtml(pg.category || '')}</div>
+          <div><strong>Bio:</strong> ${escapeHtml(pg.bio || 'GREAT BOOK Page')}</div>
+          ${pg.phone ? `<div><strong>Phone:</strong> ${escapeHtml(pg.phone)}</div>` : ''}
+          ${pg.website ? `<div><strong>Website:</strong> ${escapeHtml(pg.website)}</div>` : ''}
+        `;
+      }
+
+      function renderActivePageMedia() {
+        const pg = pages.find(item => String(item.id) === String(activePageId));
+        const box = document.getElementById('activePageTabMedia');
+        if (!pg) { box.innerHTML = ''; return; }
+        const mediaItems = [];
+        (pg.posts || []).forEach(p => {
+          (p.media || []).forEach(m => mediaItems.push(m));
+        });
+        if (!mediaItems.length) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No photos or reels on this Page yet.</div>`;
+          return;
+        }
+        box.innerHTML = `<div class="gb-media-stack">${mediaItems.map(m =>
+          m.type === 'video'
+            ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}"></video>`
+            : `<img src="${escapeHtml(m.url)}" alt="Page media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" />`
+        ).join('')}</div>`;
+      }
+
       function openPageWorkspace(pageId) {
         const pg = pages.find(item => String(item.id) === String(pageId));
         if (!pg) return;
@@ -3226,15 +3481,34 @@
         draftPagePostMedia = null;
         document.getElementById('pagePostTextarea').value = '';
         document.getElementById('pagePostMediaStatus').textContent = '';
-        document.getElementById('activePageTitle').textContent = pg.name;
-        document.getElementById('activePageMeta').textContent = `${pg.category} • Managed by ${pg.owner || currentUser.name}`;
+        document.getElementById('pagesDirectoryCard').classList.add('hidden');
         document.getElementById('activePageWorkspace').classList.remove('hidden');
+        syncActivePageHeaderUI(pg);
+        setActivePageSubtab('posts');
         renderActivePagePosts();
       }
 
       document.getElementById('closeActivePageWorkspaceBtn').addEventListener('click', () => {
         activePageId = null;
         document.getElementById('activePageWorkspace').classList.add('hidden');
+        document.getElementById('pagesDirectoryCard').classList.remove('hidden');
+      });
+
+      document.getElementById('activePageFollowBtn').addEventListener('click', () => {
+        if (!activePageId) return;
+        const pid = String(activePageId);
+        const arr = currentUser.social.followedPages || [];
+        currentUser.social.followedPages = arr.includes(pid) ? arr.filter(x => x !== pid) : [...arr, pid];
+        persistAccount();
+        const pg = pages.find(item => String(item.id) === pid);
+        syncActivePageHeaderUI(pg);
+        renderPagesBox();
+      });
+
+      document.querySelectorAll('.page-subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setActivePageSubtab(btn.getAttribute('data-page-subtab') || 'posts');
+        });
       });
 
       document.getElementById('pagePostMediaInput').addEventListener('change', e => {
@@ -3294,6 +3568,8 @@
         draftPagePostMedia = null;
         document.getElementById('pagePostTextarea').value = '';
         document.getElementById('pagePostMediaStatus').textContent = '';
+        const updatedPg = pages.find(item => String(item.id) === String(activePageId));
+        syncActivePageHeaderUI(updatedPg);
         renderPagesBox();
         renderActivePagePosts();
       });
@@ -3304,7 +3580,7 @@
         if (!pg) { box.innerHTML = ''; return; }
         const list = Array.isArray(pg.posts) ? pg.posts : [];
         if (!list.length) {
-          box.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No posts on this Page yet.</div>`;
+          box.innerHTML = `<div class="gb-card" style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No posts on this Page yet.</div>`;
           return;
         }
         box.innerHTML = list.map(p => {
@@ -3864,7 +4140,10 @@
       function refreshAllPostViews() {
         renderHomeFeedStream();
         renderProfilePosts();
-        if (activePageId) renderActivePagePosts();
+        if (activePageId) {
+          renderActivePagePosts();
+          if (activePageSubtab === 'media') renderActivePageMedia();
+        }
         if (activeGroupId) renderActiveGroupPosts();
       }
 
