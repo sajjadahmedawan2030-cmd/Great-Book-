@@ -533,13 +533,14 @@
     }
     #studioPostTextarea {
       width: 100%;
-      min-height: 90px;
+      min-height: 95px;
       border: none;
       background: transparent;
       resize: vertical;
-      font-size: 16px;
+      font-size: 18px;
       font-family: inherit;
       outline: none;
+      line-height: 1.5;
     }
     .gb-fb-bg-strip, .gb-fb-emoji-strip {
       display: flex;
@@ -589,6 +590,79 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .gb-office-size-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .gb-office-size-slider {
+      width: 96px;
+      accent-color: var(--gb-primary);
+      cursor: pointer;
+    }
+    .gb-office-size-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gb-primary-dark);
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .gb-photo-studio-card {
+      background: #f8fafc;
+      border: 1.5px solid #14b8a6;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .gb-photo-editor-stage {
+      position: relative;
+      width: 100%;
+      max-height: 360px;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+    .gb-photo-editor-stage img {
+      max-width: 100%;
+      max-height: 360px;
+      display: block;
+      object-fit: contain;
+    }
+    .gb-crop-box-overlay {
+      position: absolute;
+      border: 2px dashed #2dd4bf;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.52);
+      cursor: move;
+      background: transparent;
+    }
+    .gb-photo-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    @media (min-width: 640px) {
+      .gb-photo-controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     .gb-rich-style-toolbar {
@@ -1566,7 +1640,7 @@
 
           <div id="postStudioWindow" class="hidden gb-fb-composer-box">
             <div class="gb-fb-composer-header">
-              <strong style="font-size:16px;font-weight:800;color:var(--gb-text);">Create your post</strong>
+              <strong style="font-size:16px;font-weight:800;color:var(--gb-text);">GREAT BOOK Studio Editor</strong>
               <button type="button" id="closePostStudioBtn" class="gb-fb-close-circle" title="Close">✕</button>
             </div>
 
@@ -1582,13 +1656,71 @@
               </div>
             </div>
 
+            <!-- OFFICE STYLE FONT SIZE BAR -->
+            <div class="gb-office-size-bar">
+              <strong style="font-size:11px;color:var(--gb-primary-dark);">Text Size (Office):</strong>
+              <button type="button" id="studioSizeDecBtn" class="gb-style-mini-btn" title="Smaller text">A-</button>
+              <input id="studioSizeRangeInput" type="range" min="14" max="42" step="1" value="18" class="gb-office-size-slider" title="Adjust writing size" />
+              <button type="button" id="studioSizeIncBtn" class="gb-style-mini-btn" title="Larger text">A+</button>
+              <span id="studioSizePxBadge" class="gb-office-size-badge">18px</span>
+            </div>
+
             <div id="studioCanvasBox" class="gb-fb-writing-area" style="background-color:#ffffff;color:#050505;">
               <div id="studioPrePublishBackBar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid #e4e6eb;">
                 <button type="button" id="studioPrePublishBackBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">← Remove Media</button>
                 <span id="studioSelectedMediaCount" style="font-size:11px;font-weight:700;color:var(--gb-primary-dark);"></span>
               </div>
-              <textarea id="studioPostTextarea" placeholder="Create your post"></textarea>
+              <textarea id="studioPostTextarea" placeholder="Write your post... (Use A- / A+ or slider for Office-style size)" style="font-size:18px;"></textarea>
               <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
+            </div>
+
+            <!-- BUILT-IN PHOTO TRIM / CROP / FILTER / OVERLAY TEXT EDITOR -->
+            <div id="studioPhotoEditorPanel" class="hidden gb-photo-studio-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:13px;font-weight:900;color:var(--gb-primary-dark);">Photo Editor (Trim / Edit / Write on Photo)</strong>
+                <button type="button" id="closePhotoEditorBtn" class="gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:11px;">✕</button>
+              </div>
+
+              <div id="photoEditorStage" class="gb-photo-editor-stage">
+                <img id="photoEditorSourceImg" alt="Edit target" />
+                <div id="photoCropBox" class="gb-crop-box-overlay" style="left:12%;top:12%;width:76%;height:76%;"></div>
+              </div>
+
+              <div class="gb-photo-controls-grid">
+                <label style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <span>Brightness</span>
+                  <input id="photoBrightnessRange" type="range" min="60" max="150" value="100" style="width:110px;accent-color:var(--gb-primary);" />
+                </label>
+                <label style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <span>Contrast</span>
+                  <input id="photoContrastRange" type="range" min="60" max="150" value="100" style="width:110px;accent-color:var(--gb-primary);" />
+                </label>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;padding:8px;border-radius:8px;border:1px solid #e2e8f0;">
+                <strong style="font-size:11px;color:var(--gb-primary-dark);">Write Text on Photo</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input id="photoOverlayTextInput" type="text" placeholder="Type text to place on photo..." class="gb-input" style="flex:1;min-width:150px;padding:7px 9px;" />
+                  <input id="photoOverlaySizeInput" type="number" min="14" max="96" value="32" class="gb-input" style="width:74px;padding:7px 8px;" title="Overlay text size (px)" />
+                  <input id="photoOverlayColorInput" type="color" value="#ffffff" style="width:42px;height:36px;border:none;background:none;cursor:pointer;" title="Overlay text color" />
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <select id="photoOverlayPosSelect" class="gb-select" style="width:auto;padding:5px 8px;font-size:12px;">
+                    <option value="bottom">Bottom</option>
+                    <option value="center">Center</option>
+                    <option value="top">Top</option>
+                  </select>
+                  <button type="button" data-pemoji="✨" class="photo-quick-emoji-btn gb-fb-emoji-chip" style="padding:3px 7px;font-size:13px;">✨</button>
+                  <button type="button" data-pemoji="❤️" class="photo-quick-emoji-btn gb-fb-emoji-chip" style="padding:3px 7px;font-size:13px;">❤️</button>
+                  <button type="button" data-pemoji="😍" class="photo-quick-emoji-btn gb-fb-emoji-chip" style="padding:3px 7px;font-size:13px;">😍</button>
+                  <button type="button" data-pemoji="🔥" class="photo-quick-emoji-btn gb-fb-emoji-chip" style="padding:3px 7px;font-size:13px;">🔥</button>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                <button type="button" id="resetPhotoCropBtn" class="gb-btn gb-btn-ghost" style="padding:6px 11px;font-size:11px;">Reset Crop</button>
+                <button type="button" id="applyPhotoEditBtn" class="gb-btn gb-btn-primary" style="padding:7px 14px;font-size:12px;">Apply Trim &amp; Text to Photo</button>
+              </div>
             </div>
 
             <div id="studioBgRangePanel" class="hidden gb-fb-bg-strip"></div>
@@ -1621,6 +1753,7 @@
               <strong style="font-size:12px;font-weight:800;">Add to your post</strong>
               <div class="gb-fb-add-tools">
                 <button type="button" id="studioCamBtn" class="gb-fb-tool-btn">📷 Photo/video</button>
+                <button type="button" id="studioOpenPhotoEditorBtn" class="gb-fb-tool-btn">✂️ Trim &amp; Write Photo</button>
                 <button type="button" id="studioEmojiBtn" class="gb-fb-tool-btn">😊 Feeling</button>
                 <button type="button" id="studioBgRangeBtn" class="gb-fb-tool-btn">🎨 Color</button>
               </div>
@@ -1757,11 +1890,12 @@
                 <div class="gb-rich-style-toolbar">
                   <div class="gb-rich-style-row">
                     <button type="button" id="pageBoldBtn" class="gb-style-mini-btn" title="Bold"><strong>B</strong></button>
-                    <select id="pageFontSizeSelect" class="gb-style-mini-btn" title="Text Size">
-                      <option value="15px">Small</option>
-                      <option value="18px" selected>Medium</option>
-                      <option value="24px">Large</option>
-                    </select>
+                    <button type="button" id="pageSizeDecBtn" class="gb-style-mini-btn" title="Smaller text">A-</button>
+                    <input id="pageSizeRangeInput" type="range" min="14" max="42" step="1" value="18" class="gb-office-size-slider" title="Office size slider" />
+                    <button type="button" id="pageSizeIncBtn" class="gb-style-mini-btn" title="Larger text">A+</button>
+                    <span id="pageSizePxBadge" class="gb-office-size-badge">18px</span>
+                  </div>
+                  <div class="gb-rich-style-row">
                     <select id="pageFontFamilySelect" class="gb-style-mini-btn" title="English & Urdu Fonts">
                       <option value='inherit'>Default Font</option>
                       <option value='"Noto Nastaliq Urdu", serif'>اردو نستعلیق (Noto Nastaliq)</option>
@@ -1861,11 +1995,12 @@
               <div class="gb-rich-style-toolbar">
                 <div class="gb-rich-style-row">
                   <button type="button" id="groupBoldBtn" class="gb-style-mini-btn" title="Bold"><strong>B</strong></button>
-                  <select id="groupFontSizeSelect" class="gb-style-mini-btn" title="Text Size">
-                    <option value="15px">Small</option>
-                    <option value="18px" selected>Medium</option>
-                    <option value="24px">Large</option>
-                  </select>
+                  <button type="button" id="groupSizeDecBtn" class="gb-style-mini-btn" title="Smaller text">A-</button>
+                  <input id="groupSizeRangeInput" type="range" min="14" max="42" step="1" value="18" class="gb-office-size-slider" title="Office size slider" />
+                  <button type="button" id="groupSizeIncBtn" class="gb-style-mini-btn" title="Larger text">A+</button>
+                  <span id="groupSizePxBadge" class="gb-office-size-badge">18px</span>
+                </div>
+                <div class="gb-rich-style-row">
                   <select id="groupFontFamilySelect" class="gb-style-mini-btn" title="English & Urdu Fonts">
                     <option value='inherit'>Default Font</option>
                     <option value='"Noto Nastaliq Urdu", serif'>اردو نستعلیق (Noto Nastaliq)</option>
@@ -1992,18 +2127,18 @@
         }
       }
 
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v46';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v46';
-      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v46';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v46';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v46';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v46';
-      const STORAGE_REELS_KEY = 'gb_great_reels_v46';
-      const STORAGE_STORIES_KEY = 'gb_top_stories_v46';
-      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v46';
-      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v46';
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v47';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v47';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v47';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v47';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v47';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v47';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v47';
+      const STORAGE_STORIES_KEY = 'gb_top_stories_v47';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v47';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v47';
 
-      const IDB_NAME = 'GREATBOOK_DB_v6';
+      const IDB_NAME = 'GREATBOOK_DB_v7';
       const IDB_STORE = 'kv_store';
 
       function openGbIdb() {
@@ -2272,10 +2407,15 @@
         bgColor: '#ffffff'
       };
 
+      let studioFontSizePx = 18;
       let studioBgColor = '#ffffff';
       let studioTextColor = '#050505';
       let studioMediaList = [];
       let activePrivacy = loadPersistentPrivacy();
+
+      let cropBoxRect = { left: 0.12, top: 0.12, width: 0.76, height: 0.76 };
+      let draggingCropBox = false;
+      let cropDragStart = { x: 0, y: 0, left: 0.12, top: 0.12 };
 
       let openThreeDotsPostKey = '';
       let openTrayPostKey = '';
@@ -2292,6 +2432,183 @@
       let longPressTimer = null;
       let longPressFiredForKey = '';
       let alertTimer = null;
+
+      /* OFFICE-STYLE FONT SIZE SYNC */
+      function setOfficeFontSize(prefix, pxVal) {
+        const clamped = Math.max(14, Math.min(42, Number(pxVal) || 18));
+        if (prefix === 'studio') {
+          studioFontSizePx = clamped;
+          const ta = document.getElementById('studioPostTextarea');
+          const slider = document.getElementById('studioSizeRangeInput');
+          const badge = document.getElementById('studioSizePxBadge');
+          if (ta) ta.style.fontSize = clamped + 'px';
+          if (slider) slider.value = String(clamped);
+          if (badge) badge.textContent = clamped + 'px';
+        } else if (prefix === 'page') {
+          pageComposerStyle.fontSize = clamped + 'px';
+          const slider = document.getElementById('pageSizeRangeInput');
+          const badge = document.getElementById('pageSizePxBadge');
+          if (slider) slider.value = String(clamped);
+          if (badge) badge.textContent = clamped + 'px';
+          applyEntityComposerStyle('page');
+        } else if (prefix === 'group') {
+          groupComposerStyle.fontSize = clamped + 'px';
+          const slider = document.getElementById('groupSizeRangeInput');
+          const badge = document.getElementById('groupSizePxBadge');
+          if (slider) slider.value = String(clamped);
+          if (badge) badge.textContent = clamped + 'px';
+          applyEntityComposerStyle('group');
+        }
+      }
+
+      document.getElementById('studioSizeDecBtn').addEventListener('click', () => setOfficeFontSize('studio', studioFontSizePx - 2));
+      document.getElementById('studioSizeIncBtn').addEventListener('click', () => setOfficeFontSize('studio', studioFontSizePx + 2));
+      document.getElementById('studioSizeRangeInput').addEventListener('input', e => setOfficeFontSize('studio', e.target.value));
+
+      document.getElementById('pageSizeDecBtn').addEventListener('click', () => setOfficeFontSize('page', parseInt(pageComposerStyle.fontSize, 10) - 2));
+      document.getElementById('pageSizeIncBtn').addEventListener('click', () => setOfficeFontSize('page', parseInt(pageComposerStyle.fontSize, 10) + 2));
+      document.getElementById('pageSizeRangeInput').addEventListener('input', e => setOfficeFontSize('page', e.target.value));
+
+      document.getElementById('groupSizeDecBtn').addEventListener('click', () => setOfficeFontSize('group', parseInt(groupComposerStyle.fontSize, 10) - 2));
+      document.getElementById('groupSizeIncBtn').addEventListener('click', () => setOfficeFontSize('group', parseInt(groupComposerStyle.fontSize, 10) + 2));
+      document.getElementById('groupSizeRangeInput').addEventListener('input', e => setOfficeFontSize('group', e.target.value));
+
+      /* BUILT-IN PHOTO TRIM / CROP / FILTER / OVERLAY TEXT EDITOR */
+      function syncPhotoEditorFiltersAndCropBox() {
+        const img = document.getElementById('photoEditorSourceImg');
+        const box = document.getElementById('photoCropBox');
+        const bright = document.getElementById('photoBrightnessRange').value || 100;
+        const contrast = document.getElementById('photoContrastRange').value || 100;
+        if (img) img.style.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+        if (box) {
+          box.style.left = (cropBoxRect.left * 100) + '%';
+          box.style.top = (cropBoxRect.top * 100) + '%';
+          box.style.width = (cropBoxRect.width * 100) + '%';
+          box.style.height = (cropBoxRect.height * 100) + '%';
+        }
+      }
+
+      function openPhotoEditorWithImage(url) {
+        if (!url) return;
+        const panel = document.getElementById('studioPhotoEditorPanel');
+        const img = document.getElementById('photoEditorSourceImg');
+        cropBoxRect = { left: 0.12, top: 0.12, width: 0.76, height: 0.76 };
+        document.getElementById('photoBrightnessRange').value = '100';
+        document.getElementById('photoContrastRange').value = '100';
+        document.getElementById('photoOverlayTextInput').value = '';
+        img.src = url;
+        syncPhotoEditorFiltersAndCropBox();
+        panel.classList.remove('hidden');
+      }
+
+      document.getElementById('studioOpenPhotoEditorBtn').addEventListener('click', () => {
+        const firstImg = studioMediaList.find(m => m.type !== 'video');
+        if (firstImg && firstImg.url) {
+          openPhotoEditorWithImage(firstImg.url);
+        } else {
+          showNotice('Select Photo First', 'Add a photo first or use Photo / Video Gallery, then tap Trim & Write Photo.');
+        }
+      });
+
+      document.getElementById('closePhotoEditorBtn').addEventListener('click', () => {
+        document.getElementById('studioPhotoEditorPanel').classList.add('hidden');
+      });
+
+      document.getElementById('resetPhotoCropBtn').addEventListener('click', () => {
+        cropBoxRect = { left: 0, top: 0, width: 1, height: 1 };
+        syncPhotoEditorFiltersAndCropBox();
+      });
+
+      document.getElementById('photoBrightnessRange').addEventListener('input', syncPhotoEditorFiltersAndCropBox);
+      document.getElementById('photoContrastRange').addEventListener('input', syncPhotoEditorFiltersAndCropBox);
+
+      document.querySelectorAll('.photo-quick-emoji-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('photoOverlayTextInput');
+          inp.value = (inp.value || '') + (btn.getAttribute('data-pemoji') || '');
+          inp.focus();
+        });
+      });
+
+      const cropBoxEl = document.getElementById('photoCropBox');
+      const editorStageEl = document.getElementById('photoEditorStage');
+
+      cropBoxEl.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        draggingCropBox = true;
+        cropDragStart = { x: e.clientX, y: e.clientY, left: cropBoxRect.left, top: cropBoxRect.top };
+      });
+
+      window.addEventListener('pointermove', e => {
+        if (!draggingCropBox || !editorStageEl) return;
+        const rect = editorStageEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dx = (e.clientX - cropDragStart.x) / rect.width;
+        const dy = (e.clientY - cropDragStart.y) / rect.height;
+        cropBoxRect.left = Math.max(0, Math.min(1 - cropBoxRect.width, cropDragStart.left + dx));
+        cropBoxRect.top = Math.max(0, Math.min(1 - cropBoxRect.height, cropDragStart.top + dy));
+        syncPhotoEditorFiltersAndCropBox();
+      });
+
+      window.addEventListener('pointerup', () => { draggingCropBox = false; });
+
+      document.getElementById('applyPhotoEditBtn').addEventListener('click', () => {
+        const srcImg = document.getElementById('photoEditorSourceImg');
+        if (!srcImg || !srcImg.src) return;
+
+        const workImg = new Image();
+        workImg.onload = () => {
+          const natW = workImg.naturalWidth || 800;
+          const natH = workImg.naturalHeight || 800;
+          const sx = Math.round(cropBoxRect.left * natW);
+          const sy = Math.round(cropBoxRect.top * natH);
+          const sw = Math.max(40, Math.round(cropBoxRect.width * natW));
+          const sh = Math.max(40, Math.round(cropBoxRect.height * natH));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = sw;
+          canvas.height = sh;
+          const ctx = canvas.getContext('2d');
+          const bright = document.getElementById('photoBrightnessRange').value || 100;
+          const contrast = document.getElementById('photoContrastRange').value || 100;
+          ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+          ctx.drawImage(workImg, sx, sy, sw, sh, 0, 0, sw, sh);
+          ctx.filter = 'none';
+
+          const overlayTxt = document.getElementById('photoOverlayTextInput').value.trim();
+          if (overlayTxt) {
+            const ovSize = Math.max(14, Math.min(120, Number(document.getElementById('photoOverlaySizeInput').value) || 32));
+            const ovColor = document.getElementById('photoOverlayColorInput').value || '#ffffff';
+            const ovPos = document.getElementById('photoOverlayPosSelect').value || 'bottom';
+            ctx.font = `800 ${ovSize}px "Noto Nastaliq Urdu", "Cairo", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const xPos = sw / 2;
+            let yPos = sh - Math.max(36, ovSize * 1.2);
+            if (ovPos === 'center') yPos = sh / 2;
+            if (ovPos === 'top') yPos = Math.max(36, ovSize * 1.2);
+
+            ctx.lineWidth = Math.max(3, Math.round(ovSize / 8));
+            ctx.strokeStyle = 'rgba(0,0,0,0.72)';
+            ctx.strokeText(overlayTxt, xPos, yPos);
+            ctx.fillStyle = ovColor;
+            ctx.fillText(overlayTxt, xPos, yPos);
+          }
+
+          const editedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+          const imgIdx = studioMediaList.findIndex(m => m.type !== 'video');
+          if (imgIdx >= 0) {
+            studioMediaList[imgIdx] = { type: 'image', url: editedDataUrl };
+          } else {
+            studioMediaList.unshift({ type: 'image', url: editedDataUrl });
+          }
+
+          renderStudioMediaPreview();
+          document.getElementById('studioPhotoEditorPanel').classList.add('hidden');
+          showNotice('Photo Updated', 'Trim, edit, and text overlay applied to photo.', 4000, 'success');
+        };
+        workImg.src = srcImg.src;
+      });
 
       const lightboxModal = document.getElementById('mediaLightboxModal');
       const lightboxStage = document.getElementById('mediaLightboxStage');
@@ -3249,7 +3566,7 @@
           bgColor: bgColor || studioBgColor || '#ffffff',
           textColor: textColor || studioTextColor || '#050505',
           isBold: Boolean(isBold),
-          fontSize: fontSize || '14px',
+          fontSize: fontSize || (studioFontSizePx + 'px'),
           fontFamily: fontFamily || 'inherit',
           frameClass: frameClass || 'gb-frame-none',
           privacy: chosenPrivacy,
@@ -3527,10 +3844,6 @@
         pageComposerStyle.bold = !pageComposerStyle.bold;
         applyEntityComposerStyle('page');
       });
-      document.getElementById('pageFontSizeSelect').addEventListener('change', e => {
-        pageComposerStyle.fontSize = e.target.value || '18px';
-        applyEntityComposerStyle('page');
-      });
       document.getElementById('pageFontFamilySelect').addEventListener('change', e => {
         pageComposerStyle.fontFamily = e.target.value || 'inherit';
         applyEntityComposerStyle('page');
@@ -3548,10 +3861,6 @@
 
       document.getElementById('groupBoldBtn').addEventListener('click', () => {
         groupComposerStyle.bold = !groupComposerStyle.bold;
-        applyEntityComposerStyle('group');
-      });
-      document.getElementById('groupFontSizeSelect').addEventListener('change', e => {
-        groupComposerStyle.fontSize = e.target.value || '18px';
         applyEntityComposerStyle('group');
       });
       document.getElementById('groupFontFamilySelect').addEventListener('change', e => {
@@ -3726,6 +4035,7 @@
         document.getElementById('pagePostMediaStatus').textContent = '';
         document.getElementById('pagesDirectoryCard').classList.add('hidden');
         document.getElementById('activePageWorkspace').classList.remove('hidden');
+        setOfficeFontSize('page', 18);
         initEntityRichComposers();
         syncActivePageHeaderUI(pg);
         setActivePageSubtab('posts');
@@ -3826,7 +4136,7 @@
         document.getElementById('pagePostTextarea').value = '';
         document.getElementById('pagePostMediaStatus').textContent = '';
         pageComposerStyle = { bold: false, fontSize: '18px', fontFamily: 'inherit', frameClass: 'gb-frame-none', bgColor: '#ffffff' };
-        document.getElementById('pageFontSizeSelect').value = '18px';
+        setOfficeFontSize('page', 18);
         document.getElementById('pageFontFamilySelect').value = 'inherit';
         document.getElementById('pageFrameSelect').value = 'gb-frame-none';
         applyEntityComposerStyle('page');
@@ -3963,6 +4273,7 @@
         document.getElementById('activeGroupTitle').textContent = grp.name;
         document.getElementById('activeGroupMeta').textContent = `${grp.privacy} Group • ${grp.postApproval ? 'Post approval required' : 'Instant posting'}`;
         document.getElementById('activeGroupWorkspace').classList.remove('hidden');
+        setOfficeFontSize('group', 18);
         initEntityRichComposers();
         renderActiveGroupPosts();
       }
@@ -4046,7 +4357,7 @@
         document.getElementById('groupPostTextarea').value = '';
         document.getElementById('groupPostMediaStatus').textContent = '';
         groupComposerStyle = { bold: false, fontSize: '18px', fontFamily: 'inherit', frameClass: 'gb-frame-none', bgColor: '#ffffff' };
-        document.getElementById('groupFontSizeSelect').value = '18px';
+        setOfficeFontSize('group', 18);
         document.getElementById('groupFontFamilySelect').value = 'inherit';
         document.getElementById('groupFrameSelect').value = 'gb-frame-none';
         applyEntityComposerStyle('group');
@@ -4110,6 +4421,7 @@
         canvas.style.backgroundColor = studioBgColor;
         canvas.style.color = studioTextColor;
         ta.style.color = studioTextColor;
+        ta.style.fontSize = studioFontSizePx + 'px';
       }
 
       function renderStudioMediaPreview() {
@@ -4143,6 +4455,7 @@
 
       document.getElementById('studioPrePublishBackBtn').addEventListener('click', () => {
         studioMediaList = [];
+        document.getElementById('studioPhotoEditorPanel').classList.add('hidden');
         renderStudioMediaPreview();
       });
 
@@ -4206,6 +4519,8 @@
               studioMediaList = nextItems.filter(Boolean);
               renderStudioMediaPreview();
               document.getElementById('studioCameraPanel').classList.add('hidden');
+              const firstImg = studioMediaList.find(m => m.type !== 'video');
+              if (firstImg) openPhotoEditorWithImage(firstImg.url);
             }
           };
           reader.readAsDataURL(file);
@@ -4234,14 +4549,17 @@
           sourceLabel: 'Post Media',
           body: text,
           media: studioMediaList.slice(),
+          fontSize: studioFontSizePx + 'px',
           privacy: chosenPriv
         });
 
         document.getElementById('studioPostTextarea').value = '';
         studioMediaList = [];
         studioBgColor = '#ffffff';
+        setOfficeFontSize('studio', 18);
         applyStudioCanvasStyles();
         renderStudioMediaPreview();
+        document.getElementById('studioPhotoEditorPanel').classList.add('hidden');
         ['studioCameraPanel', 'studioBgRangePanel', 'studioEmojiPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
         document.getElementById('postStudioWindow').classList.add('hidden');
       });
@@ -4278,7 +4596,7 @@
         const boxKey = `post:${item.id}`;
         const authorInitials = makeFirstLastInitials(item.author_name || currentUser.name);
         const hasStyledBg = item.bgColor && item.bgColor !== '#ffffff';
-        const textStyle = `font-weight:${item.isBold ? '800' : '400'};font-size:${item.fontSize || '14px'};font-family:${item.fontFamily || 'inherit'};`;
+        const textStyle = `font-weight:${item.isBold ? '800' : '400'};font-size:${item.fontSize || '18px'};font-family:${item.fontFamily || 'inherit'};`;
         const bodyHtml = item.body
           ? (hasStyledBg
               ? `<div class="gb-full-styled-post-banner ${escapeHtml(item.frameClass || 'gb-frame-none')}" style="background-color:${escapeHtml(item.bgColor)};color:${escapeHtml(item.textColor || '#050505')};${textStyle}">${escapeHtml(item.body)}</div>`
@@ -4418,7 +4736,7 @@
               bgColor: orig.bgColor || '#ffffff',
               textColor: orig.textColor || '#050505',
               isBold: Boolean(orig.isBold),
-              fontSize: orig.fontSize || '14px',
+              fontSize: orig.fontSize || '18px',
               fontFamily: orig.fontFamily || 'inherit',
               frameClass: orig.frameClass || 'gb-frame-none',
               createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -4447,7 +4765,7 @@
               bgColor: orig.bgColor || '#ffffff',
               textColor: orig.textColor || '#050505',
               isBold: Boolean(orig.isBold),
-              fontSize: orig.fontSize || '14px',
+              fontSize: orig.fontSize || '18px',
               fontFamily: orig.fontFamily || 'inherit',
               frameClass: orig.frameClass || 'gb-frame-none',
               approved: true,
@@ -4472,7 +4790,7 @@
           bgColor: orig.bgColor || '#ffffff',
           textColor: orig.textColor || '#050505',
           isBold: Boolean(orig.isBold),
-          fontSize: orig.fontSize || '14px',
+          fontSize: orig.fontSize || '18px',
           fontFamily: orig.fontFamily || 'inherit',
           frameClass: orig.frameClass || 'gb-frame-none',
           privacy: chosen.value
@@ -4637,86 +4955,28 @@
         refreshAllPostViews();
       }
 
-      function handleThreeDotsAction(action, postId) {
-        const pid = String(postId || '');
-        openThreeDotsPostKey = '';
-        if (!pid) return;
-
-        if (action === 'save') {
-          const saved = currentUser.social.savedPosts || [];
-          currentUser.social.savedPosts = saved.includes(pid) ? saved.filter(x => x !== pid) : [...saved, pid];
-          persistAccount();
-          showNotice('Saved', currentUser.social.savedPosts.includes(pid) ? 'Post saved.' : 'Post removed from saved.');
-          refreshAllPostViews();
-          return;
-        }
-
-        if (action === 'copy') {
-          const linkText = `${window.location.href.split('#')[0]}#post-${pid}`;
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(linkText).catch(() => {});
-          showNotice('Link Copied', 'Post link copied.');
-          refreshAllPostViews();
-          return;
-        }
-
-        if (action === 'edit') {
-          openEditPostModalForId(pid);
-          refreshAllPostViews();
-          return;
-        }
-
-        if (action === 'audience') {
-          const postObj = findPostLikeEntryById(pid);
-          const curAud = (postObj && postObj.privacy) || loadPersistentPrivacy();
-          pendingSharePostId = pid;
-          shareModalMode = 'audience';
-          document.getElementById('shareAudienceModalTitle').textContent = 'Edit Audience';
-          document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === curAud); });
-          document.getElementById('confirmShareModalBtn').textContent = 'Save';
-          document.getElementById('confirmShareModalBtn').classList.remove('hidden');
-          shareModal.classList.remove('hidden');
-          refreshAllPostViews();
-          return;
-        }
-
-        if (action === 'hide') {
-          const hidden = currentUser.social.hiddenPosts || [];
-          if (!hidden.includes(pid)) {
-            currentUser.social.hiddenPosts = [...hidden, pid];
-            persistAccount();
-          }
-          refreshAllPostViews();
-          return;
-        }
-
-        if (action === 'delete') {
-          pendingDeleteTarget = { kind: 'post', id: pid };
-          delModal.classList.remove('hidden');
-          refreshAllPostViews();
-        }
-      }
-
       document.body.addEventListener('change', e => {
         const reelInput = e.target.closest('.quick-great-reel-input');
         if (reelInput && reelInput.files && reelInput.files[0]) {
           const file = reelInput.files[0];
           const r = new FileReader();
           r.onload = () => {
-            const videoUrl = String(r.result || '');
+            const url = String(r.result || '');
             greatReels.unshift({
               id: 'reel-' + Date.now(),
               author: currentUser.name,
               author_email: normalizeEmail(currentUser.email),
-              source: 'Great Reels',
-              caption: file.name || 'Short Reel',
-              videoUrl
+              source: 'Great Reel',
+              caption: 'Great Reel video',
+              videoUrl: url
             });
             saveJsonArray(STORAGE_REELS_KEY, greatReels);
+
             publishToHomeFeedAndProfile({
               authorName: currentUser.name,
-              sourceLabel: 'Great Reels',
-              body: file.name || 'Shared a short reel',
-              media: [{ type: 'video', url: videoUrl }],
+              sourceLabel: 'Great Reel',
+              body: 'Posted a reel',
+              media: [{ type: 'video', url }],
               privacy: loadPersistentPrivacy()
             });
           };
@@ -4725,109 +4985,17 @@
         }
       });
 
-      document.body.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          const cmtInp = e.target.closest('.active-comment-input');
-          if (cmtInp) {
-            e.preventDefault();
-            const card = cmtInp.closest('[data-post-card-id]');
-            if (card && cmtInp.value.trim()) addComment(card.getAttribute('data-post-card-id'), cmtInp.value.trim());
-            return;
-          }
-          const repInp = e.target.closest('.reply-text-input');
-          if (repInp) {
-            e.preventDefault();
-            const card = repInp.closest('[data-post-card-id]');
-            const cid = repInp.getAttribute('data-reply-comment-id');
-            if (card && cid && repInp.value.trim()) addReply(card.getAttribute('data-post-card-id'), cid, repInp.value.trim());
-          }
-        }
-      });
-
       document.body.addEventListener('click', e => {
+        const lightBtn = e.target.closest('.lightbox-trigger-media');
+        if (lightBtn) {
+          openMediaLightbox(lightBtn.getAttribute('data-media-type') || 'image', lightBtn.getAttribute('data-media-url') || '');
+          return;
+        }
+
         const delStoryBtn = e.target.closest('.delete-story-item-btn');
         if (delStoryBtn) {
           pendingDeleteTarget = { kind: 'story', id: delStoryBtn.getAttribute('data-delete-story-id') };
           delModal.classList.remove('hidden');
-          return;
-        }
-
-        const dotsBtn = e.target.closest('.three-dots-menu-btn');
-        if (dotsBtn) {
-          e.stopPropagation();
-          const pid = dotsBtn.getAttribute('data-dots-post-id') || '';
-          const key = `post:${pid}`;
-          openThreeDotsPostKey = (openThreeDotsPostKey === key) ? '' : key;
-          refreshAllPostViews();
-          return;
-        }
-
-        const dotsActionBtn = e.target.closest('.three-dots-action-btn');
-        if (dotsActionBtn) {
-          e.stopPropagation();
-          handleThreeDotsAction(dotsActionBtn.getAttribute('data-menu-action') || '', dotsActionBtn.getAttribute('data-menu-post-id') || '');
-          return;
-        }
-
-        if (openThreeDotsPostKey && !e.target.closest('.gb-post-more-wrap')) {
-          openThreeDotsPostKey = '';
-          refreshAllPostViews();
-        }
-
-        if ((openTrayPostKey || openAllEmojisPostKey) && !e.target.closest('.gb-like-wrap') && !e.target.closest('.gb-reaction-tray') && !e.target.closest('.gb-all-emojis-picker')) {
-          openTrayPostKey = '';
-          openAllEmojisPostKey = '';
-          refreshAllPostViews();
-        }
-
-        const lbMedia = e.target.closest('.lightbox-trigger-media');
-        if (lbMedia && lbMedia.tagName === 'IMG') {
-          openMediaLightbox(lbMedia.getAttribute('data-media-type') || 'image', lbMedia.getAttribute('data-media-url') || '');
-          return;
-        }
-
-        const viewReactBtn = e.target.closest('.view-reactions-count-btn');
-        if (viewReactBtn) { openReactionsModalForPost(viewReactBtn.getAttribute('data-view-reactions-post-id')); return; }
-
-        const peerBtn = e.target.closest('.select-messenger-peer-btn');
-        if (peerBtn) { selectedMessengerPeerId = peerBtn.getAttribute('data-msg-peer-id') || ''; switchView('messenger'); return; }
-
-        const openPgBtn = e.target.closest('.open-page-workspace-btn');
-        if (openPgBtn) { openPageWorkspace(openPgBtn.getAttribute('data-open-page-id')); return; }
-
-        const openGrpBtn = e.target.closest('.open-group-workspace-btn');
-        if (openGrpBtn) { openGroupWorkspace(openGrpBtn.getAttribute('data-open-group-id')); return; }
-
-        const appGrpPostBtn = e.target.closest('.approve-group-post-btn');
-        if (appGrpPostBtn && activeGroupId) {
-          const gpid = appGrpPostBtn.getAttribute('data-approve-group-post-id');
-          groups = groups.map(grp => String(grp.id) === String(activeGroupId)
-            ? { ...grp, posts: (grp.posts || []).map(p => String(p.id) === String(gpid) ? { ...p, approved: true } : p) }
-            : grp
-          );
-          saveJsonArray(STORAGE_GROUPS_KEY, groups);
-          renderGroupsBox();
-          renderActiveGroupPosts();
-          return;
-        }
-
-        const followPgBtn = e.target.closest('.toggle-follow-page-btn');
-        if (followPgBtn) {
-          const pid = String(followPgBtn.getAttribute('data-follow-page-id') || '');
-          const arr = currentUser.social.followedPages || [];
-          currentUser.social.followedPages = arr.includes(pid) ? arr.filter(x => x !== pid) : [...arr, pid];
-          persistAccount();
-          renderPagesBox();
-          return;
-        }
-
-        const joinGrpBtn = e.target.closest('.toggle-join-group-btn');
-        if (joinGrpBtn) {
-          const gid = String(joinGrpBtn.getAttribute('data-join-group-id') || '');
-          const arr = currentUser.social.joinedGroups || [];
-          currentUser.social.joinedGroups = arr.includes(gid) ? arr.filter(x => x !== gid) : [...arr, gid];
-          persistAccount();
-          renderGroupsBox();
           return;
         }
 
@@ -4837,166 +5005,283 @@
         const cancelReqBtn = e.target.closest('.cancel-friend-req-btn');
         if (cancelReqBtn) { cancelSentFriendRequestToEmail(cancelReqBtn.getAttribute('data-cancel-req-email')); return; }
 
-        const removeSuggBtn = e.target.closest('.remove-suggest-btn');
-        if (removeSuggBtn) { removeSuggestionCard(removeSuggBtn.getAttribute('data-remove-sugg-email')); return; }
-
         const confirmReqBtn = e.target.closest('.confirm-friend-req-btn');
         if (confirmReqBtn) { confirmIncomingFriendRequest(confirmReqBtn.getAttribute('data-confirm-req-email')); return; }
 
         const deleteReqBtn = e.target.closest('.delete-friend-req-btn');
         if (deleteReqBtn) { deleteIncomingFriendRequest(deleteReqBtn.getAttribute('data-delete-req-email')); return; }
 
+        const removeSuggBtn = e.target.closest('.remove-suggest-btn');
+        if (removeSuggBtn) { removeSuggestionCard(removeSuggBtn.getAttribute('data-remove-sugg-email')); return; }
+
         const unfriendBtn = e.target.closest('.unfriend-user-btn');
         if (unfriendBtn) { unfriendUser(unfriendBtn.getAttribute('data-unfriend-email')); return; }
 
-        const likeBtn = e.target.closest('.like-action-btn');
-        if (likeBtn) {
-          const pid = likeBtn.getAttribute('data-like-post-id');
-          if (longPressFiredForKey === pid) { longPressFiredForKey = ''; return; }
-          const key = `post:${pid}`;
-          if (openTrayPostKey === key || openAllEmojisPostKey === key) {
-            openTrayPostKey = '';
-            openAllEmojisPostKey = '';
+        const openPageBtn = e.target.closest('.open-page-workspace-btn');
+        if (openPageBtn) { openPageWorkspace(openPageBtn.getAttribute('data-open-page-id')); return; }
+
+        const followPageBtn = e.target.closest('.toggle-follow-page-btn');
+        if (followPageBtn) {
+          const pid = String(followPageBtn.getAttribute('data-follow-page-id'));
+          const arr = currentUser.social.followedPages || [];
+          currentUser.social.followedPages = arr.includes(pid) ? arr.filter(x => x !== pid) : [...arr, pid];
+          persistAccount();
+          renderPagesBox();
+          return;
+        }
+
+        const openGroupBtn = e.target.closest('.open-group-workspace-btn');
+        if (openGroupBtn) { openGroupWorkspace(openGroupBtn.getAttribute('data-open-group-id')); return; }
+
+        const joinGroupBtn = e.target.closest('.toggle-join-group-btn');
+        if (joinGroupBtn) {
+          const gid = String(joinGroupBtn.getAttribute('data-join-group-id'));
+          const arr = currentUser.social.joinedGroups || [];
+          currentUser.social.joinedGroups = arr.includes(gid) ? arr.filter(x => x !== gid) : [...arr, gid];
+          persistAccount();
+          renderGroupsBox();
+          return;
+        }
+
+        const approveGroupPostBtn = e.target.closest('.approve-group-post-btn');
+        if (approveGroupPostBtn && activeGroupId) {
+          const gpId = approveGroupPostBtn.getAttribute('data-approve-group-post-id');
+          groups = groups.map(grp => {
+            if (String(grp.id) !== String(activeGroupId)) return grp;
+            return { ...grp, posts: (grp.posts || []).map(p => String(p.id) === String(gpId) ? { ...p, approved: true } : p) };
+          });
+          saveJsonArray(STORAGE_GROUPS_KEY, groups);
+          renderGroupsBox();
+          renderActiveGroupPosts();
+          return;
+        }
+
+        const peerBtn = e.target.closest('.select-messenger-peer-btn');
+        if (peerBtn) {
+          selectedMessengerPeerId = peerBtn.getAttribute('data-msg-peer-id');
+          switchView('messenger');
+          renderGreatMessengerView();
+          return;
+        }
+
+        const dotsBtn = e.target.closest('.three-dots-menu-btn');
+        if (dotsBtn) {
+          const k = `post:${dotsBtn.getAttribute('data-dots-post-id')}`;
+          openThreeDotsPostKey = (openThreeDotsPostKey === k) ? '' : k;
+          openTrayPostKey = '';
+          openAllEmojisPostKey = '';
+          refreshAllPostViews();
+          return;
+        }
+
+        const actionBtn = e.target.closest('.three-dots-action-btn');
+        if (actionBtn) {
+          const act = actionBtn.getAttribute('data-menu-action');
+          const pid = String(actionBtn.getAttribute('data-menu-post-id'));
+          openThreeDotsPostKey = '';
+
+          if (act === 'save') {
+            const saved = currentUser.social.savedPosts || [];
+            currentUser.social.savedPosts = saved.includes(pid) ? saved.filter(x => x !== pid) : [...saved, pid];
+            persistAccount();
             refreshAllPostViews();
-            return;
+          } else if (act === 'copy') {
+            try { navigator.clipboard.writeText(`${location.origin}${location.pathname}#post=${pid}`); } catch (err) {}
+          } else if (act === 'edit') {
+            openEditPostModalForId(pid);
+          } else if (act === 'audience') {
+            pendingSharePostId = pid;
+            shareModalMode = 'audience';
+            document.getElementById('shareAudienceModalTitle').textContent = 'Edit Audience';
+            document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === loadPersistentPrivacy()); });
+            document.getElementById('confirmShareModalBtn').classList.remove('hidden');
+            shareModal.classList.remove('hidden');
+          } else if (act === 'hide') {
+            const hidden = currentUser.social.hiddenPosts || [];
+            if (!hidden.includes(pid)) {
+              currentUser.social.hiddenPosts = [...hidden, pid];
+              persistAccount();
+            }
+            refreshAllPostViews();
+          } else if (act === 'delete') {
+            pendingDeleteTarget = { kind: 'post', id: pid };
+            delModal.classList.remove('hidden');
           }
-          const postObj = findPostLikeEntryById(pid);
-          const myKey = normalizeEmail(currentUser.email) || 'me';
-          const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
-          const already = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
-          applyPostReaction(pid, already ? '' : '👍', !already);
           return;
         }
 
         const openAllBtn = e.target.closest('.open-all-emojis-btn');
         if (openAllBtn) {
-          e.stopPropagation();
           const pid = openAllBtn.getAttribute('data-open-all-emojis-post-id');
-          const key = `post:${pid}`;
-          openAllEmojisPostKey = (openAllEmojisPostKey === key) ? '' : key;
+          const k = `post:${pid}`;
+          openAllEmojisPostKey = (openAllEmojisPostKey === k) ? '' : k;
           refreshAllPostViews();
           return;
         }
 
-        const trayBtn = e.target.closest('.tray-pick-emoji-btn');
-        if (trayBtn) {
-          const pid = trayBtn.getAttribute('data-tray-post-id');
-          const chosen = trayBtn.getAttribute('data-tray-emoji') || '👍';
-          const postObj = findPostLikeEntryById(pid);
-          const myKey = normalizeEmail(currentUser.email) || 'me';
-          const myEntry = postObj ? getPostReactionsList(postObj).find(r => r.userKey === myKey) : null;
-          const currentEmo = (myEntry && myEntry.emoji) || (postObj && postObj.userReaction) || '';
-          const nextEmo = (currentEmo === chosen) ? '' : chosen;
-          applyPostReaction(pid, nextEmo, Boolean(nextEmo));
+        const trayEmojiBtn = e.target.closest('.tray-pick-emoji-btn');
+        if (trayEmojiBtn) {
+          applyPostReaction(trayEmojiBtn.getAttribute('data-tray-post-id'), trayEmojiBtn.getAttribute('data-tray-emoji'), true);
           return;
         }
 
-        const cmtReactBtn = e.target.closest('.comment-react-btn');
-        if (cmtReactBtn) {
-          const card = cmtReactBtn.closest('[data-post-card-id]');
-          const cid = cmtReactBtn.getAttribute('data-react-comment-id');
-          if (card && cid) {
-            toggleCommentReaction(card.getAttribute('data-post-card-id'), cid);
-          }
+        const viewReacBtn = e.target.closest('.view-reactions-count-btn');
+        if (viewReacBtn) {
+          openReactionsModalForPost(viewReacBtn.getAttribute('data-view-reactions-post-id'));
+          return;
+        }
+
+        const likeBtn = e.target.closest('.like-action-btn');
+        if (likeBtn) {
+          const pid = likeBtn.getAttribute('data-like-post-id');
+          if (longPressFiredForKey === pid) { longPressFiredForKey = ''; return; }
+          const item = findPostLikeEntryById(pid);
+          const myKey = normalizeEmail(currentUser.email) || 'me';
+          const reactionsArr = item ? getPostReactionsList(item) : [];
+          const myEntry = reactionsArr.find(r => r.userKey === myKey);
+          const currentEmo = (myEntry && myEntry.emoji) || (item && item.userReaction) || '';
+          const nextEmo = currentEmo ? '' : '👍';
+          applyPostReaction(pid, nextEmo, Boolean(nextEmo));
           return;
         }
 
         const cmtBtn = e.target.closest('.comment-strip-btn');
         if (cmtBtn) {
-          const pid = cmtBtn.getAttribute('data-comment-post-id');
-          const key = `post:${pid}`;
-          openCommentBoxPostKey = (openCommentBoxPostKey === key) ? '' : key;
+          const k = `post:${cmtBtn.getAttribute('data-comment-post-id')}`;
+          openCommentBoxPostKey = (openCommentBoxPostKey === k) ? '' : k;
           activeReplyTargetCommentId = null;
           refreshAllPostViews();
-          const card = document.querySelector(`[data-post-card-id="${CSS.escape(pid)}"]`);
+          return;
+        }
+
+        const cmtReacBtn = e.target.closest('.comment-react-btn');
+        if (cmtReacBtn) {
+          const card = cmtReacBtn.closest('[data-post-card-id]');
+          const pid = card && card.getAttribute('data-post-card-id');
+          const cid = cmtReacBtn.getAttribute('data-react-comment-id');
+          if (pid && cid) toggleCommentReaction(pid, cid);
+          return;
+        }
+
+        const newCmtBtn = e.target.closest('.submit-new-comment-btn');
+        if (newCmtBtn) {
+          const card = newCmtBtn.closest('[data-post-card-id]');
+          const pid = card && card.getAttribute('data-post-card-id');
           const inp = card && card.querySelector('.active-comment-input');
-          if (inp) inp.focus();
+          if (pid && inp) { addComment(pid, inp.value); inp.value = ''; }
           return;
         }
 
-        const subCmtBtn = e.target.closest('.submit-new-comment-btn');
-        if (subCmtBtn) {
-          const card = subCmtBtn.closest('[data-post-card-id]');
-          if (!card) return;
-          const pid = card.getAttribute('data-post-card-id');
-          const inp = card.querySelector('.active-comment-input');
-          if (inp && inp.value.trim()) addComment(pid, inp.value.trim());
-          return;
-        }
-
-        const openRepBtn = e.target.closest('.open-reply-input-btn');
-        if (openRepBtn) {
-          const cid = openRepBtn.getAttribute('data-reply-to-comment-id');
-          activeReplyTargetCommentId = (String(activeReplyTargetCommentId) === String(cid)) ? null : cid;
+        const openReplyBtn = e.target.closest('.open-reply-input-btn');
+        if (openReplyBtn) {
+          activeReplyTargetCommentId = openReplyBtn.getAttribute('data-reply-to-comment-id');
           refreshAllPostViews();
-          const repInp = document.querySelector(`.reply-text-input[data-reply-comment-id="${CSS.escape(cid)}"]`);
-          if (repInp) repInp.focus();
           return;
         }
 
-        const subRepBtn = e.target.closest('.submit-reply-btn');
-        if (subRepBtn) {
-          const cid = subRepBtn.getAttribute('data-submit-reply-comment-id');
-          const card = subRepBtn.closest('[data-post-card-id]');
-          if (!card) return;
-          const pid = card.getAttribute('data-post-card-id');
-          const inp = card.querySelector(`.reply-text-input[data-reply-comment-id="${CSS.escape(cid)}"]`);
-          if (inp && inp.value.trim()) addReply(pid, cid, inp.value.trim());
+        const submitRepBtn = e.target.closest('.submit-reply-btn');
+        if (submitRepBtn) {
+          const card = submitRepBtn.closest('[data-post-card-id]');
+          const pid = card && card.getAttribute('data-post-card-id');
+          const cid = submitRepBtn.getAttribute('data-submit-reply-comment-id');
+          const inp = card && card.querySelector(`.reply-text-input[data-reply-comment-id="${cid}"]`);
+          if (pid && cid && inp) addReply(pid, cid, inp.value);
           return;
         }
 
-        const shBtn = e.target.closest('.share-any-post-btn');
-        if (shBtn) {
-          pendingSharePostId = shBtn.getAttribute('data-share-post-id');
+        const shareBtn = e.target.closest('.share-any-post-btn');
+        if (shareBtn) {
+          pendingSharePostId = shareBtn.getAttribute('data-share-post-id');
           shareModalMode = 'share';
-          const currentPriv = loadPersistentPrivacy();
           document.getElementById('shareAudienceModalTitle').textContent = 'Share';
-          document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === currentPriv); });
-          document.getElementById('confirmShareModalBtn').textContent = 'Post';
+          document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = (r.value === loadPersistentPrivacy()); });
           document.getElementById('confirmShareModalBtn').classList.remove('hidden');
           shareModal.classList.remove('hidden');
         }
       });
 
-      async function hydrateStateFromPersistence() {
-        const [
-          idbAccounts, idbSession, idbSessionActive, idbPosts, idbPages,
-          idbGroups, idbReels, idbStories, idbMessages, idbPrivacy
-        ] = await Promise.all([
-          gbIdbGet(STORAGE_ACCOUNTS_KEY), gbIdbGet(STORAGE_SESSION_EMAIL_KEY), gbIdbGet(STORAGE_SESSION_ACTIVE_KEY),
-          gbIdbGet(STORAGE_POSTS_KEY), gbIdbGet(STORAGE_PAGES_KEY), gbIdbGet(STORAGE_GROUPS_KEY),
-          gbIdbGet(STORAGE_REELS_KEY), gbIdbGet(STORAGE_STORIES_KEY), gbIdbGet(STORAGE_MESSAGES_KEY),
-          gbIdbGet(STORAGE_PERSISTENT_PRIVACY_KEY)
-        ]);
+      document.body.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target.classList.contains('active-comment-input')) {
+          const card = e.target.closest('[data-post-card-id]');
+          const pid = card && card.getAttribute('data-post-card-id');
+          if (pid && e.target.value.trim()) { addComment(pid, e.target.value); e.target.value = ''; }
+        }
+        if (e.key === 'Enter' && e.target.classList.contains('reply-text-input')) {
+          const card = e.target.closest('[data-post-card-id]');
+          const pid = card && card.getAttribute('data-post-card-id');
+          const cid = e.target.getAttribute('data-reply-comment-id');
+          if (pid && cid && e.target.value.trim()) addReply(pid, cid, e.target.value);
+        }
+      });
 
-        if (idbAccounts && typeof idbAccounts === 'object' && Object.keys(idbAccounts).length > Object.keys(accountsRegistry).length) accountsRegistry = idbAccounts;
-        if (Array.isArray(idbPosts) && idbPosts.length > posts.length) posts = idbPosts;
-        if (Array.isArray(idbPages) && idbPages.length > pages.length) pages = idbPages;
-        if (Array.isArray(idbGroups) && idbGroups.length > groups.length) groups = idbGroups;
-        if (Array.isArray(idbReels) && idbReels.length > greatReels.length) greatReels = idbReels;
-        if (Array.isArray(idbStories) && idbStories.length > topStories.length) topStories = idbStories;
-        if (idbMessages && typeof idbMessages === 'object' && Object.keys(idbMessages).length > Object.keys(messengerThreads).length) messengerThreads = idbMessages;
-        if (idbPrivacy === 'public' || idbPrivacy === 'friends' || idbPrivacy === 'onlyme') {
-          activePrivacy = idbPrivacy;
-          writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, activePrivacy);
+      async function restorePersistedSessionIfAny() {
+        accountsRegistry = loadAccountsRegistry();
+        const idbAccounts = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
+        if (idbAccounts && typeof idbAccounts === 'object' && Object.keys(idbAccounts).length) {
+          accountsRegistry = Object.assign({}, idbAccounts, accountsRegistry);
+          writeStorageSafe(STORAGE_ACCOUNTS_KEY, JSON.stringify(accountsRegistry));
         }
 
-        const lsSessionActive = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY) === '1';
-        let savedEm = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
-        if (!savedEm && (idbSessionActive === '1' || lsSessionActive) && typeof idbSession === 'string') savedEm = normalizeEmail(idbSession);
-        if (!savedEm) savedEm = getSessionUrlMarker();
-
-        if (savedEm && accountsRegistry[savedEm]) {
-          currentUser = makeUserRecord(accountsRegistry[savedEm]);
-          enterApp();
-        } else if (savedEm) {
-          currentUser = makeUserRecord({ id: 'u-' + Date.now(), name: savedEm.split('@')[0] || 'GREAT BOOK Member', email: savedEm });
-          persistAccount();
-          enterApp();
+        if (!posts.length) {
+          const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
+          if (Array.isArray(idbPosts) && idbPosts.length) { posts = idbPosts; writeStorageSafe(STORAGE_POSTS_KEY, JSON.stringify(posts)); }
         }
+        if (!pages.length) {
+          const idbPages = await gbIdbGet(STORAGE_PAGES_KEY);
+          if (Array.isArray(idbPages) && idbPages.length) { pages = idbPages; writeStorageSafe(STORAGE_PAGES_KEY, JSON.stringify(pages)); }
+        }
+        if (!groups.length) {
+          const idbGroups = await gbIdbGet(STORAGE_GROUPS_KEY);
+          if (Array.isArray(idbGroups) && idbGroups.length) { groups = idbGroups; writeStorageSafe(STORAGE_GROUPS_KEY, JSON.stringify(groups)); }
+        }
+        if (!greatReels.length) {
+          const idbReels = await gbIdbGet(STORAGE_REELS_KEY);
+          if (Array.isArray(idbReels) && idbReels.length) { greatReels = idbReels; writeStorageSafe(STORAGE_REELS_KEY, JSON.stringify(greatReels)); }
+        }
+        if (!topStories.length) {
+          const idbStories = await gbIdbGet(STORAGE_STORIES_KEY);
+          if (Array.isArray(idbStories) && idbStories.length) { topStories = idbStories; writeStorageSafe(STORAGE_STORIES_KEY, JSON.stringify(topStories)); }
+        }
+
+        const savedPriv = await gbIdbGet(STORAGE_PERSISTENT_PRIVACY_KEY);
+        if (savedPriv === 'public' || savedPriv === 'friends' || savedPriv === 'onlyme') {
+          activePrivacy = savedPriv;
+          writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, savedPriv);
+        }
+
+        let sessionActive = '';
+        let sessionEmail = '';
+        try {
+          sessionActive = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY) || '';
+          sessionEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
+        } catch (e) {}
+
+        if (!sessionEmail) {
+          const idbEmail = await gbIdbGet(STORAGE_SESSION_EMAIL_KEY);
+          const idbActive = await gbIdbGet(STORAGE_SESSION_ACTIVE_KEY);
+          if (idbEmail) sessionEmail = normalizeEmail(idbEmail);
+          if (idbActive) sessionActive = String(idbActive);
+        }
+        if (!sessionEmail) {
+          sessionEmail = getSessionUrlMarker();
+          if (sessionEmail) sessionActive = '1';
+        }
+
+        if (sessionActive === '1' && sessionEmail && accountsRegistry[sessionEmail]) {
+          currentUser = makeUserRecord(accountsRegistry[sessionEmail]);
+          enterApp();
+          return true;
+        }
+        return false;
       }
 
-      hydrateStateFromPersistence();
+      restorePersistedSessionIfAny().then(restored => {
+        if (!restored) {
+          document.getElementById('authScreen').classList.remove('hidden');
+          document.getElementById('mainApp').classList.add('hidden');
+          showAuthPanel('login');
+        }
+      });
     });
   </script>
 </body>
