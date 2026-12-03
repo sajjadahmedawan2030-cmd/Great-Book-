@@ -1,1729 +1,1726 @@
 <!DOCTYPE html>
-<html lang="ur" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GREAT BOOK - Social Network & Media Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Great Book</title>
+  
 <style>
-  :root {
-    --turq-dark: #064e4b;
-    --turq-main: #0d9488;
-    --turq-light: #14b8a6;
-    --gold: #facc15;
-    --gold-hover: #eab308;
-    --bg-canvas: #f0f4f5;
-    --surface: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --border-soft: #e2e8f0;
-    --bg-dark: #000000;
-    --panel-dark: #1c1c1e;
-    --btn-dark: #2c2c2e;
-    --gold-accent: #facc15;
-    --turquoise: #0d9488;
-    --text-light: #ffffff;
-  }
+/* GREAT BOOK - FACEBOOK STYLE THEME */
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+:root {
+  --gb-blue: #1877f2;
+  --gb-white: #ffffff;
+  --gb-bg: #f0f2f5;
+  --gb-text: #1c1e21;
+  --gb-border: #e4e6eb;
+}
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg-canvas);
-    color: var(--text-main);
-    min-height: 100vh;
-  }
+.hidden {
+  display: none !important;
+}
 
-  .urdu-text {
-    font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
-    direction: rtl;
-    line-height: 2.1;
-  }
+#homePage {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--gb-bg);
+  color: var(--gb-text);
+  font-family: Arial, sans-serif;
+}
 
-  /* Top Brand Header */
-  .gb-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: linear-gradient(135deg, var(--turq-dark), var(--turq-main));
-    color: #ffffff;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 4px 16px rgba(6, 78, 75, 0.25);
-  }
+#homePage header {
+  background: var(--gb-blue);
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #00000018;
+}
 
-  .gb-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-  }
+#mainNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border-bottom: 1px solid var(--gb-border);
+}
 
-  .gb-brand-badge {
-    background: var(--gold);
-    color: #0f172a;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-  }
+#mainNavigation button {
+  width: auto;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: white;
+  color: var(--gb-blue);
+  border: 1px solid var(--gb-border);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
 
-  .gb-top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+#mainNavigation button:hover {
+  background: #e7f3ff;
+}
 
-  .gb-btn {
-    border: none;
-    border-radius: 10px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.2s ease;
-  }
+.homeContainer {
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 22px auto;
+  padding: 12px;
+  box-sizing: border-box;
+}
 
-  .gb-btn:active { transform: scale(0.96); }
+.welcomeBox,
+.postBox,
+.feedBox {
+  background: white;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--gb-border);
+  box-shadow: 0 1px 3px #00000012;
+}
 
-  .gb-btn-gold {
-    background: var(--gold);
-    color: #0f172a;
-  }
+.welcomeBox {
+  text-align: center;
+}
 
-  .gb-btn-gold:hover { background: var(--gold-hover); }
+#postText {
+  min-height: 110px;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--gb-border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 15px;
+}
 
-  .gb-btn-turq {
-    background: var(--turq-main);
-    color: #ffffff;
-  }
+#newsFeed {
+  line-height: 1.6;
+}
 
-  .gb-btn-outline {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-  }
+#homePage button {
+  cursor: pointer;
+}
 
-  /* Layout Shell */
-  .gb-container {
-    max-width: 1120px;
-    margin: 18px auto;
-    padding: 0 14px 60px;
-    display: grid;
-    grid-template-columns: 250px 1fr 270px;
-    gap: 16px;
-  }
-
-  @media (max-width: 900px) {
-    .gb-container {
-      grid-template-columns: 1fr;
-    }
-    .gb-side-col {
-      display: none;
-    }
-  }
-
-  .gb-card {
-    background: var(--surface);
-    border: 1px solid var(--border-soft);
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    margin-bottom: 14px;
-  }
-
-  .gb-nav-item {
+@media (max-width: 600px) {
+  .homeContainer {
     width: 100%;
-    text-align: left;
-    background: transparent;
-    border: none;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-main);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-  }
-
-  .gb-nav-item.active, .gb-nav-item:hover {
-    background: #e6f7f5;
-    color: var(--turq-dark);
-  }
-
-  /* Post Composer */
-  .gb-composer-textarea {
-    width: 100%;
-    min-height: 92px;
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 15px;
-    resize: vertical;
-    outline: none;
-  }
-
-  .gb-composer-textarea:focus {
-    border-color: var(--turq-main);
-  }
-
-  .gb-toolbar-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .gb-chip-btn {
-    background: #f1f5f9;
-    color: var(--text-main);
-    border: 1px solid #cbd5e1;
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .gb-chip-btn:hover {
-    border-color: var(--turq-main);
-    background: #e6f7f5;
-  }
-
-  .gb-emoji-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
+    margin: 10px auto;
     padding: 8px;
-    background: #f8fafc;
-    border-radius: 12px;
-    border: 1px solid var(--border-soft);
   }
 
-  .gb-emoji-btn {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 4px 8px;
-    font-size: 16px;
-    cursor: pointer;
+  #mainNavigation {
+    gap: 6px;
+    padding: 8px;
   }
 
-  /* Feed Post Card */
-  .gb-post-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-
-  .gb-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--turq-main), var(--turq-dark));
-    color: var(--gold);
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-  }
-
-  .gb-post-media {
-    margin-top: 10px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #0f172a;
-    text-align: center;
-  }
-
-  .gb-post-media img,
-  .gb-post-media video {
-    max-width: 100%;
-    max-height: 380px;
-    object-fit: contain;
-  }
-
-  .gb-post-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-soft);
-  }
-
-  /* ========================================================= */
-  /* INTEGRATED WRITING & MOBILE MEDIA EDITOR WINDOW MODAL       */
-  /* ========================================================= */
-  .gb-studio-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(4px);
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-  }
-
-  .gb-studio-modal.open {
-    display: flex;
-  }
-
-  .editor-app-window {
-    width: 100%;
-    max-width: 410px;
-    height: 760px;
-    max-height: 94vh;
-    background: #ffffff;
-    border-radius: 24px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
-    border: 2px solid var(--turq-main);
-    user-select: none;
-  }
-
-  .top-upload-bar {
-    background: #f8fafc;
-    padding: 8px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #e2e8f0;
+  #mainNavigation button {
+    padding: 9px 12px;
     font-size: 13px;
-    color: #1e293b;
   }
 
-  .upload-btn-group { display: flex; gap: 6px; align-items: center; }
+  .welcomeBox,
+  .postBox,
+  .feedBox {
+    padding: 14px;
+    border-radius: 10px;
+  }
+}
 
-  .mini-pill-btn {
-    background: var(--turquoise);
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 14px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
+  
+/* GREAT BOOK - GLOBAL FACEBOOK STYLE */
+
+button {
+  background: #1877f2;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #166fe5;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  background: #ffffff;
+  color: #1c1e21;
+  border: 1px solid #ccd0d5;
+  border-radius: 8px;
+  padding: 11px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #1877f2;
+  border-color: #1877f2;
+}
+
+#profile {
+  background: #ffffff;
+  color: #1c1e21;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 3px #00000018;
+}
+
+a {
+  color: #1877f2;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #1c1e21;
+}
+  
+/* GREAT BOOK - NEW HOME PAGE DESIGN */
+
+#homePage {
+  background: #f0f5ff;
+  color: #172554;
+  padding-bottom: 30px;
+  font-family: Arial, sans-serif;
+}
+
+#homePage > header {
+  background: linear-gradient(135deg, #0756c9, #278cff);
+  color: white;
+  padding: 28px 14px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 5px 18px #0756c933;
+}
+
+#mainNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  background: white;
+}
+
+#mainNavigation button {
+  padding: 12px 17px;
+  border: 1px solid #d9e7ff;
+  border-radius: 12px;
+  background: #f5f9ff;
+  color: #1764c0;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#mainNavigation button:hover {
+  background: #1764c0;
+  color: white;
+}
+
+.homeContainer {
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.welcomeBox {
+  background: linear-gradient(135deg, #0756c9, #54a8ff);
+  color: white;
+  padding: 48px 20px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 8px 24px #0756c933;
+  margin-bottom: 22px;
+}
+
+.welcomeBox h2 {
+  font-size: 30px;
+  margin: 0 0 14px;
+}
+
+.welcomeBox p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.postBox,
+.feedBox {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px #183b6815;
+  border: 1px solid #e2eaf5;
+}
+
+.postBox h2,
+.feedBox h2 {
+  color: #174b91;
+  font-size: 25px;
+}
+
+#postText {
+  width: 100%;
+  min-height: 125px;
+  border: 1px solid #cbdcf2;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+#createPostBtn {
+  margin-top: 12px;
+  padding: 13px 23px;
+  border-radius: 10px;
+  background: #1769d2;
+  color: white;
+  font-size: 16px;
+}
+
+#newsFeed {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #homePage > header {
+    font-size: 27px;
+    padding: 23px 10px;
   }
 
-  .screen { display: none; flex-direction: column; height: 100%; width: 100%; }
-  .screen.active { display: flex; }
-
-  .preview-media-area {
-    flex: 1;
-    background: #f3f4f6;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    position: relative;
+  #mainNavigation {
+    gap: 7px;
+    padding: 12px 6px;
   }
 
-  .preview-media-area img,
-  .preview-media-area video {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .gallery-bottom-bar {
-    height: 68px;
-    background: #ffffff;
-    border-top: 1px solid #e5e7eb;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 0 10px;
-  }
-
-  .gal-icon-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1f2937;
-  }
-
-  .gal-icon-btn.liked svg { fill: #ef4444; stroke: #ef4444; }
-
-  .dark-editor { background: var(--bg-dark); color: var(--text-light); }
-
-  .editor-top-header {
-    height: 54px;
-    padding: 0 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-    z-index: 20;
-  }
-
-  .header-text-btn {
-    background: none;
-    border: none;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 6px 8px;
-  }
-
-  .header-text-btn.save-btn { color: var(--gold-accent); }
-
-  .quality-pill {
-    background: var(--btn-dark);
-    color: #e5e7eb;
-    border: none;
-    padding: 6px 16px;
-    border-radius: 20px;
+  #mainNavigation button {
+    padding: 10px 12px;
     font-size: 13px;
-    cursor: pointer;
   }
 
-  .quality-popover {
-    display: none;
-    position: absolute;
-    top: 56px;
-    left: 16px;
-    right: 16px;
-    background: #232325;
-    border-radius: 18px;
-    padding: 16px;
-    z-index: 50;
-    border: 1px solid #333;
-  }
-  .quality-popover.open { display: block; }
-  .q-label { font-size: 13px; color: #e5e7eb; margin-bottom: 8px; font-weight: 600; }
-  .segmented-row { display: flex; background: #3a3a3c; border-radius: 10px; padding: 3px; margin-bottom: 14px; }
-  .seg-opt { flex: 1; background: none; border: none; color: #fff; padding: 7px 4px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer; }
-  .seg-opt.active { background: var(--gold-accent); color: #000; }
-  .est-size-text { font-size: 12px; color: #9ca3af; }
-
-  .canvas-stage {
-    flex: 1;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    padding: 10px;
+  .welcomeBox {
+    padding: 36px 15px;
   }
 
-  #photoCanvas { max-width: 100%; max-height: 100%; touch-action: none; }
-
-  .crop-overlay-box {
-    display: none;
-    position: absolute;
-    border: 2px solid #ffffff;
-    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
-    pointer-events: none;
-  }
-  .crop-overlay-box.active { display: block; }
-  .crop-grid-lines { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
-  .crop-grid-lines div { border: 0.5px solid rgba(255, 255, 255, 0.35); }
-  .crop-corner { position: absolute; width: 16px; height: 16px; border-color: #ffffff; border-style: solid; }
-  .c-tl { top: -3px; left: -3px; border-width: 4px 0 0 4px; }
-  .c-tr { top: -3px; right: -3px; border-width: 4px 4px 0 0; }
-  .c-bl { bottom: -3px; left: -3px; border-width: 0 0 4px 4px; }
-  .c-br { bottom: -3px; right: -3px; border-width: 0 4px 4px 0; }
-
-  .floating-text-node {
-    position: absolute;
-    top: 45%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border: 1.5px solid #ffffff;
-    padding: 8px 16px;
-    min-width: 120px;
-    text-align: center;
-    cursor: move;
-    z-index: 15;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 6px;
+  .welcomeBox h2 {
+    font-size: 25px;
   }
 
-  .floating-text-content { color: #ffffff; font-size: 18px; font-weight: 700; outline: none; user-select: text; }
-
-  .txt-badge-btn {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #ffffff;
-    color: #000000;
-    border: none;
-    font-size: 11px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+  .postBox,
+  .feedBox {
+    padding: 17px;
   }
-  .txt-dup { top: -12px; left: -12px; }
-  .txt-del { top: -12px; right: -12px; }
-  .txt-resize { bottom: -12px; right: -12px; }
+}
+  
+/* GREAT BOOK LOGIN DESIGN */
 
-  .undo-redo-bar { height: 42px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; }
-  .ur-left { display: flex; gap: 18px; }
-  .icon-action-btn { background: none; border: none; color: #9ca3af; cursor: pointer; padding: 4px; }
-  .icon-action-btn.enabled { color: #ffffff; }
+#authForm {
+  background: white;
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 28px 22px;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(20, 70, 130, 0.12);
+  border: 1px solid #e2eaf5;
+  box-sizing: border-box;
+}
 
-  .tool-drawer { background: #000000; padding: 6px 0 10px 0; }
-  .tools-scroll-row { display: flex; gap: 14px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; }
-  .tools-scroll-row::-webkit-scrollbar { display: none; }
-  .tool-circle-item { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 58px; cursor: pointer; }
-  .tool-circle { width: 50px; height: 50px; border-radius: 50%; background: var(--btn-dark); display: flex; align-items: center; justify-content: center; color: #ffffff; }
-  .tool-circle-item.active .tool-circle { background: var(--gold-accent); color: #000000; }
-  .tool-label { font-size: 11px; color: #d1d5db; }
+#authForm h2 {
+  text-align: center;
+  color: #0756c9;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
 
-  .bottom-tabs-bar { height: 44px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #18181b; }
-  .cat-tab { background: none; border: none; color: #9ca3af; font-size: 14px; font-weight: 500; cursor: pointer; padding: 8px 10px; }
-  .cat-tab.active { color: var(--gold-accent); font-weight: 700; }
+#authForm input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #cbdcf2;
+  border-radius: 11px;
+  font-size: 16px;
+}
 
-  .sub-panel { display: none; flex-direction: column; padding: 0 14px 10px 14px; }
-  .sub-panel.active { display: flex; }
+#authForm #submitBtn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 11px;
+  background: #1769d2;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
 
-  .crop-ruler-row { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px 0; }
-  .rotation-slider { flex: 1; accent-color: var(--gold-accent); }
-  .ratio-cards-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
-  .ratio-cards-row::-webkit-scrollbar { display: none; }
-  .ratio-card { min-width: 72px; height: 64px; background: var(--btn-dark); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #e5e7eb; font-size: 11px; cursor: pointer; border: 1.5px solid transparent; }
-  .ratio-card.active { background: var(--gold-accent); color: #000000; font-weight: 700; }
+#authForm #switchLink,
+#authForm #forgotPassword {
+  color: #1769d2;
+  font-weight: bold;
+}
 
-  .text-style-card { min-width: 66px; height: 60px; background: var(--btn-dark); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid transparent; }
-  .text-style-card.active { border-color: var(--gold-accent); }
-  .bubble-badge { background: #e5e7eb; color: #000; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+@media (max-width: 480px) {
+  #authForm {
+    width: calc(100% - 24px);
+    padding: 23px 17px;
+  }
+}
+  
+/* GREAT BOOK PAGE BACKGROUND */
 
-  .subpanel-footer { height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
-  .slider-control-box { display: flex; flex-direction: column; gap: 8px; padding: 6px 4px 10px 4px; }
-  .slider-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #d1d5db; }
-  .slider-row span { width: 72px; }
-  .slider-row input { flex: 1; accent-color: var(--gold-accent); }
+body {
+  background: linear-gradient(135deg, #eaf3ff, #f7faff);
+  color: #172554;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
 
-  .color-dots-row { display: flex; gap: 10px; justify-content: center; margin: 6px 0; }
-  .c-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+body > header {
+  background: linear-gradient(135deg, #0756c9, #278cff);
+  color: white;
+  text-align: center;
+  padding: 24px 12px;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px #0756c933;
+}
+  
+/* HIDE LARGE WELCOME BANNER */
+#homePage .welcomeBox {
+  display: none;
+}
+  
+/* GREAT BOOK FACEBOOK STYLE NAVIGATION */
 
-  .video-mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 16px; }
-  .v-mode-btn { height: 72px; border-radius: 16px; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .v-mode-auto { background: linear-gradient(135deg, #d9f99d 0%, #6ee7b7 100%); color: #064e3b; }
-  .v-mode-custom { background: var(--btn-dark); color: #ffffff; }
-  .v-cats-row { display: flex; justify-content: space-between; padding: 8px 16px; font-size: 13px; color: #9ca3af; }
-  .v-cats-row span.active { color: var(--gold-accent); font-weight: 700; }
-  .templates-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 16px 14px 16px; overflow-y: auto; }
-  .tpl-card { background: var(--panel-dark); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #27272a; }
-  .tpl-thumb { height: 78px; border-radius: 10px; margin-bottom: 6px; background-size: cover; background-position: center; }
-  .tpl-footer { display: flex; justify-content: space-between; align-items: center; }
-  .tpl-use-btn { background: #3f3f46; color: #fff; border: none; padding: 4px 10px; border-radius: 12px; font-size: 11px; cursor: pointer; }
+#mainNavigation {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 8px;
+  padding: 10px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
 
-  .v-player-box { flex: 1; display: flex; justify-content: center; align-items: center; background: #000; position: relative; overflow: hidden; }
-  .v-player-box video { max-width: 100%; max-height: 100%; }
-  .v-overlay-text { position: absolute; bottom: 20px; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 12px; border-radius: 8px; font-size: 14px; display: none; }
-  .v-transport-bar { height: 44px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; }
-  .time-pill { background: var(--btn-dark); padding: 4px 12px; border-radius: 16px; font-size: 12px; color: #e5e7eb; }
-  .play-circle-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--btn-dark); border: none; color: #fff; cursor: pointer; }
-  .timeline-tracks-area { height: 165px; background: #09090b; position: relative; padding: 10px 12px 10px 92px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #18181b; }
-  .playhead-line { position: absolute; top: 6px; bottom: 6px; left: 50%; width: 2px; background: #ffffff; z-index: 10; }
-  .mute-track-btn { position: absolute; left: 12px; top: 14px; background: none; border: none; color: #9ca3af; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
-  .track-strip { height: 36px; border-radius: 8px; background: #27272a; display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: #a1a1aa; cursor: pointer; }
-  .track-strip.video-clip { border: 2px solid var(--gold-accent); background: linear-gradient(90deg, #374151, #4b5563, #1f2937); color: #fff; font-weight: 600; }
+#mainNavigation button {
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background: #f0f2f5;
+  color: #1764c0;
+  font-size: 14px;
+}
+
+#mainNavigation button:hover {
+  background: #dceaff;
+  color: #0756c9;
+}
+  
+/* GREAT BOOK SEARCH DESIGN */
+
+.greatBookSearch {
+  display: flex;
+  gap: 8px;
+  padding: 13px;
+  margin: 12px auto;
+  max-width: 750px;
+  background: white;
+  border: 1px solid #dce7f5;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #173b6810;
+}
+
+.greatBookSearch input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d5e1f0;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.greatBookSearch button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #1769d2;
+  color: white;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .greatBookSearch {
+    margin: 10px;
+  }
+}
+  
 </style>
 </head>
+
 <body>
 
-<header class="gb-topbar">
-  <div class="gb-brand" onclick="switchFeedTab('feed')">
-    <span>GREAT BOOK</span>
-    <span class="gb-brand-badge">TURQ + GOLD</span>
-  </div>
-  <div class="gb-top-actions">
-    <button class="gb-btn gb-btn-gold" onclick="openMediaStudioModal('photo')">✏️ Writing & Media Studio</button>
-    <span id="gbSyncBadge" style="font-size:11px; opacity:0.9;">Supabase Ready</span>
-  </div>
-</header>
+<header>Great Book</header>
 
-<div class="gb-container">
-  <!-- Left Navigation -->
-  <aside class="gb-side-col">
-    <div class="gb-card">
-      <button class="gb-nav-item active" id="nav-feed" onclick="switchFeedTab('feed')">🏠 Home Feed</button>
-      <button class="gb-nav-item" id="nav-profile" onclick="switchFeedTab('profile')">👤 My Profile</button>
-      <button class="gb-nav-item" id="nav-pages" onclick="switchFeedTab('pages')">📄 Pages</button>
-      <button class="gb-nav-item" id="nav-groups" onclick="switchFeedTab('groups')">👥 Groups</button>
-    </div>
-  </aside>
+<div class="container">
 
-  <!-- Center Main Column -->
-  <main>
-    <!-- Shared Post Composer -->
-    <div class="gb-card" id="mainComposerCard">
-      <textarea id="gbPostInput" class="gb-composer-textarea" placeholder="What's on your mind? / آپ کے ذہن میں کیا ہے؟"></textarea>
+  <!-- LOGIN AND SIGNUP -->
+  <div id="authForm">
 
-      <div id="gbAttachedMediaPreview" style="display:none; margin-top:10px; position:relative; background:#0f172a; border-radius:12px; padding:8px; text-align:center;">
-        <img id="gbComposerImgPreview" style="display:none; max-height:220px; border-radius:8px;" alt="Attached Photo">
-        <video id="gbComposerVidPreview" style="display:none; max-height:220px; border-radius:8px;" controls></video>
-        <div style="margin-top:8px; display:flex; gap:8px; justify-content:center;">
-          <button class="gb-chip-btn" onclick="openMediaStudioModal(attachedMedia.type || 'photo')">🎨 Edit in Studio</button>
-          <button class="gb-chip-btn" onclick="clearAttachedMedia()">✕ Remove</button>
-        </div>
-      </div>
+    <h2 id="heading">Welcome Back!</h2>
 
-      <div class="gb-toolbar-row">
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="gb-chip-btn" onclick="toggleUrduMode()">اردو / English</button>
-          <button class="gb-chip-btn" onclick="toggleEmojiBar()">😊 Emoji</button>
-          <button class="gb-chip-btn" onclick="openMediaStudioModal('photo')">🖼️ Media Editor</button>
-        </div>
-        <button class="gb-btn gb-btn-turq" onclick="publishPost()">Publish Post</button>
-      </div>
+    <p style="text-align:center" id="description">
+      Login to your Great Book account
+    </p>
 
-      <div class="gb-emoji-bar" id="gbEmojiBar" style="display:none;"></div>
+    <input id="email" type="email"
+      placeholder="Email Address" required>
+
+    <input id="password" type="password"
+      placeholder="Password (minimum 6 characters)"
+      required>
+
+    <button id="submitBtn" type="button">
+      Log In
+    </button>
+<div style="text-align:center; margin:15px;">
+  <a id="forgotPassword" href="#">
+    Forgot Password?
+  </a>
+</div>
+    <div class="switch">
+      <span id="switchText">
+        Don't have an account?
+      </span>
+      <a id="switchLink">Sign Up</a>
     </div>
 
-    <!-- Dynamic Feed / Profile / Pages / Groups Container -->
-    <div id="gbFeedList"></div>
+  </div>
+
+<!-- EMAIL OTP VERIFICATION -->
+<div id="otpForm" class="hidden">
+
+  <h2>Verify Your Email</h2>
+
+  <p>Enter the 6-digit code sent to your email.</p>
+
+  <input
+    id="otpCode"
+    type="text"
+    inputmode="numeric"
+    maxlength="6"
+    placeholder="Enter 6-digit code"
+  >
+
+  <button id="verifyOtpBtn" type="button">
+    Verify Email
+  </button>
+<button id="resendOtpBtn" type="button">
+  Resend Code
+</button>
+  <button id="backToLoginBtn" type="button">
+  Back to Login
+  </button>
+  <p id="otpMessage"></p>
+
+</div>
+  
+  <!-- RESET PASSWORD -->
+  <div id="resetPasswordForm" class="hidden">
+
+    <h2>Reset Your Password</h2>
+
+    <p style="text-align:center">
+      Enter your new password
+    </p>
+
+    <input id="newPassword" type="password"
+      placeholder="New Password (minimum 6 characters)">
+
+    <button id="updatePasswordBtn" type="button">
+      Update Password
+    </button>
+
+    <p id="resetMessage"></p>
+
+  </div>
+  
+  <!-- USER PROFILE -->
+  <div id="profile" class="hidden">
+
+    <h2>My Profile</h2>
+
+    <p id="userEmail"
+      style="text-align:center; overflow-wrap:anywhere;">
+    </p>
+
+    <input id="fullName" type="text"
+      placeholder="Enter Your Full Name">
+
+    <textarea id="aboutMe"
+      placeholder="Tell us about yourself"
+      style="height:100px; resize:vertical;">
+    </textarea>
+
+    <button id="saveProfileBtn" type="button">
+      Save Profile
+    </button>
+
+    <p id="profileMessage"></p>
+
+    <button id="logoutBtn" type="button">
+      Log Out
+    </button>
+
+  </div>
+
+<!-- GREAT BOOK HOME PAGE -->
+<div id="homePage" class="hidden">
+
+  <header>
+    Great Book
+  </header>
+
+<div class="greatBookSearch">
+  <input
+    id="greatBookSearchInput"
+    type="search"
+    placeholder="Search Great Book..."
+  >
+  <button id="greatBookSearchBtn" type="button">
+    Search
+  </button>
+</div>
+  
+  <nav id="mainNavigation">
+    <button type="button">Home</button>
+    <button id="friendsBtn" type="button">Friends</button>
+    <button type="button">Groups</button>
+    <button type="button">Pages</button>
+    <button type="button">Great Reels</button>
+    <button type="button">Great Dreams</button>
+    
+<button id="myProfileBtn" type="button">
+  My Profile
+</button>
+  </nav>
+
+<!-- GREAT BOOK FRIENDS SECTION -->
+<section id="friendsSection" class="hidden">
+
+  <h2>Great Book Friends</h2>
+
+  <div class="friendsSearch">
+    <input
+      id="friendsSearchInput"
+      type="search"
+      placeholder="Search people on Great Book..."
+    >
+
+    <button id="friendsSearchBtn" type="button">
+      Search
+    </button>
+  </div>
+
+  <div id="friendsSearchResults"></div>
+
+  <div class="friendsTabs">
+    <button id="receivedRequestsBtn" type="button">
+      Received Requests
+    </button>
+
+    <button id="sentRequestsBtn" type="button">
+      Sent Requests
+    </button>
+
+    <button id="friendsListBtn" type="button">
+      My Friends
+    </button>
+  </div>
+
+  <div id="friendsContent">
+    Select an option to view your friends.
+  </div>
+
+</section>
+<!-- END GREAT BOOK FRIENDS SECTION -->
+  
+  <main class="homeContainer">
+
+    <section class="welcomeBox">
+      <h2>Welcome to Great Book!</h2>
+      <p>Your world, your friends, your community.</p>
+    </section>
+
+    <section class="postBox">
+      <h2>Create a Post</h2>
+      <textarea id="postText"
+        placeholder="What's on your mind?">
+      </textarea>
+      <button id="createPostBtn" type="button">
+        Create Post
+      </button>
+    </section>
+
+    <section class="feedBox">
+      <h2>News Feed</h2>
+      <div id="newsFeed">
+        <p>Welcome to your Great Book News Feed!</p>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Right Sidebar -->
-  <aside class="gb-side-col">
-    <div class="gb-card">
-      <h4 style="margin-bottom:8px; color:var(--turq-dark);">Studio & Cloud Status</h4>
-      <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
-        • Writing & Media Studio connected to Post Composer.<br>
-        • Supabase sync & <code>posts-media</code> bucket upload enabled.<br>
-        • Post delete syncs with local storage & Supabase.
-      </p>
-    </div>
-  </aside>
+</div>
+<!-- END GREAT BOOK HOME PAGE -->
+  
+  <p id="message"></p>
+
 </div>
 
-<!-- ========================================================= -->
-<!-- WRITING & MOBILE MEDIA EDITOR MODAL                       -->
-<!-- ========================================================= -->
-<div class="gb-studio-modal" id="gbMediaStudioModal">
-  <div class="editor-app-window">
+<script type="module">
 
-    <!-- Quick Media Switcher / File Loader -->
-    <div class="top-upload-bar">
-      <span><strong>Media Studio</strong></span>
-      <div class="upload-btn-group">
-        <button class="mini-pill-btn" onclick="document.getElementById('imgInput').click()">+ Photo</button>
-        <button class="mini-pill-btn" style="background:#d97706;" onclick="document.getElementById('vidInput').click()">+ Video</button>
-        <button class="mini-pill-btn" style="background:#334155;" onclick="closeMediaStudioModal()">✕</button>
-        <input type="file" id="imgInput" accept="image/*" hidden onchange="loadUserPhoto(event)">
-        <input type="file" id="vidInput" accept="video/*" hidden onchange="loadUserVideo(event)">
-      </div>
-    </div>
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-    <!-- SCREEN 1: GALLERY VIEW WITH 5 BOTTOM ICONS -->
-    <div id="screenGallery" class="screen active">
-      <div class="preview-media-area">
-        <img id="galleryPreviewImg" src="https://images.unsplash.com/photo-1596073419667-9d77d59f033f?auto=format&fit=crop&w=700&q=80" alt="Preview">
-        <video id="galleryPreviewVid" style="display:none;" controls loop playsinline></video>
-      </div>
+// Your existing Supabase details
+const SUPABASE_URL =
+'https://iwxxvprwcmvjcqfcgwlm.supabase.co';
 
-      <div class="gallery-bottom-bar">
-        <button class="gal-icon-btn" title="Attach to Post" onclick="attachEditedMediaToPost()">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-            <polyline points="16 6 12 2 8 6"/>
-            <line x1="12" y1="2" x2="12" y2="15"/>
-          </svg>
-        </button>
+const SUPABASE_KEY =
+'sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
 
-        <button class="gal-icon-btn" title="Edit" onclick="openEditorFromPencil()">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
-            <line x1="2" y1="22" x2="22" y2="22"/>
-          </svg>
-        </button>
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-        <button class="gal-icon-btn" id="heartBtn" title="Favorite" onclick="this.classList.toggle('liked')">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-        </button>
+let isSignup = false;
 
-        <button class="gal-icon-btn" title="Reset" onclick="resetMedia()">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="3 6 5 6 21 6"/>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-          </svg>
-        </button>
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const message = document.getElementById('message');
+const authForm = document.getElementById('authForm');
+const profile = document.getElementById('profile');
 
-        <button class="gal-icon-btn" title="Use in Post" onclick="attachEditedMediaToPost()">
-          <span style="font-size:12px; font-weight:800; color:var(--turq-dark);">Use ✓</span>
-        </button>
-      </div>
-    </div>
+function showMessage(text, color = '#2864dc') {
+  message.textContent = text;
+  message.style.color = color;
+}
 
-    <!-- SCREEN 2: PHOTO EDITOR -->
-    <div id="screenPhotoEditor" class="screen dark-editor">
-      <div class="editor-top-header" id="photoMainHeader">
-        <button class="header-text-btn" onclick="switchScreen('screenGallery')">Cancel</button>
-        <button class="quality-pill" onclick="toggleQualityModal()">Quality ▾</button>
-        <button class="header-text-btn save-btn" onclick="saveEditedPhoto()">Save</button>
-      </div>
+function showProfileMessage(text, color = '#2864dc') {
+  const result = document.getElementById('profileMessage');
+  result.textContent = text;
+  result.style.color = color;
+}
 
-      <div class="editor-top-header" id="photoSubHeader" style="display:none; justify-content:center;">
-        <span id="subHeaderTitle" style="font-size:17px; font-weight:600;">Crop</span>
-      </div>
+function showLogin() {
+  profile.classList.add('hidden');
 
-      <div class="quality-popover" id="qualityPopover">
-        <div class="q-label">Quality</div>
-        <div class="segmented-row" id="qualityGroup">
-          <button class="seg-opt" onclick="selectQuality(this, 0.4)">Low</button>
-          <button class="seg-opt" onclick="selectQuality(this, 0.65)">Medium</button>
-          <button class="seg-opt" onclick="selectQuality(this, 0.85)">High</button>
-          <button class="seg-opt active" onclick="selectQuality(this, 1.0)">Best</button>
-        </div>
+  document.getElementById('homePage')
+  .classList.add('hidden');
 
-        <div class="q-label">Size</div>
-        <div class="segmented-row" id="sizeGroup">
-          <button class="seg-opt" onclick="selectSize(this, 0.2)">20%</button>
-          <button class="seg-opt" onclick="selectSize(this, 0.4)">40%</button>
-          <button class="seg-opt" onclick="selectSize(this, 0.6)">60%</button>
-          <button class="seg-opt" onclick="selectSize(this, 0.8)">80%</button>
-          <button class="seg-opt active" onclick="selectSize(this, 1.0)">100%</button>
-        </div>
+  document.getElementById('otpForm')
+  .classList.add('hidden');
 
-        <div class="est-size-text" id="estSizeDisplay">Estimated size: 923KB - 1080 × 1945 px</div>
-      </div>
+  document.getElementById('otpCode').value = '';
 
-      <div class="canvas-stage" id="canvasStage" onclick="closeQualityModal()">
-        <canvas id="photoCanvas"></canvas>
+  document.getElementById('otpMessage').textContent = '';
 
-        <div class="crop-overlay-box" id="cropOverlay">
-          <div class="crop-corner c-tl"></div>
-          <div class="crop-corner c-tr"></div>
-          <div class="crop-corner c-bl"></div>
-          <div class="crop-corner c-br"></div>
-          <div class="crop-grid-lines">
-            <div></div><div></div><div></div>
-            <div></div><div></div><div></div>
-            <div></div><div></div><div></div>
-          </div>
-        </div>
+  authForm.classList.remove('hidden');
 
-        <div class="floating-text-node" id="floatingTextBox" style="display:none;">
-          <button class="txt-badge-btn txt-dup" title="Duplicate" onclick="duplicateText()">+1</button>
-          <button class="txt-badge-btn txt-del" title="Remove" onclick="closeSubPanel()">✕</button>
-          <div class="floating-text-content" id="editableTextDiv" contenteditable="true">Enter text</div>
-          <button class="txt-badge-btn txt-resize" title="Resize" onclick="cycleTextSize()">⤢</button>
-        </div>
-      </div>
+  document.getElementById('fullName').value = '';
+  document.getElementById('aboutMe').value = '';
 
-      <div class="undo-redo-bar" id="undoRedoRow">
-        <div class="ur-left">
-          <button class="icon-action-btn enabled" title="Undo" onclick="undoCanvas()">↶</button>
-          <button class="icon-action-btn" title="Redo" onclick="redoCanvas()">↷</button>
-        </div>
-        <button class="icon-action-btn enabled" title="Hold to Compare Original"
-          onmousedown="showOriginalTemp(true)" onmouseup="showOriginalTemp(false)"
-          ontouchstart="showOriginalTemp(true)" ontouchend="showOriginalTemp(false)">Compare</button>
-      </div>
+  showProfileMessage('');
+}
+async function loadProfile(user) {
 
-      <div class="tool-drawer" id="mainToolsDrawer">
-        <div class="tools-scroll-row" id="basicToolsList">
-          <div class="tool-circle-item" onclick="applyAutoEnhance(this)">
-            <div class="tool-circle">✨</div>
-            <span class="tool-label">Auto</span>
-          </div>
-          <div class="tool-circle-item" onclick="openSubTool('cropPanel', 'Crop')">
-            <div class="tool-circle">✂️</div>
-            <span class="tool-label">Crop</span>
-          </div>
-          <div class="tool-circle-item" onclick="openSubTool('filterPanel', 'Filter')">
-            <div class="tool-circle">🎨</div>
-            <span class="tool-label">Filter</span>
-          </div>
-          <div class="tool-circle-item" onclick="openSubTool('adjustPanel', 'Adjust')">
-            <div class="tool-circle">🎚️</div>
-            <span class="tool-label">Adjust</span>
-          </div>
-          <div class="tool-circle-item" onclick="openSubTool('doodlePanel', 'Doodle')">
-            <div class="tool-circle">🖍️</div>
-            <span class="tool-label">Doodle</span>
-          </div>
-          <div class="tool-circle-item" onclick="openSubTool('textPanel', 'Text')">
-            <div class="tool-circle">T</div>
-            <span class="tool-label">Text</span>
-          </div>
-          <div class="tool-circle-item" onclick="openSubTool('mosaicPanel', 'Mosaic')">
-            <div class="tool-circle">▦</div>
-            <span class="tool-label">Mosaic</span>
-          </div>
-        </div>
+  showProfileMessage('Loading profile...');
 
-        <div class="bottom-tabs-bar">
-          <button class="cat-tab" onclick="selectCategoryTab(this)">AI</button>
-          <button class="cat-tab active" onclick="selectCategoryTab(this)">Basic</button>
-          <button class="cat-tab" onclick="selectCategoryTab(this)">Create</button>
-          <button class="cat-tab" onclick="selectCategoryTab(this)">Beautify</button>
-        </div>
-      </div>
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('full_name, about')
+    .eq('id', user.id)
+    .maybeSingle();
 
-      <!-- Crop Sub-Panel -->
-      <div class="sub-panel" id="cropPanel">
-        <div class="crop-ruler-row">
-          <button class="icon-action-btn enabled" title="Mirror Flip" onclick="flipImageHorizontal()">⇄</button>
-          <input type="range" class="rotation-slider" id="rotateSlider" min="-45" max="45" value="0" oninput="rotateImageAngle(this.value)">
-          <button class="icon-action-btn enabled" title="Rotate 90°" onclick="rotate90Deg()">↻</button>
-        </div>
-        <div class="ratio-cards-row">
-          <div class="ratio-card active" onclick="setCropRatio(this, 'custom')"><span>[ ]</span><span>Custom</span></div>
-          <div class="ratio-card" onclick="setCropRatio(this, 'orig')"><span>▭</span><span>Original</span></div>
-          <div class="ratio-card" onclick="setCropRatio(this, '9:16')"><span>▯</span><span>Full screen</span></div>
-          <div class="ratio-card" onclick="setCropRatio(this, '16:9')"><span>▭</span><span>16:9</span></div>
-          <div class="ratio-card" onclick="setCropRatio(this, '1:1')"><span>□</span><span>1:1</span></div>
-        </div>
-        <div class="subpanel-footer">
-          <button class="header-text-btn" onclick="closeSubPanel()">✕</button>
-          <span style="color:var(--gold-accent); font-weight:600;">Crop</span>
-          <button class="header-text-btn" onclick="applyCropAction()">✓</button>
-        </div>
-      </div>
-
-      <!-- Filter Sub-Panel -->
-      <div class="sub-panel" id="filterPanel">
-        <div class="ratio-cards-row">
-          <div class="ratio-card active" onclick="applyFilterPreset(this, 'none')">Original</div>
-          <div class="ratio-card" onclick="applyFilterPreset(this, 'contrast(1.2) saturate(1.3)')">Vivid</div>
-          <div class="ratio-card" onclick="applyFilterPreset(this, 'sepia(0.45) contrast(1.1)')">Warm</div>
-          <div class="ratio-card" onclick="applyFilterPreset(this, 'grayscale(1)')">B & W</div>
-          <div class="ratio-card" onclick="applyFilterPreset(this, 'hue-rotate(25deg) saturate(1.25)')">Fresh</div>
-        </div>
-        <div class="subpanel-footer">
-          <button class="header-text-btn" onclick="closeSubPanel()">✕</button>
-          <span style="font-size:14px; color:var(--gold-accent);">Filters</span>
-          <button class="header-text-btn" onclick="commitCanvasState(); closeSubPanel()">✓</button>
-        </div>
-      </div>
-
-      <!-- Adjust Sub-Panel -->
-      <div class="sub-panel" id="adjustPanel">
-        <div class="slider-control-box">
-          <div class="slider-row"><span>Brightness</span><input type="range" id="adjBright" min="50" max="150" value="100" oninput="updateLiveAdjustments()"></div>
-          <div class="slider-row"><span>Contrast</span><input type="range" id="adjContrast" min="50" max="150" value="100" oninput="updateLiveAdjustments()"></div>
-          <div class="slider-row"><span>Saturation</span><input type="range" id="adjSaturate" min="0" max="200" value="100" oninput="updateLiveAdjustments()"></div>
-        </div>
-        <div class="subpanel-footer">
-          <button class="header-text-btn" onclick="closeSubPanel()">✕</button>
-          <span style="font-size:14px; color:var(--gold-accent);">Adjust</span>
-          <button class="header-text-btn" onclick="commitCanvasState(); closeSubPanel()">✓</button>
-        </div>
-      </div>
-
-      <!-- Doodle & Mosaic Sub-Panel -->
-      <div class="sub-panel" id="doodlePanel">
-        <div class="color-dots-row">
-          <div class="c-dot" style="background:#facc15;" onclick="setBrushColor('#facc15')"></div>
-          <div class="c-dot" style="background:#ef4444;" onclick="setBrushColor('#ef4444')"></div>
-          <div class="c-dot" style="background:#0d9488;" onclick="setBrushColor('#0d9488')"></div>
-          <div class="c-dot" style="background:#ffffff;" onclick="setBrushColor('#ffffff')"></div>
-          <div class="c-dot" style="background:#000000;" onclick="setBrushColor('#000000')"></div>
-        </div>
-        <div class="slider-row" style="padding:4px 10px;">
-          <span>Brush Size</span>
-          <input type="range" id="brushSizeInput" min="2" max="24" value="6">
-        </div>
-        <div class="subpanel-footer">
-          <button class="header-text-btn" onclick="closeSubPanel()">✕</button>
-          <span style="font-size:14px; color:var(--gold-accent);" id="brushModeLabel">Draw on Image</span>
-          <button class="header-text-btn" onclick="commitCanvasState(); closeSubPanel()">✓</button>
-        </div>
-      </div>
-
-      <!-- Text Sub-Panel -->
-      <div class="sub-panel" id="textPanel">
-        <div class="ratio-cards-row">
-          <div class="text-style-card" onclick="styleTextNode('plain')"><span class="bubble-badge">✎</span></div>
-          <div class="text-style-card active" onclick="styleTextNode('box')"><span class="bubble-badge">T</span></div>
-          <div class="text-style-card" onclick="styleTextNode('pill')"><span class="bubble-badge">YE</span></div>
-          <div class="text-style-card" onclick="styleTextNode('turq')"><span class="bubble-badge" style="background:#0d9488; color:#fff;">HI</span></div>
-          <div class="text-style-card" onclick="styleTextNode('gold')"><span class="bubble-badge" style="background:#facc15; color:#000;">BY</span></div>
-        </div>
-        <div class="subpanel-footer">
-          <button class="header-text-btn" onclick="closeSubPanel()">✕</button>
-          <span style="font-size:12px; color:#9ca3af;">Drag text on photo</span>
-          <button class="header-text-btn" onclick="bakeTextToCanvas()">✓</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SCREEN 3: VIDEO EDITOR TEMPLATES -->
-    <div id="screenVideoHome" class="screen dark-editor">
-      <div class="editor-top-header">
-        <button class="header-text-btn" onclick="switchScreen('screenGallery')">←</button>
-        <span style="font-size:17px; font-weight:600;">Video editor</span>
-        <span style="width:28px;"></span>
-      </div>
-
-      <div class="video-mode-cards">
-        <button class="v-mode-btn v-mode-auto" onclick="openVideoTimeline('Auto AI')"><span>🎬 AI</span><span>Auto</span></button>
-        <button class="v-mode-btn v-mode-custom" onclick="openVideoTimeline('Custom')"><span>✂️</span><span>Custom</span></button>
-      </div>
-
-      <div class="v-cats-row">
-        <span class="active">Daily</span><span>Travel</span><span>Food</span><span>Mood</span><span>Montage</span>
-      </div>
-
-      <div class="templates-grid">
-        <div class="tpl-card">
-          <div class="tpl-thumb" style="background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=60');"></div>
-          <div style="font-size:13px; font-weight:600;">Atmosphere</div>
-          <div class="tpl-footer"><span style="font-size:11px; color:#9ca3af;">4 clips</span><button class="tpl-use-btn" onclick="openVideoTimeline('Atmosphere')">Use</button></div>
-        </div>
-        <div class="tpl-card">
-          <div class="tpl-thumb" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=60');"></div>
-          <div style="font-size:13px; font-weight:600;">Blues</div>
-          <div class="tpl-footer"><span style="font-size:11px; color:#9ca3af;">10 clips</span><button class="tpl-use-btn" onclick="openVideoTimeline('Blues')">Use</button></div>
-        </div>
-        <div class="tpl-card">
-          <div class="tpl-thumb" style="background-image:url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=60');"></div>
-          <div style="font-size:13px; font-weight:600;">Nostalgia</div>
-          <div class="tpl-footer"><span style="font-size:11px; color:#9ca3af;">9 clips</span><button class="tpl-use-btn" onclick="openVideoTimeline('Nostalgia')">Use</button></div>
-        </div>
-        <div class="tpl-card">
-          <div class="tpl-thumb" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=60');"></div>
-          <div style="font-size:13px; font-weight:600;">Timeless</div>
-          <div class="tpl-footer"><span style="font-size:11px; color:#9ca3af;">7 clips</span><button class="tpl-use-btn" onclick="openVideoTimeline('Timeless')">Use</button></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SCREEN 4: VIDEO TIMELINE EDITOR -->
-    <div id="screenVideoTimeline" class="screen dark-editor">
-      <div class="editor-top-header">
-        <button class="header-text-btn" onclick="switchScreen('screenVideoHome')">Back</button>
-        <button class="quality-pill">Quality ▾</button>
-        <button class="header-text-btn save-btn" onclick="attachEditedMediaToPost()">Use in Post</button>
-      </div>
-
-      <div class="v-player-box">
-        <video id="timelineVideoPlayer" playsinline loop></video>
-        <div class="v-overlay-text" id="videoOverlayCaption"></div>
-      </div>
-
-      <div class="v-transport-bar">
-        <div class="ur-left">
-          <button class="icon-action-btn enabled">↶</button>
-          <button class="icon-action-btn">↷</button>
-        </div>
-        <div class="time-pill" id="videoTimeLabel">0:00 | 0:15</div>
-        <button class="play-circle-btn" id="vPlayBtn" onclick="toggleTimelinePlay()">▶</button>
-      </div>
-
-      <div class="timeline-tracks-area">
-        <div class="playhead-line"></div>
-        <button class="mute-track-btn" onclick="toggleVideoMute(this)"><span>🔇</span><span>Sound off</span></button>
-        <div class="track-strip video-clip" id="vClipTrackLabel">Main Video Clip</div>
-        <div class="track-strip" onclick="addVideoTextLayer()">+ Tap to add text</div>
-        <div class="track-strip" onclick="alert('Background Music Track Added!')">+ Tap to add music</div>
-      </div>
-
-      <div class="bottom-tabs-bar">
-        <button class="cat-tab active" onclick="selectCategoryTab(this)">Editor</button>
-        <button class="cat-tab" onclick="applyVideoFilter(); selectCategoryTab(this)">Filters</button>
-        <button class="cat-tab" onclick="selectCategoryTab(this)">Enhance</button>
-        <button class="cat-tab" onclick="toggleVideoAspect(); selectCategoryTab(this)">Aspect ratio</button>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<script>
-  /* =========================================================
-     1. FIXED EMOJI CATEGORIES (Typos ' dizzy' & ' palm' fixed)
-  ========================================================= */
-  const WHATSAPP_EMOJI_CATEGORIES = {
-    smileys: ['😀', '😂', '😍', '🥰', '😎', '🤩', '🥳', '😭', '😡', '😵‍💫', '🤔', '🙌'],
-    nature: ['🌸', '🌹', '🌻', '🌴', '🌊', '🌙', '⭐', '🔥', '🌈', '🍀']
-  };
-
-  function renderEmojiBar() {
-    const bar = document.getElementById('gbEmojiBar');
-    const allEmojis = [...WHATSAPP_EMOJI_CATEGORIES.smileys, ...WHATSAPP_EMOJI_CATEGORIES.nature];
-    bar.innerHTML = allEmojis.map(em =>
-      `<button type="button" class="gb-emoji-btn" onclick="insertEmoji('${em}')">${em}</button>`
-    ).join('');
+  if (error) {
+    showProfileMessage(
+      'Could not load profile: ' + error.message,
+      'red'
+    );
+    return;
   }
 
-  function toggleEmojiBar() {
-    const bar = document.getElementById('gbEmojiBar');
-    bar.style.display = bar.style.display === 'none' ? 'flex' : 'none';
+  document.getElementById('fullName').value =
+    data?.full_name || '';
+
+  document.getElementById('aboutMe').value =
+    data?.about || '';
+
+  showProfileMessage('');
+}
+
+
+function showUser(user) {
+
+  authForm.classList.add('hidden');
+  profile.classList.add('hidden');
+document.getElementById('otpForm').classList.add('hidden');
+  document.getElementById('homePage')
+    .classList.remove('hidden');
+
+  document.getElementById('userEmail').textContent =
+    'Logged in as: ' + user.email;
+
+  showMessage('');
+
+  loadProfile(user);
+}
+
+// OPEN MY PROFILE
+
+document.getElementById('myProfileBtn')
+.addEventListener('click', async () => {
+
+  const { data, error } = await supabase.auth.getUser();
+
+  if (error || !data.user) {
+    showMessage('Please log in first.', 'red');
+    return;
   }
 
-  function insertEmoji(em) {
-    const ta = document.getElementById('gbPostInput');
-    ta.value += em;
-    ta.focus();
+  document.getElementById('homePage')
+    .classList.add('hidden');
+
+  profile.classList.remove('hidden');
+
+  loadProfile(data.user);
+
+});
+  
+// SWITCH BETWEEN LOGIN AND SIGNUP
+
+document.getElementById('switchLink')
+.addEventListener('click', () => {
+
+  isSignup = !isSignup;
+
+  document.getElementById('heading').textContent =
+    isSignup ? 'Create Your Account' : 'Welcome Back!';
+
+  document.getElementById('description').textContent =
+    isSignup
+      ? 'Join the Great Book community'
+      : 'Login to your Great Book account';
+
+  document.getElementById('submitBtn').textContent =
+    isSignup ? 'Sign Up' : 'Log In';
+
+  document.getElementById('switchText').textContent =
+    isSignup
+      ? 'Already have an account?'
+      : "Don't have an account?";
+
+  document.getElementById('switchLink').textContent =
+    isSignup ? 'Log In' : 'Sign Up';
+
+  showMessage('');
+});
+// BACK TO LOGIN FROM OTP
+
+document.getElementById('backToLoginBtn')
+.addEventListener('click', () => {
+
+  isSignup = false;
+
+  document.getElementById('heading').textContent =
+    'Welcome Back!';
+
+  document.getElementById('description').textContent =
+    'Login to your Great Book account';
+
+  document.getElementById('submitBtn').textContent =
+    'Log In';
+
+  document.getElementById('switchText').textContent =
+    "Don't have an account?";
+
+  document.getElementById('switchLink').textContent =
+    'Sign Up';
+
+  showLogin();
+  showMessage('');
+
+});
+ // FORGOT PASSWORD
+
+document.getElementById('forgotPassword')
+.addEventListener('click', async (event) => {
+
+  event.preventDefault();
+
+  const e = email.value.trim();
+
+  if (!e) {
+    showMessage('Please enter your email address first.', 'red');
+    return;
   }
 
-  function toggleUrduMode() {
-    const ta = document.getElementById('gbPostInput');
-    ta.classList.toggle('urdu-text');
+  showMessage('Sending password reset email...');
+
+  const { error } = await supabase.auth
+    .resetPasswordForEmail(e, {
+      redirectTo:
+      'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
+    });
+
+  if (error) {
+    showMessage(error.message, 'red');
+  } else {
+    showMessage(
+      'Password reset link sent! Please check your email.',
+      'green'
+    );
   }
 
-  /* =========================================================
-     2. SUPABASE CONFIG, LOAD, DELETE & posts-media BUCKET
-  ========================================================= */
-  const SUPABASE_CONFIG = {
-    url: window.GB_SUPABASE_URL || '',
-    anonKey: window.GB_SUPABASE_ANON_KEY || '',
-    bucket: 'posts-media'
-  };
+});
+  
+// LOGIN AND SIGNUP
+// VERIFY EMAIL OTP
 
-  function hasSupabaseConfig() {
-    return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+document.getElementById('verifyOtpBtn')
+.addEventListener('click', async () => {
+
+  const e = email.value.trim();
+  const token = document.getElementById('otpCode').value.trim();
+  const btn = document.getElementById('verifyOtpBtn');
+  const otpMessage = document.getElementById('otpMessage');
+
+  if (!/^\d{6}$/.test(token)) {
+    otpMessage.textContent = 'Please enter the 6-digit code.';
+    otpMessage.style.color = 'red';
+    return;
   }
 
-  async function uploadMediaToSupabaseBucket(fileOrBlob, filename) {
-    if (!hasSupabaseConfig()) return null;
-    try {
-      const safeName = `${Date.now()}_${filename || 'media.jpg'}`;
-      const uploadUrl = `${SUPABASE_CONFIG.url}/storage/v1/object/${SUPABASE_CONFIG.bucket}/${safeName}`;
-      const res = await fetch(uploadUrl, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_CONFIG.anonKey,
-          'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
-          'Content-Type': fileOrBlob.type || 'application/octet-stream',
-          'x-upsert': 'true'
-        },
-        body: fileOrBlob
-      });
-      if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
-      return `${SUPABASE_CONFIG.url}/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/${safeName}`;
-    } catch (err) {
-      console.warn('Supabase posts-media upload fallback:', err);
-      return null;
+  btn.disabled = true;
+  otpMessage.textContent = 'Verifying your email...';
+
+  try {
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: e,
+      token: token,
+      type: 'signup'
+    });
+
+    if (error) {
+      otpMessage.textContent = error.message;
+      otpMessage.style.color = 'red';
+    } else {
+      document.getElementById('otpForm').classList.add('hidden');
+      showUser(data.user);
+      showMessage('Email verified successfully!', 'green');
     }
+
+  } catch (error) {
+    otpMessage.textContent = error.message;
+    otpMessage.style.color = 'red';
+  } finally {
+    btn.disabled = false;
+  }
+  });
+// RESEND EMAIL OTP
+
+document.getElementById('resendOtpBtn')
+.addEventListener('click', async () => {
+
+  const e = email.value.trim();
+  const btn = document.getElementById('resendOtpBtn');
+  const otpMessage = document.getElementById('otpMessage');
+
+  if (!e) {
+    otpMessage.textContent = 'Email address is missing.';
+    otpMessage.style.color = 'red';
+    return;
   }
 
-  async function syncPostToSupabase(postObj) {
-    if (!hasSupabaseConfig()) return;
-    try {
-      await fetch(`${SUPABASE_CONFIG.url}/rest/v1/posts`, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_CONFIG.anonKey,
-          'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates'
-        },
-        body: JSON.stringify(postObj)
-      });
-    } catch (e) {
-      console.warn('Supabase syncPostToSupabase warning:', e);
+  btn.disabled = true;
+  otpMessage.textContent = 'Sending a new code...';
+
+  try {
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: e
+    });
+
+    if (error) {
+      otpMessage.textContent = error.message;
+      otpMessage.style.color = 'red';
+    } else {
+      otpMessage.textContent = 'A new verification code has been sent to your email.';
+      otpMessage.style.color = 'green';
     }
+
+  } catch (error) {
+    otpMessage.textContent = error.message;
+    otpMessage.style.color = 'red';
+  } finally {
+    btn.disabled = false;
   }
 
-  async function deletePostFromSupabase(postId) {
-    if (!hasSupabaseConfig() || !postId) return;
-    try {
-      await fetch(`${SUPABASE_CONFIG.url}/rest/v1/posts?id=eq.${encodeURIComponent(postId)}`, {
-        method: 'DELETE',
-        headers: {
-          'apikey': SUPABASE_CONFIG.anonKey,
-          'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`
+});
+document.getElementById('submitBtn')
+.addEventListener('click', async () => {
+
+  const e = email.value.trim();
+  const p = password.value;
+
+  if (!e || !p) {
+    showMessage(
+      'Please enter your email and password.',
+      'red'
+    );
+    return;
+  }
+
+  if (p.length < 6) {
+    showMessage(
+      'Password must be at least 6 characters.',
+      'red'
+    );
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+
+  btn.disabled = true;
+  showMessage('Please wait...');
+
+  try {
+
+    let result;
+
+    if (isSignup) {
+
+      result = await supabase.auth.signUp({
+        email: e,
+        password: p,
+        options: {
+          emailRedirectTo:
+          'https://sajjadahmedawan2030-cmd.github.io/Great-Book-/'
         }
       });
-    } catch (e) {
-      console.warn('Supabase deletePostFromSupabase warning:', e);
+
+      if (result.error) {
+        showMessage(result.error.message, 'red');
+      } else if (result.data.session) {
+
+        showUser(result.data.user);
+
+        showMessage(
+          'Account created successfully!',
+          'green'
+        );
+
+            } else {
+
+        authForm.classList.add('hidden');
+
+        document.getElementById('otpForm')
+        .classList.remove('hidden');
+
+        document.getElementById('otpCode').value = '';
+
+        document.getElementById('otpMessage').textContent = '';
+
+        showMessage(
+          'A 6-digit verification code has been sent to your email.',
+          'green'
+        );
+
+      }
+
+    } else {
+
+      result = await supabase.auth.signInWithPassword({
+        email: e,
+        password: p
+      });
+
+      if (result.error) {
+
+        showMessage(result.error.message, 'red');
+
+      } else {
+
+        showUser(result.data.user);
+
+        showMessage('Login successful!', 'green');
+
+      }
+
     }
+
+  } catch (error) {
+
+    showMessage(error.message, 'red');
+
+  } finally {
+
+    btn.disabled = false;
+
   }
 
-  async function pullCloudStateFromSupabase() {
-    if (!hasSupabaseConfig()) {
-      document.getElementById('gbSyncBadge').innerText = 'Local + Studio Ready';
+});
+
+ // UPDATE NEW PASSWORD
+
+document.getElementById('updatePasswordBtn')
+.addEventListener('click', async () => {
+
+  const newPassword =
+    document.getElementById('newPassword').value;
+
+  const resetMessage =
+    document.getElementById('resetMessage');
+
+  if (newPassword.length < 6) {
+    resetMessage.textContent =
+      'Password must be at least 6 characters.';
+    resetMessage.style.color = 'red';
+    return;
+  }
+
+  const { error } = await supabase.auth
+    .updateUser({
+      password: newPassword
+    });
+
+  if (error) {
+    resetMessage.textContent = error.message;
+    resetMessage.style.color = 'red';
+  } else {
+    resetMessage.textContent =
+      'Password updated successfully!';
+    resetMessage.style.color = 'green';
+  }
+
+});
+  
+// SAVE PROFILE
+
+document.getElementById('saveProfileBtn')
+.addEventListener('click', async () => {
+
+  const btn = document.getElementById('saveProfileBtn');
+
+  btn.disabled = true;
+
+  showProfileMessage('Saving profile...');
+
+  try {
+
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      showProfileMessage(
+        'Please log in first.',
+        'red'
+      );
       return;
     }
-    try {
-      const [postsRes, pagesRes, groupsRes] = await Promise.all([
-        fetch(`${SUPABASE_CONFIG.url}/rest/v1/posts?select=*&order=created_at.desc`, {
-          headers: { 'apikey': SUPABASE_CONFIG.anonKey, 'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}` }
-        }),
-        fetch(`${SUPABASE_CONFIG.url}/rest/v1/gb_pages?select=*`, {
-          headers: { 'apikey': SUPABASE_CONFIG.anonKey, 'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}` }
-        }),
-        fetch(`${SUPABASE_CONFIG.url}/rest/v1/gb_groups?select=*`, {
-          headers: { 'apikey': SUPABASE_CONFIG.anonKey, 'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}` }
-        })
-      ]);
 
-      if (postsRes.ok) {
-        const cloudPosts = await postsRes.json();
-        if (Array.isArray(cloudPosts) && cloudPosts.length > 0) {
-          savePostsLocal(cloudPosts);
+    const user = userData.user;
+
+    const fullName =
+      document.getElementById('fullName').value.trim();
+
+    const about =
+      document.getElementById('aboutMe').value.trim();
+
+    const { error } = await supabase
+      .from('profiles')
+      .upsert({
+        id: user.id,
+        full_name: fullName,
+        about: about
+      }, {
+        onConflict: 'id'
+      });
+
+    if (error) {
+
+      showProfileMessage(
+        'Error: ' + error.message,
+        'red'
+      );
+
+    } else {
+
+      showProfileMessage(
+        'Profile saved successfully!',
+        'green'
+      );
+
+    }
+
+  } catch (error) {
+
+    showProfileMessage(
+      error.message,
+      'red'
+    );
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+});
+
+// LOGOUT
+
+document.getElementById('logoutBtn')
+.addEventListener('click', async () => {
+
+  const btn = document.getElementById('logoutBtn');
+
+  btn.disabled = true;
+
+  const { error } = await supabase.auth.signOut();
+
+  btn.disabled = false;
+
+  if (error) {
+    showProfileMessage(
+      'Logout error: ' + error.message,
+      'red'
+    );
+    return;
+  }
+
+  showLogin();
+  showMessage('You have logged out.');
+
+});
+
+ // HANDLE PASSWORD RESET
+
+supabase.auth.onAuthStateChange((event, session) => {
+
+  if (event === 'PASSWORD_RECOVERY') {
+
+    authForm.classList.add('hidden');
+    profile.classList.add('hidden');
+
+    document.getElementById('resetPasswordForm')
+      .classList.remove('hidden');
+
+    showMessage('');
+
+  }
+
+});
+  
+// CHECK EXISTING LOGIN SESSION
+
+const { data, error } =
+  await supabase.auth.getSession();
+
+if (error) {
+
+  showMessage(
+    'Session error: ' + error.message,
+    'red'
+  );
+
+} else if (data.session) {
+
+  showUser(data.session.user);
+
+}
+// GREAT BOOK SEARCH BUTTON
+const searchBtn = document.getElementById('greatBookSearchBtn');
+const searchInput = document.getElementById('greatBookSearchInput');
+const newsFeed = document.getElementById('newsFeed');
+
+function performGreatBookSearch() {
+  const query = searchInput.value.trim().toLowerCase();
+  const posts = newsFeed.children;
+
+  Array.from(posts).forEach(post => {
+    if (!query) {
+      post.style.display = '';
+      return;
+    }
+
+    const postText = post.textContent.toLowerCase();
+
+    post.style.display = postText.includes(query)
+      ? ''
+      : 'none';
+  });
+}
+
+searchBtn.addEventListener('click', performGreatBookSearch);
+
+searchInput.addEventListener('input', performGreatBookSearch);
+  
+// ==========================================
+// GREAT BOOK - FRIENDS SYSTEM
+// ==========================================
+
+const friendsBtn = document.getElementById('friendsBtn');
+const friendsSection = document.getElementById('friendsSection');
+
+const friendsSearchInput =
+  document.getElementById('friendsSearchInput');
+
+const friendsSearchBtn =
+  document.getElementById('friendsSearchBtn');
+
+const friendsSearchResults =
+  document.getElementById('friendsSearchResults');
+
+const receivedRequestsBtn =
+  document.getElementById('receivedRequestsBtn');
+
+const sentRequestsBtn =
+  document.getElementById('sentRequestsBtn');
+
+const friendsListBtn =
+  document.getElementById('friendsListBtn');
+
+const friendsContent =
+  document.getElementById('friendsContent');
+
+let greatBookFriendRows = [];
+
+// SHOW FRIENDS SECTION
+
+if (friendsBtn && friendsSection) {
+  friendsBtn.addEventListener('click', async () => {
+
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error || !data.user) {
+      showMessage('Please log in first.', 'red');
+      return;
+    }
+
+    document.getElementById('homePage')
+      .classList.remove('hidden');
+
+    friendsSection.classList.remove('hidden');
+
+    await gbLoadFriendData();
+  });
+}
+
+// LOAD FRIEND DATA
+
+async function gbLoadFriendData() {
+
+  if (!friendsContent) return;
+
+  friendsContent.textContent = 'Loading friends...';
+
+  try {
+
+    const { data, error } = await supabase.rpc(
+      'get_great_book_friend_data'
+    );
+
+    if (error) throw error;
+
+    greatBookFriendRows = data || [];
+
+    gbRenderReceivedRequests();
+
+  } catch (error) {
+
+    console.error('Friends loading error:', error);
+
+    friendsContent.textContent =
+      'Could not load friends: ' + error.message;
+  }
+}
+
+// CREATE FRIEND ACTION BUTTON
+
+function gbCreateFriendButton(label, action) {
+
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.textContent = label;
+
+  button.addEventListener('click', action);
+
+  return button;
+}
+
+// RENDER FRIEND ROW
+
+function gbRenderFriendRow(row, actionButtons = []) {
+
+  const item = document.createElement('div');
+
+  item.style.padding = '12px';
+  item.style.margin = '8px 0';
+  item.style.background = '#ffffff';
+  item.style.border = '1px solid #dce7f5';
+  item.style.borderRadius = '10px';
+
+  const name = document.createElement('strong');
+
+  name.textContent = row.full_name || row.username || 'Great Book User';
+
+  item.appendChild(name);
+
+  if (row.username) {
+
+    const username = document.createElement('p');
+
+    username.textContent = '@' + row.username;
+
+    item.appendChild(username);
+  }
+
+  actionButtons.forEach(button => {
+    item.appendChild(button);
+  });
+
+  return item;
+}
+
+// RECEIVED REQUESTS
+
+function gbRenderReceivedRequests() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'received' &&
+    row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No received requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    const acceptButton = gbCreateFriendButton(
+      'Accept',
+      () => gbHandleFriendRequest(
+        'accept_friend_request',
+        row.request_id
+      )
+    );
+
+    const declineButton = gbCreateFriendButton(
+      'Decline',
+      () => gbHandleFriendRequest(
+        'decline_friend_request',
+        row.request_id
+      )
+    );
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row, [
+        acceptButton,
+        declineButton
+      ])
+    );
+  });
+}
+
+// SENT REQUESTS
+
+function gbRenderSentRequests() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.direction === 'sent' &&
+    row.status === 'pending'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'No sent requests.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    const cancelButton = gbCreateFriendButton(
+      'Cancel Request',
+      () => gbHandleFriendRequest(
+        'cancel_friend_request',
+        row.request_id
+      )
+    );
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row, [cancelButton])
+    );
+  });
+}
+
+// MY FRIENDS
+
+function gbRenderFriendsList() {
+
+  friendsContent.replaceChildren();
+
+  const rows = greatBookFriendRows.filter(row =>
+    row.status === 'accepted'
+  );
+
+  if (!rows.length) {
+    friendsContent.textContent = 'You have no friends yet.';
+    return;
+  }
+
+  rows.forEach(row => {
+
+    friendsContent.appendChild(
+      gbRenderFriendRow(row)
+    );
+  });
+}
+
+// HANDLE REQUEST ACTIONS
+
+async function gbHandleFriendRequest(functionName, requestId) {
+
+  try {
+
+    const { error } = await supabase.rpc(functionName, {
+      p_request_id: requestId
+    });
+
+    if (error) throw error;
+
+    showMessage('Friend request updated successfully!', 'green');
+
+    await gbLoadFriendData();
+
+  } catch (error) {
+
+    console.error('Friend request error:', error);
+
+    showMessage(
+      'Friend request error: ' + error.message,
+      'red'
+    );
+  }
+}
+
+// SEARCH USERS
+
+async function gbSearchGreatBookUsers() {
+
+  const query = friendsSearchInput.value.trim();
+
+  friendsSearchResults.replaceChildren();
+
+  if (!query) {
+
+    friendsSearchResults.textContent =
+      'Please enter a name or username.';
+
+    return;
+  }
+
+  friendsSearchResults.textContent = 'Searching...';
+
+  try {
+
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error('Please log in first.');
+    }
+
+    const { data, error } = await supabase.rpc(
+      'search_great_book_users',
+      {
+        p_query: query
+      }
+    );
+
+    if (error) throw error;
+
+    friendsSearchResults.replaceChildren();
+
+    if (!data || data.length === 0) {
+
+      friendsSearchResults.textContent =
+        'No users found.';
+
+      return;
+    }
+
+    data.forEach(user => {
+
+      if (user.user_id === userData.user.id) return;
+
+      const addButton = gbCreateFriendButton(
+        'Add Friend',
+        async () => {
+
+          addButton.disabled = true;
+
+          try {
+
+            const { error } = await supabase.rpc(
+              'send_friend_request',
+              {
+                p_receiver_id: user.user_id
+              }
+            );
+
+            if (error) throw error;
+
+            addButton.textContent = 'Request Sent';
+
+            showMessage(
+              'Friend request sent successfully!',
+              'green'
+            );
+
+            await gbLoadFriendData();
+
+          } catch (error) {
+
+            addButton.disabled = false;
+
+            showMessage(
+              'Could not send request: ' + error.message,
+              'red'
+            );
+          }
         }
-      }
-      if (pagesRes.ok) {
-        const cloudPages = await pagesRes.json();
-        if (Array.isArray(cloudPages)) localStorage.setItem('gb_pages', JSON.stringify(cloudPages));
-      }
-      if (groupsRes.ok) {
-        const cloudGroups = await groupsRes.json();
-        if (Array.isArray(cloudGroups)) localStorage.setItem('gb_groups', JSON.stringify(cloudGroups));
-      }
-      document.getElementById('gbSyncBadge').innerText = 'Supabase Synced ✓';
-    } catch (e) {
-      console.warn('pullCloudStateFromSupabase error:', e);
-    }
+      );
+
+      friendsSearchResults.appendChild(
+        gbRenderFriendRow(user, [addButton])
+      );
+    });
+
+  } catch (error) {
+
+    console.error('User search error:', error);
+
+    friendsSearchResults.textContent =
+      'Search error: ' + error.message;
   }
+}
 
-  /* =========================================================
-     3. POSTS STORAGE, PUBLISH & DELETE (With Supabase Sync)
-  ========================================================= */
-  let currentFeedTab = 'feed';
-  let attachedMedia = { type: null, src: null, blob: null, fileName: null };
+// FRIENDS BUTTONS
 
-  function loadPostsLocal() {
-    try {
-      return JSON.parse(localStorage.getItem('gb_posts_v1') || '[]');
-    } catch {
-      return [];
-    }
-  }
-
-  function savePostsLocal(list) {
-    try {
-      localStorage.setItem('gb_posts_v1', JSON.stringify(list));
-    } catch (e) {
-      console.warn('localStorage quota exceeded, keeping in-memory list:', e);
-    }
-  }
-
-  async function publishPost() {
-    const inputEl = document.getElementById('gbPostInput');
-    const text = inputEl.value.trim();
-    if (!text && !attachedMedia.src) {
-      alert('Please write something or attach media first.');
-      return;
-    }
-
-    let finalMediaUrl = attachedMedia.src;
-    if (attachedMedia.blob) {
-      const uploadedUrl = await uploadMediaToSupabaseBucket(attachedMedia.blob, attachedMedia.fileName);
-      if (uploadedUrl) finalMediaUrl = uploadedUrl;
-    }
-
-    const newPost = {
-      id: 'post_' + Date.now(),
-      author: 'GREAT BOOK User',
-      text,
-      isUrdu: inputEl.classList.contains('urdu-text'),
-      mediaType: attachedMedia.type,
-      mediaUrl: finalMediaUrl,
-      likes: 0,
-      created_at: new Date().toISOString()
-    };
-
-    const posts = loadPostsLocal();
-    posts.unshift(newPost);
-    savePostsLocal(posts);
-    await syncPostToSupabase(newPost);
-
-    inputEl.value = '';
-    clearAttachedMedia();
-    renderFeed();
-  }
-
-  async function confirmProfileDeleteBtn(postId) {
-    if (!confirm('Delete this post?')) return;
-    const posts = loadPostsLocal().filter(p => p.id !== postId);
-    savePostsLocal(posts);
-    await deletePostFromSupabase(postId);
-    renderFeed();
-  }
-
-  function likePost(postId) {
-    const posts = loadPostsLocal().map(p => p.id === postId ? { ...p, likes: (p.likes || 0) + 1 } : p);
-    savePostsLocal(posts);
-    renderFeed();
-  }
-
-  function switchFeedTab(tab) {
-    currentFeedTab = tab;
-    document.querySelectorAll('.gb-nav-item').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.getElementById('nav-' + tab);
-    if (activeBtn) activeBtn.classList.add('active');
-    renderFeed();
-  }
-
-  function renderFeed() {
-    const listEl = document.getElementById('gbFeedList');
-    if (currentFeedTab === 'pages') {
-      const pages = JSON.parse(localStorage.getItem('gb_pages') || '[{"name":"GREAT BOOK Official","category":"Community"}]');
-      listEl.innerHTML = pages.map(pg => `<div class="gb-card"><strong>📄 ${pg.name}</strong><p style="font-size:13px;color:var(--text-muted);">${pg.category || 'Page'}</p></div>`).join('');
-      return;
-    }
-    if (currentFeedTab === 'groups') {
-      const groups = JSON.parse(localStorage.getItem('gb_groups') || '[{"name":"Creators & Builders","members":128}]');
-      listEl.innerHTML = groups.map(gr => `<div class="gb-card"><strong>👥 ${gr.name}</strong><p style="font-size:13px;color:var(--text-muted);">${gr.members || 1} members</p></div>`).join('');
-      return;
-    }
-
-    const posts = loadPostsLocal();
-    if (!posts.length) {
-      listEl.innerHTML = `<div class="gb-card" style="text-align:center;color:var(--text-muted);">No posts yet. Write something or open Writing & Media Studio!</div>`;
-      return;
-    }
-
-    listEl.innerHTML = posts.map(post => {
-      let mediaHtml = '';
-      if (post.mediaType === 'video' && post.mediaUrl) {
-        mediaHtml = `<div class="gb-post-media"><video src="${post.mediaUrl}" controls playsinline></video></div>`;
-      } else if (post.mediaUrl) {
-        mediaHtml = `<div class="gb-post-media"><img src="${post.mediaUrl}" alt="Post Media"></div>`;
-      }
-      return `
-        <article class="gb-card">
-          <div class="gb-post-header">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <div class="gb-avatar">GB</div>
-              <div>
-                <div style="font-weight:700;font-size:14px;">${post.author || 'User'}</div>
-                <div style="font-size:11px;color:var(--text-muted);">${new Date(post.created_at).toLocaleString()}</div>
-              </div>
-            </div>
-            <button class="gb-chip-btn" onclick="confirmProfileDeleteBtn('${post.id}')">🗑️ Delete</button>
-          </div>
-          <p class="${post.isUrdu ? 'urdu-text' : ''}" style="font-size:15px;">${post.text || ''}</p>
-          ${mediaHtml}
-          <div class="gb-post-actions">
-            <button class="gb-chip-btn" onclick="likePost('${post.id}')">👍 Like (${post.likes || 0})</button>
-          </div>
-        </article>
-      `;
-    }).join('');
-  }
-
-  function clearAttachedMedia() {
-    attachedMedia = { type: null, src: null, blob: null, fileName: null };
-    document.getElementById('gbAttachedMediaPreview').style.display = 'none';
-    document.getElementById('gbComposerImgPreview').style.display = 'none';
-    document.getElementById('gbComposerVidPreview').style.display = 'none';
-  }
-
-  /* =========================================================
-     4. WRITING & MOBILE MEDIA EDITOR WINDOW LOGIC
-  ========================================================= */
-  let mediaType = 'photo';
-  const canvas = document.getElementById('photoCanvas');
-  const ctx = canvas.getContext('2d');
-  let baseImg = new Image();
-  baseImg.crossOrigin = 'anonymous';
-  baseImg.src = document.getElementById('galleryPreviewImg').src;
-
-  let historyStack = [];
-  let redoStack = [];
-  let currentFilter = 'none';
-  let currentAngle = 0;
-  let flipH = 1;
-  let activeDrawMode = null;
-  let brushColor = '#facc15';
-  let isDrawing = false;
-  let exportQuality = 1.0;
-  let exportScale = 1.0;
-
-  function openMediaStudioModal(preferredType) {
-    if (preferredType) mediaType = preferredType;
-    document.getElementById('gbMediaStudioModal').classList.add('open');
-    switchScreen('screenGallery');
-  }
-
-  function closeMediaStudioModal() {
-    document.getElementById('gbMediaStudioModal').classList.remove('open');
-  }
-
-  baseImg.onload = () => {
-    resetCanvasFromImage();
-  };
-
-  function resetCanvasFromImage() {
-    canvas.width = baseImg.naturalWidth || 600;
-    canvas.height = baseImg.naturalHeight || 800;
-    ctx.drawImage(baseImg, 0, 0, canvas.width, canvas.height);
-    saveSnapshot();
-    updateEstimatedSize();
-  }
-
-  function saveSnapshot() {
-    if (historyStack.length > 12) historyStack.shift();
-    historyStack.push(canvas.toDataURL());
-  }
-
-  function undoCanvas() {
-    if (historyStack.length > 1) {
-      redoStack.push(historyStack.pop());
-      const prev = new Image();
-      prev.src = historyStack[historyStack.length - 1];
-      prev.onload = () => {
-        canvas.width = prev.width;
-        canvas.height = prev.height;
-        ctx.drawImage(prev, 0, 0);
-      };
-    }
-  }
-
-  function redoCanvas() {
-    if (redoStack.length > 0) {
-      const nextData = redoStack.pop();
-      historyStack.push(nextData);
-      const nextImg = new Image();
-      nextImg.src = nextData;
-      nextImg.onload = () => {
-        canvas.width = nextImg.width;
-        canvas.height = nextImg.height;
-        ctx.drawImage(nextImg, 0, 0);
-      };
-    }
-  }
-
-  function switchScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-  }
-
-  function loadUserPhoto(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    mediaType = 'photo';
-    attachedMedia.blob = file;
-    attachedMedia.fileName = file.name;
-    const url = URL.createObjectURL(file);
-    document.getElementById('galleryPreviewImg').style.display = 'block';
-    document.getElementById('galleryPreviewVid').style.display = 'none';
-    document.getElementById('galleryPreviewImg').src = url;
-    baseImg.src = url;
-    switchScreen('screenGallery');
-  }
-
-  function loadUserVideo(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    mediaType = 'video';
-    attachedMedia.blob = file;
-    attachedMedia.fileName = file.name;
-    const url = URL.createObjectURL(file);
-    const gVid = document.getElementById('galleryPreviewVid');
-    const tVid = document.getElementById('timelineVideoPlayer');
-    document.getElementById('galleryPreviewImg').style.display = 'none';
-    gVid.style.display = 'block';
-    gVid.src = url;
-    tVid.src = url;
-    switchScreen('screenGallery');
-  }
-
-  function openEditorFromPencil() {
-    if (mediaType === 'video') switchScreen('screenVideoHome');
-    else switchScreen('screenPhotoEditor');
-  }
-
-  function toggleQualityModal() { document.getElementById('qualityPopover').classList.toggle('open'); }
-  function closeQualityModal() { document.getElementById('qualityPopover').classList.remove('open'); }
-
-  function selectQuality(btn, val) {
-    document.querySelectorAll('#qualityGroup .seg-opt').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    exportQuality = val;
-    updateEstimatedSize();
-  }
-
-  function selectSize(btn, scale) {
-    document.querySelectorAll('#sizeGroup .seg-opt').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    exportScale = scale;
-    updateEstimatedSize();
-  }
-
-  function updateEstimatedSize() {
-    const w = Math.round(canvas.width * exportScale);
-    const h = Math.round(canvas.height * exportScale);
-    const kb = Math.round((w * h * exportQuality) / 2200);
-    document.getElementById('estSizeDisplay').innerText = `Estimated size: ${kb}KB - ${w} × ${h} px`;
-  }
-
-  function openSubTool(panelId, title) {
-    closeQualityModal();
-    document.getElementById('photoMainHeader').style.display = 'none';
-    document.getElementById('photoSubHeader').style.display = 'flex';
-    document.getElementById('subHeaderTitle').innerText = title;
-    document.getElementById('mainToolsDrawer').style.display = 'none';
-    document.getElementById('undoRedoRow').style.display = 'none';
-    document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
-
-    if (panelId === 'mosaicPanel') {
-      activeDrawMode = 'mosaic';
-      document.getElementById('brushModeLabel').innerText = 'Mosaic Blur Brush';
-      document.getElementById('doodlePanel').classList.add('active');
-    } else if (panelId === 'doodlePanel') {
-      activeDrawMode = 'doodle';
-      document.getElementById('brushModeLabel').innerText = 'Draw on Image';
-      document.getElementById('doodlePanel').classList.add('active');
-    } else {
-      activeDrawMode = null;
-      document.getElementById(panelId).classList.add('active');
-    }
-
-    if (panelId === 'cropPanel') {
-      const ov = document.getElementById('cropOverlay');
-      ov.style.width = (canvas.offsetWidth * 0.85) + 'px';
-      ov.style.height = (canvas.offsetHeight * 0.85) + 'px';
-      ov.classList.add('active');
-    }
-    if (panelId === 'textPanel') {
-      document.getElementById('floatingTextBox').style.display = 'block';
-    }
-  }
-
-  function closeSubPanel() {
-    document.getElementById('photoMainHeader').style.display = 'flex';
-    document.getElementById('photoSubHeader').style.display = 'none';
-    document.getElementById('mainToolsDrawer').style.display = 'block';
-    document.getElementById('undoRedoRow').style.display = 'flex';
-    document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('cropOverlay').classList.remove('active');
-    document.getElementById('floatingTextBox').style.display = 'none';
-    activeDrawMode = null;
-    canvas.style.filter = 'none';
-  }
-
-  function selectCategoryTab(el) {
-    el.parentElement.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-    el.classList.add('active');
-  }
-
-  function applyAutoEnhance(el) {
-    el.classList.toggle('active');
-    const temp = document.createElement('canvas');
-    temp.width = canvas.width;
-    temp.height = canvas.height;
-    const tCtx = temp.getContext('2d');
-    tCtx.filter = 'contrast(1.15) saturate(1.2) brightness(1.04)';
-    tCtx.drawImage(canvas, 0, 0);
-    ctx.drawImage(temp, 0, 0);
-    saveSnapshot();
-  }
-
-  function setCropRatio(card, ratio) {
-    document.querySelectorAll('#cropPanel .ratio-card').forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-    const ov = document.getElementById('cropOverlay');
-    const cw = canvas.offsetWidth * 0.85;
-    const ch = canvas.offsetHeight * 0.85;
-    if (ratio === '1:1') {
-      const s = Math.min(cw, ch);
-      ov.style.width = s + 'px'; ov.style.height = s + 'px';
-    } else if (ratio === '16:9') {
-      ov.style.width = cw + 'px'; ov.style.height = (cw * 9 / 16) + 'px';
-    } else {
-      ov.style.width = cw + 'px'; ov.style.height = ch + 'px';
-    }
-  }
-
-  function rotateImageAngle(deg) {
-    currentAngle = parseInt(deg);
-    canvas.style.transform = `rotate(${currentAngle}deg) scaleX(${flipH})`;
-  }
-
-  function rotate90Deg() {
-    const temp = document.createElement('canvas');
-    temp.width = canvas.height; temp.height = canvas.width;
-    const tCtx = temp.getContext('2d');
-    tCtx.translate(temp.width / 2, temp.height / 2);
-    tCtx.rotate(Math.PI / 2);
-    tCtx.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
-    canvas.width = temp.width; canvas.height = temp.height;
-    ctx.drawImage(temp, 0, 0);
-    saveSnapshot();
-  }
-
-  function flipImageHorizontal() {
-    flipH *= -1;
-    const temp = document.createElement('canvas');
-    temp.width = canvas.width; temp.height = canvas.height;
-    const tCtx = temp.getContext('2d');
-    tCtx.translate(temp.width, 0); tCtx.scale(-1, 1);
-    tCtx.drawImage(canvas, 0, 0);
-    ctx.drawImage(temp, 0, 0);
-    saveSnapshot();
-  }
-
-  function applyCropAction() {
-    const ov = document.getElementById('cropOverlay');
-    const scaleX = canvas.width / canvas.offsetWidth;
-    const scaleY = canvas.height / canvas.offsetHeight;
-    const cropW = ov.offsetWidth * scaleX;
-    const cropH = ov.offsetHeight * scaleY;
-    const startX = (canvas.width - cropW) / 2;
-    const startY = (canvas.height - cropH) / 2;
-    const cutData = ctx.getImageData(startX, startY, cropW, cropH);
-    canvas.width = cropW; canvas.height = cropH;
-    ctx.putImageData(cutData, 0, 0);
-    canvas.style.transform = 'none';
-    saveSnapshot();
-    closeSubPanel();
-  }
-
-  function applyFilterPreset(card, filterStr) {
-    document.querySelectorAll('#filterPanel .ratio-card').forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-    currentFilter = filterStr;
-    canvas.style.filter = filterStr;
-  }
-
-  function updateLiveAdjustments() {
-    const b = document.getElementById('adjBright').value;
-    const c = document.getElementById('adjContrast').value;
-    const s = document.getElementById('adjSaturate').value;
-    currentFilter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
-    canvas.style.filter = currentFilter;
-  }
-
-  function commitCanvasState() {
-    const temp = document.createElement('canvas');
-    temp.width = canvas.width; temp.height = canvas.height;
-    const tCtx = temp.getContext('2d');
-    tCtx.filter = currentFilter;
-    tCtx.drawImage(canvas, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(temp, 0, 0);
-    canvas.style.filter = 'none';
-    currentFilter = 'none';
-    saveSnapshot();
-  }
-
-  function setBrushColor(c) { brushColor = c; }
-
-  function getCanvasCoords(e) {
-    const rect = canvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-      x: (clientX - rect.left) * (canvas.width / rect.width),
-      y: (clientY - rect.top) * (canvas.height / rect.height)
-    };
-  }
-
-  canvas.addEventListener('pointerdown', (e) => {
-    if (!activeDrawMode) return;
-    isDrawing = true;
-    const pos = getCanvasCoords(e);
-    ctx.beginPath();
-    ctx.moveTo(pos.x, pos.y);
+if (receivedRequestsBtn) {
+  receivedRequestsBtn.addEventListener('click', () => {
+    gbRenderReceivedRequests();
   });
+}
 
-  canvas.addEventListener('pointermove', (e) => {
-    if (!isDrawing || !activeDrawMode) return;
-    const pos = getCanvasCoords(e);
-    const size = document.getElementById('brushSizeInput').value * (canvas.width / 350);
-    if (activeDrawMode === 'doodle') {
-      ctx.strokeStyle = brushColor; ctx.lineWidth = size; ctx.lineCap = 'round';
-      ctx.lineTo(pos.x, pos.y); ctx.stroke();
-    } else if (activeDrawMode === 'mosaic') {
-      ctx.fillStyle = 'rgba(200, 200, 200, 0.45)';
-      ctx.fillRect(pos.x - size, pos.y - size, size * 2, size * 2);
+if (sentRequestsBtn) {
+  sentRequestsBtn.addEventListener('click', () => {
+    gbRenderSentRequests();
+  });
+}
+
+if (friendsListBtn) {
+  friendsListBtn.addEventListener('click', () => {
+    gbRenderFriendsList();
+  });
+}
+
+if (friendsSearchBtn) {
+  friendsSearchBtn.addEventListener(
+    'click',
+    gbSearchGreatBookUsers
+  );
+}
+
+if (friendsSearchInput) {
+  friendsSearchInput.addEventListener('keydown', event => {
+
+    if (event.key === 'Enter') {
+      gbSearchGreatBookUsers();
     }
   });
+}
 
-  window.addEventListener('pointerup', () => {
-    if (isDrawing) { isDrawing = false; saveSnapshot(); }
-  });
-
-  const textBox = document.getElementById('floatingTextBox');
-  let dragOffset = { x: 0, y: 0 }, draggingText = false;
-
-  textBox.addEventListener('pointerdown', (e) => {
-    if (e.target.tagName === 'BUTTON') return;
-    draggingText = true;
-    dragOffset.x = e.clientX - textBox.offsetLeft;
-    dragOffset.y = e.clientY - textBox.offsetTop;
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!draggingText) return;
-    textBox.style.left = (e.clientX - dragOffset.x) + 'px';
-    textBox.style.top = (e.clientY - dragOffset.y) + 'px';
-  });
-
-  window.addEventListener('pointerup', () => draggingText = false);
-
-  function styleTextNode(style) {
-    const div = document.getElementById('editableTextDiv');
-    div.style.background = 'none'; div.style.padding = '2px 8px'; div.style.borderRadius = '8px'; div.style.color = '#ffffff';
-    if (style === 'pill') { div.style.background = '#ffffff'; div.style.color = '#000'; }
-    if (style === 'turq') { div.style.background = '#0d9488'; div.style.color = '#fff'; }
-    if (style === 'gold') { div.style.background = '#facc15'; div.style.color = '#000'; }
-  }
-
-  let txtFontSize = 18;
-  function cycleTextSize() {
-    txtFontSize = txtFontSize >= 32 ? 16 : txtFontSize + 4;
-    document.getElementById('editableTextDiv').style.fontSize = txtFontSize + 'px';
-  }
-
-  function duplicateText() {
-    const div = document.getElementById('editableTextDiv');
-    div.innerText = div.innerText + ' ✨';
-  }
-
-  function bakeTextToCanvas() {
-    const div = document.getElementById('editableTextDiv');
-    const cRect = canvas.getBoundingClientRect();
-    const tRect = textBox.getBoundingClientRect();
-    const scaleX = canvas.width / cRect.width;
-    const scaleY = canvas.height / cRect.height;
-    const x = ((tRect.left - cRect.left) + tRect.width / 2) * scaleX;
-    const y = ((tRect.top - cRect.top) + tRect.height / 2) * scaleY;
-    ctx.font = `bold ${Math.round(txtFontSize * scaleX)}px sans-serif`;
-    ctx.fillStyle = div.style.color || '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.fillText(div.innerText, x, y);
-    saveSnapshot();
-    closeSubPanel();
-  }
-
-  function showOriginalTemp(show) {
-    if (show) {
-      ctx.drawImage(baseImg, 0, 0, canvas.width, canvas.height);
-    } else if (historyStack.length > 0) {
-      const cur = new Image();
-      cur.src = historyStack[historyStack.length - 1];
-      cur.onload = () => ctx.drawImage(cur, 0, 0, canvas.width, canvas.height);
-    }
-  }
-
-  function saveEditedPhoto() {
-    const finalUrl = canvas.toDataURL('image/jpeg', exportQuality);
-    document.getElementById('galleryPreviewImg').src = finalUrl;
-    canvas.toBlob((blob) => {
-      if (blob) {
-        attachedMedia.blob = blob;
-        attachedMedia.fileName = 'edited_photo.jpg';
-      }
-    }, 'image/jpeg', exportQuality);
-    switchScreen('screenGallery');
-  }
-
-  function attachEditedMediaToPost() {
-    const box = document.getElementById('gbAttachedMediaPreview');
-    const imgPrev = document.getElementById('gbComposerImgPreview');
-    const vidPrev = document.getElementById('gbComposerVidPreview');
-
-    if (mediaType === 'video') {
-      const vidSrc = document.getElementById('galleryPreviewVid').src || document.getElementById('timelineVideoPlayer').src;
-      if (!vidSrc) {
-        alert('Please load a video first using "+ Video".');
-        return;
-      }
-      attachedMedia.type = 'video';
-      attachedMedia.src = vidSrc;
-      imgPrev.style.display = 'none';
-      vidPrev.style.display = 'inline-block';
-      vidPrev.src = vidSrc;
-    } else {
-      const imgSrc = canvas.toDataURL('image/jpeg', exportQuality) || document.getElementById('galleryPreviewImg').src;
-      attachedMedia.type = 'photo';
-      attachedMedia.src = imgSrc;
-      vidPrev.style.display = 'none';
-      imgPrev.style.display = 'inline-block';
-      imgPrev.src = imgSrc;
-    }
-
-    box.style.display = 'block';
-    closeMediaStudioModal();
-  }
-
-  /* Video Editor Functions */
-  function openVideoTimeline(templateName) {
-    document.getElementById('vClipTrackLabel').innerText = templateName + ' Track';
-    switchScreen('screenVideoTimeline');
-  }
-
-  function toggleTimelinePlay() {
-    const vid = document.getElementById('timelineVideoPlayer');
-    const btn = document.getElementById('vPlayBtn');
-    if (!vid.src) {
-      alert('Please select a video using "+ Video" first.');
-      return;
-    }
-    if (vid.paused) { vid.play(); btn.innerText = '⏸'; }
-    else { vid.pause(); btn.innerText = '▶'; }
-  }
-
-  function toggleVideoMute(btn) {
-    const vid = document.getElementById('timelineVideoPlayer');
-    vid.muted = !vid.muted;
-    btn.innerHTML = vid.muted ? '<span>🔇</span><span>Muted</span>' : '<span>🔊</span><span>Sound on</span>';
-  }
-
-  function addVideoTextLayer() {
-    const txt = prompt('Enter video caption text:');
-    if (txt) {
-      const cap = document.getElementById('videoOverlayCaption');
-      cap.innerText = txt;
-      cap.style.display = 'block';
-    }
-  }
-
-  function applyVideoFilter() {
-    const vid = document.getElementById('timelineVideoPlayer');
-    vid.style.filter = vid.style.filter ? '' : 'contrast(1.2) saturate(1.3)';
-  }
-
-  function toggleVideoAspect() {
-    const vid = document.getElementById('timelineVideoPlayer');
-    vid.style.objectFit = vid.style.objectFit === 'cover' ? 'contain' : 'cover';
-  }
-
-  function resetMedia() {
-    mediaType = 'photo';
-    clearAttachedMedia();
-    document.getElementById('galleryPreviewVid').style.display = 'none';
-    const img = document.getElementById('galleryPreviewImg');
-    img.style.display = 'block';
-    img.src = 'https://images.unsplash.com/photo-1596073419667-9d77d59f033f?auto=format&fit=crop&w=700&q=80';
-    baseImg.src = img.src;
-  }
-
-  /* Startup Bootstrap */
-  async function bootstrapStartup() {
-    renderEmojiBar();
-    renderFeed();
-    await pullCloudStateFromSupabase();
-    renderFeed();
-  }
-
-  bootstrapStartup();
+// END GREAT BOOK FRIENDS SYSTEM
+      
 </script>
+<!--
+========================================
+GREAT BOOK - SAFE BACKUP
+Date: 28 November 2026
 
+CURRENT STATUS:
+- HTML structure saved
+- Login and Signup system
+- Email OTP verification
+- Password reset
+- User profile
+- Supabase connection
+- Home Page
+- Great Book Search
+- Friends button ID: friendsBtn
+
+NEXT WORK:
+- Restore Friends Section HTML
+- Restore Friends System JavaScript
+- Friends CSS
+- Final HTML, CSS and JavaScript review
+
+IMPORTANT:
+Do not delete existing working code.
+Do not change Supabase settings or policies.
+Do not commit changes without approval.
+
+BACKUP CHECKPOINT
+========================================
+-->
 </body>
 </html>
