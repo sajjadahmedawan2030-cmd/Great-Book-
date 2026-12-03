@@ -3061,8 +3061,1318 @@
       </div>
     </footer>
   </div>
+  <!-- ========================================================= -->
+<!-- MEDIA + WRITING EDITOR (EXTRACTED COMPONENT)               -->
+<!-- ========================================================= -->
+<div class="gb-media-writing-editor" id="gbMediaWritingEditor">
 
-  <script>
+  <!-- Top Bar: Photo / Video File Picker + Save -->
+  <div class="gb-me-top-bar">
+    <div class="gb-me-file-actions">
+      <button type="button" class="gb-me-chip-btn" onclick="document.getElementById('gbMeImgInput').click()">+ Photo</button>
+      <button type="button" class="gb-me-chip-btn gb-me-chip-amber" onclick="document.getElementById('gbMeVidInput').click()">+ Video</button>
+      <input type="file" id="gbMeImgInput" accept="image/*" hidden onchange="gbMeLoadPhoto(event)">
+      <input type="file" id="gbMeVidInput" accept="video/*" hidden onchange="gbMeLoadVideo(event)">
+    </div>
+    <button type="button" class="gb-me-save-btn" onclick="gbMeExportResult()">Done / Use</button>
+  </div>
+
+  <!-- PHOTO + WRITING EDITOR VIEW -->
+  <div id="gbPhotoEditorView" class="gb-me-view active">
+    <div class="gb-me-header" id="gbPhotoMainHeader">
+      <button type="button" class="gb-me-link-btn" onclick="gbMeResetAll()">Reset</button>
+      <button type="button" class="gb-me-quality-btn" onclick="gbMeToggleQuality()">Quality ▾</button>
+      <button type="button" class="gb-me-link-btn" onclick="gbMeSwitchToVideo()">Video ▸</button>
+    </div>
+
+    <div class="gb-me-header gb-me-sub-header" id="gbPhotoSubHeader" style="display:none;">
+      <span id="gbSubToolTitle">Tool</span>
+    </div>
+
+    <!-- Quality & Resolution Popover -->
+    <div class="gb-quality-popover" id="gbQualityPopover">
+      <div class="gb-q-label">Quality</div>
+      <div class="gb-seg-row" id="gbQualityGroup">
+        <button type="button" class="gb-seg-btn" onclick="gbMeSelectQuality(this, 0.4)">Low</button>
+        <button type="button" class="gb-seg-btn" onclick="gbMeSelectQuality(this, 0.65)">Medium</button>
+        <button type="button" class="gb-seg-btn" onclick="gbMeSelectQuality(this, 0.85)">High</button>
+        <button type="button" class="gb-seg-btn active" onclick="gbMeSelectQuality(this, 1.0)">Best</button>
+      </div>
+
+      <div class="gb-q-label">Size</div>
+      <div class="gb-seg-row" id="gbSizeGroup">
+        <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.2)">20%</button>
+        <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.4)">40%</button>
+        <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.6)">60%</button>
+        <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.8)">80%</button>
+        <button type="button" class="gb-seg-btn active" onclick="gbMeSelectSize(this, 1.0)">100%</button>
+      </div>
+
+      <div class="gb-est-size" id="gbEstSizeText">Estimated size: 923KB - 1080 × 1945 px</div>
+    </div>
+
+    <!-- Canvas Stage + Crop Frame + Draggable Writing Node -->
+    <div class="gb-canvas-stage" id="gbCanvasStage" onclick="gbMeCloseQuality()">
+      <canvas id="gbPhotoCanvas"></canvas>
+
+      <div class="gb-crop-box" id="gbCropBox">
+        <div class="gb-crop-corner gb-c-tl"></div>
+        <div class="gb-crop-corner gb-c-tr"></div>
+        <div class="gb-crop-corner gb-c-bl"></div>
+        <div class="gb-crop-corner gb-c-br"></div>
+        <div class="gb-crop-grid">
+          <div></div><div></div><div></div>
+          <div></div><div></div><div></div>
+          <div></div><div></div><div></div>
+        </div>
+      </div>
+
+      <!-- WRITING EDITOR: Floating Draggable Text Box -->
+      <div class="gb-floating-text-node" id="gbFloatingTextNode" style="display:none;">
+        <button type="button" class="gb-txt-badge gb-txt-dup" title="Duplicate" onclick="gbMeDuplicateText()">+1</button>
+        <button type="button" class="gb-txt-badge gb-txt-del" title="Remove" onclick="gbMeCloseSubPanel()">✕</button>
+        <div class="gb-floating-text-content" id="gbEditableText" contenteditable="true">Enter text</div>
+        <button type="button" class="gb-txt-badge gb-txt-resize" title="Resize" onclick="gbMeCycleTextSize()">⤢</button>
+      </div>
+    </div>
+
+    <!-- Undo / Redo / Original Compare -->
+    <div class="gb-undo-bar" id="gbUndoBar">
+      <div class="gb-undo-left">
+        <button type="button" class="gb-icon-btn enabled" title="Undo" onclick="gbMeUndo()">↶</button>
+        <button type="button" class="gb-icon-btn" title="Redo" onclick="gbMeRedo()">↷</button>
+      </div>
+      <button
+        type="button"
+        class="gb-icon-btn enabled"
+        title="Hold to Compare Original"
+        onmousedown="gbMeCompareOriginal(true)"
+        onmouseup="gbMeCompareOriginal(false)"
+        ontouchstart="gbMeCompareOriginal(true)"
+        ontouchend="gbMeCompareOriginal(false)"
+      >◫</button>
+    </div>
+
+    <!-- Main Media & Writing Tools Strip -->
+    <div class="gb-tool-drawer" id="gbMainToolDrawer">
+      <div class="gb-tools-row">
+        <div class="gb-tool-item" onclick="gbMeAutoEnhance(this)">
+          <div class="gb-tool-circle">✦</div>
+          <span>Auto</span>
+        </div>
+        <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbCropPanel', 'Crop')">
+          <div class="gb-tool-circle"> Crop</div>
+          <span>Crop</span>
+        </div>
+        <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbFilterPanel', 'Filter')">
+          <div class="gb-tool-circle">◐</div>
+          <span>Filter</span>
+        </div>
+        <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbAdjustPanel', 'Adjust')">
+          <div class="gb-tool-circle"> sliders</div>
+          <span>Adjust</span>
+        </div>
+        <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbDrawPanel', 'Doodle')">
+          <div class="gb-tool-circle">✎</div>
+          <span>Doodle</span>
+        </div>
+        <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbTextPanel', 'Text')">
+          <div class="gb-tool-circle">T</div>
+          <span>Text</span>
+        </div>
+        <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbMosaicPanel', 'Mosaic')">
+          <div class="gb-tool-circle">▦</div>
+          <span>Mosaic</span>
+        </div>
+      </div>
+
+      <div class="gb-tabs-bar">
+        <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">AI</button>
+        <button type="button" class="gb-cat-tab active" onclick="gbMeSelectTab(this)">Basic</button>
+        <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">Create</button>
+        <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">Beautify</button>
+      </div>
+    </div>
+
+    <!-- Sub-Panel: Crop -->
+    <div class="gb-sub-panel" id="gbCropPanel">
+      <div class="gb-crop-ruler">
+        <button type="button" class="gb-icon-btn enabled" title="Flip" onclick="gbMeFlipH()">⇄</button>
+        <input type="range" class="gb-slider" id="gbRotateSlider" min="-45" max="45" value="0" oninput="gbMeRotateAngle(this.value)">
+        <button type="button" class="gb-icon-btn enabled" title="Rotate 90°" onclick="gbMeRotate90()">↻</button>
+      </div>
+      <div class="gb-cards-row">
+        <div class="gb-card active" onclick="gbMeSetRatio(this, 'custom')">Custom</div>
+        <div class="gb-card" onclick="gbMeSetRatio(this, 'orig')">Original</div>
+        <div class="gb-card" onclick="gbMeSetRatio(this, '9:16')">9:16</div>
+        <div class="gb-card" onclick="gbMeSetRatio(this, '16:9')">16:9</div>
+        <div class="gb-card" onclick="gbMeSetRatio(this, '1:1')">1:1</div>
+      </div>
+      <div class="gb-sub-footer">
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+        <span class="gb-sub-active-label">Crop</span>
+        <button type="button" class="gb-me-link-btn" onclick="gbMeApplyCrop()">✓</button>
+      </div>
+    </div>
+
+    <!-- Sub-Panel: Filter -->
+    <div class="gb-sub-panel" id="gbFilterPanel">
+      <div class="gb-cards-row">
+        <div class="gb-card active" onclick="gbMeSetFilter(this, 'none')">Original</div>
+        <div class="gb-card" onclick="gbMeSetFilter(this, 'contrast(1.2) saturate(1.3)')">Vivid</div>
+        <div class="gb-card" onclick="gbMeSetFilter(this, 'sepia(0.45) contrast(1.1)')">Warm</div>
+        <div class="gb-card" onclick="gbMeSetFilter(this, 'grayscale(1)')">B & W</div>
+        <div class="gb-card" onclick="gbMeSetFilter(this, 'hue-rotate(25deg) saturate(1.25)')">Fresh</div>
+      </div>
+      <div class="gb-sub-footer">
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+        <span class="gb-sub-active-label">Filters</span>
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCommitFilter(); gbMeCloseSubPanel()">✓</button>
+      </div>
+    </div>
+
+    <!-- Sub-Panel: Adjust -->
+    <div class="gb-sub-panel" id="gbAdjustPanel">
+      <div class="gb-sliders-box">
+        <div class="gb-slider-row"><span>Brightness</span><input type="range" id="gbAdjBright" min="50" max="150" value="100" oninput="gbMeLiveAdjust()"></div>
+        <div class="gb-slider-row"><span>Contrast</span><input type="range" id="gbAdjContrast" min="50" max="150" value="100" oninput="gbMeLiveAdjust()"></div>
+        <div class="gb-slider-row"><span>Saturation</span><input type="range" id="gbAdjSaturate" min="0" max="200" value="100" oninput="gbMeLiveAdjust()"></div>
+      </div>
+      <div class="gb-sub-footer">
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+        <span class="gb-sub-active-label">Adjust</span>
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCommitFilter(); gbMeCloseSubPanel()">✓</button>
+      </div>
+    </div>
+
+    <!-- Sub-Panel: Doodle / Mosaic -->
+    <div class="gb-sub-panel" id="gbDrawPanel">
+      <div class="gb-colors-row">
+        <button type="button" class="gb-color-dot" style="background:#facc15;" onclick="gbMeSetBrushColor('#facc15')"></button>
+        <button type="button" class="gb-color-dot" style="background:#ef4444;" onclick="gbMeSetBrushColor('#ef4444')"></button>
+        <button type="button" class="gb-color-dot" style="background:#0d9488;" onclick="gbMeSetBrushColor('#0d9488')"></button>
+        <button type="button" class="gb-color-dot" style="background:#ffffff;" onclick="gbMeSetBrushColor('#ffffff')"></button>
+        <button type="button" class="gb-color-dot" style="background:#000000;" onclick="gbMeSetBrushColor('#000000')"></button>
+      </div>
+      <div class="gb-slider-row" style="padding:4px 8px;">
+        <span>Brush Size</span>
+        <input type="range" id="gbBrushSize" min="2" max="24" value="6">
+      </div>
+      <div class="gb-sub-footer">
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+        <span class="gb-sub-active-label" id="gbBrushModeLabel">Draw on Image</span>
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCommitFilter(); gbMeCloseSubPanel()">✓</button>
+      </div>
+    </div>
+
+    <!-- Sub-Panel: Writing / Text Styles & Bake -->
+    <div class="gb-sub-panel" id="gbTextPanel">
+      <div class="gb-text-mode-switch">
+        <span class="gb-sub-active-label">Markup</span>
+        <span>Text</span>
+      </div>
+      <div class="gb-cards-row">
+        <div class="gb-card" onclick="gbMeStyleText('plain')"><span class="gb-bubble">✎</span></div>
+        <div class="gb-card active" onclick="gbMeStyleText('box')"><span class="gb-bubble" style="border-radius:4px;">T</span></div>
+        <div class="gb-card" onclick="gbMeStyleText('pill')"><span class="gb-bubble">YE</span></div>
+        <div class="gb-card" onclick="gbMeStyleText('turq')"><span class="gb-bubble" style="background:#0d9488; color:#fff;">HI</span></div>
+        <div class="gb-card" onclick="gbMeStyleText('gold')"><span class="gb-bubble" style="background:#facc15; color:#000;">BY</span></div>
+      </div>
+      <div class="gb-sub-footer">
+        <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+        <span class="gb-hint-text">Drag text on photo</span>
+        <button type="button" class="gb-me-link-btn" onclick="gbMeBakeText()">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO + WRITING TIMELINE VIEW -->
+  <div id="gbVideoEditorView" class="gb-me-view">
+    <div class="gb-me-header">
+      <button type="button" class="gb-me-link-btn" onclick="gbMeSwitchToPhoto()">◂ Photo</button>
+      <span class="gb-sub-active-label">Video Timeline</span>
+      <button type="button" class="gb-me-link-btn" onclick="gbMeExportResult()">Use</button>
+    </div>
+
+    <div class="gb-v-player-box">
+      <video id="gbTimelineVideo" playsinline loop></video>
+      <div class="gb-v-caption" id="gbVideoCaption"></div>
+    </div>
+
+    <div class="gb-v-transport">
+      <div class="gb-undo-left">
+        <button type="button" class="gb-icon-btn enabled">↶</button>
+        <button type="button" class="gb-icon-btn">↷</button>
+      </div>
+      <div class="gb-time-pill" id="gbVideoTime">0:00 | 0:15</div>
+      <button type="button" class="gb-play-btn" id="gbVideoPlayBtn" onclick="gbMeToggleVideoPlay()">▶</button>
+    </div>
+
+    <div class="gb-timeline-area">
+      <div class="gb-playhead"></div>
+      <button type="button" class="gb-mute-btn" onclick="gbMeToggleVideoMute(this)">
+        <span>🔇</span>
+        <span>Sound off</span>
+      </button>
+      <div class="gb-track gb-track-clip" id="gbVideoTrackLabel">Main Video Clip</div>
+      <div class="gb-track" onclick="gbMeAddVideoText()">+ Tap to add text</div>
+      <div class="gb-track" onclick="gbMeAddVideoMusic()">+ Tap to add music</div>
+    </div>
+
+    <div class="gb-tabs-bar">
+      <button type="button" class="gb-cat-tab active" onclick="gbMeSelectTab(this)">Editor</button>
+      <button type="button" class="gb-cat-tab" onclick="gbMeApplyVideoFilter(); gbMeSelectTab(this)">Filters</button>
+      <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">Enhance</button>
+      <button type="button" class="gb-cat-tab" onclick="gbMeToggleVideoAspect(); gbMeSelectTab(this)">Aspect ratio</button>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  .gb-media-writing-editor {
+    --gb-bg: #000000;
+    --gb-panel: #1c1c1e;
+    --gb-btn: #2c2c2e;
+    --gb-gold: #facc15;
+    --gb-turq: #0d9488;
+    --gb-text: #ffffff;
+    --gb-muted: #9ca3af;
+    width: 100%;
+    max-width: 420px;
+    min-height: 620px;
+    background: var(--gb-bg);
+    color: var(--gb-text);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+  }
+
+  .gb-me-top-bar {
+    background: #141416;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #262629;
+  }
+
+  .gb-me-file-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .gb-me-chip-btn {
+    background: var(--gb-turq);
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .gb-me-chip-amber {
+    background: #d97706;
+  }
+
+  .gb-me-save-btn {
+    background: var(--gb-gold);
+    color: #000;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .gb-me-view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .gb-me-view.active {
+    display: flex;
+  }
+
+  .gb-me-header {
+    height: 48px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 20;
+  }
+
+  .gb-me-sub-header {
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .gb-me-link-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+
+  .gb-me-quality-btn {
+    background: var(--gb-btn);
+    color: #e5e7eb;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .gb-quality-popover {
+    display: none;
+    position: absolute;
+    top: 94px;
+    left: 14px;
+    right: 14px;
+    background: #232325;
+    border-radius: 16px;
+    padding: 14px;
+    z-index: 50;
+    border: 1px solid #38383a;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.8);
+  }
+
+  .gb-quality-popover.open {
+    display: block;
+  }
+
+  .gb-q-label {
+    font-size: 13px;
+    color: #e5e7eb;
+    margin-bottom: 8px;
+  }
+
+  .gb-seg-row {
+    display: flex;
+    background: #3a3a3c;
+    border-radius: 9px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+
+  .gb-seg-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 6px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .gb-seg-btn.active {
+    background: var(--gb-gold);
+    color: #000;
+  }
+
+  .gb-est-size {
+    font-size: 12px;
+    color: var(--gb-muted);
+  }
+
+  .gb-canvas-stage {
+    flex: 1;
+    min-height: 290px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 8px;
+  }
+
+  #gbPhotoCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    touch-action: none;
+  }
+
+  .gb-crop-box {
+    display: none;
+    position: absolute;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+  }
+
+  .gb-crop-box.active {
+    display: block;
+  }
+
+  .gb-crop-grid {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .gb-crop-grid div {
+    border: 0.5px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .gb-crop-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #fff;
+    border-style: solid;
+  }
+
+  .gb-c-tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+  .gb-c-tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+  .gb-c-bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+  .gb-c-br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+  .gb-floating-text-node {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid #fff;
+    padding: 6px 14px;
+    min-width: 110px;
+    text-align: center;
+    cursor: move;
+    z-index: 15;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+  }
+
+  .gb-floating-text-content {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    outline: none;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    user-select: text;
+  }
+
+  .gb-txt-badge {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .gb-txt-dup { top: -11px; left: -11px; }
+  .gb-txt-del { top: -11px; right: -11px; }
+  .gb-txt-resize { bottom: -11px; right: -11px; }
+
+  .gb-undo-bar {
+    height: 38px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .gb-undo-left {
+    display: flex;
+    gap: 14px;
+  }
+
+  .gb-icon-btn {
+    background: none;
+    border: none;
+    color: var(--gb-muted);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .gb-icon-btn.enabled {
+    color: #fff;
+  }
+
+  .gb-tool-drawer {
+    padding: 4px 0 8px;
+  }
+
+  .gb-tools-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 6px 14px;
+    scrollbar-width: none;
+  }
+
+  .gb-tools-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gb-tool-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 56px;
+    font-size: 11px;
+    color: #d1d5db;
+    cursor: pointer;
+  }
+
+  .gb-tool-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gb-btn);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .gb-tool-item.active .gb-tool-circle {
+    background: var(--gb-gold);
+    color: #000;
+  }
+
+  .gb-tabs-bar {
+    height: 42px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #18181b;
+  }
+
+  .gb-cat-tab {
+    background: none;
+    border: none;
+    color: var(--gb-muted);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .gb-cat-tab.active {
+    color: var(--gb-gold);
+    font-weight: 600;
+  }
+
+  .gb-sub-panel {
+    display: none;
+    flex-direction: column;
+    padding: 0 12px 10px;
+  }
+
+  .gb-sub-panel.active {
+    display: flex;
+  }
+
+  .gb-crop-ruler {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 10px;
+  }
+
+  .gb-slider {
+    flex: 1;
+    accent-color: var(--gb-gold);
+  }
+
+  .gb-cards-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .gb-cards-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gb-card {
+    min-width: 68px;
+    height: 58px;
+    background: var(--gb-btn);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #e5e7eb;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+
+  .gb-card.active {
+    background: var(--gb-gold);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .gb-bubble {
+    background: #e5e7eb;
+    color: #000;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .gb-text-mode-switch {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .gb-sub-active-label {
+    color: var(--gb-gold);
+    font-weight: 600;
+  }
+
+  .gb-hint-text {
+    font-size: 12px;
+    color: var(--gb-muted);
+  }
+
+  .gb-sub-footer {
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px;
+  }
+
+  .gb-sliders-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+
+  .gb-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #d1d5db;
+  }
+
+  .gb-slider-row span {
+    width: 72px;
+  }
+
+  .gb-slider-row input {
+    flex: 1;
+    accent-color: var(--gb-gold);
+  }
+
+  .gb-colors-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0;
+  }
+
+  .gb-color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+  }
+
+  .gb-v-player-box {
+    flex: 1;
+    min-height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    position: relative;
+  }
+
+  .gb-v-player-box video {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .gb-v-caption {
+    position: absolute;
+    bottom: 16px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+  }
+
+  .gb-v-transport {
+    height: 42px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .gb-time-pill {
+    background: var(--gb-btn);
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+
+  .gb-play-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gb-btn);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .gb-timeline-area {
+    height: 155px;
+    background: #09090b;
+    position: relative;
+    padding: 10px 10px 10px 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-top: 1px solid #18181b;
+  }
+
+  .gb-playhead {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 50%;
+    width: 2px;
+    background: #fff;
+    z-index: 10;
+  }
+
+  .gb-mute-btn {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    background: none;
+    border: none;
+    color: var(--gb-muted);
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+
+  .gb-track {
+    height: 34px;
+    border-radius: 8px;
+    background: #27272a;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+    color: #a1a1aa;
+    cursor: pointer;
+  }
+
+  .gb-track-clip {
+    border: 2px solid var(--gb-gold);
+    background: linear-gradient(90deg, #374151, #4b5563, #1f2937);
+    color: #fff;
+    font-weight: 600;
+  }
+  
+</style>
+  
+<script>
+  
+  (function () {
+    const gbCanvas = document.getElementById('gbPhotoCanvas');
+    const gbCtx = gbCanvas.getContext('2d');
+    const gbBaseImg = new Image();
+    gbBaseImg.crossOrigin = 'anonymous';
+    gbBaseImg.src = 'https://images.unsplash.com/photo-1596073419667-9d77d59f033f?auto=format&fit=crop&w=700&q=80';
+
+    let gbMode = 'photo';
+    let gbHistory = [];
+    let gbRedo = [];
+    let gbFilter = 'none';
+    let gbAngle = 0;
+    let gbFlip = 1;
+    let gbDrawMode = null;
+    let gbBrushColor = '#facc15';
+    let gbIsDrawing = false;
+    let gbQuality = 1.0;
+    let gbScale = 1.0;
+    let gbTextSize = 18;
+
+    gbBaseImg.onload = () => gbMeResetCanvas();
+
+    function gbMeResetCanvas() {
+      gbCanvas.width = gbBaseImg.naturalWidth || 600;
+      gbCanvas.height = gbBaseImg.naturalHeight || 800;
+      gbCtx.clearRect(0, 0, gbCanvas.width, gbCanvas.height);
+      gbCtx.drawImage(gbBaseImg, 0, 0, gbCanvas.width, gbCanvas.height);
+      gbHistory = [gbCanvas.toDataURL()];
+      gbRedo = [];
+      gbMeUpdateEstSize();
+    }
+
+    function gbMeSaveSnap() {
+      if (gbHistory.length > 12) gbHistory.shift();
+      gbHistory.push(gbCanvas.toDataURL());
+    }
+
+    window.gbMeUndo = function () {
+      if (gbHistory.length > 1) {
+        gbRedo.push(gbHistory.pop());
+        const img = new Image();
+        img.src = gbHistory[gbHistory.length - 1];
+        img.onload = () => {
+          gbCanvas.width = img.width;
+          gbCanvas.height = img.height;
+          gbCtx.drawImage(img, 0, 0);
+        };
+      }
+    };
+
+    window.gbMeRedo = function () {
+      if (gbRedo.length > 0) {
+        const next = gbRedo.pop();
+        gbHistory.push(next);
+        const img = new Image();
+        img.src = next;
+        img.onload = () => {
+          gbCanvas.width = img.width;
+          gbCanvas.height = img.height;
+          gbCtx.drawImage(img, 0, 0);
+        };
+      }
+    };
+
+    window.gbMeLoadPhoto = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      gbMode = 'photo';
+      gbBaseImg.src = URL.createObjectURL(file);
+      gbMeSwitchToPhoto();
+    };
+
+    window.gbMeLoadVideo = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      gbMode = 'video';
+      document.getElementById('gbTimelineVideo').src = URL.createObjectURL(file);
+      gbMeSwitchToVideo();
+    };
+
+    window.gbMeSwitchToPhoto = function () {
+      gbMode = 'photo';
+      document.getElementById('gbVideoEditorView').classList.remove('active');
+      document.getElementById('gbPhotoEditorView').classList.add('active');
+    };
+
+    window.gbMeSwitchToVideo = function () {
+      gbMode = 'video';
+      document.getElementById('gbPhotoEditorView').classList.remove('active');
+      document.getElementById('gbVideoEditorView').classList.add('active');
+    };
+
+    window.gbMeToggleQuality = function () {
+      document.getElementById('gbQualityPopover').classList.toggle('open');
+    };
+
+    window.gbMeCloseQuality = function () {
+      document.getElementById('gbQualityPopover').classList.remove('open');
+    };
+
+    window.gbMeSelectQuality = function (btn, val) {
+      document.querySelectorAll('#gbQualityGroup .gb-seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      gbQuality = val;
+      gbMeUpdateEstSize();
+    };
+
+    window.gbMeSelectSize = function (btn, scale) {
+      document.querySelectorAll('#gbSizeGroup .gb-seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      gbScale = scale;
+      gbMeUpdateEstSize();
+    };
+
+    function gbMeUpdateEstSize() {
+      const w = Math.round(gbCanvas.width * gbScale);
+      const h = Math.round(gbCanvas.height * gbScale);
+      const kb = Math.round((w * h * gbQuality) / 2200);
+      document.getElementById('gbEstSizeText').innerText = `Estimated size: ${kb}KB - ${w} × ${h} px`;
+    }
+
+    window.gbMeOpenSubPanel = function (panelId, title) {
+      gbMeCloseQuality();
+      document.getElementById('gbPhotoMainHeader').style.display = 'none';
+      document.getElementById('gbPhotoSubHeader').style.display = 'flex';
+      document.getElementById('gbSubToolTitle').innerText = title;
+      document.getElementById('gbMainToolDrawer').style.display = 'none';
+      document.getElementById('gbUndoBar').style.display = 'none';
+      document.querySelectorAll('.gb-sub-panel').forEach(p => p.classList.remove('active'));
+
+      if (panelId === 'gbMosaicPanel') {
+        gbDrawMode = 'mosaic';
+        document.getElementById('gbBrushModeLabel').innerText = 'Mosaic Blur Brush';
+        document.getElementById('gbDrawPanel').classList.add('active');
+      } else if (panelId === 'gbDrawPanel') {
+        gbDrawMode = 'doodle';
+        document.getElementById('gbBrushModeLabel').innerText = 'Draw on Image';
+        document.getElementById('gbDrawPanel').classList.add('active');
+      } else {
+        gbDrawMode = null;
+        document.getElementById(panelId).classList.add('active');
+      }
+
+      if (panelId === 'gbCropPanel') {
+        const box = document.getElementById('gbCropBox');
+        box.style.width = (gbCanvas.offsetWidth * 0.85) + 'px';
+        box.style.height = (gbCanvas.offsetHeight * 0.85) + 'px';
+        box.classList.add('active');
+      }
+
+      if (panelId === 'gbTextPanel') {
+        document.getElementById('gbFloatingTextNode').style.display = 'block';
+      }
+    };
+
+    window.gbMeCloseSubPanel = function () {
+      document.getElementById('gbPhotoMainHeader').style.display = 'flex';
+      document.getElementById('gbPhotoSubHeader').style.display = 'none';
+      document.getElementById('gbMainToolDrawer').style.display = 'block';
+      document.getElementById('gbUndoBar').style.display = 'flex';
+      document.querySelectorAll('.gb-sub-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('gbCropBox').classList.remove('active');
+      document.getElementById('gbFloatingTextNode').style.display = 'none';
+      gbDrawMode = null;
+      gbCanvas.style.filter = 'none';
+    };
+
+    window.gbMeSelectTab = function (el) {
+      el.parentElement.querySelectorAll('.gb-cat-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    };
+
+    window.gbMeAutoEnhance = function (el) {
+      el.classList.toggle('active');
+      const tmp = document.createElement('canvas');
+      tmp.width = gbCanvas.width;
+      tmp.height = gbCanvas.height;
+      const tCtx = tmp.getContext('2d');
+      tCtx.filter = 'contrast(1.15) saturate(1.2) brightness(1.04)';
+      tCtx.drawImage(gbCanvas, 0, 0);
+      gbCtx.drawImage(tmp, 0, 0);
+      gbMeSaveSnap();
+    };
+
+    window.gbMeSetRatio = function (card, ratio) {
+      document.querySelectorAll('#gbCropPanel .gb-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      const box = document.getElementById('gbCropBox');
+      const cw = gbCanvas.offsetWidth * 0.85;
+      const ch = gbCanvas.offsetHeight * 0.85;
+      if (ratio === '1:1') {
+        const s = Math.min(cw, ch);
+        box.style.width = s + 'px';
+        box.style.height = s + 'px';
+      } else if (ratio === '16:9') {
+        box.style.width = cw + 'px';
+        box.style.height = (cw * 9 / 16) + 'px';
+      } else {
+        box.style.width = cw + 'px';
+        box.style.height = ch + 'px';
+      }
+    };
+
+    window.gbMeRotateAngle = function (deg) {
+      gbAngle = parseInt(deg, 10);
+      gbCanvas.style.transform = `rotate(${gbAngle}deg) scaleX(${gbFlip})`;
+    };
+
+    window.gbMeRotate90 = function () {
+      const tmp = document.createElement('canvas');
+      tmp.width = gbCanvas.height;
+      tmp.height = gbCanvas.width;
+      const tCtx = tmp.getContext('2d');
+      tCtx.translate(tmp.width / 2, tmp.height / 2);
+      tCtx.rotate(Math.PI / 2);
+      tCtx.drawImage(gbCanvas, -gbCanvas.width / 2, -gbCanvas.height / 2);
+      gbCanvas.width = tmp.width;
+      gbCanvas.height = tmp.height;
+      gbCtx.drawImage(tmp, 0, 0);
+      gbMeSaveSnap();
+    };
+
+    window.gbMeFlipH = function () {
+      gbFlip *= -1;
+      const tmp = document.createElement('canvas');
+      tmp.width = gbCanvas.width;
+      tmp.height = gbCanvas.height;
+      const tCtx = tmp.getContext('2d');
+      tCtx.translate(tmp.width, 0);
+      tCtx.scale(-1, 1);
+      tCtx.drawImage(gbCanvas, 0, 0);
+      gbCtx.drawImage(tmp, 0, 0);
+      gbMeSaveSnap();
+    };
+
+    window.gbMeApplyCrop = function () {
+      const box = document.getElementById('gbCropBox');
+      const sx = gbCanvas.width / gbCanvas.offsetWidth;
+      const sy = gbCanvas.height / gbCanvas.offsetHeight;
+      const cw = box.offsetWidth * sx;
+      const ch = box.offsetHeight * sy;
+      const x0 = (gbCanvas.width - cw) / 2;
+      const y0 = (gbCanvas.height - ch) / 2;
+      const data = gbCtx.getImageData(x0, y0, cw, ch);
+      gbCanvas.width = cw;
+      gbCanvas.height = ch;
+      gbCtx.putImageData(data, 0, 0);
+      gbCanvas.style.transform = 'none';
+      gbMeSaveSnap();
+      gbMeCloseSubPanel();
+    };
+
+    window.gbMeSetFilter = function (card, f) {
+      document.querySelectorAll('#gbFilterPanel .gb-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      gbFilter = f;
+      gbCanvas.style.filter = f;
+    };
+
+    window.gbMeLiveAdjust = function () {
+      const b = document.getElementById('gbAdjBright').value;
+      const c = document.getElementById('gbAdjContrast').value;
+      const s = document.getElementById('gbAdjSaturate').value;
+      gbFilter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+      gbCanvas.style.filter = gbFilter;
+    };
+
+    window.gbMeCommitFilter = function () {
+      const tmp = document.createElement('canvas');
+      tmp.width = gbCanvas.width;
+      tmp.height = gbCanvas.height;
+      const tCtx = tmp.getContext('2d');
+      tCtx.filter = gbFilter;
+      tCtx.drawImage(gbCanvas, 0, 0);
+      gbCtx.clearRect(0, 0, gbCanvas.width, gbCanvas.height);
+      gbCtx.drawImage(tmp, 0, 0);
+      gbCanvas.style.filter = 'none';
+      gbFilter = 'none';
+      gbMeSaveSnap();
+    };
+
+    window.gbMeSetBrushColor = function (color) {
+      gbBrushColor = color;
+    };
+
+    function gbMeCanvasPoint(e) {
+      const rect = gbCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - rect.left) * (gbCanvas.width / rect.width),
+        y: (cy - rect.top) * (gbCanvas.height / rect.height)
+      };
+    }
+
+    gbCanvas.addEventListener('pointerdown', (e) => {
+      if (!gbDrawMode) return;
+      gbIsDrawing = true;
+      const pt = gbMeCanvasPoint(e);
+      gbCtx.beginPath();
+      gbCtx.moveTo(pt.x, pt.y);
+    });
+
+    gbCanvas.addEventListener('pointermove', (e) => {
+      if (!gbIsDrawing || !gbDrawMode) return;
+      const pt = gbMeCanvasPoint(e);
+      const size = document.getElementById('gbBrushSize').value * (gbCanvas.width / 350);
+      if (gbDrawMode === 'doodle') {
+        gbCtx.strokeStyle = gbBrushColor;
+        gbCtx.lineWidth = size;
+        gbCtx.lineCap = 'round';
+        gbCtx.lineTo(pt.x, pt.y);
+        gbCtx.stroke();
+      } else if (gbDrawMode === 'mosaic') {
+        gbCtx.fillStyle = 'rgba(200, 200, 200, 0.45)';
+        gbCtx.fillRect(pt.x - size, pt.y - size, size * 2, size * 2);
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (gbIsDrawing) {
+        gbIsDrawing = false;
+        gbMeSaveSnap();
+      }
+    });
+
+    const gbTextNode = document.getElementById('gbFloatingTextNode');
+    let gbDragOffset = { x: 0, y: 0 };
+    let gbDragging = false;
+
+    gbTextNode.addEventListener('pointerdown', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      gbDragging = true;
+      gbDragOffset.x = e.clientX - gbTextNode.offsetLeft;
+      gbDragOffset.y = e.clientY - gbTextNode.offsetTop;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!gbDragging) return;
+      gbTextNode.style.left = (e.clientX - gbDragOffset.x) + 'px';
+      gbTextNode.style.top = (e.clientY - gbDragOffset.y) + 'px';
+    });
+
+    window.addEventListener('pointerup', () => {
+      gbDragging = false;
+    });
+
+    window.gbMeStyleText = function (style) {
+      const el = document.getElementById('gbEditableText');
+      el.style.background = 'none';
+      el.style.padding = '2px 8px';
+      el.style.borderRadius = '8px';
+      el.style.color = '#ffffff';
+      if (style === 'pill') { el.style.background = '#ffffff'; el.style.color = '#000000'; }
+      if (style === 'turq') { el.style.background = '#0d9488'; el.style.color = '#ffffff'; }
+      if (style === 'gold') { el.style.background = '#facc15'; el.style.color = '#000000'; }
+    };
+
+    window.gbMeCycleTextSize = function () {
+      gbTextSize = gbTextSize >= 32 ? 16 : gbTextSize + 4;
+      document.getElementById('gbEditableText').style.fontSize = gbTextSize + 'px';
+    };
+
+    window.gbMeDuplicateText = function () {
+      const el = document.getElementById('gbEditableText');
+      el.innerText = el.innerText + ' ✨';
+    };
+
+    window.gbMeBakeText = function () {
+      const el = document.getElementById('gbEditableText');
+      const cRect = gbCanvas.getBoundingClientRect();
+      const tRect = gbTextNode.getBoundingClientRect();
+      const sx = gbCanvas.width / cRect.width;
+      const sy = gbCanvas.height / cRect.height;
+      const x = ((tRect.left - cRect.left) + tRect.width / 2) * sx;
+      const y = ((tRect.top - cRect.top) + tRect.height / 2) * sy;
+
+      gbCtx.font = `bold ${Math.round(gbTextSize * sx)}px sans-serif`;
+      gbCtx.fillStyle = el.style.color || '#ffffff';
+      gbCtx.textAlign = 'center';
+      gbCtx.fillText(el.innerText, x, y);
+      gbMeSaveSnap();
+      gbMeCloseSubPanel();
+    };
+
+    window.gbMeCompareOriginal = function (showOrig) {
+      if (showOrig) {
+        gbCtx.drawImage(gbBaseImg, 0, 0, gbCanvas.width, gbCanvas.height);
+      } else if (gbHistory.length > 0) {
+        const img = new Image();
+        img.src = gbHistory[gbHistory.length - 1];
+        img.onload = () => gbCtx.drawImage(img, 0, 0, gbCanvas.width, gbCanvas.height);
+      }
+    };
+
+    window.gbMeToggleVideoPlay = function () {
+      const vid = document.getElementById('gbTimelineVideo');
+      const btn = document.getElementById('gbVideoPlayBtn');
+      if (!vid.src) return;
+      if (vid.paused) {
+        vid.play();
+        btn.innerText = '⏸';
+      } else {
+        vid.pause();
+        btn.innerText = '▶';
+      }
+    };
+
+    window.gbMeToggleVideoMute = function (btn) {
+      const vid = document.getElementById('gbTimelineVideo');
+      vid.muted = !vid.muted;
+      btn.innerHTML = vid.muted ? '<span>🔇</span><span>Muted</span>' : '<span>🔊</span><span>Sound on</span>';
+    };
+
+    window.gbMeAddVideoText = function () {
+      const txt = prompt('Enter text for video:');
+      if (!txt) return;
+      const cap = document.getElementById('gbVideoCaption');
+      cap.innerText = txt;
+      cap.style.display = 'block';
+    };
+
+    window.gbMeAddVideoMusic = function () {
+      document.querySelectorAll('#gbVideoEditorView .gb-track')[2].innerText = '♪ Music Track Added';
+    };
+
+    window.gbMeApplyVideoFilter = function () {
+      const vid = document.getElementById('gbTimelineVideo');
+      vid.style.filter = vid.style.filter ? '' : 'contrast(1.2) saturate(1.3)';
+    };
+
+    window.gbMeToggleVideoAspect = function () {
+      const vid = document.getElementById('gbTimelineVideo');
+      vid.style.objectFit = vid.style.objectFit === 'cover' ? 'contain' : 'cover';
+    };
+
+    window.gbMeResetAll = function () {
+      document.getElementById('gbRotateSlider').value = 0;
+      gbAngle = 0;
+      gbFlip = 1;
+      gbCanvas.style.transform = 'none';
+      gbCanvas.style.filter = 'none';
+      gbMeResetCanvas();
+    };
+
+    window.gbMeExportResult = function () {
+      const payload = gbMode === 'video'
+        ? { type: 'video', src: document.getElementById('gbTimelineVideo').src || '', caption: document.getElementById('gbVideoCaption').innerText || '' }
+        : { type: 'image', dataUrl: gbCanvas.toDataURL('image/jpeg', gbQuality), text: document.getElementById('gbEditableText').innerText };
+
+      document.dispatchEvent(new CustomEvent('gbMediaWritingReady', { detail: payload }));
+    };
+  })();
+</script>
+  
+    <script>
+
     document.addEventListener('DOMContentLoaded', function () {
       const EMAILJS_CONFIG = {
         serviceId: 'service_s6h1x4j',
@@ -3081,6 +4391,45 @@
         } catch (e) {
           try { window.emailjs.init(EMAILJS_CONFIG.publicKey); } catch (e2) {}
         }
+      }
+
+      /* IMAGE COMPRESSION HELPER SO PROFILE & COVER PHOTOS NEVER EXCEED LOCALSTORAGE QUOTA */
+      function compressImageFileToDataUrl(file, maxDim = 960, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('File read error'));
+          reader.onload = () => {
+            const rawUrl = String(reader.result || '');
+            const img = new Image();
+            img.onerror = () => resolve(rawUrl);
+            img.onload = () => {
+              try {
+                let w = img.naturalWidth || img.width || 800;
+                let h = img.naturalHeight || img.height || 800;
+                if (w > maxDim || h > maxDim) {
+                  if (w >= h) {
+                    h = Math.round((h * maxDim) / w);
+                    w = maxDim;
+                  } else {
+                    w = Math.round((w * maxDim) / h);
+                    h = maxDim;
+                  }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                const compressed = canvas.toDataURL('image/jpeg', quality);
+                resolve(compressed && compressed.length < rawUrl.length ? compressed : rawUrl);
+              } catch (err) {
+                resolve(rawUrl);
+              }
+            };
+            img.src = rawUrl;
+          };
+          reader.readAsDataURL(file);
+        });
       }
 
       /* POLICY DOCUMENTS & MODERATION RULES */
@@ -3158,6 +4507,8 @@
       const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v50';
       const STORAGE_SCANNED_CONTACTS_KEY = 'gb_scanned_contacts_v50';
       const STORAGE_POLICY_REPORTS_KEY = 'gb_policy_reports_v1';
+      const STORAGE_USER_AVATAR_PREFIX = 'gb_user_avatar_v1_';
+      const STORAGE_USER_COVER_PREFIX = 'gb_user_cover_v1_';
 
       const IDB_NAME = 'GREATBOOK_DB_v10';
       const IDB_STORE = 'kv_store';
@@ -3314,10 +4665,14 @@
       async function gbIdbSet(key, val) {
         const db = await openGbIdb();
         if (!db) return;
-        try {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put(val, key);
-        } catch (e) {}
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) { resolve(false); }
+        });
       }
 
       async function gbIdbGet(key) {
@@ -3379,6 +4734,14 @@
           social_json: socialPayload,
           updated_at: new Date().toISOString()
         }]);
+      }
+
+      async function fetchUserFromSupabase(email) {
+        if (!email || !isSupabaseReady()) return null;
+        const em = normalizeEmail(email);
+        const rows = await sbRequest('gb_users', 'GET', `?email=eq.${encodeURIComponent(em)}&limit=1`);
+        if (Array.isArray(rows) && rows.length) return rows[0];
+        return null;
       }
 
       async function syncPageToSupabase(pg, ownerEmail) {
@@ -3578,8 +4941,47 @@
         writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
       }
 
-      function loadAccountsRegistry() { return loadJsonObject(STORAGE_ACCOUNTS_KEY); }
-      function saveAccountsRegistry(reg) { saveJsonObject(STORAGE_ACCOUNTS_KEY, reg); }
+      function loadAccountsRegistry() {
+        const reg = loadJsonObject(STORAGE_ACCOUNTS_KEY);
+        Object.keys(reg).forEach(em => {
+          if (reg[em]) {
+            const dedicatedAvatar = localStorage.getItem(STORAGE_USER_AVATAR_PREFIX + em) || '';
+            const dedicatedCover = localStorage.getItem(STORAGE_USER_COVER_PREFIX + em) || '';
+            if (!reg[em].avatarPhoto && dedicatedAvatar) reg[em].avatarPhoto = dedicatedAvatar;
+            if (!reg[em].coverPhoto && dedicatedCover) reg[em].coverPhoto = dedicatedCover;
+          }
+        });
+        return reg;
+      }
+
+      function saveAccountsRegistry(reg) {
+        gbIdbSet(STORAGE_ACCOUNTS_KEY, reg);
+        Object.keys(reg || {}).forEach(em => {
+          const rec = reg[em];
+          if (!rec) return;
+          if (rec.avatarPhoto) {
+            gbIdbSet(STORAGE_USER_AVATAR_PREFIX + em, rec.avatarPhoto);
+            writeStorageSafe(STORAGE_USER_AVATAR_PREFIX + em, rec.avatarPhoto);
+          }
+          if (rec.coverPhoto) {
+            gbIdbSet(STORAGE_USER_COVER_PREFIX + em, rec.coverPhoto);
+            writeStorageSafe(STORAGE_USER_COVER_PREFIX + em, rec.coverPhoto);
+          }
+        });
+
+        const wroteFull = writeStorageSafe(STORAGE_ACCOUNTS_KEY, JSON.stringify(reg));
+        if (!wroteFull) {
+          /* If combined registry exceeds 5MB quota, store lightweight registry while dedicated avatar/cover keys & IDB hold full photos */
+          const slimReg = {};
+          Object.keys(reg || {}).forEach(em => {
+            slimReg[em] = Object.assign({}, reg[em], {
+              avatarPhoto: localStorage.getItem(STORAGE_USER_AVATAR_PREFIX + em) ? '' : (reg[em].avatarPhoto || ''),
+              coverPhoto: localStorage.getItem(STORAGE_USER_COVER_PREFIX + em) ? '' : (reg[em].coverPhoto || '')
+            });
+          });
+          writeStorageSafe(STORAGE_ACCOUNTS_KEY, JSON.stringify(slimReg));
+        }
+      }
 
       function setSessionUrlMarker(email) {
         try {
@@ -3741,7 +5143,6 @@
       let activeGroupId = null;
       let activeGroupSubtab = 'posts';
 
-      /* PER-COMPOSER MEDIA ARRAYS (HOME STUDIO, PROFILE DIRECT, PAGE, GROUP) */
       let studioMediaList = [];
       let profileDirectMediaList = [];
       let pagePostMediaList = [];
@@ -3769,7 +5170,6 @@
       let studioTextColor = '#050505';
       let activePrivacy = loadPersistentPrivacy();
 
-      /* PHOTO POPUP EDITOR STATE (CROP + ROTATE LEFT/RIGHT + DRAG TEXT) */
       let photoEditorTargetComposer = 'studio';
       let photoEditorReplaceIndex = -1;
       let photoRotationDeg = 0;
@@ -3796,7 +5196,6 @@
       let longPressFiredForKey = '';
       let alertTimer = null;
 
-      /* HELPER: GET CIRCLE AVATAR HTML FOR ANY ENTITY (USER / PAGE / GROUP) */
       function getEntityCircleHtml(name, photoUrl, sizePx = 36, fontSizePx = 12, extraClass = '') {
         const safeSize = Number(sizePx) || 36;
         const safeFont = Number(fontSizePx) || 12;
@@ -3810,7 +5209,6 @@
       }
 
       function resolveUserPhotoAndName(emailOrName, fallbackName = '') {
-        accountsRegistry = loadAccountsRegistry();
         const key = normalizeEmail(emailOrName);
         const me = ensureActiveAccountEmail();
         if (key && key === me) {
@@ -4045,7 +5443,6 @@
       document.getElementById('loginCreateNewBtn').addEventListener('click', () => showAuthStep('welcome'));
 
       document.getElementById('searchAccountSubmitBtn').addEventListener('click', () => {
-        accountsRegistry = loadAccountsRegistry();
         const q = document.getElementById('findAccountQueryInput').value.trim().toLowerCase();
         const resultsEl = document.getElementById('findAccountResultsList');
         if (!q) {
@@ -4149,7 +5546,6 @@
       });
 
       function finalizeNewAccountCreation(draft) {
-        accountsRegistry = loadAccountsRegistry();
         const primaryKey = normalizeEmail(draft.email || (draft.fullMobile ? draft.fullMobile + '@mobile.greatbook' : 'user' + Date.now() + '@gmail.com'));
         currentUser = makeUserRecord({
           id: 'u-' + Date.now(),
@@ -4261,8 +5657,7 @@
         finalizeNewAccountCreation(signupWizardState);
       });
 
-      document.getElementById('loginSubmitBtn').addEventListener('click', () => {
-        accountsRegistry = loadAccountsRegistry();
+      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
         const identifier = document.getElementById('loginEmail').value.trim();
         const pass = document.getElementById('loginPass').value.trim();
         if (!identifier || !pass) { showNotice('Sign In Failed', 'Enter your Gmail/Mobile and password.', 6000, 'error'); return; }
@@ -4569,7 +5964,7 @@
             oCtx.fillText(overlayTxt.trim(), tx, ty);
           }
 
-          const editedUrl = outCanvas.toDataURL('image/jpeg', 0.92);
+          const editedUrl = outCanvas.toDataURL('image/jpeg', 0.86);
           attachImageToComposer(photoEditorTargetComposer, { type: 'image', url: editedUrl }, photoEditorReplaceIndex);
           closePhotoEditorPopup();
           showNotice('Photo Saved', 'Cropped, rotated & text applied.', 3500, 'success');
@@ -4630,7 +6025,18 @@
         const em = ensureActiveAccountEmail();
         if (!em) return;
         currentUser.email = em;
-        accountsRegistry[em] = makeUserRecord(currentUser);
+        const rec = makeUserRecord(currentUser);
+        accountsRegistry[em] = rec;
+
+        if (rec.avatarPhoto) {
+          gbIdbSet(STORAGE_USER_AVATAR_PREFIX + em, rec.avatarPhoto);
+          writeStorageSafe(STORAGE_USER_AVATAR_PREFIX + em, rec.avatarPhoto);
+        }
+        if (rec.coverPhoto) {
+          gbIdbSet(STORAGE_USER_COVER_PREFIX + em, rec.coverPhoto);
+          writeStorageSafe(STORAGE_USER_COVER_PREFIX + em, rec.coverPhoto);
+        }
+
         saveAccountsRegistry(accountsRegistry);
         saveActiveSession(em);
         syncUserToSupabase(currentUser);
@@ -4686,38 +6092,44 @@
       });
 
       /* STORIES */
-      document.getElementById('storyMediaUploadInput').addEventListener('change', e => {
+      document.getElementById('storyMediaUploadInput').addEventListener('change', async e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const isVid = String(file.type || '').startsWith('video/');
-        const reader = new FileReader();
-        reader.onload = () => {
-          const mediaObj = { type: isVid ? 'video' : 'image', url: String(reader.result || '') };
-          const storyId = 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
-          const storyItem = {
-            id: storyId,
-            author: currentUser.name,
-            author_email: ensureActiveAccountEmail(),
-            author_avatar: currentUser.avatarPhoto || '',
-            type: mediaObj.type,
-            url: mediaObj.url,
-            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          };
-          topStories.unshift(storyItem);
-          saveJsonArray(STORAGE_STORIES_KEY, topStories);
-
-          publishToHomeFeedAndProfile({
-            authorName: currentUser.name,
-            authorEmail: ensureActiveAccountEmail(),
-            authorAvatar: currentUser.avatarPhoto || '',
-            sourceLabel: 'Home Feed',
-            body: isVid ? 'Shared a video story' : 'Shared a photo story',
-            media: [mediaObj],
-            privacy: 'public'
+        let dataUrl = '';
+        if (isVid) {
+          dataUrl = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result || ''));
+            r.readAsDataURL(file);
           });
-          renderTopStories();
+        } else {
+          dataUrl = await compressImageFileToDataUrl(file, 960, 0.82);
+        }
+        const mediaObj = { type: isVid ? 'video' : 'image', url: dataUrl };
+        const storyId = 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+        const storyItem = {
+          id: storyId,
+          author: currentUser.name,
+          author_email: ensureActiveAccountEmail(),
+          author_avatar: currentUser.avatarPhoto || '',
+          type: mediaObj.type,
+          url: mediaObj.url,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         };
-        reader.readAsDataURL(file);
+        topStories.unshift(storyItem);
+        saveJsonArray(STORAGE_STORIES_KEY, topStories);
+
+        publishToHomeFeedAndProfile({
+          authorName: currentUser.name,
+          authorEmail: ensureActiveAccountEmail(),
+          authorAvatar: currentUser.avatarPhoto || '',
+          sourceLabel: 'Home Feed',
+          body: isVid ? 'Shared a video story' : 'Shared a photo story',
+          media: [mediaObj],
+          privacy: 'public'
+        });
+        renderTopStories();
         e.target.value = '';
       });
 
@@ -4834,6 +6246,12 @@
           const targetEmail = normalizeEmail(id || ensureActiveAccountEmail());
           if (targetEmail && accountsRegistry[targetEmail]) {
             delete accountsRegistry[targetEmail];
+            try {
+              localStorage.removeItem(STORAGE_USER_AVATAR_PREFIX + targetEmail);
+              localStorage.removeItem(STORAGE_USER_COVER_PREFIX + targetEmail);
+            } catch (e) {}
+            gbIdbSet(STORAGE_USER_AVATAR_PREFIX + targetEmail, '');
+            gbIdbSet(STORAGE_USER_COVER_PREFIX + targetEmail, '');
             saveAccountsRegistry(accountsRegistry);
           }
           posts = posts.filter(p => normalizeEmail(p.author_email) !== targetEmail);
@@ -5048,12 +6466,11 @@
           const picker = document.createElement('input');
           picker.type = 'file';
           picker.accept = 'image/*';
-          picker.onchange = ev => {
+          picker.onchange = async ev => {
             const f = ev.target.files && ev.target.files[0];
             if (!f) return;
-            const r = new FileReader();
-            r.onload = () => openPhotoEditorPopup(String(r.result || ''), 'studio', -1);
-            r.readAsDataURL(f);
+            const url = await compressImageFileToDataUrl(f, 1080, 0.85);
+            openPhotoEditorPopup(url, 'studio', -1);
           };
           picker.click();
         }
@@ -5069,23 +6486,24 @@
         document.getElementById('studioCameraCaptureInput').click();
       });
 
-      function handleStudioFilesPicked(files) {
+      async function handleStudioFilesPicked(files) {
         if (!files || !files.length) return;
         const arr = Array.from(files);
-        arr.forEach(file => {
+        for (const file of arr) {
           const isVideo = String(file.type || '').startsWith('video/');
-          const reader = new FileReader();
-          reader.onload = () => {
-            const url = String(reader.result || '');
-            if (isVideo) {
-              studioMediaList.push({ type: 'video', url });
-              renderStudioMediaPreview();
-            } else {
-              openPhotoEditorPopup(url, 'studio', -1);
-            }
-          };
-          reader.readAsDataURL(file);
-        });
+          if (isVideo) {
+            const url = await new Promise(res => {
+              const r = new FileReader();
+              r.onload = () => res(String(r.result || ''));
+              r.readAsDataURL(file);
+            });
+            studioMediaList.push({ type: 'video', url });
+            renderStudioMediaPreview();
+          } else {
+            const url = await compressImageFileToDataUrl(file, 1080, 0.85);
+            openPhotoEditorPopup(url, 'studio', -1);
+          }
+        }
       }
 
       document.getElementById('studioGalleryMultiInput').addEventListener('change', e => {
@@ -5138,21 +6556,22 @@
         }
       });
 
-      document.getElementById('profileDirectMediaInput').addEventListener('change', e => {
+      document.getElementById('profileDirectMediaInput').addEventListener('change', async e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const isVideo = String(file.type || '').startsWith('video/');
-        const reader = new FileReader();
-        reader.onload = () => {
-          const url = String(reader.result || '');
-          if (isVideo) {
-            profileDirectMediaList.push({ type: 'video', url });
-            renderProfileDirectMediaPreview();
-          } else {
-            openPhotoEditorPopup(url, 'profile', -1);
-          }
-        };
-        reader.readAsDataURL(file);
+        if (isVideo) {
+          const url = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result || ''));
+            r.readAsDataURL(file);
+          });
+          profileDirectMediaList.push({ type: 'video', url });
+          renderProfileDirectMediaPreview();
+        } else {
+          const url = await compressImageFileToDataUrl(file, 1080, 0.85);
+          openPhotoEditorPopup(url, 'profile', -1);
+        }
         e.target.value = '';
       });
 
@@ -5800,7 +7219,7 @@
         renderGreatReelsRow();
       }
 
-      /* PROFILE VIEW (PERMANENT POSTS FROM HOME, PROFILE, PAGE & GROUP) */
+      /* PROFILE VIEW */
       function renderUserProfile() {
         const viewedEm = normalizeEmail(viewedProfileEmail);
         const me = ensureActiveAccountEmail();
@@ -5899,9 +7318,8 @@
         renderUserProfile();
       });
 
-      /* FRIENDS & REAL ACCOUNT HOLDERS (NO FAKE ACCOUNTS) */
+      /* FRIENDS & REAL ACCOUNT HOLDERS */
       function getRealAccountHoldersList() {
-        accountsRegistry = loadAccountsRegistry();
         const me = ensureActiveAccountEmail();
         const list = [];
 
@@ -6197,27 +7615,19 @@
         document.getElementById('createPageBuilderBox').classList.remove('hidden');
       });
 
-      document.getElementById('newPageAvatarInput').addEventListener('change', e => {
+      document.getElementById('newPageAvatarInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          draftPageAvatar = String(r.result || '');
-          document.getElementById('newPageMediaStatus').textContent = 'Page profile photo selected.';
-        };
-        r.readAsDataURL(f);
+        draftPageAvatar = await compressImageFileToDataUrl(f, 800, 0.82);
+        document.getElementById('newPageMediaStatus').textContent = 'Page profile photo selected.';
         e.target.value = '';
       });
 
-      document.getElementById('newPageCoverInput').addEventListener('change', e => {
+      document.getElementById('newPageCoverInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          draftPageCover = String(r.result || '');
-          document.getElementById('newPageMediaStatus').textContent = 'Page cover photo selected.';
-        };
-        r.readAsDataURL(f);
+        draftPageCover = await compressImageFileToDataUrl(f, 1080, 0.82);
+        document.getElementById('newPageMediaStatus').textContent = 'Page cover photo selected.';
         e.target.value = '';
       });
 
@@ -6362,21 +7772,17 @@
         document.getElementById('headerAvatarModal').classList.remove('hidden');
       });
 
-      document.getElementById('activePageCoverUploadInput').addEventListener('change', e => {
+      document.getElementById('activePageCoverUploadInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f || !activePageId) return;
         const pg = pages.find(p => String(p.id) === String(activePageId));
         if (!pg) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const url = String(r.result || '');
-          pg.cover_photo = url;
-          saveJsonArray(STORAGE_PAGES_KEY, pages);
-          syncPageToSupabase(pg, ensureActiveAccountEmail());
-          renderActivePageWorkspace();
-          publishPhotoUpdateToFeedAndProfile('page', pg, 'cover photo', { type: 'image', url });
-        };
-        r.readAsDataURL(f);
+        const url = await compressImageFileToDataUrl(f, 1080, 0.82);
+        pg.cover_photo = url;
+        saveJsonArray(STORAGE_PAGES_KEY, pages);
+        syncPageToSupabase(pg, ensureActiveAccountEmail());
+        renderActivePageWorkspace();
+        publishPhotoUpdateToFeedAndProfile('page', pg, 'cover photo', { type: 'image', url });
         e.target.value = '';
       });
 
@@ -6476,23 +7882,24 @@
         }
       });
 
-      document.getElementById('pagePostMediaInput').addEventListener('change', e => {
+      document.getElementById('pagePostMediaInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const isVideo = String(f.type || '').startsWith('video/');
-        const r = new FileReader();
-        r.onload = () => {
-          const url = String(r.result || '');
-          if (isVideo) {
-            pagePostMediaList = [{ type: 'video', url }];
-            renderPagePostMediaPreview();
-            document.getElementById('pagePostMediaStatus').textContent = 'Video selected.';
-          } else {
-            openPhotoEditorPopup(url, 'page', -1);
-            document.getElementById('pagePostMediaStatus').textContent = 'Photo ready.';
-          }
-        };
-        r.readAsDataURL(f);
+        if (isVideo) {
+          const url = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result || ''));
+            r.readAsDataURL(f);
+          });
+          pagePostMediaList = [{ type: 'video', url }];
+          renderPagePostMediaPreview();
+          document.getElementById('pagePostMediaStatus').textContent = 'Video selected.';
+        } else {
+          const url = await compressImageFileToDataUrl(f, 1080, 0.85);
+          openPhotoEditorPopup(url, 'page', -1);
+          document.getElementById('pagePostMediaStatus').textContent = 'Photo ready.';
+        }
         e.target.value = '';
       });
 
@@ -6604,15 +8011,11 @@
         document.getElementById('createGroupBuilderBox').classList.remove('hidden');
       });
 
-      document.getElementById('newGroupCoverInput').addEventListener('change', e => {
+      document.getElementById('newGroupCoverInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          draftGroupCover = String(r.result || '');
-          document.getElementById('newGroupCoverStatus').textContent = 'Group cover photo selected.';
-        };
-        r.readAsDataURL(f);
+        draftGroupCover = await compressImageFileToDataUrl(f, 1080, 0.82);
+        document.getElementById('newGroupCoverStatus').textContent = 'Group cover photo selected.';
         e.target.value = '';
       });
 
@@ -6751,22 +8154,18 @@
         document.getElementById('headerAvatarModal').classList.remove('hidden');
       });
 
-      document.getElementById('activeGroupCoverUploadInput').addEventListener('change', e => {
+      document.getElementById('activeGroupCoverUploadInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f || !activeGroupId) return;
         const grp = groups.find(g => String(g.id) === String(activeGroupId));
         if (!grp) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const url = String(r.result || '');
-          grp.cover_photo = url;
-          if (!grp.avatarPhoto) grp.avatarPhoto = url;
-          saveJsonArray(STORAGE_GROUPS_KEY, groups);
-          syncGroupToSupabase(grp, ensureActiveAccountEmail());
-          renderActiveGroupWorkspace();
-          publishPhotoUpdateToFeedAndProfile('group', grp, 'group cover photo', { type: 'image', url });
-        };
-        r.readAsDataURL(f);
+        const url = await compressImageFileToDataUrl(f, 1080, 0.82);
+        grp.cover_photo = url;
+        if (!grp.avatarPhoto) grp.avatarPhoto = url;
+        saveJsonArray(STORAGE_GROUPS_KEY, groups);
+        syncGroupToSupabase(grp, ensureActiveAccountEmail());
+        renderActiveGroupWorkspace();
+        publishPhotoUpdateToFeedAndProfile('group', grp, 'group cover photo', { type: 'image', url });
         e.target.value = '';
       });
 
@@ -6865,23 +8264,24 @@
         }
       });
 
-      document.getElementById('groupPostMediaInput').addEventListener('change', e => {
+      document.getElementById('groupPostMediaInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const isVideo = String(f.type || '').startsWith('video/');
-        const r = new FileReader();
-        r.onload = () => {
-          const url = String(r.result || '');
-          if (isVideo) {
-            groupPostMediaList = [{ type: 'video', url }];
-            renderGroupPostMediaPreview();
-            document.getElementById('groupPostMediaStatus').textContent = 'Video selected.';
-          } else {
-            openPhotoEditorPopup(url, 'group', -1);
-            document.getElementById('groupPostMediaStatus').textContent = 'Photo ready.';
-          }
-        };
-        r.readAsDataURL(f);
+        if (isVideo) {
+          const url = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result || ''));
+            r.readAsDataURL(f);
+          });
+          groupPostMediaList = [{ type: 'video', url }];
+          renderGroupPostMediaPreview();
+          document.getElementById('groupPostMediaStatus').textContent = 'Video selected.';
+        } else {
+          const url = await compressImageFileToDataUrl(f, 1080, 0.85);
+          openPhotoEditorPopup(url, 'group', -1);
+          document.getElementById('groupPostMediaStatus').textContent = 'Photo ready.';
+        }
         e.target.value = '';
       });
 
@@ -7078,7 +8478,6 @@
 
       /* GREAT MESSENGER */
       function getMessengerPeerList() {
-        accountsRegistry = loadAccountsRegistry();
         const me = ensureActiveAccountEmail();
         const map = new Map();
 
@@ -7208,16 +8607,12 @@
         updateMessengerAttachmentStrip();
       });
 
-      document.getElementById('messengerPhotoInput').addEventListener('change', e => {
+      document.getElementById('messengerPhotoInput').addEventListener('change', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          draftMessengerPhotoUrl = String(r.result || '');
-          draftMessengerVoiceUrl = '';
-          updateMessengerAttachmentStrip();
-        };
-        r.readAsDataURL(f);
+        draftMessengerPhotoUrl = await compressImageFileToDataUrl(f, 960, 0.82);
+        draftMessengerVoiceUrl = '';
+        updateMessengerAttachmentStrip();
         e.target.value = '';
       });
 
@@ -7593,7 +8988,7 @@
         if (activeGroupId) renderActiveGroupWorkspace();
       }
 
-      /* PROFILE / PAGE / GROUP AVATAR & COVER UPDATES */
+      /* PROFILE / PAGE / GROUP AVATAR & COVER UPDATES (WITH AUTOMATIC COMPRESSION & PERMANENT SAVE) */
       document.getElementById('bigProfileCameraBtn').addEventListener('click', e => {
         e.stopPropagation();
         avatarPickerTarget = 'user';
@@ -7623,62 +9018,59 @@
         document.getElementById('topAvatarCameraInput').click();
       });
 
-      function handleAvatarFileSelected(file) {
+      async function handleAvatarFileSelected(file) {
         if (!file) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const url = String(r.result || '');
-          const actorEmail = ensureActiveAccountEmail();
+        const url = await compressImageFileToDataUrl(file, 720, 0.82);
+        const actorEmail = ensureActiveAccountEmail();
 
-          if (avatarPickerTarget === 'page' && activePageId) {
-            const pg = pages.find(p => String(p.id) === String(activePageId));
-            if (pg) {
-              pg.avatarPhoto = url;
-              saveJsonArray(STORAGE_PAGES_KEY, pages);
-              syncPageToSupabase(pg, actorEmail);
-              renderActivePageWorkspace();
-              renderPagesList();
-              publishPhotoUpdateToFeedAndProfile('page', pg, 'profile photo', { type: 'image', url });
-            }
-            avatarPickerTarget = 'user';
-            return;
+        if (avatarPickerTarget === 'page' && activePageId) {
+          const pg = pages.find(p => String(p.id) === String(activePageId));
+          if (pg) {
+            pg.avatarPhoto = url;
+            saveJsonArray(STORAGE_PAGES_KEY, pages);
+            syncPageToSupabase(pg, actorEmail);
+            renderActivePageWorkspace();
+            renderPagesList();
+            publishPhotoUpdateToFeedAndProfile('page', pg, 'profile photo', { type: 'image', url });
           }
+          avatarPickerTarget = 'user';
+          return;
+        }
 
-          if (avatarPickerTarget === 'group' && activeGroupId) {
-            const grp = groups.find(g => String(g.id) === String(activeGroupId));
-            if (grp) {
-              grp.avatarPhoto = url;
-              if (!grp.cover_photo) grp.cover_photo = url;
-              saveJsonArray(STORAGE_GROUPS_KEY, groups);
-              syncGroupToSupabase(grp, actorEmail);
-              renderActiveGroupWorkspace();
-              renderGroupsList();
-              publishPhotoUpdateToFeedAndProfile('group', grp, 'group photo', { type: 'image', url });
-            }
-            avatarPickerTarget = 'user';
-            return;
+        if (avatarPickerTarget === 'group' && activeGroupId) {
+          const grp = groups.find(g => String(g.id) === String(activeGroupId));
+          if (grp) {
+            grp.avatarPhoto = url;
+            if (!grp.cover_photo) grp.cover_photo = url;
+            saveJsonArray(STORAGE_GROUPS_KEY, groups);
+            syncGroupToSupabase(grp, actorEmail);
+            renderActiveGroupWorkspace();
+            renderGroupsList();
+            publishPhotoUpdateToFeedAndProfile('group', grp, 'group photo', { type: 'image', url });
           }
+          avatarPickerTarget = 'user';
+          return;
+        }
 
-          currentUser.avatarPhoto = url;
-          const chosenPriv = (document.getElementById('modalAvatarPrivacySelect') && document.getElementById('modalAvatarPrivacySelect').value) || currentUser.avatarPrivacy || 'public';
-          currentUser.avatarPrivacy = chosenPriv;
+        currentUser.avatarPhoto = url;
+        const chosenPriv = (document.getElementById('modalAvatarPrivacySelect') && document.getElementById('modalAvatarPrivacySelect').value) || currentUser.avatarPrivacy || 'public';
+        currentUser.avatarPrivacy = chosenPriv;
 
-          posts = posts.map(p => {
-            if (normalizeEmail(p.author_email) === actorEmail) {
-              return { ...p, author_avatar: url };
-            }
-            return p;
-          });
+        posts = posts.map(p => {
+          if (normalizeEmail(p.author_email) === actorEmail) {
+            return { ...p, author_avatar: url };
+          }
+          return p;
+        });
 
-          persistAccount();
-          saveJsonArray(STORAGE_POSTS_KEY, posts);
-          syncUserHeaderAvatar();
-          renderUserProfile();
-          renderFriendsSection();
-          renderMessengerContacts();
-          publishPhotoUpdateToFeedAndProfile('user', null, 'profile photo', { type: 'image', url });
-        };
-        r.readAsDataURL(file);
+        persistAccount();
+        saveJsonArray(STORAGE_POSTS_KEY, posts);
+        syncUserHeaderAvatar();
+        renderUserProfile();
+        renderFriendsSection();
+        renderMessengerContacts();
+        publishPhotoUpdateToFeedAndProfile('user', null, 'profile photo', { type: 'image', url });
+        showNotice('Profile Photo Saved', 'Your profile photo is permanently saved.', 3500, 'success');
       }
 
       document.getElementById('topAvatarGalleryInput').addEventListener('change', e => {
@@ -7690,19 +9082,16 @@
         e.target.value = '';
       });
 
-      document.getElementById('profileCoverInput').addEventListener('change', e => {
+      document.getElementById('profileCoverInput').addEventListener('change', async e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const url = String(r.result || '');
-          currentUser.coverPhoto = url;
-          persistAccount();
-          syncUserHeaderAvatar();
-          renderUserProfile();
-          publishPhotoUpdateToFeedAndProfile('user', null, 'cover photo', { type: 'image', url });
-        };
-        r.readAsDataURL(file);
+        const url = await compressImageFileToDataUrl(file, 1080, 0.82);
+        currentUser.coverPhoto = url;
+        persistAccount();
+        syncUserHeaderAvatar();
+        renderUserProfile();
+        publishPhotoUpdateToFeedAndProfile('user', null, 'cover photo', { type: 'image', url });
+        showNotice('Cover Photo Saved', 'Your profile cover photo is permanently saved.', 3500, 'success');
         e.target.value = '';
       });
 
@@ -7792,62 +9181,928 @@
         switchTab('feed');
       }
 
-      /* PERSISTENT SESSION & DATA HYDRATION ON EVERY PAGE RELOAD */
-      async function hydrateFromIdbIfEmpty() {
-        accountsRegistry = loadAccountsRegistry();
-        if (!Object.keys(accountsRegistry).length) {
-          const idbAcc = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
-          if (idbAcc && typeof idbAcc === 'object') {
-            accountsRegistry = idbAcc;
-            saveAccountsRegistry(accountsRegistry);
+      /* PERSISTENT SESSION & DATA HYDRATION ON EVERY PAGE RELOAD (PREFERRING IDB & DEDICATED PHOTO KEYS) */
+      async function hydrateFromIdbAlways() {
+        const lsReg = loadAccountsRegistry();
+        const idbReg = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
+        const mergedReg = Object.assign({}, lsReg);
+
+        if (idbReg && typeof idbReg === 'object') {
+          for (const em of Object.keys(idbReg)) {
+            const existing = mergedReg[em] || {};
+            const fromIdb = idbReg[em] || {};
+            mergedReg[em] = Object.assign({}, existing, fromIdb, {
+              avatarPhoto: fromIdb.avatarPhoto || existing.avatarPhoto || '',
+              coverPhoto: fromIdb.coverPhoto || existing.coverPhoto || ''
+            });
           }
         }
-        if (!posts.length) {
-          const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
-          if (Array.isArray(idbPosts) && idbPosts.length) {
-            posts = idbPosts;
-            saveJsonArray(STORAGE_POSTS_KEY, posts);
-          }
+
+        for (const em of Object.keys(mergedReg)) {
+          const idbAv = await gbIdbGet(STORAGE_USER_AVATAR_PREFIX + em);
+          const idbCov = await gbIdbGet(STORAGE_USER_COVER_PREFIX + em);
+          const lsAv = localStorage.getItem(STORAGE_USER_AVATAR_PREFIX + em) || '';
+          const lsCov = localStorage.getItem(STORAGE_USER_COVER_PREFIX + em) || '';
+          if (idbAv || lsAv) mergedReg[em].avatarPhoto = idbAv || lsAv;
+          if (idbCov || lsCov) mergedReg[em].coverPhoto = idbCov || lsCov;
         }
-        if (!pages.length) {
-          const idbPages = await gbIdbGet(STORAGE_PAGES_KEY);
-          if (Array.isArray(idbPages) && idbPages.length) {
-            pages = idbPages;
-            saveJsonArray(STORAGE_PAGES_KEY, pages);
-          }
+
+        accountsRegistry = mergedReg;
+        if (Object.keys(accountsRegistry).length) {
+          saveAccountsRegistry(accountsRegistry);
         }
-        if (!groups.length) {
-          const idbGroups = await gbIdbGet(STORAGE_GROUPS_KEY);
-          if (Array.isArray(idbGroups) && idbGroups.length) {
-            groups = idbGroups;
-            saveJsonArray(STORAGE_GROUPS_KEY, groups);
-          }
+
+        const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
+        if (Array.isArray(idbPosts) && idbPosts.length >= posts.length) {
+          posts = idbPosts;
+          saveJsonArray(STORAGE_POSTS_KEY, posts);
         }
-        if (!greatReels.length) {
-          const idbReels = await gbIdbGet(STORAGE_REELS_KEY);
-          if (Array.isArray(idbReels) && idbReels.length) {
-            greatReels = idbReels;
-            saveJsonArray(STORAGE_REELS_KEY, greatReels);
-          }
+        const idbPages = await gbIdbGet(STORAGE_PAGES_KEY);
+        if (Array.isArray(idbPages) && idbPages.length >= pages.length) {
+          pages = idbPages;
+          saveJsonArray(STORAGE_PAGES_KEY, pages);
         }
-        if (!topStories.length) {
-          const idbStories = await gbIdbGet(STORAGE_STORIES_KEY);
-          if (Array.isArray(idbStories) && idbStories.length) {
-            topStories = idbStories;
-            saveJsonArray(STORAGE_STORIES_KEY, topStories);
-          }
+        const idbGroups = await gbIdbGet(STORAGE_GROUPS_KEY);
+        if (Array.isArray(idbGroups) && idbGroups.length >= groups.length) {
+          groups = idbGroups;
+          saveJsonArray(STORAGE_GROUPS_KEY, groups);
         }
-        if (!Object.keys(messengerThreads).length) {
-          const idbMsgs = await gbIdbGet(STORAGE_MESSAGES_KEY);
-          if (idbMsgs && typeof idbMsgs === 'object') {
-            messengerThreads = idbMsgs;
-            saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
-          }
+        const idbReels = await gbIdbGet(STORAGE_REELS_KEY);
+        if (Array.isArray(idbReels) && idbReels.length >= greatReels.length) {
+          greatReels = idbReels;
+          saveJsonArray(STORAGE_REELS_KEY, greatReels);
+        }
+        const idbStories = await gbIdbGet(STORAGE_STORIES_KEY);
+        if (Array.isArray(idbStories) && idbStories.length >= topStories.length) {
+          topStories = idbStories;
+          saveJsonArray(STORAGE_STORIES_KEY, topStories);
+        }
+        const idbMsgs = await gbIdbGet(STORAGE_MESSAGES_KEY);
+        if (idbMsgs && typeof idbMsgs === 'object' && Object.keys(idbMsgs).length >= Object.keys(messengerThreads).length) {
+          messengerThreads = idbMsgs;
+          saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
         }
       }
+      
+<!-- ========================================================= -->
+<!-- MEDIA + WRITING EDITOR MODAL (CONNECTED TO GREAT BOOK)      -->
+<!-- ========================================================= -->
+<div id="gbMediaWritingModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;overflow-y:auto;">
+  <div style="position:relative;width:100%;max-width:420px;">
+    <button type="button" id="closeGbMediaWritingModalBtn" title="Close" style="position:absolute;top:-10px;right:-10px;z-index:100;width:30px;height:30px;border-radius:50%;border:none;background:#ef4444;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);">✕</button>
 
+    <div class="gb-media-writing-editor" id="gbMediaWritingEditor">
+
+      <!-- Top Bar: Photo / Video File Picker + Save -->
+      <div class="gb-me-top-bar">
+        <div class="gb-me-file-actions">
+          <button type="button" class="gb-me-chip-btn" onclick="document.getElementById('gbMeImgInput').click()">+ Photo</button>
+          <button type="button" class="gb-me-chip-btn gb-me-chip-amber" onclick="document.getElementById('gbMeVidInput').click()">+ Video</button>
+          <input type="file" id="gbMeImgInput" accept="image/*" hidden onchange="gbMeLoadPhoto(event)">
+          <input type="file" id="gbMeVidInput" accept="video/*" hidden onchange="gbMeLoadVideo(event)">
+        </div>
+        <button type="button" class="gb-me-save-btn" onclick="gbMeExportResult()">Done / Use</button>
+      </div>
+
+      <!-- PHOTO + WRITING EDITOR VIEW -->
+      <div id="gbPhotoEditorView" class="gb-me-view active">
+        <div class="gb-me-header" id="gbPhotoMainHeader">
+          <button type="button" class="gb-me-link-btn" onclick="gbMeResetAll()">Reset</button>
+          <button type="button" class="gb-me-quality-btn" onclick="gbMeToggleQuality()">Quality ▾</button>
+          <button type="button" class="gb-me-link-btn" onclick="gbMeSwitchToVideo()">Video ▸</button>
+        </div>
+
+        <div class="gb-me-header gb-me-sub-header" id="gbPhotoSubHeader" style="display:none;">
+          <span id="gbSubToolTitle">Tool</span>
+        </div>
+
+        <!-- Quality & Resolution Popover -->
+        <div class="gb-quality-popover" id="gbQualityPopover">
+          <div class="gb-q-label">Quality</div>
+          <div class="gb-seg-row" id="gbQualityGroup">
+            <button type="button" class="gb-seg-btn" onclick="gbMeSelectQuality(this, 0.4)">Low</button>
+            <button type="button" class="gb-seg-btn" onclick="gbMeSelectQuality(this, 0.65)">Medium</button>
+            <button type="button" class="gb-seg-btn" onclick="gbMeSelectQuality(this, 0.85)">High</button>
+            <button type="button" class="gb-seg-btn active" onclick="gbMeSelectQuality(this, 1.0)">Best</button>
+          </div>
+
+          <div class="gb-q-label">Size</div>
+          <div class="gb-seg-row" id="gbSizeGroup">
+            <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.2)">20%</button>
+            <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.4)">40%</button>
+            <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.6)">60%</button>
+            <button type="button" class="gb-seg-btn" onclick="gbMeSelectSize(this, 0.8)">80%</button>
+            <button type="button" class="gb-seg-btn active" onclick="gbMeSelectSize(this, 1.0)">100%</button>
+          </div>
+
+          <div class="gb-est-size" id="gbEstSizeText">Estimated size: 923KB - 1080 × 1945 px</div>
+        </div>
+
+        <!-- Canvas Stage + Crop Frame + Draggable Writing Node -->
+        <div class="gb-canvas-stage" id="gbCanvasStage" onclick="gbMeCloseQuality()">
+          <canvas id="gbPhotoCanvas"></canvas>
+
+          <div class="gb-crop-box" id="gbCropBox">
+            <div class="gb-crop-corner gb-c-tl"></div>
+            <div class="gb-crop-corner gb-c-tr"></div>
+            <div class="gb-crop-corner gb-c-bl"></div>
+            <div class="gb-crop-corner gb-c-br"></div>
+            <div class="gb-crop-grid">
+              <div></div><div></div><div></div>
+              <div></div><div></div><div></div>
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+
+          <!-- WRITING EDITOR: Floating Draggable Text Box -->
+          <div class="gb-floating-text-node" id="gbFloatingTextNode" style="display:none;">
+            <button type="button" class="gb-txt-badge gb-txt-dup" title="Duplicate" onclick="gbMeDuplicateText()">+1</button>
+            <button type="button" class="gb-txt-badge gb-txt-del" title="Remove" onclick="gbMeCloseSubPanel()">✕</button>
+            <div class="gb-floating-text-content" id="gbEditableText" contenteditable="true">Enter text</div>
+            <button type="button" class="gb-txt-badge gb-txt-resize" title="Resize" onclick="gbMeCycleTextSize()">⤢</button>
+          </div>
+        </div>
+
+        <!-- Undo / Redo / Original Compare -->
+        <div class="gb-undo-bar" id="gbUndoBar">
+          <div class="gb-undo-left">
+            <button type="button" class="gb-icon-btn enabled" title="Undo" onclick="gbMeUndo()">↶</button>
+            <button type="button" class="gb-icon-btn" title="Redo" onclick="gbMeRedo()">↷</button>
+          </div>
+          <button
+            type="button"
+            class="gb-icon-btn enabled"
+            title="Hold to Compare Original"
+            onmousedown="gbMeCompareOriginal(true)"
+            onmouseup="gbMeCompareOriginal(false)"
+            ontouchstart="gbMeCompareOriginal(true)"
+            ontouchend="gbMeCompareOriginal(false)"
+          >◫</button>
+        </div>
+
+        <!-- Main Media & Writing Tools Strip -->
+        <div class="gb-tool-drawer" id="gbMainToolDrawer">
+          <div class="gb-tools-row">
+            <div class="gb-tool-item" onclick="gbMeAutoEnhance(this)">
+              <div class="gb-tool-circle">✦</div>
+              <span>Auto</span>
+            </div>
+            <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbCropPanel', 'Crop')">
+              <div class="gb-tool-circle"> Crop</div>
+              <span>Crop</span>
+            </div>
+            <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbFilterPanel', 'Filter')">
+              <div class="gb-tool-circle">◐</div>
+              <span>Filter</span>
+            </div>
+            <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbAdjustPanel', 'Adjust')">
+              <div class="gb-tool-circle"> sliders</div>
+              <span>Adjust</span>
+            </div>
+            <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbDrawPanel', 'Doodle')">
+              <div class="gb-tool-circle">✎</div>
+              <span>Doodle</span>
+            </div>
+            <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbTextPanel', 'Text')">
+              <div class="gb-tool-circle">T</div>
+              <span>Text</span>
+            </div>
+            <div class="gb-tool-item" onclick="gbMeOpenSubPanel('gbMosaicPanel', 'Mosaic')">
+              <div class="gb-tool-circle">▦</div>
+              <span>Mosaic</span>
+            </div>
+          </div>
+
+          <div class="gb-tabs-bar">
+            <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">AI</button>
+            <button type="button" class="gb-cat-tab active" onclick="gbMeSelectTab(this)">Basic</button>
+            <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">Create</button>
+            <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">Beautify</button>
+          </div>
+        </div>
+
+        <!-- Sub-Panel: Crop -->
+        <div class="gb-sub-panel" id="gbCropPanel">
+          <div class="gb-crop-ruler">
+            <button type="button" class="gb-icon-btn enabled" title="Flip" onclick="gbMeFlipH()">⇄</button>
+            <input type="range" class="gb-slider" id="gbRotateSlider" min="-45" max="45" value="0" oninput="gbMeRotateAngle(this.value)">
+            <button type="button" class="gb-icon-btn enabled" title="Rotate 90°" onclick="gbMeRotate90()">↻</button>
+          </div>
+          <div class="gb-cards-row">
+            <div class="gb-card active" onclick="gbMeSetRatio(this, 'custom')">Custom</div>
+            <div class="gb-card" onclick="gbMeSetRatio(this, 'orig')">Original</div>
+            <div class="gb-card" onclick="gbMeSetRatio(this, '9:16')">9:16</div>
+            <div class="gb-card" onclick="gbMeSetRatio(this, '16:9')">16:9</div>
+            <div class="gb-card" onclick="gbMeSetRatio(this, '1:1')">1:1</div>
+          </div>
+          <div class="gb-sub-footer">
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+            <span class="gb-sub-active-label">Crop</span>
+            <button type="button" class="gb-me-link-btn" onclick="gbMeApplyCrop()">✓</button>
+          </div>
+        </div>
+
+        <!-- Sub-Panel: Filter -->
+        <div class="gb-sub-panel" id="gbFilterPanel">
+          <div class="gb-cards-row">
+            <div class="gb-card active" onclick="gbMeSetFilter(this, 'none')">Original</div>
+            <div class="gb-card" onclick="gbMeSetFilter(this, 'contrast(1.2) saturate(1.3)')">Vivid</div>
+            <div class="gb-card" onclick="gbMeSetFilter(this, 'sepia(0.45) contrast(1.1)')">Warm</div>
+            <div class="gb-card" onclick="gbMeSetFilter(this, 'grayscale(1)')">B & W</div>
+            <div class="gb-card" onclick="gbMeSetFilter(this, 'hue-rotate(25deg) saturate(1.25)')">Fresh</div>
+          </div>
+          <div class="gb-sub-footer">
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+            <span class="gb-sub-active-label">Filters</span>
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCommitFilter(); gbMeCloseSubPanel()">✓</button>
+          </div>
+        </div>
+
+        <!-- Sub-Panel: Adjust -->
+        <div class="gb-sub-panel" id="gbAdjustPanel">
+          <div class="gb-sliders-box">
+            <div class="gb-slider-row"><span>Brightness</span><input type="range" id="gbAdjBright" min="50" max="150" value="100" oninput="gbMeLiveAdjust()"></div>
+            <div class="gb-slider-row"><span>Contrast</span><input type="range" id="gbAdjContrast" min="50" max="150" value="100" oninput="gbMeLiveAdjust()"></div>
+            <div class="gb-slider-row"><span>Saturation</span><input type="range" id="gbAdjSaturate" min="0" max="200" value="100" oninput="gbMeLiveAdjust()"></div>
+          </div>
+          <div class="gb-sub-footer">
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+            <span class="gb-sub-active-label">Adjust</span>
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCommitFilter(); gbMeCloseSubPanel()">✓</button>
+          </div>
+        </div>
+
+        <!-- Sub-Panel: Doodle / Mosaic -->
+        <div class="gb-sub-panel" id="gbDrawPanel">
+          <div class="gb-colors-row">
+            <button type="button" class="gb-color-dot" style="background:#facc15;" onclick="gbMeSetBrushColor('#facc15')"></button>
+            <button type="button" class="gb-color-dot" style="background:#ef4444;" onclick="gbMeSetBrushColor('#ef4444')"></button>
+            <button type="button" class="gb-color-dot" style="background:#0d9488;" onclick="gbMeSetBrushColor('#0d9488')"></button>
+            <button type="button" class="gb-color-dot" style="background:#ffffff;" onclick="gbMeSetBrushColor('#ffffff')"></button>
+            <button type="button" class="gb-color-dot" style="background:#000000;" onclick="gbMeSetBrushColor('#000000')"></button>
+          </div>
+          <div class="gb-slider-row" style="padding:4px 8px;">
+            <span>Brush Size</span>
+            <input type="range" id="gbBrushSize" min="2" max="24" value="6">
+          </div>
+          <div class="gb-sub-footer">
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+            <span class="gb-sub-active-label" id="gbBrushModeLabel">Draw on Image</span>
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCommitFilter(); gbMeCloseSubPanel()">✓</button>
+          </div>
+        </div>
+
+        <!-- Sub-Panel: Writing / Text Styles & Bake -->
+        <div class="gb-sub-panel" id="gbTextPanel">
+          <div class="gb-text-mode-switch">
+            <span class="gb-sub-active-label">Markup</span>
+            <span>Text</span>
+          </div>
+          <div class="gb-cards-row">
+            <div class="gb-card" onclick="gbMeStyleText('plain')"><span class="gb-bubble">✎</span></div>
+            <div class="gb-card active" onclick="gbMeStyleText('box')"><span class="gb-bubble" style="border-radius:4px;">T</span></div>
+            <div class="gb-card" onclick="gbMeStyleText('pill')"><span class="gb-bubble">YE</span></div>
+            <div class="gb-card" onclick="gbMeStyleText('turq')"><span class="gb-bubble" style="background:#0d9488; color:#fff;">HI</span></div>
+            <div class="gb-card" onclick="gbMeStyleText('gold')"><span class="gb-bubble" style="background:#facc15; color:#000;">BY</span></div>
+          </div>
+          <div class="gb-sub-footer">
+            <button type="button" class="gb-me-link-btn" onclick="gbMeCloseSubPanel()">✕</button>
+            <span class="gb-hint-text">Drag text on photo</span>
+            <button type="button" class="gb-me-link-btn" onclick="gbMeBakeText()">✓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO + WRITING TIMELINE VIEW -->
+      <div id="gbVideoEditorView" class="gb-me-view">
+        <div class="gb-me-header">
+          <button type="button" class="gb-me-link-btn" onclick="gbMeSwitchToPhoto()">◂ Photo</button>
+          <span class="gb-sub-active-label">Video Timeline</span>
+          <button type="button" class="gb-me-link-btn" onclick="gbMeExportResult()">Use</button>
+        </div>
+
+        <div class="gb-v-player-box">
+          <video id="gbTimelineVideo" playsinline loop></video>
+          <div class="gb-v-caption" id="gbVideoCaption"></div>
+        </div>
+
+        <div class="gb-v-transport">
+          <div class="gb-undo-left">
+            <button type="button" class="gb-icon-btn enabled">↶</button>
+            <button type="button" class="gb-icon-btn">↷</button>
+          </div>
+          <div class="gb-time-pill" id="gbVideoTime">0:00 | 0:15</div>
+          <button type="button" class="gb-play-btn" id="gbVideoPlayBtn" onclick="gbMeToggleVideoPlay()">▶</button>
+        </div>
+
+        <div class="gb-timeline-area">
+          <div class="gb-playhead"></div>
+          <button type="button" class="gb-mute-btn" onclick="gbMeToggleVideoMute(this)">
+            <span>🔇</span>
+            <span>Sound off</span>
+          </button>
+          <div class="gb-track gb-track-clip" id="gbVideoTrackLabel">Main Video Clip</div>
+          <div class="gb-track" onclick="gbMeAddVideoText()">+ Tap to add text</div>
+          <div class="gb-track" onclick="gbMeAddVideoMusic()">+ Tap to add music</div>
+        </div>
+
+        <div class="gb-tabs-bar">
+          <button type="button" class="gb-cat-tab active" onclick="gbMeSelectTab(this)">Editor</button>
+          <button type="button" class="gb-cat-tab" onclick="gbMeApplyVideoFilter(); gbMeSelectTab(this)">Filters</button>
+          <button type="button" class="gb-cat-tab" onclick="gbMeSelectTab(this)">Enhance</button>
+          <button type="button" class="gb-cat-tab" onclick="gbMeToggleVideoAspect(); gbMeSelectTab(this)">Aspect ratio</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .gb-media-writing-editor {
+    --gb-bg: #000000;
+    --gb-panel: #1c1c1e;
+    --gb-btn: #2c2c2e;
+    --gb-gold: #facc15;
+    --gb-turq: #0d9488;
+    --gb-text: #ffffff;
+    --gb-muted: #9ca3af;
+    width: 100%;
+    max-width: 420px;
+    min-height: 620px;
+    background: var(--gb-bg);
+    color: var(--gb-text);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+  }
+
+  .gb-me-top-bar {
+    background: #141416;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #262629;
+  }
+
+  .gb-me-file-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .gb-me-chip-btn {
+    background: var(--gb-turq);
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .gb-me-chip-amber {
+    background: #d97706;
+  }
+
+  .gb-me-save-btn {
+    background: var(--gb-gold);
+    color: #000;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .gb-me-view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .gb-me-view.active {
+    display: flex;
+  }
+
+  .gb-me-header {
+    height: 48px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 20;
+  }
+
+  .gb-me-sub-header {
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .gb-me-link-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+
+  .gb-me-quality-btn {
+    background: var(--gb-btn);
+    color: #e5e7eb;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .gb-quality-popover {
+    display: none;
+    position: absolute;
+    top: 94px;
+    left: 14px;
+    right: 14px;
+    background: #232325;
+    border-radius: 16px;
+    padding: 14px;
+    z-index: 50;
+    border: 1px solid #38383a;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.8);
+  }
+
+  .gb-quality-popover.open {
+    display: block;
+  }
+
+  .gb-q-label {
+    font-size: 13px;
+    color: #e5e7eb;
+    margin-bottom: 8px;
+  }
+
+  .gb-seg-row {
+    display: flex;
+    background: #3a3a3c;
+    border-radius: 9px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+
+  .gb-seg-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 6px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .gb-seg-btn.active {
+    background: var(--gb-gold);
+    color: #000;
+  }
+
+  .gb-est-size {
+    font-size: 12px;
+    color: var(--gb-muted);
+  }
+
+  .gb-canvas-stage {
+    flex: 1;
+    min-height: 290px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 8px;
+  }
+
+  #gbPhotoCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    touch-action: none;
+  }
+
+  .gb-crop-box {
+    display: none;
+    position: absolute;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+  }
+
+  .gb-crop-box.active {
+    display: block;
+  }
+
+  .gb-crop-grid {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .gb-crop-grid div {
+    border: 0.5px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .gb-crop-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #fff;
+    border-style: solid;
+  }
+
+  .gb-c-tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+  .gb-c-tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+  .gb-c-bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+  .gb-c-br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+  .gb-floating-text-node {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid #fff;
+    padding: 6px 14px;
+    min-width: 110px;
+    text-align: center;
+    cursor: move;
+    z-index: 15;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+  }
+
+  .gb-floating-text-content {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    outline: none;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    user-select: text;
+  }
+
+  .gb-txt-badge {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .gb-txt-dup { top: -11px; left: -11px; }
+  .gb-txt-del { top: -11px; right: -11px; }
+  .gb-txt-resize { bottom: -11px; right: -11px; }
+
+  .gb-undo-bar {
+    height: 38px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .gb-undo-left {
+    display: flex;
+    gap: 14px;
+  }
+
+  .gb-icon-btn {
+    background: none;
+    border: none;
+    color: var(--gb-muted);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .gb-icon-btn.enabled {
+    color: #fff;
+  }
+
+  .gb-tool-drawer {
+    padding: 4px 0 8px;
+  }
+
+  .gb-tools-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 6px 14px;
+    scrollbar-width: none;
+  }
+
+  .gb-tools-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gb-tool-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 56px;
+    font-size: 11px;
+    color: #d1d5db;
+    cursor: pointer;
+  }
+
+  .gb-tool-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gb-btn);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .gb-tool-item.active .gb-tool-circle {
+    background: var(--gb-gold);
+    color: #000;
+  }
+
+  .gb-tabs-bar {
+    height: 42px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #18181b;
+  }
+
+  .gb-cat-tab {
+    background: none;
+    border: none;
+    color: var(--gb-muted);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .gb-cat-tab.active {
+    color: var(--gb-gold);
+    font-weight: 600;
+  }
+
+  .gb-sub-panel {
+    display: none;
+    flex-direction: column;
+    padding: 0 12px 10px;
+  }
+
+  .gb-sub-panel.active {
+    display: flex;
+  }
+
+  .gb-crop-ruler {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 10px;
+  }
+
+  .gb-slider {
+    flex: 1;
+    accent-color: var(--gb-gold);
+  }
+
+  .gb-cards-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .gb-cards-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gb-card {
+    min-width: 68px;
+    height: 58px;
+    background: var(--gb-btn);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #e5e7eb;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+
+  .gb-card.active {
+    background: var(--gb-gold);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .gb-bubble {
+    background: #e5e7eb;
+    color: #000;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .gb-text-mode-switch {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .gb-sub-active-label {
+    color: var(--gb-gold);
+    font-weight: 600;
+  }
+
+  .gb-hint-text {
+    font-size: 12px;
+    color: var(--gb-muted);
+  }
+
+  .gb-sub-footer {
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px;
+  }
+
+  .gb-sliders-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+
+  .gb-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #d1d5db;
+  }
+
+  .gb-slider-row span {
+    width: 72px;
+  }
+
+  .gb-slider-row input {
+    flex: 1;
+    accent-color: var(--gb-gold);
+  }
+
+  .gb-colors-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0;
+  }
+
+  .gb-color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+  }
+
+  .gb-v-player-box {
+    flex: 1;
+    min-height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    position: relative;
+  }
+
+  .gb-v-player-box video {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .gb-v-caption {
+    position: absolute;
+    bottom: 16px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+  }
+
+  .gb-v-transport {
+    height: 42px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .gb-time-pill {
+    background: var(--gb-btn);
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+
+  .gb-play-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gb-btn);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .gb-timeline-area {
+    height: 155px;
+    background: #09090b;
+    position: relative;
+    padding: 10px 10px 10px 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-top: 1px solid #18181b;
+  }
+
+  .gb-playhead {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 50%;
+    width: 2px;
+    background: #fff;
+    z-index: 10;
+  }
+
+  .gb-mute-btn {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    background: none;
+    border: none;
+    color: var(--gb-muted);
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+
+  .gb-track {
+    height: 34px;
+    border-radius: 8px;
+    background: #27272a;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+    color: #a1a1aa;
+    cursor: pointer;
+  }
+
+  .gb-track-clip {
+    border: 2px solid var(--gb-gold);
+    background: linear-gradient(90deg, #374151, #4b5563, #1f2937);
+    color: #fff;
+    font-weight: 600;
+  }
+</style>
       async function restoreSessionIfSaved() {
-        await hydrateFromIdbIfEmpty();
+        await hydrateFromIdbAlways();
 
         const regKeys = Object.keys(accountsRegistry || {});
         const savedEmail =
@@ -7857,17 +10112,31 @@
           (regKeys.length ? regKeys[0] : '');
 
         if (savedEmail) {
-          const storedRec = accountsRegistry[savedEmail];
-          currentUser = makeUserRecord(storedRec || {
+          const storedRec = accountsRegistry[savedEmail] || {};
+          const idbAv = (await gbIdbGet(STORAGE_USER_AVATAR_PREFIX + savedEmail)) || localStorage.getItem(STORAGE_USER_AVATAR_PREFIX + savedEmail) || '';
+          const idbCov = (await gbIdbGet(STORAGE_USER_COVER_PREFIX + savedEmail)) || localStorage.getItem(STORAGE_USER_COVER_PREFIX + savedEmail) || '';
+
+          currentUser = makeUserRecord(Object.assign({
             id: 'u-' + savedEmail,
             email: savedEmail,
             name: savedEmail.split('@')[0] || 'GREAT BOOK Member'
-          });
+          }, storedRec, {
+            avatarPhoto: storedRec.avatarPhoto || idbAv || '',
+            coverPhoto: storedRec.coverPhoto || idbCov || ''
+          }));
           currentUser.email = savedEmail;
-          if (!storedRec) {
-            accountsRegistry[savedEmail] = makeUserRecord(currentUser);
-            saveAccountsRegistry(accountsRegistry);
+
+          /* Also recover avatar/cover from Supabase if missing locally */
+          if (!currentUser.avatarPhoto || !currentUser.coverPhoto) {
+            const sbUser = await fetchUserFromSupabase(savedEmail);
+            if (sbUser) {
+              if (!currentUser.avatarPhoto && sbUser.avatar_photo) currentUser.avatarPhoto = sbUser.avatar_photo;
+              if (!currentUser.coverPhoto && sbUser.cover_photo) currentUser.coverPhoto = sbUser.cover_photo;
+            }
           }
+
+          accountsRegistry[savedEmail] = makeUserRecord(currentUser);
+          saveAccountsRegistry(accountsRegistry);
           saveActiveSession(savedEmail);
           enterApp();
         } else {
@@ -7881,6 +10150,7 @@
         const em = ensureActiveAccountEmail();
         if (em && !document.getElementById('mainApp').classList.contains('hidden')) {
           saveActiveSession(em);
+          syncUserHeaderAvatar();
           refreshAllPostViews();
         }
       });
@@ -7898,3 +10168,8 @@
   </script>
 </body>
 </html>
+
+
+
+
+  
