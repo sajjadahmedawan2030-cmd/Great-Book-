@@ -97,7 +97,7 @@
     }
 
     .sb-status-btn {
-      background: rgba(36, 180, 126, 0.18);
+      background: rgba(36, 180, 126, 0.2);
       color: #4ade80;
       border: 1px solid #4ade80;
       padding: 5px 12px;
@@ -122,7 +122,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 440px;
       background: var(--bg-panel);
       border: 1px solid var(--gold);
       border-radius: 16px;
@@ -146,7 +146,7 @@
       background: var(--bg-card);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     .container {
@@ -613,11 +613,6 @@
       cursor: pointer;
     }
 
-    .btn-gold:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     .btn-secondary {
       background: var(--bg-elevated);
       color: var(--text-main);
@@ -723,28 +718,23 @@
       <button class="nav-btn active" data-tab="profile">پروفائل</button>
       <button class="nav-btn" data-tab="pages">پیجز</button>
       <button class="nav-btn" data-tab="groups">گروپس</button>
-      <button id="cloudSyncBtn" type="button" class="sb-status-btn">کلاؤڈ سنک ☁️</button>
-      <button id="openSupabaseModalBtn" type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.78rem;">سیٹنگز</button>
+      <button id="openSupabaseModalBtn" type="button" class="sb-status-btn">Supabase ✓</button>
     </nav>
   </header>
 
   <div id="supabaseModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3 style="color: var(--gold); margin-bottom: 10px;">Supabase کلاؤڈ سیٹنگز</h3>
+      <h3 style="color: var(--gold); margin-bottom: 10px;">Supabase ڈیٹا بیس سنک سیٹنگز</h3>
       <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
-        آپ کا کلاؤڈ پروجیکٹ اور اسٹوریج بکٹ سیٹ ہے۔ ضرورت پڑنے پر تبدیل کر سکتے ہیں۔
+        آپ کا Supabase URL اور Publishable Key پہلے سے سیٹ ہے۔
       </p>
       <div class="modal-field">
         <label>Supabase Project URL</label>
         <input type="text" id="sbUrlInput" />
       </div>
       <div class="modal-field">
-        <label>Supabase Publishable / Anon Key</label>
+        <label>Supabase Publishable Key</label>
         <input type="text" id="sbKeyInput" />
-      </div>
-      <div class="modal-field">
-        <label>Storage Bucket Name</label>
-        <input type="text" id="sbBucketInput" />
       </div>
       <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
         <button id="saveSupabaseBtn" type="button" class="btn-gold">محفوظ اور سنک کریں</button>
@@ -773,7 +763,7 @@
           </div>
           <div>
             <h2>صارف گریٹ بک</h2>
-            <p id="cloudSaveHint" style="color: var(--text-muted); font-size: 0.86rem;">کلاؤڈ سیونگ فعال ہے — پوسٹس اور تصاویر محفوظ ہوتی ہیں</p>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">پروفائل تصویر اور کور ریفریش پر محفوظ رہتے ہیں</p>
           </div>
         </div>
       </div>
@@ -793,7 +783,7 @@
             <option value="کاروبار اور آن لائن کمائی">کاروبار اور آن لائن کمائی</option>
           </select>
         </div>
-        <span style="font-size: 0.82rem; color: var(--turquoise-bright);">کلاؤڈ سنک شدہ پیج ونڈو</span>
+        <span style="font-size: 0.82rem; color: var(--turquoise-bright);">پروفائل طرز کی رائیٹنگ ونڈو</span>
       </div>
       <div id="ww-pages-mount"></div>
       <h3 style="margin-bottom: 10px; color: var(--gold);">پیج پوسٹس</h3>
@@ -810,7 +800,7 @@
             <option value="فوٹوگرافی اور ڈیزائن">فوٹوگرافی اور ڈیزائن</option>
           </select>
         </div>
-        <span style="font-size: 0.82rem; color: var(--turquoise-bright);">کلاؤڈ سنک شدہ گروپ ونڈو</span>
+        <span style="font-size: 0.82rem; color: var(--turquoise-bright);">پروفائل طرز کی رائیٹنگ ونڈو</span>
       </div>
       <div id="ww-groups-mount"></div>
       <h3 style="margin-bottom: 10px; color: var(--gold);">گروپ پوسٹس</h3>
@@ -823,9 +813,7 @@
   <script>
     const SUPABASE_CONFIG_DEFAULT = {
       url: "https://iwxxvprwcmvjcqfcgwlm.supabase.co",
-      key: "sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws",
-      bucket: "posts-media",
-      profileId: "greatbook-default-user"
+      key: "sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws"
     };
 
     const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
@@ -862,10 +850,10 @@
     const FONT_COLORS = ["#f1f7f8", "#e5b338", "#14b8c9", "#ff5e7e", "#4ade80", "#c084fc", "#fb923c", "#38bdf8"];
 
     const STORAGE_KEYS = {
-      avatar: "greatbook_profile_avatar_v4",
-      cover: "greatbook_profile_cover_v4",
-      posts: "greatbook_posts_v4",
-      sbConfig: "greatbook_supabase_cfg_v2"
+      avatar: "greatbook_profile_avatar_v3",
+      cover: "greatbook_profile_cover_v3",
+      posts: "greatbook_posts_v3",
+      sbConfig: "greatbook_supabase_cfg_v1"
     };
 
     function showToast(msg) {
@@ -873,113 +861,40 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function getSupabaseConfig() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.sbConfig) || "null");
-        return {
-          url: (saved && saved.url) || SUPABASE_CONFIG_DEFAULT.url,
-          key: (saved && saved.key) || SUPABASE_CONFIG_DEFAULT.key,
-          bucket: (saved && saved.bucket) || SUPABASE_CONFIG_DEFAULT.bucket,
-          profileId: SUPABASE_CONFIG_DEFAULT.profileId
-        };
-      } catch {
-        return SUPABASE_CONFIG_DEFAULT;
-      }
-    }
-
-    function sbHeaders(extra = {}) {
-      const cfg = getSupabaseConfig();
-      return {
-        "apikey": cfg.key,
-        "Authorization": "Bearer " + cfg.key,
-        ...extra
-      };
-    }
-
-    // ڈیٹا یو آر ایل کو Blob میں بدل کر Supabase Storage میں اپلوڈ کرنا
-    async function uploadDataUrlToCloud(dataUrl, folder = "posts") {
-      if (!dataUrl || !dataUrl.startsWith("data:image")) return dataUrl;
-      const cfg = getSupabaseConfig();
-      if (!cfg.url || !cfg.key || !cfg.bucket) return dataUrl;
-
-      try {
-        const res = await fetch(dataUrl);
-        const blob = await res.blob();
-        const ext = (blob.type && blob.type.split("/")[1]) ? blob.type.split("/")[1].replace("jpeg", "jpg") : "jpg";
-        const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const uploadUrl = `${cfg.url.replace(/\/+$/, "")}/storage/v1/object/${encodeURIComponent(cfg.bucket)}/${fileName}`;
-
-        const upRes = await fetch(uploadUrl, {
-          method: "POST",
-          headers: sbHeaders({
-            "Content-Type": blob.type || "image/jpeg",
-            "x-upsert": "true"
-          }),
-          body: blob
-        });
-
-        if (!upRes.ok) return dataUrl;
-        return `${cfg.url.replace(/\/+$/, "")}/storage/v1/object/public/${encodeURIComponent(cfg.bucket)}/${fileName}`;
-      } catch {
-        return dataUrl;
-      }
-    }
-
-    async function syncProfileToCloud(avatarUrl, coverUrl) {
-      const cfg = getSupabaseConfig();
-      if (!cfg.url || !cfg.key) return false;
-      try {
-        const endpoint = `${cfg.url.replace(/\/+$/, "")}/rest/v1/profiles`;
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: sbHeaders({
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates"
-          }),
-          body: JSON.stringify({
-            id: cfg.profileId,
-            avatar_url: avatarUrl,
-            cover_url: coverUrl,
-            updated_at: new Date().toISOString()
-          })
-        });
-        return res.ok;
-      } catch {
-        return false;
-      }
-    }
-
-    async function pullProfileFromCloud() {
-      const cfg = getSupabaseConfig();
-      if (!cfg.url || !cfg.key) return;
-      try {
-        const endpoint = `${cfg.url.replace(/\/+$/, "")}/rest/v1/profiles?id=eq.${encodeURIComponent(cfg.profileId)}&select=avatar_url,cover_url`;
-        const res = await fetch(endpoint, { headers: sbHeaders() });
-        if (!res.ok) return;
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length) {
-          const row = rows[0];
-          if (row.avatar_url) localStorage.setItem(STORAGE_KEYS.avatar, row.avatar_url);
-          if (row.cover_url) localStorage.setItem(STORAGE_KEYS.cover, row.cover_url);
-          loadProfileMedia();
-        }
+        if (saved && saved.url && saved.key) return saved;
       } catch {}
+      return SUPABASE_CONFIG_DEFAULT;
     }
 
-    async function syncPostToCloud(post) {
+    function updateSupabaseBadge() {
       const cfg = getSupabaseConfig();
-      if (!cfg.url || !cfg.key) return false;
+      const btn = document.getElementById("openSupabaseModalBtn");
+      if (cfg && cfg.url && cfg.key) {
+        btn.textContent = "Supabase ✓";
+      } else {
+        btn.textContent = "Supabase سنک";
+      }
+    }
+
+    async function syncPostToSupabase(post) {
+      const cfg = getSupabaseConfig();
+      if (!cfg || !cfg.url || !cfg.key) return;
       try {
-        const endpoint = `${cfg.url.replace(/\/+$/, "")}/rest/v1/posts`;
-        const res = await fetch(endpoint, {
+        const endpoint = cfg.url.replace(/\/+$/, "") + "/rest/v1/posts";
+        await fetch(endpoint, {
           method: "POST",
-          headers: sbHeaders({
+          headers: {
             "Content-Type": "application/json",
+            "apikey": cfg.key,
+            "Authorization": "Bearer " + cfg.key,
             "Prefer": "resolution=merge-duplicates"
-          }),
+          },
           body: JSON.stringify({
             id: String(post.id),
             scope: post.scope,
@@ -988,19 +903,21 @@
             payload: post
           })
         });
-        return res.ok;
-      } catch {
-        return false;
-      }
+      } catch {}
     }
 
-    async function pullPostsFromCloud() {
+    async function pullPostsFromSupabase() {
       const cfg = getSupabaseConfig();
-      if (!cfg.url || !cfg.key) return false;
+      if (!cfg || !cfg.url || !cfg.key) return;
       try {
-        const endpoint = `${cfg.url.replace(/\/+$/, "")}/rest/v1/posts?select=payload&order=created_at.desc&limit=60`;
-        const res = await fetch(endpoint, { headers: sbHeaders() });
-        if (!res.ok) return false;
+        const endpoint = cfg.url.replace(/\/+$/, "") + "/rest/v1/posts?select=payload&order=created_at.desc&limit=50";
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": cfg.key,
+            "Authorization": "Bearer " + cfg.key
+          }
+        });
+        if (!res.ok) return;
         const rows = await res.json();
         if (Array.isArray(rows) && rows.length) {
           const remotePosts = rows.map(r => r.payload).filter(Boolean);
@@ -1015,25 +932,14 @@
             renderPosts();
           }
         }
-        return true;
-      } catch {
-        return false;
-      }
+      } catch {}
     }
-
-    document.getElementById("cloudSyncBtn").addEventListener("click", async () => {
-      showToast("کلاؤڈ سے ڈیٹا سنک ہو رہا ہے...");
-      await pullProfileFromCloud();
-      const ok = await pullPostsFromCloud();
-      showToast(ok ? "کلاؤڈ سنک مکمل ہو گیا ✓" : "مقامی ڈیٹا اپڈیٹ ہے");
-    });
 
     const sbModal = document.getElementById("supabaseModal");
     document.getElementById("openSupabaseModalBtn").addEventListener("click", () => {
       const cfg = getSupabaseConfig();
       document.getElementById("sbUrlInput").value = cfg.url || "";
       document.getElementById("sbKeyInput").value = cfg.key || "";
-      document.getElementById("sbBucketInput").value = cfg.bucket || "posts-media";
       sbModal.classList.add("open");
     });
 
@@ -1042,59 +948,47 @@
     });
 
     document.getElementById("saveSupabaseBtn").addEventListener("click", async () => {
-      const cfg = getSupabaseConfig();
-      const url = document.getElementById("sbUrlInput").value.trim() || cfg.url;
-      const key = document.getElementById("sbKeyInput").value.trim() || cfg.key;
-      const bucket = document.getElementById("sbBucketInput").value.trim() || "posts-media";
-      localStorage.setItem(STORAGE_KEYS.sbConfig, JSON.stringify({ url, key, bucket }));
+      const url = document.getElementById("sbUrlInput").value.trim() || SUPABASE_CONFIG_DEFAULT.url;
+      const key = document.getElementById("sbKeyInput").value.trim() || SUPABASE_CONFIG_DEFAULT.key;
+      localStorage.setItem(STORAGE_KEYS.sbConfig, JSON.stringify({ url, key }));
+      updateSupabaseBadge();
       sbModal.classList.remove("open");
-      showToast("کلاؤڈ سیٹنگز محفوظ ہو گئیں");
-      await pullProfileFromCloud();
-      await pullPostsFromCloud();
+      showToast("Supabase سیٹنگز محفوظ ہو گئیں");
+      await pullPostsFromSupabase();
     });
 
     function loadProfileMedia() {
       const avatar = localStorage.getItem(STORAGE_KEYS.avatar);
       const cover = localStorage.getItem(STORAGE_KEYS.cover);
-      const finalAvatar = avatar || DEFAULT_AVATAR;
-      const finalCover = cover || DEFAULT_COVER;
+      const finalAvatar = avatar && avatar.startsWith("data:image") ? avatar : DEFAULT_AVATAR;
+      const finalCover = cover && cover.startsWith("data:image") ? cover : DEFAULT_COVER;
 
       document.getElementById("profileAvatarImg").src = finalAvatar;
       document.getElementById("profileCoverImg").src = finalCover;
       document.querySelectorAll(".ww-current-avatar").forEach(img => { img.src = finalAvatar; });
     }
 
-    function handleProfileMediaUpload(file, type) {
+    function saveMediaFile(file, storageKey) {
       if (!file) return;
-      if (file.size > 4 * 1024 * 1024) {
-        showToast("براہ کرم 4MB سے چھوٹی تصویر منتخب کریں");
+      if (file.size > 3.5 * 1024 * 1024) {
+        showToast("براہ کرم 3.5MB سے چھوٹی تصویر منتخب کریں");
         return;
       }
       const reader = new FileReader();
-      reader.onload = async function (e) {
-        const rawDataUrl = e.target.result;
-        showToast("تصویر کلاؤڈ پر محفوظ ہو رہی ہے...");
-        const cloudUrl = await uploadDataUrlToCloud(rawDataUrl, type === "avatar" ? "avatars" : "covers");
-        const finalUrl = cloudUrl || rawDataUrl;
-        const storageKey = type === "avatar" ? STORAGE_KEYS.avatar : STORAGE_KEYS.cover;
-
+      reader.onload = function (e) {
         try {
-          localStorage.setItem(storageKey, finalUrl);
+          localStorage.setItem(storageKey, e.target.result);
+          loadProfileMedia();
+          showToast("تصویر ریفریش کے لیے محفوظ ہو گئی");
         } catch {
-          // اگر URL بڑا ہو تو نظر انداز کریں
+          showToast("اسٹوریج بھر گئی ہے، چھوٹی تصویر استعمال کریں");
         }
-        loadProfileMedia();
-
-        const currentAvatar = type === "avatar" ? finalUrl : (localStorage.getItem(STORAGE_KEYS.avatar) || DEFAULT_AVATAR);
-        const currentCover = type === "cover" ? finalUrl : (localStorage.getItem(STORAGE_KEYS.cover) || DEFAULT_COVER);
-        await syncProfileToCloud(currentAvatar, currentCover);
-        showToast("پروفائل تصویر کلاؤڈ میں محفوظ ہو گئی ✓");
       };
       reader.readAsDataURL(file);
     }
 
-    document.getElementById("avatarInput").addEventListener("change", e => handleProfileMediaUpload(e.target.files[0], "avatar"));
-    document.getElementById("coverInput").addEventListener("change", e => handleProfileMediaUpload(e.target.files[0], "cover"));
+    document.getElementById("avatarInput").addEventListener("change", e => saveMediaFile(e.target.files[0], STORAGE_KEYS.avatar));
+    document.getElementById("coverInput").addEventListener("change", e => saveMediaFile(e.target.files[0], STORAGE_KEYS.cover));
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1111,12 +1005,7 @@
     }
 
     function savePosts(posts) {
-      try {
-        localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts.slice(0, 40)));
-      } catch {
-        // اگر لوکل اسپیس کم ہو تو پرانی پوسٹس کم کر کے محفوظ کریں
-        try { localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts.slice(0, 10))); } catch {}
-      }
+      localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts));
     }
 
     function escapeHtml(str) {
@@ -1141,7 +1030,7 @@
         container.innerHTML = filtered.map(p => `
           <article class="post-card">
             <div class="post-head">
-              <img src="${escapeHtml(avatar)}" alt="avatar" />
+              <img src="${avatar}" alt="avatar" />
               <div>
                 <div style="font-weight: 700;">${escapeHtml(p.authorLabel)}</div>
                 <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(p.time)}</div>
@@ -1150,7 +1039,7 @@
             ${p.text ? `<div class="post-text" style="font-size: ${Number(p.fontSize) || 16}px; color: ${escapeHtml(p.fontColor || "#f1f7f8")};">${escapeHtml(p.text)}</div>` : ""}
             ${p.image ? `
               <div class="post-media-wrap">
-                <img src="${escapeHtml(p.image)}" alt="post media" style="filter: ${escapeHtml(p.filterCss || "none")};" />
+                <img src="${p.image}" alt="post media" style="filter: ${escapeHtml(p.filterCss || "none")};" />
                 ${p.stampedText ? `
                   <div class="post-stamped-text" style="left: ${Number(p.stampX) || 10}%; top: ${Number(p.stampY) || 10}%; font-size: ${Number(p.stampSize) || 20}px; color: ${escapeHtml(p.stampColor || "#ffffff")};">${escapeHtml(p.stampedText)}</div>
                 ` : ""}
@@ -1297,7 +1186,7 @@
               </label>
               <button type="button" class="btn-secondary remove-photo-btn" style="display:none;">تصویر ہٹائیں</button>
             </div>
-            <button type="button" class="btn-gold publish-btn">کلاؤڈ پر پوسٹ کریں</button>
+            <button type="button" class="btn-gold publish-btn">پوسٹ کریں</button>
           </div>
         </div>
       `;
@@ -1628,7 +1517,7 @@
           canvas.height = Math.round(relH * scaleY);
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, relX * scaleX, relY * scaleY, relW * scaleX, relH * scaleY, 0, 0, canvas.width, canvas.height);
-          currentImageData = canvas.toDataURL("image/jpeg", 0.88);
+          currentImageData = canvas.toDataURL("image/jpeg", 0.9);
           stageImg.src = currentImageData;
           cropBox.classList.remove("active");
           toggleCropBtn.classList.remove("active-mode");
@@ -1686,7 +1575,7 @@
             const sh = imgRect.height * (drawCanvas.height / cvRect.height);
             ctx.drawImage(drawCanvas, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
           }
-          callback(canvas.toDataURL("image/jpeg", 0.88));
+          callback(canvas.toDataURL("image/jpeg", 0.9));
         };
         img.src = currentImageData;
       }
@@ -1703,11 +1592,7 @@
         if (scope === "pages") authorLabel = document.getElementById("pageSelect").value;
         if (scope === "groups") authorLabel = document.getElementById("groupSelect").value;
 
-        publishBtn.disabled = true;
-        publishBtn.textContent = "کلاؤڈ میں محفوظ ہو رہا ہے...";
-
-        flattenDrawingIntoImage(async rawFinalImg => {
-          const cloudImgUrl = rawFinalImg ? await uploadDataUrlToCloud(rawFinalImg, "posts") : "";
+        flattenDrawingIntoImage(async finalImg => {
           const newPost = {
             id: Date.now(),
             scope,
@@ -1715,7 +1600,7 @@
             text,
             fontSize: Number(fontSizeRange.value),
             fontColor: currentFontColor,
-            image: cloudImgUrl || rawFinalImg,
+            image: finalImg,
             filterCss: currentFilterCss,
             stampedText,
             stampX: stampPosPercent.x,
@@ -1729,14 +1614,11 @@
           posts.unshift(newPost);
           savePosts(posts);
           renderPosts();
-
-          const synced = await syncPostToCloud(newPost);
-          publishBtn.disabled = false;
-          publishBtn.textContent = "کلاؤڈ پر پوسٹ کریں";
+          await syncPostToSupabase(newPost);
 
           textarea.value = "";
           removePhotoBtn.click();
-          showToast(synced ? "پوسٹ کلاؤڈ میں محفوظ ہو گئی ✓" : "پوسٹ محفوظ ہو گئی");
+          showToast("پوسٹ شائع ہو گئی");
         });
       });
     }
@@ -1754,8 +1636,8 @@
     createWritingWindow("ww-groups-mount", "groups");
     loadProfileMedia();
     renderPosts();
-    pullProfileFromCloud();
-    pullPostsFromCloud();
+    updateSupabaseBadge();
+    pullPostsFromSupabase();
   </script>
 </body>
 </html>
