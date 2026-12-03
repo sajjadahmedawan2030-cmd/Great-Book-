@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GREAT BOOK</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>گریٹ بک — GREAT BOOK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #091416;
@@ -28,11 +28,11 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(145deg, var(--bg-dark), #0c1b1e 55%, #081214);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.9;
     }
 
     header.topbar {
@@ -55,7 +55,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--gold);
     }
 
@@ -68,6 +68,7 @@
       place-items: center;
       color: #081214;
       font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .nav-tabs {
@@ -81,7 +82,7 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-soft);
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
@@ -99,7 +100,7 @@
       background: rgba(36, 180, 126, 0.18);
       color: #4ade80;
       border: 1px solid #4ade80;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
@@ -144,7 +145,7 @@
       border: 1px solid var(--border-soft);
       background: var(--bg-card);
       color: var(--text-main);
-      font-family: inherit;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.85rem;
     }
 
@@ -182,11 +183,11 @@
     .cover-upload-btn {
       position: absolute;
       bottom: 10px;
-      right: 10px;
+      left: 10px;
       background: rgba(9, 20, 22, 0.85);
       color: var(--gold);
       border: 1px solid var(--gold);
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
@@ -344,12 +345,12 @@
       background: var(--bg-elevated);
       color: var(--gold);
       border: 1px solid var(--gold);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
       font-size: 0.82rem;
-      margin-left: auto;
+      margin-right: auto;
     }
 
     .ww-textarea {
@@ -393,7 +394,7 @@
       padding: 4px 10px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       white-space: nowrap;
     }
 
@@ -481,7 +482,7 @@
     .draggable-overlay-text {
       position: absolute;
       top: 24px;
-      left: 24px;
+      right: 24px;
       z-index: 16;
       padding: 4px 10px;
       border-radius: 8px;
@@ -716,22 +717,22 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">GB</div>
-      <span>GREAT BOOK</span>
+      <span>گریٹ بک</span>
     </div>
     <nav class="nav-tabs">
-      <button class="nav-btn active" data-tab="profile">Profile</button>
-      <button class="nav-btn" data-tab="pages">Pages</button>
-      <button class="nav-btn" data-tab="groups">Groups</button>
-      <button id="cloudSyncBtn" type="button" class="sb-status-btn">Cloud Sync</button>
-      <button id="openSupabaseModalBtn" type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;">Settings</button>
+      <button class="nav-btn active" data-tab="profile">پروفائل</button>
+      <button class="nav-btn" data-tab="pages">پیجز</button>
+      <button class="nav-btn" data-tab="groups">گروپس</button>
+      <button id="cloudSyncBtn" type="button" class="sb-status-btn">کلاؤڈ سنک ☁️</button>
+      <button id="openSupabaseModalBtn" type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.78rem;">سیٹنگز</button>
     </nav>
   </header>
 
   <div id="supabaseModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3 style="color: var(--gold); margin-bottom: 10px;">Supabase Cloud Settings</h3>
+      <h3 style="color: var(--gold); margin-bottom: 10px;">Supabase کلاؤڈ سیٹنگز</h3>
       <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
-        Configure your Supabase project URL, publishable/anon key, and storage bucket.
+        آپ کا کلاؤڈ پروجیکٹ اور اسٹوریج بکٹ سیٹ ہے۔ ضرورت پڑنے پر تبدیل کر سکتے ہیں۔
       </p>
       <div class="modal-field">
         <label>Supabase Project URL</label>
@@ -746,8 +747,8 @@
         <input type="text" id="sbBucketInput" />
       </div>
       <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-        <button id="saveSupabaseBtn" type="button" class="btn-gold">Save & Sync</button>
-        <button id="closeSupabaseModalBtn" type="button" class="btn-secondary">Close</button>
+        <button id="saveSupabaseBtn" type="button" class="btn-gold">محفوظ اور سنک کریں</button>
+        <button id="closeSupabaseModalBtn" type="button" class="btn-secondary">بند کریں</button>
       </div>
     </div>
   </div>
@@ -756,63 +757,63 @@
     <section id="tab-profile" class="section active">
       <div class="profile-card">
         <div class="cover-box">
-          <img id="profileCoverImg" src="" alt="Profile cover" />
+          <img id="profileCoverImg" src="" alt="پروفائل کور" />
           <label class="cover-upload-btn">
-            Change Cover
+            کور تبدیل کریں
             <input type="file" id="coverInput" accept="image/*" hidden />
           </label>
         </div>
         <div class="profile-header-info">
           <div class="avatar-wrap">
-            <img id="profileAvatarImg" src="" alt="Profile avatar" />
-            <label class="avatar-upload-btn" title="Change profile photo">
+            <img id="profileAvatarImg" src="" alt="پروفائل تصویر" />
+            <label class="avatar-upload-btn" title="پروفائل تصویر تبدیل کریں">
               +
               <input type="file" id="avatarInput" accept="image/*" hidden />
             </label>
           </div>
           <div>
-            <h2>Great Book User</h2>
-            <p id="cloudSaveHint" style="color: var(--text-muted); font-size: 0.85rem;">Cloud saving enabled for profile media and posts</p>
+            <h2>صارف گریٹ بک</h2>
+            <p id="cloudSaveHint" style="color: var(--text-muted); font-size: 0.86rem;">کلاؤڈ سیونگ فعال ہے — پوسٹس اور تصاویر محفوظ ہوتی ہیں</p>
           </div>
         </div>
       </div>
 
       <div id="ww-profile-mount"></div>
-      <h3 style="margin-bottom: 10px; color: var(--gold);">Profile Posts</h3>
+      <h3 style="margin-bottom: 10px; color: var(--gold);">پروفائل پوسٹس</h3>
       <div id="posts-profile" class="posts-list"></div>
     </section>
 
     <section id="tab-pages" class="section">
       <div class="entity-bar">
         <div>
-          <label for="pageSelect" style="font-size: 0.86rem; color: var(--text-muted);">Select Page:</label>
+          <label for="pageSelect" style="font-size: 0.88rem; color: var(--text-muted);">پیج منتخب کریں:</label>
           <select id="pageSelect" class="entity-select">
-            <option value="Great Tech Page">Great Tech Page</option>
-            <option value="Creators Hub">Creators Hub</option>
-            <option value="Business & Growth">Business & Growth</option>
+            <option value="گریٹ ٹیک پیج">گریٹ ٹیک پیج</option>
+            <option value="اردو ادب و شاعری">اردو ادب و شاعری</option>
+            <option value="کاروبار اور آن لائن کمائی">کاروبار اور آن لائن کمائی</option>
           </select>
         </div>
-        <span style="font-size: 0.8rem; color: var(--turquoise-bright);">Cloud-synced Page Composer</span>
+        <span style="font-size: 0.82rem; color: var(--turquoise-bright);">کلاؤڈ سنک شدہ پیج ونڈو</span>
       </div>
       <div id="ww-pages-mount"></div>
-      <h3 style="margin-bottom: 10px; color: var(--gold);">Page Posts</h3>
+      <h3 style="margin-bottom: 10px; color: var(--gold);">پیج پوسٹس</h3>
       <div id="posts-pages" class="posts-list"></div>
     </section>
 
     <section id="tab-groups" class="section">
       <div class="entity-bar">
         <div>
-          <label for="groupSelect" style="font-size: 0.86rem; color: var(--text-muted);">Select Group:</label>
+          <label for="groupSelect" style="font-size: 0.88rem; color: var(--text-muted);">گروپ منتخب کریں:</label>
           <select id="groupSelect" class="entity-select">
-            <option value="Web Developers Community">Web Developers Community</option>
-            <option value="Great Book Builders">Great Book Builders</option>
-            <option value="Photo & Design Lab">Photo & Design Lab</option>
+            <option value="ویب ڈویلپرز کمیونٹی">ویب ڈویلپرز کمیونٹی</option>
+            <option value="گریٹ بک کریئیٹرز گروپ">گریٹ بک کریئیٹرز گروپ</option>
+            <option value="فوٹوگرافی اور ڈیزائن">فوٹوگرافی اور ڈیزائن</option>
           </select>
         </div>
-        <span style="font-size: 0.8rem; color: var(--turquoise-bright);">Cloud-synced Group Composer</span>
+        <span style="font-size: 0.82rem; color: var(--turquoise-bright);">کلاؤڈ سنک شدہ گروپ ونڈو</span>
       </div>
       <div id="ww-groups-mount"></div>
-      <h3 style="margin-bottom: 10px; color: var(--gold);">Group Posts</h3>
+      <h3 style="margin-bottom: 10px; color: var(--gold);">گروپ پوسٹس</h3>
       <div id="posts-groups" class="posts-list"></div>
     </section>
   </main>
@@ -851,20 +852,20 @@
     `);
 
     const EMOJI_CATEGORIES = {
-      "Smileys": ["😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","🙃","😉","😌","😍","🥰","😘","😗","😙","😚","😋","😛","😝","😜","🤪","🤨","🧐","🤓","😎","🤩","🥳","😏","😒","😞","😔","😟","😕","🙁","😣","😖","😫","😩","🥺","😢","😭","😤","😠","😡","🤬","🤯","😳","🥵","🥶","😱","😨","😰","😥","😓","🤗","🤔","🤭","🤫","🤥","😶","😐","😑","😬","🙄","😯","😦","😧","😮","😲","🥱","😴","🤤","😪","😵","🤐","🥴","🤢","🤮","🤧","😷","🤒","🤕","🤑","🤠","😈","👿","👹","👺","🤡","👻","💀","👽","🤖"],
-      "Hearts & Hands": ["❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","👍","👎","👌","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","☝️","✋","🤚","🖐️","🖖","👋","🤝","🙏","💪","✍️","👏","🫶","🫂"],
-      "Animals": ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🐤","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🐛","🦋","🐌","🐞","🐢","🐍","🐙","🐬","🐳","🦈","🐊","🐘","🐪","🦒","🦓","🦘","🦚","🦜"],
-      "Food": ["🍏","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🥑","🍔","🍕","🌭","🥪","🌮","🌯","🍟","🍿","🧂","🥚","🍳","🥞","🧇","🍖","🍗","🍣","🍜","🍝","🍛","🍤","🍰","🧁","🍪","🍩","🍫","🍬","☕","🍵","🥤","🧃","🧋"],
-      "Symbols": ["⭐","🌟","✨","💫","🔥","💥","☀️","🌙","⚡","🌈","☁️","❄️","💧","🎵","🎶","🔔","🎉","🎊","🎁","🏆","🥇","💎","👑","🚀","✈️","🚗","📱","💻","📷","💡","✅","❌","❗","❓","💯","🔴","🟠","🟡","🟢","🔵","🟣","⚫","⚪"]
+      "چہرے": ["😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","🙃","😉","😌","😍","🥰","😘","😗","😙","😚","😋","😛","😝","😜","🤪","🤨","🧐","🤓","😎","🤩","🥳","😏","😒","😞","😔","😟","😕","🙁","😣","😖","😫","😩","🥺","😢","😭","😤","😠","😡","🤬","🤯","😳","🥵","🥶","😱","😨","😰","😥","😓","🤗","🤔","🤭","🤫","🤥","😶","😐","😑","😬","🙄","😯","😦","😧","😮","😲","🥱","😴","🤤","😪","😵","🤐","🥴","🤢","🤮","🤧","😷","🤒","🤕","🤑","🤠","😈","👿","👹","👺","🤡","👻","💀","👽","🤖"],
+      "دل و اشارے": ["❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","👍","👎","👌","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","☝️","✋","🤚","🖐️","🖖","👋","🤝","🙏","💪","✍️","👏","🫶","🫂"],
+      "جانور": ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🐤","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🐛","🦋","🐌","🐞","🐢","🐍","🐙","🐬","🐳","🦈","🐊","🐘","🐪","🦒","🦓","🦘","🦚","🦜"],
+      "کھانا": ["🍏","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🥑","🍔","🍕","🌭","🥪","🌮","🌯","🍟","🍿","🧂","🥚","🍳","🥞","🧇","🍖","🍗","🍣","🍜","🍝","🍛","🍤","🍰","🧁","🍪","🍩","🍫","🍬","☕","🍵","🥤","🧃","🧋"],
+      "علامات": ["⭐","🌟","✨","💫","🔥","💥","☀️","🌙","⚡","🌈","☁️","❄️","💧","🎵","🎶","🔔","🎉","🎊","🎁","🏆","🥇","💎","👑","🚀","✈️","🚗","📱","💻","📷","💡","✅","❌","❗","❓","💯","🔴","🟠","🟡","🟢","🔵","🟣","⚫","⚪"]
     };
 
     const FONT_COLORS = ["#f1f7f8", "#e5b338", "#14b8c9", "#ff5e7e", "#4ade80", "#c084fc", "#fb923c", "#38bdf8"];
 
     const STORAGE_KEYS = {
-      avatar: "greatbook_profile_avatar_en_v1",
-      cover: "greatbook_profile_cover_en_v1",
-      posts: "greatbook_posts_en_v1",
-      sbConfig: "greatbook_supabase_cfg_en_v1"
+      avatar: "greatbook_profile_avatar_v4",
+      cover: "greatbook_profile_cover_v4",
+      posts: "greatbook_posts_v4",
+      sbConfig: "greatbook_supabase_cfg_v2"
     };
 
     function showToast(msg) {
@@ -872,7 +873,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
     }
 
     function getSupabaseConfig() {
@@ -898,6 +899,7 @@
       };
     }
 
+    // ڈیٹا یو آر ایل کو Blob میں بدل کر Supabase Storage میں اپلوڈ کرنا
     async function uploadDataUrlToCloud(dataUrl, folder = "posts") {
       if (!dataUrl || !dataUrl.startsWith("data:image")) return dataUrl;
       const cfg = getSupabaseConfig();
@@ -1020,10 +1022,10 @@
     }
 
     document.getElementById("cloudSyncBtn").addEventListener("click", async () => {
-      showToast("Syncing with cloud...");
+      showToast("کلاؤڈ سے ڈیٹا سنک ہو رہا ہے...");
       await pullProfileFromCloud();
       const ok = await pullPostsFromCloud();
-      showToast(ok ? "Cloud sync complete" : "Local data up to date");
+      showToast(ok ? "کلاؤڈ سنک مکمل ہو گیا ✓" : "مقامی ڈیٹا اپڈیٹ ہے");
     });
 
     const sbModal = document.getElementById("supabaseModal");
@@ -1046,7 +1048,7 @@
       const bucket = document.getElementById("sbBucketInput").value.trim() || "posts-media";
       localStorage.setItem(STORAGE_KEYS.sbConfig, JSON.stringify({ url, key, bucket }));
       sbModal.classList.remove("open");
-      showToast("Cloud settings saved");
+      showToast("کلاؤڈ سیٹنگز محفوظ ہو گئیں");
       await pullProfileFromCloud();
       await pullPostsFromCloud();
     });
@@ -1065,24 +1067,28 @@
     function handleProfileMediaUpload(file, type) {
       if (!file) return;
       if (file.size > 4 * 1024 * 1024) {
-        showToast("Please choose an image smaller than 4MB");
+        showToast("براہ کرم 4MB سے چھوٹی تصویر منتخب کریں");
         return;
       }
       const reader = new FileReader();
       reader.onload = async function (e) {
         const rawDataUrl = e.target.result;
-        showToast("Uploading to cloud...");
+        showToast("تصویر کلاؤڈ پر محفوظ ہو رہی ہے...");
         const cloudUrl = await uploadDataUrlToCloud(rawDataUrl, type === "avatar" ? "avatars" : "covers");
         const finalUrl = cloudUrl || rawDataUrl;
         const storageKey = type === "avatar" ? STORAGE_KEYS.avatar : STORAGE_KEYS.cover;
 
-        try { localStorage.setItem(storageKey, finalUrl); } catch {}
+        try {
+          localStorage.setItem(storageKey, finalUrl);
+        } catch {
+          // اگر URL بڑا ہو تو نظر انداز کریں
+        }
         loadProfileMedia();
 
         const currentAvatar = type === "avatar" ? finalUrl : (localStorage.getItem(STORAGE_KEYS.avatar) || DEFAULT_AVATAR);
         const currentCover = type === "cover" ? finalUrl : (localStorage.getItem(STORAGE_KEYS.cover) || DEFAULT_COVER);
         await syncProfileToCloud(currentAvatar, currentCover);
-        showToast("Saved to cloud");
+        showToast("پروفائل تصویر کلاؤڈ میں محفوظ ہو گئی ✓");
       };
       reader.readAsDataURL(file);
     }
@@ -1105,8 +1111,12 @@
     }
 
     function savePosts(posts) {
-      try { localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts.slice(0, 40))); }
-      catch { try { localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts.slice(0, 10))); } catch {} }
+      try {
+        localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts.slice(0, 40)));
+      } catch {
+        // اگر لوکل اسپیس کم ہو تو پرانی پوسٹس کم کر کے محفوظ کریں
+        try { localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts.slice(0, 10))); } catch {}
+      }
     }
 
     function escapeHtml(str) {
@@ -1125,7 +1135,7 @@
         const container = document.getElementById("posts-" + scope);
         const filtered = posts.filter(p => p.scope === scope);
         if (!filtered.length) {
-          container.innerHTML = `<div class="empty-msg">No posts yet.</div>`;
+          container.innerHTML = `<div class="empty-msg">ابھی یہاں کوئی پوسٹ موجود نہیں ہے۔</div>`;
           return;
         }
         container.innerHTML = filtered.map(p => `
@@ -1155,8 +1165,8 @@
       const container = document.getElementById(containerId);
       const currentAvatar = localStorage.getItem(STORAGE_KEYS.avatar) || DEFAULT_AVATAR;
       const contextLabel =
-        scope === "profile" ? "Profile Timeline" :
-        scope === "pages" ? "Post on Page" : "Post in Group";
+        scope === "profile" ? "پروفائل ٹائم لائن" :
+        scope === "pages" ? "پیج پر پوسٹ کریں" : "گروپ میں پوسٹ کریں";
 
       const swatchesHtml = FONT_COLORS.map(col =>
         `<button type="button" class="color-dot" data-color="${col}" style="background:${col};"></button>`
@@ -1173,23 +1183,23 @@
             <div class="ww-author">
               <img class="ww-current-avatar" src="${currentAvatar}" alt="User" />
               <div>
-                <div style="font-weight: 700;">Great Book User</div>
+                <div style="font-weight: 700;">صارف گریٹ بک</div>
                 <div class="ww-sub-label" style="font-size: 0.78rem; color: var(--gold);">${contextLabel}</div>
               </div>
             </div>
-            <button type="button" class="dots-btn" title="Open editing tools">⋮</button>
+            <button type="button" class="dots-btn" title="ایڈیٹنگ ٹولز کھولیں">⋮</button>
           </div>
 
           <div class="text-style-bar">
-            <span class="mini-label">Font Size:</span>
+            <span class="mini-label">فونٹ سائز:</span>
             <input type="range" class="font-size-range" min="13" max="36" value="16" />
             <span class="mini-label val-fontsize">16px</span>
-            <span class="mini-label" style="margin-left: 4px;">Color:</span>
+            <span class="mini-label" style="margin-right: 4px;">رنگ:</span>
             <div style="display:flex; gap:5px; flex-wrap:wrap;">${swatchesHtml}</div>
-            <button type="button" class="emoji-toggle-btn">Emojis</button>
+            <button type="button" class="emoji-toggle-btn">😊 اموجیز</button>
           </div>
 
-          <textarea class="ww-textarea" placeholder="Write something or add draggable text on an image..."></textarea>
+          <textarea class="ww-textarea" placeholder="یہاں لکھیں یا تصویر پر ڈریگ کرنے والا ٹیکسٹ شامل کریں..."></textarea>
 
           <div class="emoji-picker-box">
             <div class="emoji-cats">${emojiCatsHtml}</div>
@@ -1198,82 +1208,82 @@
 
           <div class="media-preview-box">
             <div class="preview-stage">
-              <img class="stage-img" src="" alt="Preview" />
+              <img class="stage-img" src="" alt="پریویو" />
               <div class="tint-overlay"></div>
               <canvas class="draw-canvas"></canvas>
               <div class="draggable-overlay-text" style="display:none;"></div>
               <div class="crop-box">
-                <div class="crop-handle" title="Resize crop box"></div>
+                <div class="crop-handle" title="سائز بدلیں"></div>
               </div>
             </div>
 
             <div class="photo-editor-panel">
               <div class="editor-section-box">
-                <div class="editor-section-title">Freehand Draw / Pen</div>
+                <div class="editor-section-title">✏️ فری ہینڈ ڈرا / پین ٹول</div>
                 <div class="tool-row">
-                  <button type="button" class="tool-chip toggle-draw-btn">Draw Mode On/Off</button>
-                  <button type="button" class="tool-chip clear-draw-btn">Clear Drawing</button>
-                  <span class="mini-label">Pen Size:</span>
+                  <button type="button" class="tool-chip toggle-draw-btn">ڈرا موڈ آن/آف</button>
+                  <button type="button" class="tool-chip clear-draw-btn">ڈرائنگ صاف کریں</button>
+                  <span class="mini-label">پین موٹائی:</span>
                   <input type="range" class="ctrl-pen-width" min="2" max="16" value="4" style="width:85px; accent-color:var(--gold);" />
                 </div>
                 <div class="tool-row">
-                  <span class="mini-label">Pen Color:</span>
+                  <span class="mini-label">پین رنگ:</span>
                   ${FONT_COLORS.map(col => `<button type="button" class="color-dot pen-color-dot" data-color="${col}" style="background:${col};"></button>`).join("")}
                 </div>
               </div>
 
               <div class="editor-section-box">
-                <div class="editor-section-title">Image Crop</div>
+                <div class="editor-section-title">✂️ پکچر کراپنگ</div>
                 <div class="tool-row">
-                  <button type="button" class="tool-chip toggle-crop-btn">Crop Box On/Off</button>
-                  <button type="button" class="tool-chip apply-crop-btn">Apply Crop</button>
+                  <button type="button" class="tool-chip toggle-crop-btn">کراپ باکس آن/آف</button>
+                  <button type="button" class="tool-chip apply-crop-btn">✓ کراپ لاگو کریں</button>
                 </div>
               </div>
 
               <div class="editor-section-box">
-                <div class="editor-section-title">Image Text (Drag on Mobile)</div>
-                <input type="text" class="stamp-input" placeholder="Type overlay text for image..." style="width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--border-soft); background:var(--bg-card); color:var(--text-main); font-family:inherit; margin-bottom:8px;" />
+                <div class="editor-section-title">🔤 تصویر پر لکھائی (موبائل پر گھسیٹ کر لگائیں)</div>
+                <input type="text" class="stamp-input" placeholder="تصویر پر لگانے کے لیے ٹیکسٹ لکھیں..." style="width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--border-soft); background:var(--bg-card); color:var(--text-main); font-family:inherit; margin-bottom:8px;" />
                 <div class="sliders-grid">
                   <div class="slider-item">
-                    <label><span>Overlay Text Size</span><span class="val-stampsize">22px</span></label>
+                    <label><span>تصویری ٹیکسٹ سائز</span><span class="val-stampsize">22px</span></label>
                     <input type="range" class="ctrl-stampsize" min="14" max="54" value="22" />
                   </div>
                 </div>
                 <div class="tool-row">
-                  <span class="mini-label">Text Color:</span>
+                  <span class="mini-label">ٹیکسٹ رنگ:</span>
                   ${FONT_COLORS.map(col => `<button type="button" class="color-dot stamp-color-dot" data-color="${col}" style="background:${col};"></button>`).join("")}
                 </div>
               </div>
 
               <div class="editor-section-box">
-                <div class="editor-section-title">Colors & Lighting</div>
+                <div class="editor-section-title">🎨 کلرز اور روشنی ایڈجسٹمنٹ</div>
                 <div class="sliders-grid">
                   <div class="slider-item">
-                    <label><span>Brightness</span><span class="val-bright">100%</span></label>
+                    <label><span>برائٹنس</span><span class="val-bright">100%</span></label>
                     <input type="range" class="ctrl-bright" min="40" max="180" value="100" />
                   </div>
                   <div class="slider-item">
-                    <label><span>Contrast</span><span class="val-contrast">100%</span></label>
+                    <label><span>کنٹراسٹ</span><span class="val-contrast">100%</span></label>
                     <input type="range" class="ctrl-contrast" min="40" max="180" value="100" />
                   </div>
                   <div class="slider-item">
-                    <label><span>Saturation</span><span class="val-sat">100%</span></label>
+                    <label><span>سیچوریشن</span><span class="val-sat">100%</span></label>
                     <input type="range" class="ctrl-sat" min="0" max="220" value="100" />
                   </div>
                   <div class="slider-item">
-                    <label><span>Grayscale</span><span class="val-gray">0%</span></label>
+                    <label><span>گرے اسکیل</span><span class="val-gray">0%</span></label>
                     <input type="range" class="ctrl-gray" min="0" max="100" value="0" />
                   </div>
                 </div>
                 <div class="tool-row">
-                  <span class="mini-label">Color Tint:</span>
-                  <button type="button" class="color-dot tint-dot" data-tint="" style="background:#102226;" title="Clear tint"></button>
+                  <span class="mini-label">کلر ٹنٹ:</span>
+                  <button type="button" class="color-dot tint-dot" data-tint="" style="background:#102226;" title="صاف"></button>
                   <button type="button" class="color-dot tint-dot" data-tint="rgba(14,138,150,0.35)" style="background:#0e8a96;"></button>
                   <button type="button" class="color-dot tint-dot" data-tint="rgba(229,179,56,0.35)" style="background:#e5b338;"></button>
                   <button type="button" class="color-dot tint-dot" data-tint="rgba(255,94,126,0.35)" style="background:#ff5e7e;"></button>
                   <button type="button" class="color-dot tint-dot" data-tint="rgba(74,222,128,0.35)" style="background:#4ade80;"></button>
                   <button type="button" class="color-dot tint-dot" data-tint="rgba(192,132,252,0.35)" style="background:#c084fc;"></button>
-                  <button type="button" class="tool-chip reset-filters-btn" style="margin-left:auto;">Reset</button>
+                  <button type="button" class="tool-chip reset-filters-btn" style="margin-right:auto;">ری سیٹ</button>
                 </div>
               </div>
             </div>
@@ -1282,12 +1292,12 @@
           <div class="ww-footer">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <label class="btn-secondary" style="cursor:pointer;">
-                Add Photo
+                تصویر شامل کریں
                 <input type="file" class="ww-photo-input" accept="image/*" hidden />
               </label>
-              <button type="button" class="btn-secondary remove-photo-btn" style="display:none;">Remove Photo</button>
+              <button type="button" class="btn-secondary remove-photo-btn" style="display:none;">تصویر ہٹائیں</button>
             </div>
-            <button type="button" class="btn-gold publish-btn">Publish to Cloud</button>
+            <button type="button" class="btn-gold publish-btn">کلاؤڈ پر پوسٹ کریں</button>
           </div>
         </div>
       `;
@@ -1443,14 +1453,14 @@
         if (enabled) {
           cropBox.classList.remove("active");
           toggleCropBtn.classList.remove("active-mode");
-          showToast("Draw mode enabled");
+          showToast("ڈرا موڈ آن ہے — تصویر پر لکیر کھینچیں");
         }
       });
 
       clearDrawBtn.addEventListener("click", () => {
         drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
         hasDrawing = false;
-        showToast("Drawing cleared");
+        showToast("ڈرائنگ صاف ہو گئی");
       });
 
       win.querySelectorAll(".pen-color-dot").forEach(dot => {
@@ -1536,6 +1546,7 @@
         y = Math.max(0, Math.min(y, stageRect.height - stampEl.offsetHeight));
         stampEl.style.left = x + "px";
         stampEl.style.top = y + "px";
+        stampEl.style.right = "auto";
         stampPosPercent.x = stageRect.width ? Math.round((x / stageRect.width) * 100) : 10;
         stampPosPercent.y = stageRect.height ? Math.round((y / stageRect.height) * 100) : 10;
       });
@@ -1595,7 +1606,7 @@
 
       applyCropBtn.addEventListener("click", () => {
         if (!cropBox.classList.contains("active") || !stageImg.src) {
-          showToast("Enable crop box first");
+          showToast("پہلے کراپ باکس آن کریں");
           return;
         }
         const img = new Image();
@@ -1607,7 +1618,7 @@
           const relW = Math.min(imgRect.width - relX, cropRect.width);
           const relH = Math.min(imgRect.height - relY, cropRect.height);
           if (relW < 15 || relH < 15) {
-            showToast("Place crop box over the image");
+            showToast("کراپ باکس کو تصویر کے اوپر رکھیں");
             return;
           }
           const scaleX = img.naturalWidth / imgRect.width;
@@ -1621,7 +1632,7 @@
           stageImg.src = currentImageData;
           cropBox.classList.remove("active");
           toggleCropBtn.classList.remove("active-mode");
-          showToast("Image cropped");
+          showToast("تصویر کراپ ہو گئی");
         };
         img.src = stageImg.src;
       });
@@ -1650,7 +1661,7 @@
         ctrlBright.value = 100; ctrlContrast.value = 100; ctrlSat.value = 100; ctrlGray.value = 0;
         tintOverlay.style.opacity = "0";
         updateFilters();
-        showToast("Filters reset");
+        showToast("کلرز ری سیٹ ہو گئے");
       });
 
       function flattenDrawingIntoImage(callback) {
@@ -1684,16 +1695,16 @@
         const text = textarea.value.trim();
         const stampedText = stampInput.value.trim();
         if (!text && !currentImageData && !stampedText) {
-          showToast("Write something or add a photo");
+          showToast("کچھ لکھیں یا تصویر شامل کریں");
           return;
         }
 
-        let authorLabel = "Great Book User";
+        let authorLabel = "صارف گریٹ بک";
         if (scope === "pages") authorLabel = document.getElementById("pageSelect").value;
         if (scope === "groups") authorLabel = document.getElementById("groupSelect").value;
 
         publishBtn.disabled = true;
-        publishBtn.textContent = "Publishing...";
+        publishBtn.textContent = "کلاؤڈ میں محفوظ ہو رہا ہے...";
 
         flattenDrawingIntoImage(async rawFinalImg => {
           const cloudImgUrl = rawFinalImg ? await uploadDataUrlToCloud(rawFinalImg, "posts") : "";
@@ -1711,7 +1722,7 @@
             stampY: stampPosPercent.y,
             stampSize: Number(ctrlStampSize.value),
             stampColor: currentStampColor,
-            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            time: new Date().toLocaleTimeString("ur-PK", { hour: "2-digit", minute: "2-digit" })
           };
 
           const posts = getPosts();
@@ -1721,21 +1732,21 @@
 
           const synced = await syncPostToCloud(newPost);
           publishBtn.disabled = false;
-          publishBtn.textContent = "Publish to Cloud";
+          publishBtn.textContent = "کلاؤڈ پر پوسٹ کریں";
 
           textarea.value = "";
           removePhotoBtn.click();
-          showToast(synced ? "Published to cloud" : "Post saved");
+          showToast(synced ? "پوسٹ کلاؤڈ میں محفوظ ہو گئی ✓" : "پوسٹ محفوظ ہو گئی");
         });
       });
     }
 
     document.getElementById("pageSelect").addEventListener("change", e => {
-      document.querySelector("#ww-pages-mount .ww-sub-label").textContent = "Page: " + e.target.value;
+      document.querySelector("#ww-pages-mount .ww-sub-label").textContent = "پیج: " + e.target.value;
     });
 
     document.getElementById("groupSelect").addEventListener("change", e => {
-      document.querySelector("#ww-groups-mount .ww-sub-label").textContent = "Group: " + e.target.value;
+      document.querySelector("#ww-groups-mount .ww-sub-label").textContent = "گروپ: " + e.target.value;
     });
 
     createWritingWindow("ww-profile-mount", "profile");
