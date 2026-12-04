@@ -2541,17 +2541,17 @@
               <div id="studioMediaPreview" class="hidden gb-media-stack"></div>
             </div>
 
-            <div id="studioBgRangePanel" class="hidden gb-fb-bg-strip"></div>
+            <div id="studioBgRangePanel" class="hidden gb-strip"></div>
 
-            <div id="studioEmojiPanel" class="hidden gb-fb-emoji-strip">
-              <button type="button" data-emoji="😊" class="fb-insert-emoji-btn gb-fb-emoji-chip">😊</button>
-              <button type="button" data-emoji="❤️" class="fb-insert-emoji-btn gb-fb-emoji-chip">❤️</button>
-              <button type="button" data-emoji="😂" class="fb-insert-emoji-btn gb-fb-emoji-chip">😂</button>
-              <button type="button" data-emoji="🔥" class="fb-insert-emoji-btn gb-fb-emoji-chip">🔥</button>
-              <button type="button" data-emoji="🎉" class="fb-insert-emoji-btn gb-fb-emoji-chip">🎉</button>
-              <button type="button" data-emoji="😍" class="fb-insert-emoji-btn gb-fb-emoji-chip">😍</button>
-              <button type="button" data-emoji="🤲" class="fb-insert-emoji-btn gb-fb-emoji-chip">🤲</button>
-              <button type="button" data-emoji="👍" class="fb-insert-emoji-btn gb-fb-emoji-chip">👍</button>
+            <div id="studioEmojiPanel" class="hidden gb-emoji-strip">
+              <button type="button" data-emoji="👍" class="gb-insert-emoji-btn gb-emoji-chip">👍</button>
+              <button type="button" data-emoji="❤️" class="gb-insert-emoji-btn gb-emoji-chip">❤️</button>
+              <button type="button" data-emoji="😍" class="gb-insert-emoji-btn gb-emoji-chip">😍</button>
+              <button type="button" data-emoji="🥰" class="gb-insert-emoji-btn gb-emoji-chip">🥰</button>
+              <button type="button" data-emoji="😘" class="gb-insert-emoji-btn gb-emoji-chip">😘</button>
+              <button type="button" data-emoji="😇" class="gb-insert-emoji-btn gb-emoji-chip">😇</button>
+              <button type="button" data-emoji="😡" class="gb-insert-emoji-btn gb-emoji-chip">😡</button>
+              <button type="button" data-emoji="😈" class="gb-insert-emoji-btn gb-emoji-chip">😈</button>
             </div>
 
             <div id="studioCameraPanel" class="hidden" style="background:#f0f2f5;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;">
@@ -2569,18 +2569,18 @@
 
             <div class="gb-fb-add-bar">
               <strong style="font-size:12px;font-weight:800;">Add to your post</strong>
-              <div class="gb-fb-add-tools">
-                <button type="button" id="studioCamBtn" class="gb-fb-tool-btn">📷 Photo/video</button>
+              <div class="gb-add-tools">
+                <button type="button" id="studioCamBtn" class="gb-tool-btn">📷 Photo/video</button>
                 <button type="button" id="studioOpenPhotoEditorBtn" class="gb-fb-tool-btn">✂️ Edit Photo</button>
-                <button type="button" id="studioEmojiBtn" class="gb-fb-tool-btn">😊 Feeling</button>
-                <button type="button" id="studioBgRangeBtn" class="gb-fb-tool-btn">🎨 Color</button>
+                <button type="button" id="studioEmojiBtn" class="gb-tool-btn">❤️ Feeling</button>
+                <button type="button" id="studioBgRangeBtn" class="gb-tool-btn">🎨 Color</button>
               </div>
             </div>
 
             <button type="button" id="studioConfirmPostBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:10px 16px;font-size:14px;">
               Post
             </button>
-          </div>
+        </div>
 
           <div id="homeFeedStream" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
         </div>
@@ -2749,8 +2749,8 @@
                 </div>
               </div>
 
-              <div class="gb-fb-page-identity-wrap">
-                <div class="gb-fb-page-top-row">
+              <div class="gb-page-identity-wrap">
+                <div class="gb-page-top-row">
                   <div id="activePageMeta" style="font-size:12px;color:var(--gb-text-muted);font-weight:700;"></div>
                   <div class="gb-fb-page-action-row">
                     <button type="button" id="activePageFollowBtn" class="gb-btn gb-btn-primary" style="padding:7px 14px;font-size:12px;">Follow</button>
@@ -2758,7 +2758,7 @@
                   </div>
                 </div>
 
-                <div class="gb-fb-page-subtabs no-scrollbar">
+                <div class="gb-page-subtabs no-scrollbar">
                   <button type="button" data-page-subtab="posts" class="page-subtab-btn gb-fb-page-subtab-btn is-active">Posts</button>
                   <button type="button" data-page-subtab="about" class="page-subtab-btn gb-fb-page-subtab-btn">About &amp; Settings</button>
                 </div>
@@ -2870,8 +2870,8 @@
               <button type="button" id="quickAddGroupFromWorkspaceBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;flex-shrink:0;">+ New Group</button>
             </div>
 
-            <div class="gb-fb-page-hero">
-              <div id="activeGroupCoverBanner" class="gb-fb-page-cover">
+            <div class="gb-page-hero">
+              <div id="activeGroupCoverBanner" class="gb-page-cover">
                 <div class="gb-page-cover-top-bar">
                   <button type="button" id="closeActiveGroupWorkspaceBtn" class="gb-btn gb-btn-ghost" style="padding:5px 11px;font-size:11px;">All Groups</button>
                   <label class="gb-btn gb-btn-soft" style="padding:6px 12px;font-size:11px;cursor:pointer;">
@@ -2894,10 +2894,10 @@
                 </div>
               </div>
 
-              <div class="gb-fb-page-identity-wrap">
-                <div class="gb-fb-page-top-row">
+              <div class="gb-page-identity-wrap">
+                <div class="gb-page-top-row">
                   <div id="activeGroupSettingsSummary" style="font-size:12px;color:var(--gb-text-muted);font-weight:700;"></div>
-                  <div class="gb-fb-page-action-row">
+                  <div class="gb-page-action-row">
                     <button type="button" id="activeGroupJoinBtn" class="gb-btn gb-btn-primary" style="padding:7px 14px;font-size:12px;">Join Group</button>
                     <button type="button" id="deleteActiveGroupBtn" class="gb-btn gb-btn-ghost" style="padding:7px 12px;font-size:12px;color:#dc2626;">Delete Group</button>
                   </div>
