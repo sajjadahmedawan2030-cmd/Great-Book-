@@ -1,133 +1,2699 @@
-function getRegisteredMemberSuggestions() {
-  if (typeof loadAccountsRegistry === 'function') {
-    accountsRegistry = loadAccountsRegistry();
-  }
-  const registry = (accountsRegistry && typeof accountsRegistry === 'object') ? accountsRegistry : {};
-  const me = (typeof ensureActiveAccountEmail === 'function') ? ensureActiveAccountEmail() : '';
-  const normEmail = (typeof normalizeEmail === 'function')
-    ? normalizeEmail
-    : (val => String(val || '').trim().toLowerCase());
-
-  const social = (currentUser && currentUser.social && typeof currentUser.social === 'object')
-    ? currentUser.social
-    : {};
-
-  const friendsSet = new Set((Array.isArray(social.friends) ? social.friends : []).map(normEmail));
-  const sentSet = new Set((Array.isArray(social.sentRequests) ? social.sentRequests : []).map(normEmail));
-  const incomingSet = new Set((Array.isArray(social.incomingRequests) ? social.incomingRequests : []).map(normEmail));
-  const dismissedSet = new Set((Array.isArray(social.dismissedSuggestions) ? social.dismissedSuggestions : []).map(normEmail));
-
-  const list = [];
-  Object.keys(registry).forEach(k => {
-    const acc = registry[k];
-    if (!acc || typeof acc !== 'object') return;
-    const em = normEmail(acc.email ? acc.email : k);
-    if (!em || em === me) return;
-    if (friendsSet.has(em) || incomingSet.has(em) || dismissedSet.has(em)) return;
-    list.push({
-      email: em,
-      name: acc.name || em,
-      avatarPhoto: acc.avatarPhoto || '',
-      sent: sentSet.has(em)
-    });
-  });
-  return list;
-}
-
-function renderRightSuggestFriends() {
-  const listEl = document.getElementById('rightSuggestFriendsList');
-  const seeMoreBtn = document.getElementById('rightSuggestSeeMoreBtn');
-  if (!listEl) return;
-
-  const suggestions = (typeof getRegisteredMemberSuggestions === 'function') ? getRegisteredMemberSuggestions() : [];
-  if (!suggestions.length) {
-    listEl.innerHTML = `<div class="gb-card" style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No new member suggestions right now.</div>`;
-    if (seeMoreBtn) seeMoreBtn.classList.add('hidden');
-    return;
-  }
-
-  const isExpanded = Boolean(typeof rightSuggestExpanded !== 'undefined' && rightSuggestExpanded);
-  const visibleItems = isExpanded ? suggestions : suggestions.slice(0, 3);
-
-  listEl.innerHTML = visibleItems.map(item => {
-    const safeEmail = (typeof escapeHtml === 'function') ? escapeHtml(item.email || '') : (item.email || '');
-    const safeName = (typeof escapeHtml === 'function') ? escapeHtml(item.name || item.email || '') : (item.name || item.email || '');
-    const avatarHtml = (typeof getEntityCircleHtml === 'function')
-      ? getEntityCircleHtml(item.name, item.avatarPhoto, 38, 12)
-      : '';
-
-    return `
-      <div class="gb-fb-suggest-card">
-        <div class="gb-fb-suggest-header">
-          <div data-view-profile="${safeEmail}" class="view-member-profile-btn" style="cursor:pointer;">
-            ${avatarHtml}
-          </div>
-          <div style="min-width:0;flex:1;">
-            <strong data-view-profile="${safeEmail}" class="view-member-profile-btn" style="font-size:13px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">${safeName}</strong>
-            <span style="font-size:11px;color:var(--gb-text-muted);">${item.sent ? 'Request sent' : 'GREAT BOOK Member'}</span>
-          </div>
-        </div>
-        <div class="gb-fb-suggest-actions ${item.sent ? 'is-single' : ''}">
-          ${item.sent
-            ? `<button type="button" data-email="${safeEmail}" class="cancel-friend-req-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Cancel Request</button>`
-            : `<button type="button" data-email="${safeEmail}" class="add-friend-req-btn gb-btn gb-btn-primary" style="padding:6px 8px;font-size:12px;">Add Friend</button>
-               <button type="button" data-email="${safeEmail}" class="remove-suggest-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Remove</button>`}
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  if (seeMoreBtn) {
-    if (suggestions.length > 3) {
-      seeMoreBtn.classList.remove('hidden');
-      seeMoreBtn.textContent = isExpanded ? 'Show less' : `See more (${suggestions.length - 3})`;
-    } else {
-      seeMoreBtn.classList.add('hidden');
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GREAT BOOK" />
+  <title>GREAT BOOK — Live Social &amp; Privacy Platform</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --gb-bg: #eef4f4;
+      --gb-surface: #ffffff;
+      --gb-surface-soft: #ccfbf1;
+      --gb-surface-muted: #f0fdfa;
+      --gb-text: #042f2e;
+      --gb-text-muted: #475569;
+      --gb-border: #99f6e4;
+      --gb-accent-border: #cbd5e1;
+      --gb-primary: #0f766e;
+      --gb-primary-dark: #115e59;
+      --gb-primary-hover: #0d9488;
+      --gb-primary-soft: #99f6e4;
+      --gb-danger: #dc2626;
+      --gb-danger-hover: #b91c1c;
+      --gb-radius-lg: 12px;
+      --gb-radius-md: 8px;
+      --gb-radius-pill: 9999px;
+      --gb-shadow-sm: 0 1px 2px rgba(4, 47, 46, 0.08);
+      --gb-shadow-md: 0 8px 24px rgba(4, 47, 46, 0.16);
     }
-  }
-}
 
-function renderMidFeedSuggestionsHtml() {
-  const suggestions = (typeof getRegisteredMemberSuggestions === 'function')
-    ? getRegisteredMemberSuggestions().slice(0, 6)
-    : [];
-  if (!suggestions.length) return '';
+    * { box-sizing: border-box; }
 
-  return `
-    <div class="gb-midfeed-suggest-bar">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <strong style="font-size:14px;font-weight:800;">People You May Know</strong>
-        <button type="button" data-tab="friends" class="tab-trigger gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">See all</button>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--gb-bg);
+      color: var(--gb-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .hidden { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .gb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: var(--gb-radius-md);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .gb-btn:active { transform: scale(0.99); }
+    .gb-btn-primary {
+      background-color: var(--gb-primary);
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+    .gb-btn-primary:hover { background-color: var(--gb-primary-hover); }
+    .gb-btn-soft {
+      background-color: var(--gb-surface-soft);
+      color: var(--gb-primary-dark);
+      border: 1px solid #5eead4;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+    .gb-btn-soft:hover { background-color: var(--gb-primary-soft); }
+    .gb-btn-ghost {
+      background-color: #f1f5f9;
+      color: var(--gb-text);
+      border: 1px solid var(--gb-accent-border);
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+    .gb-btn-ghost:hover { background-color: #e2e8f0; }
+    .gb-btn-danger {
+      background-color: var(--gb-danger);
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+    .gb-btn-danger:hover { background-color: var(--gb-danger-hover); }
+
+    .gb-input, .gb-select, .gb-textarea {
+      width: 100%;
+      border: 1px solid #94a3b8;
+      border-radius: var(--gb-radius-md);
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--gb-text);
+      background-color: #ffffff;
+      outline: none;
+    }
+    .gb-input:focus, .gb-select:focus, .gb-textarea:focus {
+      border-color: var(--gb-primary);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.22);
+    }
+
+    .gb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--gb-radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      line-height: 1.4;
+    }
+    .gb-badge-public { background-color: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .gb-badge-friends { background-color: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .gb-badge-only_me { background-color: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .gb-badge-meta { background-color: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+    .gb-card {
+      background-color: var(--gb-surface);
+      border-radius: var(--gb-radius-lg);
+      border: 1px solid var(--gb-accent-border);
+      box-shadow: var(--gb-shadow-sm);
+      padding: 14px 16px;
+    }
+
+    .gb-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--gb-surface);
+      border-bottom: 2px solid var(--gb-primary);
+      box-shadow: var(--gb-shadow-sm);
+    }
+    .gb-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 56px;
+      padding: 0 16px;
+    }
+    .gb-brand-row { display: flex; align-items: center; gap: 8px; }
+    .gb-logo-text {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--gb-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      letter-spacing: -0.02em;
+    }
+    .gb-nav-desktop { display: none; align-items: center; gap: 4px; }
+    .gb-nav-btn {
+      padding: 8px 16px;
+      border-radius: var(--gb-radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--gb-text-muted);
+      border: none;
+      cursor: pointer;
+    }
+    .gb-nav-btn:hover { background-color: var(--gb-surface-muted); color: var(--gb-primary); }
+    .gb-nav-btn.is-active {
+      background-color: var(--gb-surface-soft);
+      color: var(--gb-primary-dark);
+      border-bottom: 3px solid var(--gb-primary);
+      border-radius: var(--gb-radius-md) var(--gb-radius-md) 0 0;
+    }
+
+    .gb-mobile-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px 8px;
+      border-top: 1px solid var(--gb-accent-border);
+      background-color: #ffffff;
+      overflow-x: auto;
+    }
+    .gb-mobile-tab-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--gb-text-muted);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gb-mobile-tab-btn.is-active { background-color: var(--gb-surface-soft); color: var(--gb-primary-dark); }
+
+    .gb-avatar-wrap { position: relative; flex-shrink: 0; }
+    .gb-avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--gb-radius-pill);
+      background-color: var(--gb-primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--gb-primary-dark);
+      cursor: pointer;
+    }
+    .gb-avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .gb-camera-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 20px;
+      height: 20px;
+      border-radius: var(--gb-radius-pill);
+      background-color: var(--gb-surface-soft);
+      color: var(--gb-primary-dark);
+      font-size: 10px;
+      border: 1px solid var(--gb-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .gb-cover {
+      width: 100%;
+      min-height: 175px;
+      background-color: var(--gb-primary-dark);
+      background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: flex-end;
+      box-shadow: var(--gb-shadow-sm);
+    }
+    .gb-cover-inner { width: 100%; padding: 14px 16px; display: flex; justify-content: flex-end; }
+    .gb-cover-btn {
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: var(--gb-radius-md);
+      background-color: #ffffff;
+      color: var(--gb-primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--gb-primary);
+      box-shadow: var(--gb-shadow-sm);
+    }
+
+    .gb-app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+    .gb-main-grid {
+      flex: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .gb-left-col { order: 2; padding-right: 8px; }
+    .gb-center-col { order: 1; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
+    .gb-right-col { order: 3; padding-left: 8px; }
+
+    .gb-left-panel {
+      background-color: var(--gb-surface);
+      border-radius: 0 var(--gb-radius-lg) var(--gb-radius-lg) 0;
+      border: 1px solid var(--gb-accent-border);
+      border-left: none;
+      padding: 12px;
+      box-shadow: var(--gb-shadow-sm);
+    }
+    .gb-right-panel {
+      background-color: var(--gb-surface);
+      border-radius: var(--gb-radius-lg) 0 0 var(--gb-radius-lg);
+      border: 1px solid var(--gb-accent-border);
+      border-right: none;
+      padding: 12px;
+      box-shadow: var(--gb-shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .gb-nav-desktop { display: flex; }
+      .gb-mobile-tabs { display: none; }
+      .gb-cover { min-height: 210px; }
+      .gb-main-grid {
+        grid-template-columns: 245px minmax(0, 1fr) 255px;
+        gap: 16px;
+        padding: 18px 0;
+      }
+      .gb-left-col { order: 1; padding-right: 0; }
+      .gb-center-col { order: 2; padding: 0; }
+      .gb-right-col { order: 3; padding-left: 0; }
+    }
+
+    .gb-fb-composer-card {
+      background-color: var(--gb-surface);
+      border-radius: var(--gb-radius-lg);
+      border: 1px solid var(--gb-accent-border);
+      box-shadow: var(--gb-shadow-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gb-fb-composer-top { display: flex; align-items: center; gap: 10px; }
+    .gb-fb-mind-trigger {
+      flex: 1;
+      text-align: left;
+      border-radius: var(--gb-radius-pill);
+      background-color: #f0fdfa;
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--gb-text-muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .gb-fb-mind-trigger:hover {
+      background-color: #e6fffa;
+      border-color: var(--gb-primary);
+      color: var(--gb-text);
+    }
+    .gb-fb-editor-box {
+      border-top: 1px solid var(--gb-accent-border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gb-fb-editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gb-text);
+    }
+    .gb-fb-composer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--gb-accent-border);
+    }
+    .gb-fb-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--gb-radius-md);
+      background: transparent;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gb-text-muted);
+      cursor: pointer;
+    }
+    .gb-fb-action-btn:hover { background-color: var(--gb-surface-muted); color: var(--gb-primary-dark); }
+
+    .gb-fb-post-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gb-text-muted);
+      padding: 6px 2px 8px;
+      border-bottom: 1px solid var(--gb-accent-border);
+    }
+    .gb-fb-reaction-bar { position: relative; display: flex; align-items: center; padding-top: 4px; }
+    .gb-fb-like-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--gb-radius-md);
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gb-text-muted);
+      cursor: pointer;
+    }
+    .gb-fb-like-btn:hover { background-color: var(--gb-surface-muted); color: var(--gb-primary-dark); }
+    .gb-fb-like-btn.is-active { color: var(--gb-primary-dark); background-color: var(--gb-surface-soft); }
+    .gb-fb-reaction-popup {
+      position: absolute;
+      bottom: 42px;
+      left: 8px;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background-color: #ffffff;
+      border: 1px solid var(--gb-accent-border);
+      border-radius: var(--gb-radius-pill);
+      padding: 5px 8px;
+      box-shadow: var(--gb-shadow-md);
+    }
+    .gb-fb-reaction-bar:hover .gb-fb-reaction-popup,
+    .gb-fb-reaction-popup.is-open { display: flex; }
+    .gb-fb-popup-emoji {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--gb-radius-pill);
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .gb-fb-popup-emoji:hover { transform: scale(1.3) translateY(-3px); background-color: var(--gb-surface-muted); }
+    .gb-fb-popup-emoji.is-selected { background-color: var(--gb-surface-soft); transform: scale(1.16); }
+
+    /* Real Facebook User Profile Styles */
+    .fb-profile-hero {
+      background-color: var(--gb-surface);
+      border-radius: var(--gb-radius-lg);
+      border: 1px solid var(--gb-accent-border);
+      box-shadow: var(--gb-shadow-sm);
+      overflow: hidden;
+    }
+    .fb-profile-cover {
+      height: 155px;
+      background-color: var(--gb-primary-dark);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .fb-profile-identity-bar {
+      padding: 0 18px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fb-profile-avatar-lg {
+      width: 112px;
+      height: 112px;
+      margin-top: -56px;
+      border-radius: var(--gb-radius-pill);
+      border: 4px solid #ffffff;
+      background-color: var(--gb-primary);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: var(--gb-shadow-sm);
+      flex-shrink: 0;
+    }
+    .fb-profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+    .fb-profile-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 18px;
+      border-top: 1px solid var(--gb-accent-border);
+    }
+    .fb-profile-nav-btn {
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gb-text-muted);
+      cursor: pointer;
+    }
+    .fb-profile-nav-btn.is-active {
+      color: var(--gb-primary-dark);
+      border-bottom-color: var(--gb-primary);
+    }
+    .fb-profile-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .fb-profile-grid { grid-template-columns: 280px minmax(0, 1fr); }
+    }
+    .fb-info-line {
+      font-size: 12px;
+      color: var(--gb-text);
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fb-info-line:last-child { border-bottom: none; }
+
+    .gb-side-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--gb-radius-md);
+      background: transparent;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gb-text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .gb-side-link:hover { background-color: var(--gb-surface-soft); color: var(--gb-primary-dark); }
+    .gb-divider { border: none; border-top: 1px solid var(--gb-accent-border); margin: 8px 0; }
+
+    .gb-style-toolbar {
+      background-color: var(--gb-surface-muted);
+      border: 1px solid var(--gb-accent-border);
+      border-radius: var(--gb-radius-md);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gb-style-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .gb-color-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--gb-radius-pill);
+      border: 2px solid #94a3b8;
+      cursor: pointer;
+      padding: 0;
+    }
+    .gb-badge-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--gb-radius-pill);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gb-post-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gb-post-author-info { display: flex; align-items: center; gap: 10px; }
+    .gb-post-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; }
+    .gb-post-body-box {
+      padding: 12px 14px;
+      border-radius: var(--gb-radius-md);
+      border: 1px solid var(--gb-accent-border);
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-line;
+      font-weight: 500;
+    }
+
+    .gb-player {
+      border-radius: var(--gb-radius-md);
+      overflow: hidden;
+      background-color: #042f2e;
+      border: 1px solid var(--gb-primary);
+    }
+    .gb-player-stage { position: relative; background-color: #000000; }
+    .gb-video-el {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+      background-color: #000000;
+    }
+    .gb-player-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: rgba(15, 118, 110, 0.92);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .gb-player-controls {
+      padding: 8px 12px;
+      background-color: #042f2e;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gb-seek { width: 100%; height: 6px; accent-color: #14b8a6; cursor: pointer; }
+    .gb-player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .gb-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(4, 47, 46, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 75;
+    }
+    .gb-modal-box {
+      background-color: #ffffff;
+      border-radius: var(--gb-radius-lg);
+      border: 1px solid var(--gb-accent-border);
+      box-shadow: var(--gb-shadow-md);
+      width: 100%;
+      padding: 20px;
+    }
+    .gb-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: 94%;
+      max-width: 520px;
+      background-color: #042f2e;
+      color: #ffffff;
+      border: 1px solid #14b8a6;
+      border-radius: var(--gb-radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--gb-shadow-md);
+      font-size: 12px;
+    }
+    .gb-footer {
+      background-color: #ffffff;
+      border-top: 1px solid var(--gb-accent-border);
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--gb-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST / SECURITY BANNER -->
+  <div id="emailAlertBanner" class="gb-toast hidden">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div id="emailAlertTitle" style="font-weight:800;color:#5eead4;font-size:13px;">GREAT BOOK Alert</div>
+        <p id="emailAlertBody" style="margin:0;color:#ffffff;line-height:1.5;"></p>
       </div>
-      <div class="gb-midfeed-suggest-grid">
-        ${suggestions.map(item => {
-          const safeEmail = (typeof escapeHtml === 'function') ? escapeHtml(item.email || '') : (item.email || '');
-          const safeName = (typeof escapeHtml === 'function') ? escapeHtml(item.name || item.email || '') : (item.name || item.email || '');
-          const avatarHtml = (typeof getEntityCircleHtml === 'function')
-            ? getEntityCircleHtml(item.name, item.avatarPhoto, 36, 11)
-            : '';
+      <button type="button" id="closeEmailAlertBtn" class="gb-btn" style="background:transparent;color:#ccfbf1;padding:2px 6px;">✕</button>
+    </div>
+  </div>
 
-          return `
-            <div class="gb-fb-suggest-card">
-              <div class="gb-fb-suggest-header">
-                <div data-view-profile="${safeEmail}" class="view-member-profile-btn" style="cursor:pointer;">
-                  ${avatarHtml}
-                </div>
-                <div style="min-width:0;flex:1;">
-                  <strong data-view-profile="${safeEmail}" class="view-member-profile-btn" style="font-size:13px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">${safeName}</strong>
-                  <span style="font-size:11px;color:var(--gb-text-muted);">${item.sent ? 'Request sent' : 'GREAT BOOK Member'}</span>
-                </div>
-              </div>
-              <div class="gb-fb-suggest-actions ${item.sent ? 'is-single' : ''}">
-                ${item.sent
-                  ? `<button type="button" data-email="${safeEmail}" class="cancel-friend-req-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Cancel Request</button>`
-                  : `<button type="button" data-email="${safeEmail}" class="add-friend-req-btn gb-btn gb-btn-primary" style="padding:6px 8px;font-size:12px;">Add Friend</button>
-                     <button type="button" data-email="${safeEmail}" class="remove-suggest-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Remove</button>`}
-              </div>
-            </div>
-          `;
-        }).join('')}
+  <!-- SHARE AUDIENCE MODAL -->
+  <div id="shareAudienceModal" class="gb-modal-backdrop hidden">
+    <div class="gb-modal-box" style="max-width:340px;display:flex;flex-direction:column;gap:12px;">
+      <h3 style="margin:0;font-size:14px;font-weight:800;text-align:center;">Choose Who Can See This Share</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" data-share-audience="public" class="share-audience-option gb-btn gb-btn-primary" style="justify-content:space-between;">
+          <span>🌐 Public</span>
+          <span>✓</span>
+        </button>
+        <button type="button" data-share-audience="friends" class="share-audience-option gb-btn gb-btn-ghost" style="justify-content:space-between;">
+          <span>👥 Friends</span>
+          <span>→</span>
+        </button>
+        <button type="button" data-share-audience="only_me" class="share-audience-option gb-btn gb-btn-ghost" style="justify-content:space-between;">
+          <span>🔒 Only Me</span>
+          <span>→</span>
+        </button>
+      </div>
+      <button type="button" id="cancelShareAudienceBtn" class="gb-btn gb-btn-ghost" style="width:100%;">Cancel</button>
+    </div>
+  </div>
+
+  <!-- HEADER AVATAR PHOTO PICKER MODAL -->
+  <div id="headerAvatarModal" class="gb-modal-backdrop hidden">
+    <div class="gb-modal-box" style="max-width:340px;text-align:center;display:flex;flex-direction:column;gap:12px;">
+      <h3 style="margin:0;font-size:14px;font-weight:800;">Update Profile Photo</h3>
+      <p style="margin:0;font-size:11px;color:var(--gb-text-muted);">Choose how you want to add your photo</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" id="pickAvatarGalleryBtn" class="gb-btn gb-btn-primary" style="width:100%;">🖼️ Upload from Gallery</button>
+        <button type="button" id="pickAvatarCameraBtn" class="gb-btn gb-btn-ghost" style="width:100%;">📷 Take Photo with Camera</button>
+      </div>
+      <button type="button" id="closeAvatarModalBtn" class="gb-btn gb-btn-ghost" style="width:100%;">Cancel</button>
+    </div>
+  </div>
+
+  <!-- AUTH SCREEN -->
+  <div id="authScreen" class="gb-app-shell">
+    <div class="gb-cover" style="justify-content:center;align-items:center;min-height:190px;padding:32px 16px;text-align:center;color:#fff;">
+      <div style="background:rgba(15,118,110,0.90);padding:18px 24px;border-radius:12px;border:1px solid rgba(255,255,255,0.28);">
+        <div class="gb-avatar-circle" style="width:48px;height:48px;margin:0 auto 8px;background:#ffffff;color:#0f766e;font-size:18px;cursor:default;">GB</div>
+        <h1 style="margin:0;font-size:32px;font-weight:900;letter-spacing:-0.02em;">GREAT BOOK</h1>
+        <p style="margin:6px 0 0;font-size:13px;color:#ccfbf1;">Connect with friends, groups &amp; pages on Computer, Android &amp; iPhone</p>
       </div>
     </div>
-  `;
-}
+
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:16px;margin-top:-12px;">
+      <div class="gb-modal-box" style="max-width:440px;display:flex;flex-direction:column;gap:14px;">
+
+        <!-- 1. SIGN IN -->
+        <div id="auth-panel-login" class="auth-panel" style="display:flex;flex-direction:column;gap:12px;">
+          <h2 style="margin:0;font-size:20px;font-weight:800;text-align:center;">Sign In to GREAT BOOK</h2>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:4px;">Email Address</label>
+            <input id="loginEmail" type="email" placeholder="name@example.com" class="gb-input" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:4px;">Password</label>
+            <input id="loginPass" type="password" placeholder="Enter password" class="gb-input" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+            <label style="display:flex;align-items:center;gap:6px;color:var(--gb-text-muted);cursor:pointer;">
+              <input id="simulateMultiDevice" type="checkbox" style="accent-color:#0f766e;" />
+              <span>Simulate 2nd Device Login</span>
+            </label>
+            <button type="button" data-authmode="forgot" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">Forgot Password?</button>
+          </div>
+          <button type="button" id="loginSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;font-size:14px;">Sign In</button>
+          <div style="padding-top:10px;border-top:1px solid var(--gb-accent-border);">
+            <button type="button" data-authmode="signup" class="auth-mode-btn gb-btn gb-btn-soft" style="width:100%;padding:10px;">+ Create New GREAT BOOK Account</button>
+          </div>
+        </div>
+
+        <!-- 2. FULL SIGN UP FORM -->
+        <div id="auth-panel-signup" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">← Back to Sign In</button>
+            <span style="font-size:11px;font-weight:700;color:#0f766e;">Create Account</span>
+          </div>
+          <h2 style="margin:0;font-size:19px;font-weight:800;text-align:center;">Create Your GREAT BOOK Account</h2>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:3px;">Full Name *</label>
+            <input id="signupName" type="text" placeholder="Enter your full name" class="gb-input" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:3px;">Email Address *</label>
+            <input id="signupEmail" type="email" placeholder="name@example.com" class="gb-input" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:3px;">Mobile Number *</label>
+            <input id="signupPhone" type="tel" placeholder="+92 300 0000000 / +966 50 0000000" class="gb-input" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:3px;">Location (City / Country) *</label>
+            <input id="signupLocation" type="text" placeholder="e.g., Makkah / Lahore" class="gb-input" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:3px;">Date of Birth</label>
+              <input id="signupDob" type="date" class="gb-input" />
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:3px;">Gender</label>
+              <select id="signupGender" class="gb-select">
+                <option value="Prefer not to say">Prefer not to say</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:3px;">Create Password *</label>
+            <input id="signupPass" type="password" placeholder="Minimum 6 characters" class="gb-input" />
+          </div>
+          <button type="button" id="signupSubmitBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:12px;margin-top:4px;">Create Account</button>
+        </div>
+
+        <!-- 3. FORGOT PASSWORD -->
+        <div id="auth-panel-forgot" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <button type="button" data-authmode="login" class="auth-mode-btn gb-btn" style="background:none;color:#0f766e;padding:2px 4px;font-size:12px;">← Back to Sign In</button>
+            <span style="font-size:11px;font-weight:700;color:#0f766e;">Password Recovery</span>
+          </div>
+          <h2 style="margin:0;font-size:20px;font-weight:800;text-align:center;">Forgot Password</h2>
+          <p style="margin:0;font-size:12px;color:var(--gb-text-muted);text-align:center;">Recover your account access using your registered email</p>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--gb-text-muted);margin-bottom:4px;">Registered Email</label>
+            <input id="forgotEmail" type="email" placeholder="name@example.com" class="gb-input" />
+          </div>
+          <button type="button" id="sendForgotBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:11px;">Recover Account</button>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="gb-footer">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <span>© GREAT BOOK</span>
+        <span>Live Social &amp; Privacy Platform</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="mainApp" class="gb-app-shell hidden">
+
+    <div id="multiDeviceWarningBox" class="hidden" style="background:#fef3c7;border-bottom:1px solid #f59e0b;color:#78350f;padding:10px 16px;font-size:12px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:700;">
+          <span>⚠️ Security Alert:</span>
+          <span id="multiDeviceText">Your ID is active on 2 or more devices.</span>
+        </div>
+        <button type="button" id="dismissMultiDeviceBtn" class="gb-btn" style="background:#fde68a;color:#78350f;padding:4px 10px;font-size:11px;">Dismiss</button>
+      </div>
+    </div>
+
+    <header class="gb-header">
+      <div class="gb-header-inner">
+        <div class="gb-brand-row">
+          <button type="button" data-tab="feed" class="tab-trigger gb-logo-text">GREAT BOOK</button>
+
+          <div class="gb-avatar-wrap">
+            <button type="button" id="brandCircleAvatarBtn" title="User Photo" class="gb-avatar-circle">GB</button>
+            <button type="button" id="brandCameraOptionBtn" title="Change photo via Gallery or Camera" aria-label="Change photo via Gallery or Camera" class="gb-camera-badge">📷</button>
+            <input id="topAvatarGalleryInput" type="file" accept="image/*" class="hidden" />
+            <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
+          </div>
+
+          <div style="display:flex;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;border-radius:9999px;padding:4px 12px;">
+            <span style="font-size:12px;margin-right:6px;color:#0f766e;">🔍</span>
+            <input id="topSearchInput" type="text" placeholder="Search GREAT BOOK..." style="border:none;background:transparent;font-size:12px;outline:none;width:140px;color:#042f2e;" />
+          </div>
+        </div>
+
+        <nav class="gb-nav-desktop">
+          <button type="button" data-tab="feed" class="tab-trigger gb-nav-btn is-active">🏠 Home</button>
+          <button type="button" data-tab="friends" class="tab-trigger gb-nav-btn">👥 Friends</button>
+          <button type="button" data-tab="groups" class="tab-trigger gb-nav-btn">👨‍👩‍👧‍👦 Groups</button>
+          <button type="button" data-tab="pages" class="tab-trigger gb-nav-btn">🚩 Pages</button>
+          <button type="button" data-tab="profile" class="tab-trigger gb-nav-btn">👤 Profile</button>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="refreshFeedBtn" class="gb-btn gb-btn-ghost" style="border-radius:9999px;padding:6px 12px;font-size:11px;">🔄 Live Feed</button>
+          <div style="position:relative;" id="accountMenuContainer">
+            <button type="button" id="accountMenuBtn" class="gb-btn gb-btn-ghost" style="border-radius:9999px;padding:4px 8px;">
+              <span id="headerAvatar" class="gb-avatar-circle" style="width:26px;height:26px;font-size:11px;cursor:pointer;">GB</span>
+              <span id="headerUserName" style="font-size:12px;font-weight:700;color:#042f2e;">Member</span>
+              <span style="font-size:10px;color:#475569;">▼</span>
+            </button>
+            <div id="accountDropdown" class="hidden" style="position:absolute;right:0;margin-top:8px;width:230px;background:#ffffff;border-radius:12px;box-shadow:var(--gb-shadow-md);border:1px solid var(--gb-accent-border);padding:8px 0;z-index:50;">
+              <div style="padding:8px 14px;border-bottom:1px solid var(--gb-accent-border);">
+                <p id="menuFullName" style="margin:0;font-weight:800;font-size:13px;color:#042f2e;">GREAT BOOK Member</p>
+                <p id="menuEmail" style="margin:2px 0 0;font-size:11px;color:#475569;">🔒 Only Me</p>
+              </div>
+              <button type="button" data-tab="profile" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👤 Profile</button>
+              <button type="button" data-tab="friends" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👥 Friends</button>
+              <button type="button" data-tab="groups" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">👨‍👩‍👧‍👦 Groups</button>
+              <button type="button" data-tab="pages" class="tab-trigger close-menu gb-side-link" style="border-radius:0;">🚩 Pages</button>
+              <hr class="gb-divider" />
+              <button type="button" id="dropdownLogoutBtn" class="gb-side-link" style="border-radius:0;color:#dc2626;">🚪 Log Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gb-mobile-tabs no-scrollbar">
+        <button type="button" data-tab="feed" class="tab-trigger gb-mobile-tab-btn is-active">🏠 Home</button>
+        <button type="button" data-tab="friends" class="tab-trigger gb-mobile-tab-btn">👥 Friends</button>
+        <button type="button" data-tab="groups" class="tab-trigger gb-mobile-tab-btn">👨‍👩‍👧‍👦 Groups</button>
+        <button type="button" data-tab="pages" class="tab-trigger gb-mobile-tab-btn">🚩 Pages</button>
+        <button type="button" data-tab="profile" class="tab-trigger gb-mobile-tab-btn">👤 Profile</button>
+        <button type="button" id="mobileLogoutBtn" class="gb-mobile-tab-btn" style="color:#dc2626;">🚪 Exit</button>
+      </div>
+    </header>
+
+    <section id="coverBanner" class="gb-cover">
+      <div class="gb-cover-inner">
+        <label class="gb-cover-btn">
+          📷 Add Cover Photo
+          <input id="coverPhotoInput" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+    </section>
+
+    <main class="gb-main-grid">
+
+      <!-- LEFT COLUMN -->
+      <aside class="gb-left-col">
+        <div class="gb-left-panel" style="display:flex;flex-direction:column;gap:3px;">
+          <button type="button" data-tab="feed" class="tab-trigger gb-side-link"><span>🏠 Home</span></button>
+          <button type="button" data-tab="friends" class="tab-trigger gb-side-link"><span>👥 Friends</span></button>
+          <button type="button" data-tab="groups" class="tab-trigger gb-side-link"><span>👨‍👩‍👧‍👦 Groups</span></button>
+          <button type="button" data-tab="pages" class="tab-trigger gb-side-link"><span>🚩 Pages</span></button>
+          <button type="button" data-tab="profile" class="tab-trigger gb-side-link"><span>👤 <span id="sideName">GREAT BOOK Member</span></span></button>
+          <hr class="gb-divider" />
+          <button type="button" id="sidebarLogoutBtn" class="gb-side-link" style="color:#dc2626;"><span>🚪 Log Out</span></button>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN -->
+      <section class="gb-center-col">
+
+        <!-- HOME FEED + FACEBOOK-STYLE COMPOSER -->
+        <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="gb-fb-composer-card">
+            <div class="gb-fb-composer-top">
+              <div id="composerCircleAvatar" class="gb-avatar-circle" style="width:38px;height:38px;cursor:default;">GB</div>
+              <button type="button" id="openMindEditorBtn" class="gb-fb-mind-trigger">
+                What's on your mind, <span id="composerPromptUser">GREAT BOOK Member</span>?
+              </button>
+            </div>
+
+            <div id="mindPostEditor" class="hidden gb-fb-editor-box">
+              <div class="gb-fb-editor-header">
+                <span>Create post</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <select id="composerAudienceSelect" class="gb-select" style="width:auto;padding:4px 8px;font-size:11px;font-weight:700;">
+                    <option value="public">🌐 Public</option>
+                    <option value="friends">👥 Friends</option>
+                    <option value="only_me">🔒 Only Me</option>
+                  </select>
+                  <button type="button" id="collapseMindEditorBtn" class="gb-btn gb-btn-ghost" style="padding:3px 8px;font-size:11px;">✕</button>
+                </div>
+              </div>
+
+              <textarea id="postInput" rows="3" placeholder="What's on your mind..." class="gb-textarea" style="resize:none;"></textarea>
+
+              <div id="feelingLocationRow" class="hidden" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input id="postFeelingInput" type="text" placeholder="Feeling (e.g., 🤗 Care)..." class="gb-input" />
+                <input id="postLocationInput" type="text" placeholder="Location (e.g., Makkah)..." class="gb-input" />
+              </div>
+
+              <div id="composerStyleDrawer" class="hidden gb-style-toolbar">
+                <div class="gb-style-row">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:11px;font-weight:700;color:var(--gb-text-muted);">Background:</span>
+                    <button type="button" data-bg="#ffffff" data-text="#042f2e" data-border="#cbd5e1" class="color-circle gb-color-dot" style="background:#ffffff;"></button>
+                    <button type="button" data-bg="#ccfbf1" data-text="#115e59" data-border="#5eead4" class="color-circle gb-color-dot" style="background:#0f766e;border-color:#0f766e;"></button>
+                    <button type="button" data-bg="#e0f2fe" data-text="#075985" data-border="#bae6fd" class="color-circle gb-color-dot" style="background:#0284c7;border-color:#075985;"></button>
+                    <button type="button" data-bg="#fef3c7" data-text="#92400e" data-border="#fde68a" class="color-circle gb-color-dot" style="background:#f59e0b;border-color:#d97706;"></button>
+                    <button type="button" data-bg="#fce8e6" data-text="#c5221f" data-border="#fad2cf" class="color-circle gb-color-dot" style="background:#ea4335;border-color:#c5221f;"></button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:11px;font-weight:700;color:var(--gb-text-muted);">Badge:</span>
+                    <button type="button" data-icon="●" data-cls="#0f766e" class="badge-circle gb-badge-dot" style="background:#0f766e;">●</button>
+                    <button type="button" data-icon="✦" data-cls="#0d9488" class="badge-circle gb-badge-dot" style="background:#0d9488;">✦</button>
+                    <button type="button" data-icon="★" data-cls="#115e59" class="badge-circle gb-badge-dot" style="background:#115e59;">★</button>
+                    <button type="button" data-icon="♥" data-cls="#dc2626" class="badge-circle gb-badge-dot" style="background:#dc2626;">♥</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="postMediaPreviewBox" class="hidden" style="position:relative;">
+                <img id="postImagePreview" alt="Post photo preview" class="hidden" style="max-height:260px;width:100%;object-fit:cover;border-radius:8px;" />
+                <video id="postVideoPreview" controls class="hidden" style="max-height:260px;width:100%;background:#000;border-radius:8px;"></video>
+                <button type="button" id="clearPostMediaBtn" class="gb-btn" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:9999px;background:rgba(0,0,0,0.72);color:#fff;padding:0;font-size:12px;">✕</button>
+              </div>
+            </div>
+
+            <div class="gb-fb-composer-actions">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
+                <label class="gb-fb-action-btn" style="cursor:pointer;">
+                  📷 Photo/Video
+                  <input id="postMediaPickerInput" type="file" accept="image/*,video/*" class="hidden" />
+                </label>
+                <button type="button" id="toggleFeelingBtn" class="gb-fb-action-btn">🤗 Feeling</button>
+                <button type="button" id="toggleLocationBtn" class="gb-fb-action-btn">📍 Location</button>
+                <button type="button" id="toggleStyleDrawerBtn" class="gb-fb-action-btn">🎨 Post Settings</button>
+              </div>
+              <button type="button" id="publishPostBtn" class="gb-btn gb-btn-primary">Share</button>
+            </div>
+          </div>
+
+          <div id="postsList" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </div>
+
+        <div id="view-friends" class="view-section hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
+            <h2 style="margin:0;font-size:16px;font-weight:800;">👥 Suggested Friends</h2>
+            <div id="suggestedFriendsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
+          </div>
+          <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
+            <h3 style="margin:0;font-size:14px;font-weight:800;">Your Friends</h3>
+            <div id="myFriendsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:12px;"></div>
+          </div>
+        </div>
+
+        <div id="view-groups" class="view-section hidden">
+          <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
+            <h2 style="margin:0;font-size:16px;font-weight:800;">👨‍👩‍👧‍👦 GREAT BOOK Groups</h2>
+            <div id="groupsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+
+        <div id="view-pages" class="view-section hidden">
+          <div class="gb-card" style="display:flex;flex-direction:column;gap:12px;">
+            <h2 style="margin:0;font-size:16px;font-weight:800;">🚩 Pages</h2>
+            <div id="pagesList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- REAL FACEBOOK USER PROFILE PAGE -->
+        <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:14px;">
+
+          <div class="fb-profile-hero">
+            <div id="fbProfileCover" class="fb-profile-cover"></div>
+            <div class="fb-profile-identity-bar">
+              <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;">
+                <div id="fbProfileAvatar" class="fb-profile-avatar-lg">GB</div>
+                <div style="padding-bottom:4px;">
+                  <h2 id="fbProfileName" style="margin:0;font-size:22px;font-weight:900;color:var(--gb-text);">GREAT BOOK Member</h2>
+                  <p id="fbProfileBio" style="margin:2px 0 4px;font-size:13px;color:var(--gb-text-muted);"></p>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--gb-text-muted);">
+                    <span id="fbProfileFriendsCount">0 Friends</span>
+                    <span>•</span>
+                    <span id="fbProfileLocationText"></span>
+                    <span id="fbProfileAudienceBadge" class="gb-badge gb-badge-public">🌐 Public</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="fbToggleEditBtn" class="gb-btn gb-btn-primary">✏️ Edit Profile</button>
+                <button type="button" id="fbProfileLogoutBtn" class="gb-btn gb-btn-ghost" style="color:#dc2626;">Log Out</button>
+              </div>
+            </div>
+
+            <div class="fb-profile-nav">
+              <button type="button" data-ptab="posts" class="fb-ptab fb-profile-nav-btn is-active">Posts</button>
+              <button type="button" data-ptab="about" class="fb-ptab fb-profile-nav-btn">About</button>
+              <button type="button" data-ptab="friends" class="fb-ptab fb-profile-nav-btn">Friends</button>
+            </div>
+          </div>
+
+          <div id="fbEditProfileCard" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:13px;">Edit Profile &amp; Privacy</strong>
+              <button type="button" id="fbCancelEditBtn" class="gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">Close</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Name</label>
+                <input id="setFullName" type="text" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Bio</label>
+                <input id="setBio" type="text" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Mobile</label>
+                <input id="setPhone" type="tel" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Location</label>
+                <input id="setLocation" type="text" class="gb-input" />
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Default Post Audience</label>
+                <select id="privDefaultPost" class="gb-select">
+                  <option value="public">🌐 Public</option>
+                  <option value="friends">👥 Friends</option>
+                  <option value="only_me">🔒 Only Me</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Profile Privacy</label>
+                <select id="privProfile" class="gb-select">
+                  <option value="public">🌐 Public</option>
+                  <option value="friends">👥 Friends</option>
+                  <option value="only_me">🔒 Only Me</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px;">
+              <button type="button" id="saveSettingsBtn" class="gb-btn gb-btn-primary">Save Profile</button>
+              <button type="button" id="fbDeleteAccountTriggerBtn" class="gb-btn gb-btn-ghost" style="color:#dc2626;font-size:11px;">Delete Account</button>
+            </div>
+            <div id="fbDeleteConfirmBox" class="hidden" style="padding:10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <input id="deleteConfirmInput" type="text" placeholder="Type DELETE to confirm" class="gb-input" style="max-width:200px;" />
+              <button type="button" id="deleteAccountBtn" class="gb-btn gb-btn-danger">Confirm Delete</button>
+            </div>
+          </div>
+
+          <div id="fb-panel-posts" class="fb-profile-grid">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="gb-card" style="display:flex;flex-direction:column;gap:6px;">
+                <strong style="font-size:13px;">Intro</strong>
+                <div class="fb-info-line"><span>Location</span><strong id="fbIntroLocation">Not set</strong></div>
+                <div class="fb-info-line"><span>Friends</span><strong id="fbIntroFriendsCount">0</strong></div>
+                <div class="fb-info-line"><span>Posts Shared</span><strong id="fbIntroPostsCount">0</strong></div>
+              </div>
+
+              <div class="gb-card" style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <strong style="font-size:13px;">Friends</strong>
+                  <button type="button" id="fbSeeAllFriendsBtn" class="gb-btn" style="background:none;color:var(--gb-primary);padding:0;font-size:11px;">See All</button>
+                </div>
+                <div id="fbSidebarFriendsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="gb-fb-composer-card">
+                <div class="gb-fb-composer-top">
+                  <div id="fbWallAvatar" class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">GB</div>
+                  <button type="button" id="fbWallCreatePostBtn" class="gb-fb-mind-trigger">Share a post to your profile...</button>
+                </div>
+              </div>
+              <div id="fbUserSavedPostsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+          </div>
+
+          <div id="fb-panel-about" class="gb-card hidden" style="display:flex;flex-direction:column;gap:6px;">
+            <strong style="font-size:14px;margin-bottom:4px;">About</strong>
+            <div class="fb-info-line"><span>Name</span><strong id="profName">GREAT BOOK Member</strong></div>
+            <div class="fb-info-line"><span>Bio</span><strong id="profBio">Not set</strong></div>
+            <div class="fb-info-line"><span>Email</span><strong id="profEmail">🔒 Only Me</strong></div>
+            <div class="fb-info-line"><span>Mobile</span><strong id="profPhone">🔒 Only Me</strong></div>
+            <div class="fb-info-line"><span>Location</span><strong id="profLocation">👥 Friends</strong></div>
+          </div>
+
+          <div id="fb-panel-friends" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:14px;">Friends</strong>
+              <button type="button" data-tab="friends" class="tab-trigger gb-btn gb-btn-soft" style="font-size:11px;">+ Find Friends</button>
+            </div>
+            <div id="fbProfileFriendsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;"></div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <aside class="gb-right-col">
+        <div class="gb-right-panel" style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" id="rightSettingsBtn" class="gb-side-link"><span>👤 My Profile</span></button>
+          <div><input id="sideSearchInput" type="text" placeholder="Search..." class="gb-input" style="padding:7px 10px;font-size:12px;" /></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <h4 style="margin:0;padding:0 4px;font-size:11px;font-weight:800;color:var(--gb-text-muted);">Suggested Friends</h4>
+            <div id="rightSuggestedFriends" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <footer class="gb-footer">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <span>© GREAT BOOK — Live Social &amp; Privacy Platform</span>
+        <button type="button" data-tab="profile" class="tab-trigger gb-btn" style="background:none;color:#0f766e;padding:0;font-size:12px;">Profile</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const SUPABASE_URL = 'https://iwxxvprwcmvjcqfcgwlm.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
+      const MEDIA_BUCKET = 'posts-media';
+
+      const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+      const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
+
+      const isSupabaseReady =
+        typeof window.supabase !== 'undefined' &&
+        SUPABASE_URL.startsWith('https://') &&
+        Boolean(SUPABASE_PUBLISHABLE_KEY);
+
+      const sb = isSupabaseReady
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+        : null;
+
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v8';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v8';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v8';
+
+      // Exact Facebook 6 reactions
+      const REACTION_CHOICES = [
+        { emoji: '👍', label: 'Like' },
+        { emoji: '❤️', label: 'Love' },
+        { emoji: '🤗', label: 'Care' },
+        { emoji: '😂', label: 'Haha' },
+        { emoji: '😮', label: 'Wow' },
+        { emoji: '😢', label: 'Sad' }
+      ];
+
+      function emptyReactionsMap() {
+        return { '👍': 0, '❤️': 0, '🤗': 0, '😂': 0, '😮': 0, '😢': 0 };
+      }
+
+      // Facebook-like reaction sound synthesized cleanly via Web Audio API
+      let fbAudioCtx = null;
+      function playFbReactionSound(isRemoving = false, emoji = '👍') {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!fbAudioCtx) fbAudioCtx = new AudioCtx();
+          if (fbAudioCtx.state === 'suspended') {
+            fbAudioCtx.resume().catch(() => {});
+          }
+
+          const now = fbAudioCtx.currentTime;
+          const osc = fbAudioCtx.createOscillator();
+          const gain = fbAudioCtx.createGain();
+
+          let baseFreq = 540;
+          if (emoji === '❤️') baseFreq = 620;
+          else if (emoji === '🤗') baseFreq = 580;
+          else if (emoji === '😂') baseFreq = 680;
+          else if (emoji === '😮') baseFreq = 740;
+          else if (emoji === '😢') baseFreq = 440;
+
+          if (isRemoving) {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseFreq * 0.85, now);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.52, now + 0.08);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.085);
+            osc.connect(gain);
+            gain.connect(fbAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(baseFreq * 0.78, now);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.28, now + 0.065);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.095);
+            osc.connect(gain);
+            gain.connect(fbAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          }
+        } catch (e) {}
+      }
+
+      const defaultSocial = {
+        requestedNames: [],
+        friends: [
+          { name: 'Sarah Jones', initials: 'SJ', note: 'Friend' },
+          { name: 'Hamza Ali', initials: 'HA', note: 'Friend' }
+        ],
+        groups: [
+          { id: 'g1', name: 'GREAT BOOK Official Community', meta: 'Public group • Live', joined: true },
+          { id: 'g2', name: 'Books, Ideas & Writers Hub', meta: 'Public group • Live', joined: false }
+        ],
+        pages: [
+          { id: 'p1', name: 'GREAT BOOK Official Page', meta: 'Official Page', liked: true, manage: true },
+          { id: 'p2', name: 'Creative Minds & Stories', meta: 'Community Page', liked: false, manage: false }
+        ]
+      };
+
+      const suggestedPeople = [
+        { name: 'Amelia Stone', initials: 'AS', mutual: '14 mutual friends' },
+        { name: 'Tariq Mahmood', initials: 'TM', mutual: '9 mutual friends' },
+        { name: 'Zainab Khan', initials: 'ZK', mutual: '21 mutual friends' },
+        { name: 'Bilal Raza', initials: 'BR', mutual: '6 mutual friends' }
+      ];
+
+      function normalizeEmail(em) {
+        return String(em || '').trim().toLowerCase();
+      }
+
+      function makeUserRecord(override = {}) {
+        return Object.assign({
+          id: '',
+          name: 'GREAT BOOK Member',
+          email: '',
+          password: '',
+          phone: '',
+          location: '',
+          dob: '',
+          gender: 'Prefer not to say',
+          bio: 'Sharing ideas, photos & videos with the community',
+          avatarPhoto: '',
+          coverPhoto: '',
+          multiDeviceAlert: true,
+          activeDevices: ['Device #1 (Current Browser)'],
+          privacy: {
+            profile: 'public',
+            email: 'only_me',
+            phone: 'only_me',
+            location: 'friends',
+            defaultPost: 'public'
+          },
+          social: JSON.parse(JSON.stringify(defaultSocial))
+        }, override, {
+          privacy: Object.assign(
+            { profile: 'public', email: 'only_me', phone: 'only_me', location: 'friends', defaultPost: 'public' },
+            (override && override.privacy) || {}
+          ),
+          social: Object.assign(
+            JSON.parse(JSON.stringify(defaultSocial)),
+            (override && override.social) || {}
+          )
+        });
+      }
+
+      function loadAccountsRegistry() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS_KEY) || '{}');
+          return raw && typeof raw === 'object' ? raw : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveAccountsRegistry(reg) {
+        try { localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(reg)); } catch (e) {}
+      }
+
+      let accountsRegistry = loadAccountsRegistry();
+      let currentUser = makeUserRecord();
+      let socialState = JSON.parse(JSON.stringify(defaultSocial));
+      let posts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
+      if (!Array.isArray(posts)) posts = [];
+
+      let alertTimer = null;
+      let writingStyle = { bg: '#ffffff', text: '#042f2e', border: '#cbd5e1', circleIcon: '●', circleColor: '#0f766e' };
+      let pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
+      let selectedShareAudience = 'public';
+
+      function openMindEditor() {
+        document.getElementById('mindPostEditor').classList.remove('hidden');
+        document.getElementById('postInput').focus();
+      }
+
+      document.getElementById('openMindEditorBtn').addEventListener('click', openMindEditor);
+      document.getElementById('collapseMindEditorBtn').addEventListener('click', () => {
+        document.getElementById('mindPostEditor').classList.add('hidden');
+      });
+      document.getElementById('composerAudienceSelect').addEventListener('change', e => {
+        selectedShareAudience = e.target.value || 'public';
+      });
+
+      document.getElementById('fbWallCreatePostBtn').addEventListener('click', () => {
+        switchView('feed');
+        openMindEditor();
+      });
+
+      document.getElementById('fbToggleEditBtn').addEventListener('click', () => {
+        document.getElementById('fbEditProfileCard').classList.toggle('hidden');
+      });
+      document.getElementById('fbCancelEditBtn').addEventListener('click', () => {
+        document.getElementById('fbEditProfileCard').classList.add('hidden');
+      });
+      document.getElementById('fbDeleteAccountTriggerBtn').addEventListener('click', () => {
+        document.getElementById('fbDeleteConfirmBox').classList.toggle('hidden');
+      });
+      document.getElementById('fbSeeAllFriendsBtn').addEventListener('click', () => {
+        switchProfileTab('friends');
+      });
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function privacyLabel(mode) {
+        if (mode === 'only_me') return '🔒 Only Me';
+        if (mode === 'friends') return '👥 Friends';
+        return '🌐 Public';
+      }
+
+      function renderPrivacyBadge(mode, prefix = '') {
+        const safeMode = (mode === 'only_me' || mode === 'friends') ? mode : 'public';
+        const label = (prefix ? prefix + ': ' : '') + privacyLabel(safeMode);
+        return `<span class="gb-badge gb-badge-${safeMode}">${escapeHtml(label)}</span>`;
+      }
+
+      function formatFieldWithPrivacy(value, mode, fallback = 'Not set') {
+        const clean = String(value || '').trim() || fallback;
+        return `${privacyLabel(mode)} (${clean})`;
+      }
+
+      function formatMediaTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const total = Math.floor(sec);
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return m + ':' + String(s).padStart(2, '0');
+      }
+
+      function showNotice(title, body, autoHideMs = 6000) {
+        document.getElementById('emailAlertTitle').textContent = title;
+        document.getElementById('emailAlertBody').textContent = body;
+        document.getElementById('emailAlertBanner').classList.remove('hidden');
+        if (alertTimer) clearTimeout(alertTimer);
+        if (autoHideMs > 0) {
+          alertTimer = setTimeout(() => document.getElementById('emailAlertBanner').classList.add('hidden'), autoHideMs);
+        }
+      }
+
+      document.getElementById('closeEmailAlertBtn').addEventListener('click', () => {
+        document.getElementById('emailAlertBanner').classList.add('hidden');
+      });
+
+      function persistCurrentUserAccount() {
+        const em = normalizeEmail(currentUser.email);
+        if (!em) return;
+        currentUser.email = em;
+        currentUser.social = socialState;
+        accountsRegistry[em] = makeUserRecord(currentUser);
+        saveAccountsRegistry(accountsRegistry);
+        try { localStorage.setItem(STORAGE_SESSION_EMAIL_KEY, em); } catch (e) {}
+      }
+
+      function savePostsLocal() {
+        try {
+          localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts));
+        } catch (e) {}
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('Could not read file.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const avatarModal = document.getElementById('headerAvatarModal');
+      function openAvatarModal() { avatarModal.classList.remove('hidden'); }
+      function closeAvatarModal() { avatarModal.classList.add('hidden'); }
+
+      document.getElementById('brandCircleAvatarBtn').addEventListener('click', openAvatarModal);
+      document.getElementById('brandCameraOptionBtn').addEventListener('click', openAvatarModal);
+      document.getElementById('closeAvatarModalBtn').addEventListener('click', closeAvatarModal);
+      avatarModal.addEventListener('click', e => { if (e.target === avatarModal) closeAvatarModal(); });
+
+      document.getElementById('pickAvatarGalleryBtn').addEventListener('click', () => {
+        closeAvatarModal();
+        document.getElementById('topAvatarGalleryInput').click();
+      });
+
+      document.getElementById('pickAvatarCameraBtn').addEventListener('click', () => {
+        closeAvatarModal();
+        document.getElementById('topAvatarCameraInput').click();
+      });
+
+      function validateMediaFile(file, kind) {
+        if (!file) return 'No file selected.';
+        if (kind === 'image') {
+          if (!file.type.startsWith('image/')) return 'Please choose a valid image file.';
+          if (file.size > MAX_IMAGE_BYTES) return 'Image size must be 5 MB or less.';
+        } else if (kind === 'video') {
+          if (!file.type.startsWith('video/')) return 'Please choose a valid video file.';
+          if (file.size > MAX_VIDEO_BYTES) return 'Video size must be 20 MB or less.';
+        }
+        return '';
+      }
+
+      async function handleAvatarSelection(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Image Limit', err);
+          e.target.value = '';
+          return;
+        }
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          currentUser.avatarPhoto = dataUrl;
+          persistCurrentUserAccount();
+          syncUserUI();
+          await syncProfileToSupabase();
+          showNotice('✅ Photo Updated', 'Your profile photo has been updated.');
+        } catch (ex) {
+          showNotice('Photo Error', ex.message || 'Could not update photo.');
+        } finally {
+          e.target.value = '';
+        }
+      }
+
+      document.getElementById('topAvatarGalleryInput').addEventListener('change', handleAvatarSelection);
+      document.getElementById('topAvatarCameraInput').addEventListener('change', handleAvatarSelection);
+
+      document.getElementById('coverPhotoInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const err = validateMediaFile(file, 'image');
+        if (err) {
+          showNotice('Cover Limit', err);
+          e.target.value = '';
+          return;
+        }
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          currentUser.coverPhoto = dataUrl;
+          persistCurrentUserAccount();
+          applyCoverPhoto();
+          await syncProfileToSupabase();
+          showNotice('✅ Cover Updated', 'Cover photo updated.');
+        } catch (ex) {
+          showNotice('Cover Error', ex.message || 'Could not update cover.');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      async function getAuthUser() {
+        if (!sb) return null;
+        const { data, error } = await sb.auth.getUser();
+        if (error || !data || !data.user) return null;
+        return data.user;
+      }
+
+      async function loadProfileFromSupabase(authUser) {
+        if (!sb || !authUser) return;
+        const em = normalizeEmail(authUser.email || currentUser.email);
+        const existingLocal = accountsRegistry[em] || {};
+        currentUser = makeUserRecord(Object.assign({}, existingLocal, {
+          id: authUser.id,
+          email: em,
+          name: (authUser.user_metadata && authUser.user_metadata.full_name) || existingLocal.name || 'GREAT BOOK Member'
+        }));
+
+        const { data } = await sb.from('profiles').select('*').eq('id', authUser.id).single();
+        if (data) {
+          currentUser.name = data.full_name || currentUser.name;
+          currentUser.phone = data.phone || currentUser.phone;
+          currentUser.bio = data.bio || currentUser.bio;
+          currentUser.location = data.location || currentUser.location;
+          currentUser.dob = data.dob || currentUser.dob;
+          currentUser.gender = data.gender || currentUser.gender;
+          currentUser.avatarPhoto = data.avatar_url || currentUser.avatarPhoto;
+          currentUser.coverPhoto = data.cover_url || currentUser.coverPhoto;
+          currentUser.multiDeviceAlert = typeof data.multi_device_alert === 'boolean' ? data.multi_device_alert : true;
+          currentUser.privacy = {
+            profile: data.profile_visibility || 'public',
+            email: data.email_visibility || 'only_me',
+            phone: data.phone_visibility || 'only_me',
+            location: data.location_visibility || 'friends',
+            defaultPost: data.default_post_privacy || 'public'
+          };
+        } else {
+          await sb.from('profiles').upsert([{
+            id: authUser.id,
+            full_name: currentUser.name,
+            email: currentUser.email,
+            phone: currentUser.phone,
+            bio: currentUser.bio,
+            location: currentUser.location,
+            dob: currentUser.dob,
+            gender: currentUser.gender,
+            multi_device_alert: currentUser.multiDeviceAlert,
+            profile_visibility: currentUser.privacy.profile,
+            email_visibility: currentUser.privacy.email,
+            phone_visibility: currentUser.privacy.phone,
+            location_visibility: currentUser.privacy.location,
+            default_post_privacy: currentUser.privacy.defaultPost
+          }], { onConflict: 'id' });
+        }
+
+        socialState = JSON.parse(JSON.stringify(currentUser.social || defaultSocial));
+        selectedShareAudience = currentUser.privacy.defaultPost || 'public';
+        persistCurrentUserAccount();
+      }
+
+      async function syncProfileToSupabase() {
+        if (!sb || !currentUser.id) return;
+        const { error } = await sb.from('profiles').upsert([{
+          id: currentUser.id,
+          full_name: currentUser.name,
+          email: currentUser.email,
+          phone: currentUser.phone,
+          bio: currentUser.bio,
+          location: currentUser.location,
+          dob: currentUser.dob,
+          gender: currentUser.gender,
+          avatar_url: currentUser.avatarPhoto || '',
+          cover_url: currentUser.coverPhoto || '',
+          multi_device_alert: currentUser.multiDeviceAlert !== false,
+          profile_visibility: currentUser.privacy.profile,
+          email_visibility: currentUser.privacy.email,
+          phone_visibility: currentUser.privacy.phone,
+          location_visibility: currentUser.privacy.location,
+          default_post_privacy: currentUser.privacy.defaultPost,
+          updated_at: new Date().toISOString()
+        }], { onConflict: 'id' });
+        if (error) showNotice('⚠️ Profile Sync', error.message);
+      }
+
+      async function syncDevicesToSupabase() {
+        if (!sb || !currentUser.id) return;
+        try {
+          await sb.from('user_devices').delete().eq('user_id', currentUser.id);
+          const rows = currentUser.activeDevices.map((label, idx) => ({
+            user_id: currentUser.id,
+            device_label: label,
+            is_second_device: idx >= 1,
+            last_seen: new Date().toISOString()
+          }));
+          if (rows.length) await sb.from('user_devices').insert(rows);
+        } catch (e) {}
+      }
+
+      function mergeLocalAndRemotePosts(remoteRows) {
+        const localSaved = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
+        const safeLocal = Array.isArray(localSaved) ? localSaved : [];
+        if (!Array.isArray(remoteRows) || !remoteRows.length) return safeLocal;
+        const byId = new Map();
+        remoteRows.forEach(r => {
+          byId.set(String(r.id), Object.assign({ userReaction: '', storagePath: '' }, r));
+        });
+        safeLocal.forEach(lp => {
+          const existing = byId.get(String(lp.id));
+          if (existing) {
+            existing.media_url = existing.media_url || lp.media_url || '';
+            existing.userReaction = lp.userReaction || existing.userReaction || '';
+            existing.feeling = existing.feeling || lp.feeling || '';
+            existing.location_tag = existing.location_tag || lp.location_tag || '';
+          } else {
+            byId.set(String(lp.id), lp);
+          }
+        });
+        return Array.from(byId.values());
+      }
+
+      async function loadLivePosts() {
+        if (!sb) {
+          renderPosts(getSearchFilter());
+          renderFbProfileFeed();
+          return;
+        }
+        const { data, error } = await sb
+          .from('posts')
+          .select('id, user_id, author_email, author_phone, author_name, body, feeling, location_tag, media_type, media_url, privacy, email_privacy, phone_privacy, style_json, reactions_json, created_at')
+          .order('created_at', { ascending: false })
+          .limit(40);
+
+        if (error) {
+          renderPosts(getSearchFilter());
+          renderFbProfileFeed();
+          return;
+        }
+        posts = mergeLocalAndRemotePosts(data || []);
+        savePostsLocal();
+        renderPosts(getSearchFilter());
+        renderFbProfileFeed();
+      }
+
+      function extractStoragePathFromUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        const marker = `/object/public/${MEDIA_BUCKET}/`;
+        const idx = url.indexOf(marker);
+        if (idx === -1) return '';
+        return decodeURIComponent(url.slice(idx + marker.length).split('?')[0]);
+      }
+
+      async function deletePostById(postId) {
+        const target = posts.find(p => String(p.id) === String(postId));
+        if (!target) return;
+        if (sb && typeof postId === 'number') {
+          const { error } = await sb.from('posts').delete().eq('id', postId);
+          if (!error) {
+            const sPath = target.storagePath || extractStoragePathFromUrl(target.media_url);
+            if (sPath) await sb.storage.from(MEDIA_BUCKET).remove([sPath]).catch(() => {});
+          }
+        }
+        posts = posts.filter(p => String(p.id) !== String(postId));
+        savePostsLocal();
+        renderPosts(getSearchFilter());
+        renderFbProfileFeed();
+        showNotice('🗑️ Deleted', 'Post removed.');
+      }
+
+      async function uploadToStorage(file, kind, userId) {
+        const ext = (file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg')).toLowerCase();
+        const folder = userId || currentUser.id || 'guest';
+        const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+        const { error: upErr } = await sb.storage.from(MEDIA_BUCKET).upload(path, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type
+        });
+        if (upErr) throw new Error('Storage upload failed: ' + upErr.message);
+
+        const { data: pubData } = sb.storage.from(MEDIA_BUCKET).getPublicUrl(path);
+        return { mediaUrl: pubData && pubData.publicUrl ? pubData.publicUrl : '', storagePath: path };
+      }
+
+      function switchAuthMode(mode) {
+        ['login', 'signup', 'forgot'].forEach(m => {
+          document.getElementById('auth-panel-' + m).classList.toggle('hidden', m !== mode);
+        });
+      }
+
+      async function checkMultiDeviceAndWarn(extraDevice) {
+        if (extraDevice && !currentUser.activeDevices.includes('Device #2 (Second Device)')) {
+          currentUser.activeDevices.push('Device #2 (Second Device)');
+        }
+        const count = currentUser.activeDevices.length;
+        if (count >= 2 && currentUser.multiDeviceAlert) {
+          document.getElementById('multiDeviceText').textContent = 'Security Warning: This ID is active on ' + count + ' devices!';
+          document.getElementById('multiDeviceWarningBox').classList.remove('hidden');
+          showNotice('⚠️ Multi-Device Login Warning', 'Active on ' + count + ' devices.');
+        } else {
+          document.getElementById('multiDeviceWarningBox').classList.add('hidden');
+        }
+        persistCurrentUserAccount();
+        await syncDevicesToSupabase();
+      }
+
+      async function enterApp(simulateSecondDevice) {
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        switchView('feed');
+        switchProfileTab('posts');
+        await checkMultiDeviceAndWarn(simulateSecondDevice);
+        syncUserUI();
+        renderFriendsSection();
+        renderGroupsAndPages();
+        await loadLivePosts();
+      }
+
+      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+        accountsRegistry = loadAccountsRegistry();
+        const email = normalizeEmail(document.getElementById('loginEmail').value);
+        const password = document.getElementById('loginPass').value.trim();
+        const secondDev = document.getElementById('simulateMultiDevice').checked;
+
+        if (!email || !password) {
+          showNotice('Missing Credentials', 'Please enter your email and password.');
+          return;
+        }
+
+        if (!sb) {
+          const savedAcc = accountsRegistry[email];
+          if (!savedAcc) {
+            showNotice('Account Not Found', 'No account found for ' + email + '. Please sign up first.');
+            return;
+          }
+          if (savedAcc.password && savedAcc.password !== password) {
+            showNotice('Wrong Password', 'The password entered does not match this account.');
+            return;
+          }
+          currentUser = makeUserRecord(savedAcc);
+          socialState = JSON.parse(JSON.stringify(currentUser.social || defaultSocial));
+          selectedShareAudience = currentUser.privacy.defaultPost || 'public';
+          persistCurrentUserAccount();
+          await enterApp(secondDev);
+          return;
+        }
+
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          showNotice('Sign In Failed', error.message);
+          return;
+        }
+        await loadProfileFromSupabase(data.user);
+        await enterApp(secondDev);
+      });
+
+      document.getElementById('signupSubmitBtn').addEventListener('click', async () => {
+        const fullName = document.getElementById('signupName').value.trim();
+        const email = normalizeEmail(document.getElementById('signupEmail').value);
+        const phone = document.getElementById('signupPhone').value.trim();
+        const location = document.getElementById('signupLocation').value.trim();
+        const dob = document.getElementById('signupDob').value;
+        const gender = document.getElementById('signupGender').value;
+        const password = document.getElementById('signupPass').value.trim();
+
+        if (!fullName || !email || !phone || !location || password.length < 6) {
+          showNotice('Complete All Fields', 'Please enter Full Name, Email, Mobile Number, Location, and Password (min 6 chars).');
+          return;
+        }
+
+        const freshUser = makeUserRecord({
+          id: 'user-' + Date.now(),
+          name: fullName,
+          email: email,
+          password: password,
+          phone: phone,
+          location: location,
+          dob: dob,
+          gender: gender,
+          bio: `Member from ${location}`,
+          activeDevices: ['Device #1 (Current Browser)'],
+          privacy: {
+            profile: 'public',
+            email: 'only_me',
+            phone: 'only_me',
+            location: 'friends',
+            defaultPost: 'public'
+          },
+          social: JSON.parse(JSON.stringify(defaultSocial))
+        });
+
+        currentUser = freshUser;
+        socialState = JSON.parse(JSON.stringify(currentUser.social));
+        selectedShareAudience = currentUser.privacy.defaultPost;
+        persistCurrentUserAccount();
+
+        if (sb) {
+          const { data, error } = await sb.auth.signUp({
+            email: currentUser.email,
+            password: currentUser.password,
+            options: { data: { full_name: currentUser.name, phone: currentUser.phone, location: currentUser.location } }
+          });
+          if (error) {
+            showNotice('Sign Up Notice', error.message);
+          } else if (data && data.user) {
+            currentUser.id = data.user.id;
+            persistCurrentUserAccount();
+            await syncProfileToSupabase();
+          }
+        }
+
+        ['signupName', 'signupEmail', 'signupPhone', 'signupLocation', 'signupDob', 'signupPass'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+
+        await enterApp(false);
+        showNotice('🎉 Account Created', `Welcome to GREAT BOOK, ${currentUser.name}!`);
+      });
+
+      document.getElementById('sendForgotBtn').addEventListener('click', async () => {
+        accountsRegistry = loadAccountsRegistry();
+        const email = normalizeEmail(document.getElementById('forgotEmail').value);
+        if (!email) {
+          showNotice('Missing Email', 'Please enter your registered email.');
+          return;
+        }
+        if (!sb) {
+          const acc = accountsRegistry[email];
+          if (!acc) {
+            showNotice('Not Registered', 'No account found with ' + email + '.');
+            return;
+          }
+          showNotice('🔑 Account Info', `Name: ${acc.name} • Password: ${acc.password || 'Set during signup'}`, 0);
+          return;
+        }
+        const { error } = await sb.auth.resetPasswordForEmail(email);
+        if (error) {
+          showNotice('Reset Error', error.message);
+          return;
+        }
+        showNotice('📧 Reset Email Sent', 'Check ' + email + ' for password recovery instructions.');
+      });
+
+      function renderAvatarInto(el, initials) {
+        if (!el) return;
+        if (currentUser.avatarPhoto) {
+          el.innerHTML = '<img src="' + escapeHtml(currentUser.avatarPhoto) + '" alt="User Photo" />';
+        } else {
+          el.textContent = initials;
+        }
+      }
+
+      function applyCoverPhoto() {
+        const defaultCover = "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')";
+        const bgVal = currentUser.coverPhoto
+          ? 'url("' + currentUser.coverPhoto.replace(/"/g, '%22') + '")'
+          : defaultCover;
+        document.getElementById('coverBanner').style.backgroundImage = bgVal;
+        document.getElementById('fbProfileCover').style.backgroundImage = bgVal;
+      }
+
+      function syncUserUI() {
+        const initials = (currentUser.name || 'GB').split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'GB';
+        renderAvatarInto(document.getElementById('brandCircleAvatarBtn'), initials);
+        renderAvatarInto(document.getElementById('headerAvatar'), initials);
+        renderAvatarInto(document.getElementById('composerCircleAvatar'), initials);
+        renderAvatarInto(document.getElementById('fbProfileAvatar'), initials);
+        renderAvatarInto(document.getElementById('fbWallAvatar'), initials);
+
+        document.getElementById('composerPromptUser').textContent = currentUser.name;
+        document.getElementById('composerAudienceSelect').value = selectedShareAudience || 'public';
+
+        const priv = currentUser.privacy;
+        const emailDisplay = formatFieldWithPrivacy(currentUser.email, priv.email, 'Not set');
+        const phoneDisplay = formatFieldWithPrivacy(currentUser.phone, priv.phone, 'Not set');
+        const locationDisplay = formatFieldWithPrivacy(currentUser.location, priv.location, 'Not set');
+
+        document.getElementById('headerUserName').textContent = (currentUser.name || 'Member').split(/\s+/)[0];
+        document.getElementById('menuFullName').textContent = currentUser.name;
+        document.getElementById('menuEmail').textContent = emailDisplay;
+        document.getElementById('sideName').textContent = currentUser.name;
+
+        document.getElementById('fbProfileName').textContent = currentUser.name;
+        document.getElementById('fbProfileBio').textContent = currentUser.bio || '';
+        document.getElementById('fbProfileLocationText').textContent = currentUser.location ? `📍 ${currentUser.location}` : '';
+        document.getElementById('fbProfileAudienceBadge').textContent = privacyLabel(priv.profile);
+        document.getElementById('fbIntroLocation').textContent = currentUser.location || 'Not set';
+
+        document.getElementById('profName').textContent = currentUser.name;
+        document.getElementById('profEmail').textContent = emailDisplay;
+        document.getElementById('profPhone').textContent = phoneDisplay;
+        document.getElementById('profLocation').textContent = locationDisplay;
+        document.getElementById('profBio').textContent = currentUser.bio || 'Not set';
+
+        document.getElementById('privProfile').value = priv.profile;
+        document.getElementById('privDefaultPost').value = priv.defaultPost;
+
+        document.getElementById('setFullName').value = currentUser.name;
+        document.getElementById('setPhone').value = currentUser.phone || '';
+        document.getElementById('setBio').value = currentUser.bio || '';
+        document.getElementById('setLocation').value = currentUser.location || '';
+
+        applyCoverPhoto();
+        renderFbProfileFriends();
+        renderFbProfileFeed();
+      }
+
+      function renderFbProfileFriends() {
+        const friends = socialState.friends || [];
+        document.getElementById('fbProfileFriendsCount').textContent = `${friends.length} Friends`;
+        document.getElementById('fbIntroFriendsCount').textContent = String(friends.length);
+
+        document.getElementById('fbSidebarFriendsGrid').innerHTML = friends.slice(0, 6).map(f => `
+          <div style="text-align:center;">
+            <div class="gb-avatar-circle" style="width:100%;height:64px;border-radius:8px;cursor:default;">${escapeHtml(f.initials)}</div>
+            <div style="font-size:11px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.name)}</div>
+          </div>
+        `).join('') || `<div style="font-size:11px;color:#64748b;">No friends yet</div>`;
+
+        document.getElementById('fbProfileFriendsList').innerHTML = friends.map(f => `
+          <div style="padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;display:flex;align-items:center;gap:10px;">
+            <span class="gb-avatar-circle" style="width:42px;height:42px;cursor:default;">${escapeHtml(f.initials)}</span>
+            <div>
+              <strong style="font-size:13px;display:block;">${escapeHtml(f.name)}</strong>
+              <span style="font-size:11px;color:#64748b;">${escapeHtml(f.note)}</span>
+            </div>
+          </div>
+        `).join('') || `<div style="font-size:12px;color:#64748b;">No friends added yet.</div>`;
+      }
+
+      function isOwnPost(p) {
+        const myEmail = normalizeEmail(currentUser.email);
+        const ownerEmail = normalizeEmail(p.author_email);
+        return Boolean((currentUser.id && p.user_id && p.user_id === currentUser.id) || (myEmail && ownerEmail && myEmail === ownerEmail));
+      }
+
+      function buildPostCardHtml(p) {
+        const reactions = Object.assign(emptyReactionsMap(), p.reactions_json || {});
+        const total = Object.values(reactions).reduce((a, b) => a + Number(b || 0), 0);
+        const activeChoice = REACTION_CHOICES.find(c => c.emoji === p.userReaction);
+        const likeText = activeChoice ? `${activeChoice.emoji} ${activeChoice.label}` : '👍 Like';
+
+        const topEmojis = REACTION_CHOICES
+          .filter(c => Number(reactions[c.emoji] || 0) > 0)
+          .slice(0, 3)
+          .map(c => c.emoji)
+          .join('');
+
+        const popupButtons = REACTION_CHOICES.map(c => {
+          const selected = p.userReaction === c.emoji;
+          return `<button type="button" title="${c.label}" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(c.emoji)}" class="fb-popup-emoji gb-fb-popup-emoji ${selected ? 'is-selected' : ''}">${c.emoji}</button>`;
+        }).join('');
+
+        const style = p.style_json || {};
+        const postPriv = p.privacy || currentUser.privacy.defaultPost || 'public';
+        const owner = isOwnPost(p);
+
+        const metaExtras = [
+          p.feeling ? `<span class="gb-badge gb-badge-meta">Feeling: ${escapeHtml(p.feeling)}</span>` : '',
+          p.location_tag ? `<span class="gb-badge gb-badge-meta">📍 ${escapeHtml(p.location_tag)}</span>` : '',
+          renderPrivacyBadge(postPriv)
+        ].filter(Boolean).join('');
+
+        return `
+          <article class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="gb-post-header">
+              <div class="gb-post-author-info">
+                <div class="gb-avatar-circle" style="width:36px;height:36px;cursor:default;">${escapeHtml((p.author_name || 'GB').slice(0, 2).toUpperCase())}</div>
+                <div>
+                  <h4 style="margin:0;font-size:13px;font-weight:800;color:#042f2e;">${escapeHtml(p.author_name)}</h4>
+                  <div class="gb-post-badges">${metaExtras}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                ${owner ? `<button type="button" data-delete-post-id="${escapeHtml(String(p.id))}" class="delete-post-btn gb-btn" style="background:#fef2f2;color:#dc2626;padding:4px 10px;font-size:11px;">Delete</button>` : ''}
+                <span style="width:26px;height:26px;border-radius:9999px;background:${escapeHtml(style.circleColor || '#0f766e')};color:#ffffff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${escapeHtml(style.circleIcon || '●')}</span>
+              </div>
+            </div>
+            ${p.body ? `<div class="gb-post-body-box" style="background:${escapeHtml(style.bg || '#ffffff')};color:${escapeHtml(style.text || '#042f2e')};border-color:${escapeHtml(style.border || '#cbd5e1')};">${escapeHtml(p.body)}</div>` : ''}
+            ${renderMediaElement(p)}
+            <div>
+              <div class="gb-fb-post-stats">
+                <span>${topEmojis ? `${topEmojis} ` : ''}${total}</span>
+                <span>${p.userReaction ? `${p.userReaction} ${activeChoice ? activeChoice.label : ''}` : ''}</span>
+              </div>
+              <div class="gb-fb-reaction-bar">
+                <div class="gb-fb-reaction-popup">${popupButtons}</div>
+                <button type="button" data-id="${escapeHtml(String(p.id))}" data-em="${escapeHtml(p.userReaction || '👍')}" class="fb-like-action-btn gb-fb-like-btn ${p.userReaction ? 'is-active' : ''}">${likeText}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderFbProfileFeed() {
+        const ownPosts = posts.filter(p => isOwnPost(p));
+        document.getElementById('fbIntroPostsCount').textContent = String(ownPosts.length);
+        const container = document.getElementById('fbUserSavedPostsList');
+        if (!container) return;
+        container.innerHTML = ownPosts.length
+          ? ownPosts.map(buildPostCardHtml).join('')
+          : `<div class="gb-card" style="text-align:center;font-size:12px;color:#64748b;">You haven't shared any posts yet.</div>`;
+        initGreatBookPlayers();
+      }
+
+      function renderFriendsSection() {
+        const isRequested = name => socialState.requestedNames.includes(name);
+        const isFriend = name => socialState.friends.some(f => f.name === name);
+
+        document.getElementById('suggestedFriendsList').innerHTML = suggestedPeople.map(p => {
+          const added = isFriend(p.name);
+          const sent = isRequested(p.name);
+          const btnLabel = added ? 'Friends ✓' : (sent ? 'Request Sent' : 'Add Friend');
+          return `
+            <div style="padding:12px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="gb-avatar-circle" style="width:38px;height:38px;cursor:default;">${escapeHtml(p.initials)}</span>
+                <div>
+                  <strong style="font-size:12px;display:block;">${escapeHtml(p.name)}</strong>
+                  <span style="font-size:11px;color:#475569;">${escapeHtml(p.mutual)}</span>
+                </div>
+              </div>
+              <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="border-radius:8px;padding:6px 12px;font-size:11px;">${btnLabel}</button>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('myFriendsList').innerHTML = socialState.friends.map(f => `
+          <div style="padding:12px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdfa;display:flex;align-items:center;gap:10px;">
+            <span class="gb-avatar-circle" style="width:34px;height:34px;cursor:default;">${escapeHtml(f.initials)}</span>
+            <div><strong>${escapeHtml(f.name)}</strong><span style="display:block;color:#475569;">${escapeHtml(f.note)}</span></div>
+          </div>
+        `).join('');
+
+        document.getElementById('rightSuggestedFriends').innerHTML = suggestedPeople.slice(0, 2).map(p => {
+          const added = isFriend(p.name);
+          const sent = isRequested(p.name);
+          const label = added ? 'Friends ✓' : (sent ? 'Sent' : '+ Add');
+          return `
+            <div style="padding:8px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <div style="min-width:0;">
+                <div style="font-size:11px;font-weight:700;color:#042f2e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
+                <div style="font-size:10px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.mutual)}</div>
+              </div>
+              <button type="button" data-friend-name="${escapeHtml(p.name)}" class="add-friend-btn gb-btn ${added ? 'gb-btn-ghost' : 'gb-btn-primary'}" style="padding:4px 8px;font-size:10px;flex-shrink:0;">${label}</button>
+            </div>
+          `;
+        }).join('');
+
+        renderFbProfileFriends();
+      }
+
+      function renderGroupsAndPages() {
+        document.getElementById('groupsList').innerHTML = socialState.groups.map(g => `
+          <div style="padding:14px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(g.name)}</strong>
+              <span style="font-size:12px;color:#475569;">${escapeHtml(g.meta)}</span>
+            </div>
+            <button type="button" data-group-id="${escapeHtml(g.id)}" class="group-toggle gb-btn ${g.joined ? 'gb-btn-primary' : 'gb-btn-soft'}">${g.joined ? 'Joined' : 'Join Group'}</button>
+          </div>
+        `).join('');
+
+        document.getElementById('pagesList').innerHTML = socialState.pages.map(pg => {
+          const actionBtn = pg.manage
+            ? `<button type="button" data-tab="profile" class="tab-trigger gb-btn gb-btn-primary">Manage Page</button>`
+            : `<button type="button" data-page-id="${escapeHtml(pg.id)}" class="page-toggle gb-btn ${pg.liked ? 'gb-btn-primary' : 'gb-btn-soft'}">${pg.liked ? 'Liked' : 'Like Page'}</button>`;
+          return `
+            <div style="padding:14px;border-radius:8px;background:#f0fdfa;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <strong style="font-size:13px;color:#042f2e;display:block;">${escapeHtml(pg.name)}</strong>
+                <span style="font-size:12px;color:#475569;">${escapeHtml(pg.meta)}</span>
+              </div>
+              ${actionBtn}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function applyTextareaStyle() {
+        const ta = document.getElementById('postInput');
+        ta.style.backgroundColor = writingStyle.bg;
+        ta.style.color = writingStyle.text;
+        ta.style.borderColor = writingStyle.border;
+      }
+
+      function switchView(viewName) {
+        document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.remove('hidden');
+
+        if (viewName === 'feed') renderPosts(getSearchFilter());
+        if (viewName === 'profile') {
+          syncUserUI();
+          renderFbProfileFeed();
+        }
+
+        document.querySelectorAll('.gb-nav-btn').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === viewName);
+        });
+        document.querySelectorAll('.gb-mobile-tab-btn').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === viewName);
+        });
+      }
+
+      function switchProfileTab(tabKey) {
+        ['posts', 'about', 'friends'].forEach(k => {
+          document.getElementById('fb-panel-' + k).classList.toggle('hidden', k !== tabKey);
+        });
+        document.querySelectorAll('.fb-ptab').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-ptab') === tabKey);
+        });
+        if (tabKey === 'posts') renderFbProfileFeed();
+        if (tabKey === 'friends') renderFbProfileFriends();
+      }
+
+      function getSearchFilter() {
+        return (document.getElementById('topSearchInput').value || document.getElementById('sideSearchInput').value || '').trim();
+      }
+
+      function buildGreatBookPlayer(url) {
+        return `
+          <div class="gb-player">
+            <div class="gb-player-stage">
+              <video src="${escapeHtml(url)}" preload="metadata" playsinline class="gb-video-el"></video>
+              <span class="gb-player-tag">GREAT BOOK PLAYER</span>
+            </div>
+            <div class="gb-player-controls">
+              <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek video" class="gb-seek" />
+              <div class="gb-player-row">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" class="gb-play-btn gb-btn gb-btn-primary" style="padding:4px 10px;font-size:11px;">▶ Play</button>
+                  <span class="gb-time" style="color:#ccfbf1;font-family:monospace;">0:00 / 0:00</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="gb-mute-btn gb-btn" style="background:#115e59;color:#ffffff;padding:4px 8px;font-size:11px;">🔊</button>
+                  <button type="button" class="gb-fs-btn gb-btn" style="background:#115e59;color:#ffffff;padding:4px 8px;font-size:11px;">⛶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function initGreatBookPlayers() {
+        document.querySelectorAll('.gb-player').forEach(player => {
+          if (player.dataset.bound === '1') return;
+          player.dataset.bound = '1';
+
+          const video = player.querySelector('.gb-video-el');
+          const playBtn = player.querySelector('.gb-play-btn');
+          const seek = player.querySelector('.gb-seek');
+          const timeEl = player.querySelector('.gb-time');
+          const muteBtn = player.querySelector('.gb-mute-btn');
+          const fsBtn = player.querySelector('.gb-fs-btn');
+          if (!video || !playBtn || !seek || !timeEl) return;
+
+          playBtn.addEventListener('click', () => {
+            if (video.paused) {
+              document.querySelectorAll('.gb-video-el').forEach(other => {
+                if (other !== video && !other.paused) other.pause();
+              });
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+          video.addEventListener('play', () => { playBtn.textContent = '❚❚ Pause'; });
+          video.addEventListener('pause', () => { playBtn.textContent = '▶ Play'; });
+          video.addEventListener('loadedmetadata', () => {
+            timeEl.textContent = `0:00 / ${formatMediaTime(video.duration)}`;
+          });
+          video.addEventListener('timeupdate', () => {
+            if (video.duration > 0) seek.value = String((video.currentTime / video.duration) * 100);
+            timeEl.textContent = `${formatMediaTime(video.currentTime)} / ${formatMediaTime(video.duration)}`;
+          });
+          seek.addEventListener('input', () => {
+            if (video.duration > 0) video.currentTime = (Number(seek.value) / 100) * video.duration;
+          });
+          if (muteBtn) {
+            muteBtn.addEventListener('click', () => {
+              video.muted = !video.muted;
+              muteBtn.textContent = video.muted ? '🔇' : '🔊';
+            });
+          }
+          if (fsBtn) {
+            fsBtn.addEventListener('click', () => {
+              if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
+              else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+            });
+          }
+        });
+      }
+
+      function renderMediaElement(p) {
+        const type = p.media_type || 'none';
+        const url = p.media_url || '';
+        if (!url || type === 'none') return '';
+        if (type === 'video') return buildGreatBookPlayer(url);
+        return `<img src="${escapeHtml(url)}" alt="Post photo" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;" />`;
+      }
+
+      function canCurrentUserSeePost(p) {
+        const mode = p.privacy || 'public';
+        if (mode === 'public') return true;
+        if (isOwnPost(p)) return true;
+        if (mode === 'friends') {
+          const friendNames = new Set((socialState.friends || []).map(f => f.name));
+          return friendNames.has(p.author_name);
+        }
+        return false;
+      }
+
+      function applyReactionToPost(postId, chosenEmoji) {
+        let updatedReactions = null;
+        let removedReaction = false;
+
+        posts = posts.map(p => {
+          if (String(p.id) !== String(postId)) return p;
+          const r = Object.assign(emptyReactionsMap(), p.reactions_json || {});
+          let nextUserReaction = chosenEmoji;
+
+          if (p.userReaction === chosenEmoji) {
+            r[chosenEmoji] = Math.max(0, Number(r[chosenEmoji] || 0) - 1);
+            nextUserReaction = '';
+            removedReaction = true;
+          } else {
+            if (p.userReaction && Number(r[p.userReaction] || 0) > 0) {
+              r[p.userReaction] = Number(r[p.userReaction]) - 1;
+            }
+            r[chosenEmoji] = Number(r[chosenEmoji] || 0) + 1;
+            removedReaction = false;
+          }
+          updatedReactions = r;
+          return Object.assign({}, p, { reactions_json: r, userReaction: nextUserReaction });
+        });
+
+        playFbReactionSound(removedReaction, chosenEmoji);
+        savePostsLocal();
+        renderPosts(getSearchFilter());
+        renderFbProfileFeed();
+        return updatedReactions;
+      }
+
+      function renderPosts(filter = '') {
+        const list = document.getElementById('postsList');
+        const q = filter.toLowerCase();
+        const filtered = posts.filter(p =>
+          canCurrentUserSeePost(p) &&
+          ((p.body || '').toLowerCase().includes(q) || (p.author_name || '').toLowerCase().includes(q))
+        );
+
+        if (!filtered.length) {
+          list.innerHTML = `<div class="gb-card" style="text-align:center;font-size:12px;color:#475569;">No posts to display yet. Click "What's on your mind?" above and tap Share!</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(buildPostCardHtml).join('');
+        initGreatBookPlayers();
+      }
+
+      function clearPendingMedia() {
+        if (pendingUpload.previewUrl && pendingUpload.previewUrl.startsWith('blob:')) {
+          URL.revokeObjectURL(pendingUpload.previewUrl);
+        }
+        pendingUpload = { file: null, mediaType: 'none', previewUrl: '', dataUrl: '' };
+        document.getElementById('postMediaPreviewBox').classList.add('hidden');
+        document.getElementById('postImagePreview').classList.add('hidden');
+        document.getElementById('postVideoPreview').classList.add('hidden');
+        document.getElementById('postMediaPickerInput').value = '';
+      }
+
+      document.getElementById('postMediaPickerInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const isVideo = file.type.startsWith('video/');
+        const kind = isVideo ? 'video' : 'image';
+        const err = validateMediaFile(file, kind);
+        if (err) {
+          showNotice('Media Limit', err);
+          e.target.value = '';
+          return;
+        }
+        try {
+          openMindEditor();
+          const dataUrl = await readFileAsDataUrl(file);
+          clearPendingMedia();
+          const blobUrl = URL.createObjectURL(file);
+          pendingUpload = { file, mediaType: kind, previewUrl: blobUrl, dataUrl };
+          const img = document.getElementById('postImagePreview');
+          const vid = document.getElementById('postVideoPreview');
+          if (isVideo) {
+            vid.src = blobUrl;
+            vid.classList.remove('hidden');
+          } else {
+            img.src = blobUrl;
+            img.classList.remove('hidden');
+          }
+          document.getElementById('postMediaPreviewBox').classList.remove('hidden');
+        } catch (ex) {
+          showNotice('Media Error', ex.message || 'Could not load selected file.');
+        }
+      });
+
+      document.getElementById('clearPostMediaBtn').addEventListener('click', clearPendingMedia);
+
+      document.getElementById('toggleFeelingBtn').addEventListener('click', () => {
+        openMindEditor();
+        document.getElementById('feelingLocationRow').classList.remove('hidden');
+        document.getElementById('postFeelingInput').focus();
+      });
+
+      document.getElementById('toggleLocationBtn').addEventListener('click', () => {
+        openMindEditor();
+        document.getElementById('feelingLocationRow').classList.remove('hidden');
+        document.getElementById('postLocationInput').focus();
+      });
+
+      document.getElementById('toggleStyleDrawerBtn').addEventListener('click', () => {
+        openMindEditor();
+        document.getElementById('composerStyleDrawer').classList.toggle('hidden');
+      });
+
+      const shareAudienceModal = document.getElementById('shareAudienceModal');
+
+      function openShareAudienceModal() {
+        const bodyText = document.getElementById('postInput').value.trim();
+        if (!bodyText && !pendingUpload.file) {
+          openMindEditor();
+          showNotice('Empty Post', 'Write something in "What\'s on your mind?" or choose a photo/video first.');
+          return;
+        }
+        shareAudienceModal.classList.remove('hidden');
+      }
+
+      document.getElementById('publishPostBtn').addEventListener('click', openShareAudienceModal);
+      document.getElementById('cancelShareAudienceBtn').addEventListener('click', () => {
+        shareAudienceModal.classList.add('hidden');
+      });
+
+      async function executeShareWithAudience(audienceMode) {
+        shareAudienceModal.classList.add('hidden');
+        selectedShareAudience = audienceMode || document.getElementById('composerAudienceSelect').value || 'public';
+        syncUserUI();
+
+        const btn = document.getElementById('publishPostBtn');
+        const input = document.getElementById('postInput');
+        const feelingInput = document.getElementById('postFeelingInput');
+        const locationInput = document.getElementById('postLocationInput');
+        const bodyText = input.value.trim();
+        const feelingText = feelingInput.value.trim();
+        const locationText = locationInput.value.trim();
+
+        btn.disabled = true;
+        btn.textContent = 'Sharing...';
+
+        try {
+          let mediaType = 'none';
+          let mediaUrl = '';
+          let storagePath = '';
+
+          if (pendingUpload.file) {
+            mediaType = pendingUpload.mediaType;
+            mediaUrl = pendingUpload.dataUrl || pendingUpload.previewUrl;
+            if (sb) {
+              const authUser = await getAuthUser();
+              if (authUser) {
+                const uploaded = await uploadToStorage(pendingUpload.file, pendingUpload.mediaType, authUser.id);
+                storagePath = uploaded.storagePath;
+                if (uploaded.mediaUrl) mediaUrl = uploaded.mediaUrl;
+              }
+            }
+          }
+
+          let remoteId = null;
+          let ownerId = currentUser.id || 'local-user';
+
+          if (sb) {
+            const authUser = await getAuthUser();
+            if (authUser) {
+              ownerId = authUser.id;
+              const { data: insData, error: insErr } = await sb
+                .from('posts')
+                .insert([{
+                  user_id: authUser.id,
+                  author_email: currentUser.email,
+                  author_phone: currentUser.phone,
+                  author_name: currentUser.name,
+                  body: bodyText,
+                  feeling: feelingText,
+                  location_tag: locationText,
+                  media_type: mediaType,
+                  media_url: mediaUrl,
+                  privacy: selectedShareAudience,
+                  email_privacy: currentUser.privacy.email,
+                  phone_privacy: currentUser.privacy.phone,
+                  style_json: writingStyle
+                }])
+                .select('id')
+                .single();
+              if (!insErr && insData && insData.id) remoteId = insData.id;
+            }
+          }
+
+          posts.unshift({
+            id: remoteId || Date.now(),
+            user_id: ownerId,
+            author_email: currentUser.email,
+            author_phone: currentUser.phone,
+            author_name: currentUser.name,
+            body: bodyText,
+            feeling: feelingText,
+            location_tag: locationText,
+            media_type: mediaType,
+            media_url: mediaUrl,
+            privacy: selectedShareAudience,
+            email_privacy: currentUser.privacy.email,
+            phone_privacy: currentUser.privacy.phone,
+            style_json: Object.assign({}, writingStyle),
+            reactions_json: emptyReactionsMap(),
+            userReaction: '',
+            storagePath: storagePath
+          });
+
+          savePostsLocal();
+          input.value = '';
+          feelingInput.value = '';
+          locationInput.value = '';
+          clearPendingMedia();
+          document.getElementById('mindPostEditor').classList.add('hidden');
+          renderPosts(getSearchFilter());
+          renderFbProfileFeed();
+          showNotice('✅ Shared', `Shared as ${privacyLabel(selectedShareAudience)}.`);
+        } catch (err) {
+          showNotice('❌ Share Error', err.message || 'Could not share post.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Share';
+        }
+      }
+
+      document.querySelectorAll('.share-audience-option').forEach(opt => {
+        opt.addEventListener('click', async () => {
+          await executeShareWithAudience(opt.getAttribute('data-share-audience'));
+        });
+      });
+
+      document.getElementById('rightSettingsBtn').addEventListener('click', () => {
+        switchView('profile');
+        switchProfileTab('posts');
+      });
+
+      document.body.addEventListener('click', async e => {
+        const authBtn = e.target.closest('.auth-mode-btn');
+        if (authBtn && authBtn.getAttribute('data-authmode')) { switchAuthMode(authBtn.getAttribute('data-authmode')); return; }
+
+        const tabBtn = e.target.closest('.tab-trigger');
+        if (tabBtn) {
+          switchView(tabBtn.getAttribute('data-tab'));
+          if (tabBtn.classList.contains('close-menu')) document.getElementById('accountDropdown').classList.add('hidden');
+          return;
+        }
+
+        const pTabBtn = e.target.closest('.fb-ptab');
+        if (pTabBtn) { switchProfileTab(pTabBtn.getAttribute('data-ptab')); return; }
+
+        const colorBtn = e.target.closest('.color-circle');
+        if (colorBtn) {
+          writingStyle.bg = colorBtn.getAttribute('data-bg');
+          writingStyle.text = colorBtn.getAttribute('data-text');
+          writingStyle.border = colorBtn.getAttribute('data-border');
+          applyTextareaStyle();
+          return;
+        }
+
+        const badgeBtn = e.target.closest('.badge-circle');
+        if (badgeBtn) {
+          writingStyle.circleIcon = badgeBtn.getAttribute('data-icon');
+          writingStyle.circleColor = badgeBtn.getAttribute('data-cls');
+          applyTextareaStyle();
+          return;
+        }
+
+        const delBtn = e.target.closest('.delete-post-btn');
+        if (delBtn) {
+          const rawId = delBtn.getAttribute('data-delete-post-id');
+          const postId = Number.isNaN(Number(rawId)) ? rawId : Number(rawId);
+          await deletePostById(postId);
+          return;
+        }
+
+        const reactBtn = e.target.closest('.fb-popup-emoji, .fb-like-action-btn');
+        if (reactBtn) {
+          const rawId = reactBtn.getAttribute('data-id');
+          const id = Number.isNaN(Number(rawId)) ? rawId : Number(rawId);
+          const em = reactBtn.getAttribute('data-em') || '👍';
+          const updatedReactions = applyReactionToPost(id, em);
+          if (sb && updatedReactions && typeof id === 'number') {
+            await sb.from('posts').update({ reactions_json: updatedReactions }).eq('id', id).catch(() => {});
+          }
+          return;
+        }
+
+        const groupBtn = e.target.closest('.group-toggle');
+        if (groupBtn) {
+          const gid = groupBtn.getAttribute('data-group-id');
+          socialState.groups = socialState.groups.map(g => g.id === gid ? Object.assign({}, g, { joined: !g.joined }) : g);
+          persistCurrentUserAccount();
+          renderGroupsAndPages();
+          return;
+        }
+
+        const pageBtn = e.target.closest('.page-toggle');
+        if (pageBtn) {
+          const pid = pageBtn.getAttribute('data-page-id');
+          socialState.pages = socialState.pages.map(pg => pg.id === pid ? Object.assign({}, pg, { liked: !pg.liked }) : pg);
+          persistCurrentUserAccount();
+          renderGroupsAndPages();
+          return;
+        }
+
+        const friendBtn = e.target.closest('.add-friend-btn');
+        if (friendBtn) {
+          const fname = friendBtn.getAttribute('data-friend-name');
+          if (!fname) return;
+          if (socialState.requestedNames.includes(fname)) {
+            socialState.requestedNames = socialState.requestedNames.filter(n => n !== fname);
+          } else {
+            socialState.requestedNames.push(fname);
+            const found = suggestedPeople.find(s => s.name === fname);
+            if (found && !socialState.friends.some(fr => fr.name === fname)) {
+              socialState.friends.push({ name: found.name, initials: found.initials, note: 'Friend' });
+            }
+          }
+          persistCurrentUserAccount();
+          renderFriendsSection();
+        }
+      });
+
+      document.getElementById('dismissMultiDeviceBtn').addEventListener('click', () => {
+        document.getElementById('multiDeviceWarningBox').classList.add('hidden');
+      });
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+        currentUser.name = document.getElementById('setFullName').value.trim() || 'GREAT BOOK Member';
+        currentUser.bio = document.getElementById('setBio').value.trim();
+        currentUser.phone = document.getElementById('setPhone').value.trim();
+        currentUser.location = document.getElementById('setLocation').value.trim();
+        currentUser.privacy.profile = document.getElementById('privProfile').value;
+        currentUser.privacy.defaultPost = document.getElementById('privDefaultPost').value;
+        selectedShareAudience = currentUser.privacy.defaultPost;
+
+        persistCurrentUserAccount();
+        await syncProfileToSupabase();
+        syncUserUI();
+        renderPosts(getSearchFilter());
+        renderFbProfileFeed();
+        document.getElementById('fbEditProfileCard').classList.add('hidden');
+        showNotice('✅ Profile Saved', 'Your profile has been updated.');
+      });
+
+      document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
+        const confirmText = document.getElementById('deleteConfirmInput').value.trim();
+        if (confirmText !== 'DELETE') {
+          showNotice('Confirmation Required', 'Type DELETE to confirm.');
+          return;
+        }
+        const activeEmail = normalizeEmail(currentUser.email);
+        if (sb && currentUser.id) {
+          await sb.from('user_devices').delete().eq('user_id', currentUser.id).catch(() => {});
+          await sb.from('posts').delete().eq('user_id', currentUser.id).catch(() => {});
+          await sb.from('profiles').delete().eq('id', currentUser.id).catch(() => {});
+          await sb.auth.signOut().catch(() => {});
+        }
+        if (activeEmail && accountsRegistry[activeEmail]) {
+          delete accountsRegistry[activeEmail];
+          saveAccountsRegistry(accountsRegistry);
+        }
+        try { localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY); } catch (e) {}
+        posts = posts.filter(p => !(activeEmail && normalizeEmail(p.author_email) === activeEmail));
+        savePostsLocal();
+
+        currentUser = makeUserRecord();
+        socialState = JSON.parse(JSON.stringify(defaultSocial));
+        document.getElementById('deleteConfirmInput').value = '';
+        document.getElementById('fbDeleteConfirmBox').classList.add('hidden');
+        syncUserUI();
+        renderFriendsSection();
+        renderGroupsAndPages();
+        renderPosts();
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+        switchAuthMode('login');
+        showNotice('🗑️ Account Deleted', 'Your account data has been removed.', 0);
+      });
+
+      async function doLogout() {
+        persistCurrentUserAccount();
+        savePostsLocal();
+        if (sb) await sb.auth.signOut().catch(() => {});
+        try { localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY); } catch (e) {}
+
+        currentUser = makeUserRecord();
+        socialState = JSON.parse(JSON.stringify(defaultSocial));
+        selectedShareAudience = 'public';
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginPass').value = '';
+        document.getElementById('simulateMultiDevice').checked = false;
+        document.getElementById('multiDeviceWarningBox').classList.add('hidden');
+
+        syncUserUI();
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('accountDropdown').classList.add('hidden');
+        switchAuthMode('login');
+        showNotice('🚪 Logged Out', 'You have been signed out safely.');
+      }
+
+      ['dropdownLogoutBtn', 'mobileLogoutBtn', 'sidebarLogoutBtn', 'fbProfileLogoutBtn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', doLogout);
+      });
+
+      document.getElementById('refreshFeedBtn').addEventListener('click', async () => {
+        await loadLivePosts();
+        showNotice('🔄 Feed Refreshed', 'Loaded latest posts.');
+      });
+
+      document.getElementById('accountMenuBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        document.getElementById('accountDropdown').classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        const menuContainer = document.getElementById('accountMenuContainer');
+        const dropdown = document.getElementById('accountDropdown');
+        if (menuContainer && dropdown && !dropdown.classList.contains('hidden') && !menuContainer.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      });
+
+      function handleSearchSync(e) {
+        const val = e.target.value;
+        document.getElementById('topSearchInput').value = val;
+        document.getElementById('sideSearchInput').value = val;
+        renderPosts(val);
+      }
+
+      document.getElementById('topSearchInput').addEventListener('input', handleSearchSync);
+      document.getElementById('sideSearchInput').addEventListener('input', handleSearchSync);
+
+      renderFriendsSection();
+      renderGroupsAndPages();
+      applyTextareaStyle();
+      syncUserUI();
+      renderPosts();
+
+      (async () => {
+        const savedSessionEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
+        if (sb) {
+          const existingUser = await getAuthUser();
+          if (existingUser) {
+            await loadProfileFromSupabase(existingUser);
+            await enterApp(false);
+            return;
+          }
+        }
+        if (savedSessionEmail && accountsRegistry[savedSessionEmail]) {
+          currentUser = makeUserRecord(accountsRegistry[savedSessionEmail]);
+          socialState = JSON.parse(JSON.stringify(currentUser.social || defaultSocial));
+          selectedShareAudience = currentUser.privacy.defaultPost || 'public';
+          await enterApp(false);
+        }
+      })();
+    });
+  </script>
+</body>
+</html>
