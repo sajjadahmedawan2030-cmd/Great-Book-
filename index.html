@@ -3056,7 +3056,112 @@
         url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
         anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
       };
+      const SUPABASE_CONFIG = {
+        url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
+        anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
+      };
 
+      /* SUPABASE CLIENT & PROFILE MEDIA HELPERS */
+      let _gbSupabaseClientInstance = null;
+
+      function getOrCreateGbSupabaseClient() {
+        if (_gbSupabaseClientInstance) return _gbSupabaseClientInstance;
+
+        if (window.gbSupabaseClient) {
+          _gbSupabaseClientInstance = window.gbSupabaseClient;
+          return _gbSupabaseClientInstance;
+        }
+        if (window.supabaseClient) {
+          _gbSupabaseClientInstance = window.supabaseClient;
+          return _gbSupabaseClientInstance;
+        }
+        if (window.sb && typeof window.sb.from === 'function') {
+          _gbSupabaseClientInstance = window.sb;
+          return _gbSupabaseClientInstance;
+        }
+
+        const sdk = window.supabase;
+        if (sdk && typeof sdk.createClient === 'function' && SUPABASE_CONFIG?.url && SUPABASE_CONFIG?.anonKey) {
+          _gbSupabaseClientInstance = sdk.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+          window.gbSupabaseClient = _gbSupabaseClientInstance;
+          return _gbSupabaseClientInstance;
+        }
+
+        return null;
+      }
+
+      async function uploadProfileImageToSupabase(fileOrDataUrl, folderName = 'avatars') {
+        const client = getOrCreateGbSupabaseClient();
+        if (!client || !client.storage) return null;
+
+        try {
+          const res = await fetch(fileOrDataUrl);
+          const blob = await res.blob();
+          const mime = blob.type || 'image/jpeg';
+          const ext = (mime.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+
+          const activeEmail = normalizeEmail(ensureActiveAccountEmail() || currentUser?.email || 'user');
+          const safeEmailKey = activeEmail.replace(/[^a-z0-9]/g, '_');
+          const userIdPart = currentUser?.id ? `${currentUser.id}/` : `${safeEmailKey}/`;
+          const filePath = `${folderName}/${userIdPart}${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+
+          const bucketName = 'posts-media';
+
+          const { error: uploadError } = await client.storage
+            .from(bucketName)
+            .upload(filePath, blob, {
+              contentType: mime,
+              upsert: true
+            });
+
+          if (uploadError) {
+            console.warn('Storage upload error:', uploadError);
+            return null;
+          }
+
+          const { data: pubData } = client.storage
+            .from(bucketName)
+            .getPublicUrl(filePath);
+
+          return pubData?.publicUrl || filePath;
+        } catch (err) {
+          console.warn('Image upload failed:', err);
+          return null;
+        }
+      }
+
+      async function syncUserProfileMediaToDb({ avatarUrl, coverUrl, avatarPrivacy } = {}) {
+        const client = getOrCreateGbSupabaseClient();
+        if (!client) return;
+
+        const activeEmail = normalizeEmail(ensureActiveAccountEmail() || currentUser?.email || '');
+        const updatePayload = {
+          updated_at: new Date().toISOString()
+        };
+
+        if (typeof avatarUrl === 'string') updatePayload.avatar_url = avatarUrl;
+        if (typeof coverUrl === 'string') updatePayload.cover_url = coverUrl;
+        if (typeof avatarPrivacy === 'string') updatePayload.avatar_privacy = avatarPrivacy;
+
+        try {
+          let query = client.from('profiles').update(updatePayload);
+
+          if (currentUser?.id) {
+            query = query.eq('id', currentUser.id);
+          } else if (activeEmail) {
+            query = query.eq('email', activeEmail);
+          } else {
+            return;
+          }
+
+          const { error } = await query;
+          if (error) {
+            console.warn('profiles table update error:', error);
+          }
+        } catch (err) {
+          console.warn('syncUserProfileMediaToDb error:', err);
+        }
+      }
       if (window.emailjs && EMAILJS_CONFIG.publicKey) {
         try {
           window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
@@ -6979,111 +7084,41 @@
       document.getElementById('messengerMessageInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); sendMessengerMessageNow(); }
       });
-
-      /* AVATAR & COVER PHOTOS (FIXED PERMANENT SAVE FOR PROFILE & COVER) */
-      function applyAvatarToAllPlaces(photoDataUrl) {
-        currentUser.avatarPhoto = photoDataUrl || '';
+      /* AVATAR & COVER PHOTOS (LOCAL + SUPABASE PROFILES & STORAGE SYNC) */
+      async function applyAvatarToAllPlaces(photoDataUrl) {
+        const localVal = photoDataUrl || '';
+        currentUser.avatarPhoto = localVal;
         persistAccount();
         renderHeaderUser();
         renderUserProfile();
         renderFriendsAndSuggestions();
         refreshAllPostViews();
+
+        if (localVal) {
+          const cloudUrl = await uploadProfileImageToSupabase(localVal, 'avatars');
+          const finalUrlForDb = cloudUrl || localVal;
+          await syncUserProfileMediaToDb({
+            avatarUrl: finalUrlForDb,
+            avatarPrivacy: currentUser.avatarPrivacy || 'public'
+          });
+        }
       }
 
-      function applyCoverToAllPlaces(coverDataUrl) {
-        currentUser.coverPhoto = coverDataUrl || '';
+      async function applyCoverToAllPlaces(coverDataUrl) {
+        const localVal = coverDataUrl || '';
+        currentUser.coverPhoto = localVal;
         persistAccount();
         renderHeaderUser();
         renderUserProfile();
+
+        if (localVal) {
+          const cloudUrl = await uploadProfileImageToSupabase(localVal, 'covers');
+          const finalUrlForDb = cloudUrl || localVal;
+          await syncUserProfileMediaToDb({
+            coverUrl: finalUrlForDb
+          });
+        }
       }
-
-      document.getElementById('bigProfileCameraBtn').addEventListener('click', e => {
-        e.stopPropagation();
-        if (viewedProfileEmail && normalizeEmail(viewedProfileEmail) !== ensureActiveAccountEmail()) return;
-        avatarPickerTarget = 'user';
-        document.getElementById('avatarModalTitle').textContent = 'Update Profile Photo';
-        document.getElementById('avatarUploadPrivacyRow').classList.remove('hidden');
-        document.getElementById('modalAvatarPrivacySelect').value = currentUser.avatarPrivacy || 'public';
-        document.getElementById('headerAvatarModal').classList.remove('hidden');
-      });
-
-      document.getElementById('modalAvatarPrivacySelect').addEventListener('change', e => {
-        currentUser.avatarPrivacy = e.target.value || 'public';
-        persistAccount();
-      });
-
-      document.getElementById('closeAvatarModalBtn').addEventListener('click', () => document.getElementById('headerAvatarModal').classList.add('hidden'));
-      document.getElementById('pickAvatarGalleryBtn').addEventListener('click', () => {
-        document.getElementById('headerAvatarModal').classList.add('hidden');
-        document.getElementById('topAvatarGalleryInput').click();
-      });
-      document.getElementById('pickAvatarCameraBtn').addEventListener('click', () => {
-        document.getElementById('headerAvatarModal').classList.add('hidden');
-        document.getElementById('topAvatarCameraInput').click();
-      });
-
-      async function handleAvatarFileSelected(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async () => {
-          const rawUrl = String(reader.result || '');
-          const compressedUrl = await compressImageDataUrl(rawUrl, 720, 0.82);
-
-          if (avatarPickerTarget === 'page') {
-            const pg = getActivePageObj();
-            if (pg) {
-              pg.avatarPhoto = compressedUrl;
-              saveJsonArray(STORAGE_PAGES_KEY, pages);
-              syncPageToSupabase(pg, pg.owner_email);
-              renderActivePageWorkspace();
-              renderPages();
-            }
-            avatarPickerTarget = 'user';
-            return;
-          }
-
-          if (avatarPickerTarget === 'group') {
-            const gp = getActiveGroupObj();
-            if (gp) {
-              gp.avatarPhoto = compressedUrl;
-              saveJsonArray(STORAGE_GROUPS_KEY, groups);
-              syncGroupToSupabase(gp, gp.owner_email);
-              renderActiveGroupWorkspace();
-              renderGroups();
-            }
-            avatarPickerTarget = 'user';
-            return;
-          }
-
-          const chosenPriv = document.getElementById('modalAvatarPrivacySelect').value || currentUser.avatarPrivacy || 'public';
-          currentUser.avatarPrivacy = chosenPriv;
-          applyAvatarToAllPlaces(compressedUrl);
-          showNotice('Profile Photo Saved', 'Your profile picture is permanently saved.', 3500, 'success');
-        };
-        reader.readAsDataURL(file);
-      }
-
-      document.getElementById('topAvatarGalleryInput').addEventListener('change', e => {
-        handleAvatarFileSelected(e.target.files && e.target.files[0]);
-        e.target.value = '';
-      });
-      document.getElementById('topAvatarCameraInput').addEventListener('change', e => {
-        handleAvatarFileSelected(e.target.files && e.target.files[0]);
-        e.target.value = '';
-      });
-
-      document.getElementById('profileCoverInput').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = async () => {
-          const compressedCover = await compressImageDataUrl(String(r.result || ''), 1080, 0.82);
-          applyCoverToAllPlaces(compressedCover);
-          showNotice('Cover Photo Saved', 'Your cover photo is permanently saved.', 3500, 'success');
-        };
-        r.readAsDataURL(f);
-        e.target.value = '';
-      });
 
       /* HOME SETTINGS & PRIVACY CONTROLS */
       document.getElementById('homeTopSettingsToggleBtn').addEventListener('click', () => {
