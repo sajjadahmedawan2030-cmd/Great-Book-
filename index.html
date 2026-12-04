@@ -7041,6 +7041,7 @@
       document.getElementById('messengerMessageInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); sendMessengerMessageNow(); }
       });
+      
       /* AVATAR & COVER PHOTOS (LOCAL + SUPABASE PROFILES & STORAGE SYNC) */
       async function applyAvatarToAllPlaces(photoDataUrl) {
         const localVal = photoDataUrl || '';
