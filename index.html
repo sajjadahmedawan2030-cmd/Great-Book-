@@ -3052,11 +3052,7 @@
         publicKey: 'COcrs9v_ohD0x3_yj'
       };
 
-      const SUPABASE_CONFIG = {
-        url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
-        anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
-      };
-      const SUPABASE_CONFIG = {
+            const SUPABASE_CONFIG = {
         url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
         anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
       };
@@ -3130,45 +3126,6 @@
         }
       }
 
-      async function syncUserProfileMediaToDb({ avatarUrl, coverUrl, avatarPrivacy } = {}) {
-        const client = getOrCreateGbSupabaseClient();
-        if (!client) return;
-
-        const activeEmail = normalizeEmail(ensureActiveAccountEmail() || currentUser?.email || '');
-        const updatePayload = {
-          updated_at: new Date().toISOString()
-        };
-
-        if (typeof avatarUrl === 'string') updatePayload.avatar_url = avatarUrl;
-        if (typeof coverUrl === 'string') updatePayload.cover_url = coverUrl;
-        if (typeof avatarPrivacy === 'string') updatePayload.avatar_privacy = avatarPrivacy;
-
-        try {
-          let query = client.from('profiles').update(updatePayload);
-
-          if (currentUser?.id) {
-            query = query.eq('id', currentUser.id);
-          } else if (activeEmail) {
-            query = query.eq('email', activeEmail);
-          } else {
-            return;
-          }
-
-          const { error } = await query;
-          if (error) {
-            console.warn('profiles table update error:', error);
-          }
-        } catch (err) {
-          console.warn('syncUserProfileMediaToDb error:', err);
-        }
-      }
-      if (window.emailjs && EMAILJS_CONFIG.publicKey) {
-        try {
-          window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
-        } catch (e) {
-          try { window.emailjs.init(EMAILJS_CONFIG.publicKey); } catch (e2) {}
-        }
-      }
 
       /* POLICY DOCUMENTS & MODERATION RULES */
       const GREAT_BOOK_POLICIES = {
