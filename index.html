@@ -3630,1234 +3630,1719 @@
       ];
 
       function openGbIdb() {
-        return new Promise(resolve => {
-          if (!window.indexedDB) { resolve(null); return; }
-          try {
-            const req = window.indexedDB.open(IDB_NAME, 1);
-            req.onupgradeneeded = () => {
-              const db = req.result;
-              if (!db.objectStoreNames.contains(IDB_STORE)) {
-                db.createObjectStore(IDB_STORE);
-              }
-            };
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => resolve(null);
-          } catch (e) { resolve(null); }
-        });
-      }
+  return new Promise(resolve => {
+    if (!window.indexedDB) { resolve(null); return; }
+    try {
+      const req = window.indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
 
-      async function gbIdbSet(key, val) {
-        const db = await openGbIdb();
-        if (!db) return;
-        return new Promise(resolve => {
-          try {
-            const tx = db.transaction(IDB_STORE, 'readwrite');
-            const req = tx.objectStore(IDB_STORE).put(val, key);
-            req.onsuccess = () => resolve(true);
-            req.onerror = () => resolve(false);
-            tx.oncomplete = () => resolve(true);
-          } catch (e) { resolve(false); }
-        });
+async function gbIdbSet(key, val) {
+  const db = await openGbIdb();
+  if (!db) return false;
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = ok => {
+      if (!settled) {
+        settled = true;
+        resolve(ok);
       }
+    };
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(val, key);
+      tx.oncomplete = () => finish(true);
+      tx.onerror = () => finish(false);
+      tx.onabort = () => finish(false);
+    } catch (e) { finish(false); }
+  });
+}
 
-      async function gbIdbGet(key) {
-        const db = await openGbIdb();
-        if (!db) return undefined;
-        return new Promise(resolve => {
-          try {
-            const tx = db.transaction(IDB_STORE, 'readonly');
-            const req = tx.objectStore(IDB_STORE).get(key);
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => resolve(undefined);
-          } catch (e) { resolve(undefined); }
-        });
+async function gbIdbGet(key) {
+  const db = await openGbIdb();
+  if (!db) return undefined;
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = val => {
+      if (!settled) {
+        settled = true;
+        resolve(val);
       }
-
-      function compressImageDataUrl(dataUrl, maxDim = 900, quality = 0.78) {
-        return new Promise(resolve => {
-          if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
-            resolve(dataUrl || '');
-            return;
-          }
-          const img = new Image();
-          img.onload = () => {
-            let w = img.naturalWidth || img.width || 600;
-            let h = img.naturalHeight || img.height || 600;
-            if (w > maxDim || h > maxDim) {
-              if (w >= h) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              } else {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            try {
-              resolve(canvas.toDataURL('image/jpeg', quality));
-            } catch (e) {
-              resolve(dataUrl);
-            }
-          };
-          img.onerror = () => resolve(dataUrl);
-          img.src = dataUrl;
-        });
+    };
+    try {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(key);
+      req.onsuccess = () => finish(req.result);
+      req.onerror = () => finish(undefined);
+    } catch (e) { finish(undefined); }
+  });
+}
+function compressImageDataUrl(dataUrl, maxDim = 900, quality = 0.78) {
+  return new Promise(resolve => {
+    if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+      resolve(dataUrl || '');
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth || img.width || 600;
+      let h = img.naturalHeight || img.height || 600;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) {
+          h = Math.max(1, Math.round((h * maxDim) / w));
+          w = Math.max(1, maxDim);
+        } else {
+          w = Math.max(1, Math.round((w * maxDim) / h));
+          h = Math.max(1, maxDim);
+        }
       }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(dataUrl);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, w, h);
+      try {
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      } catch (e) {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
 
       function isSupabaseReady() {
-        return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && SUPABASE_CONFIG.url.startsWith('https://'));
-      }
+  return Boolean(
+    SUPABASE_CONFIG &&
+    SUPABASE_CONFIG.url &&
+    SUPABASE_CONFIG.anonKey &&
+    String(SUPABASE_CONFIG.url).startsWith('https://')
+  );
+}
 
-      async function sbRequest(table, method = 'GET', query = '', bodyObj = null) {
-        if (!isSupabaseReady()) return null;
-        try {
-          const baseUrl = SUPABASE_CONFIG.url.replace(/\/+$/, '');
-          const res = await fetch(`${baseUrl}/rest/v1/${table}${query}`, {
-            method,
-            headers: {
-              'apikey': SUPABASE_CONFIG.anonKey,
-              'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
-              'Content-Type': 'application/json',
-              'Prefer': 'resolution=merge-duplicates,return=representation'
-            },
-            body: bodyObj ? JSON.stringify(bodyObj) : undefined
-          });
-          if (!res.ok) return null;
-          if (method === 'DELETE') return true;
-          return await res.json();
-        } catch (e) {
-          return null;
-        }
+async function sbRequest(table, method = 'GET', query = '', bodyObj = null) {
+  if (!isSupabaseReady()) return null;
+  try {
+    const baseUrl = String(SUPABASE_CONFIG.url).replace(/\/+$/, '');
+    const res = await fetch(`${baseUrl}/rest/v1/${table}${query}`, {
+      method,
+      headers: {
+        'apikey': SUPABASE_CONFIG.anonKey,
+        'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=representation'
+      },
+      body: bodyObj !== null && bodyObj !== undefined ? JSON.stringify(bodyObj) : undefined
+    });
+    if (!res.ok) return null;
+    if (method === 'DELETE') return true;
+    const text = await res.text();
+    return text ? JSON.parse(text) : true;
+  } catch (e) {
+    return null;
+  }
+}
+
+function dataUrlToBlob(dataUrl) {
+  const parts = String(dataUrl || '').split(',');
+  if (parts.length < 2) return null;
+  const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
+  const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+  const binary = atob(parts[1]);
+  const len = binary.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: mime });
+}
+
+async function uploadImageToBucket(bucketName, fileOrDataUrl, folder = 'uploads') {
+  if (!isSupabaseReady() || !fileOrDataUrl) return '';
+  try {
+    let blob = null;
+    let ext = 'jpg';
+
+    if (typeof fileOrDataUrl === 'string' && fileOrDataUrl.startsWith('data:image/')) {
+      blob = dataUrlToBlob(fileOrDataUrl);
+      const m = fileOrDataUrl.match(/data:image\/([a-zA-Z0-9+.-]+);base64/i);
+      if (m && m[1]) ext = m[1].replace('jpeg', 'jpg').toLowerCase();
+    } else if (fileOrDataUrl instanceof Blob || fileOrDataUrl instanceof File) {
+      blob = fileOrDataUrl;
+      if (fileOrDataUrl.type && fileOrDataUrl.type.startsWith('image/')) {
+        ext = fileOrDataUrl.type.split('/')[1].replace('jpeg', 'jpg').toLowerCase();
       }
+    }
+
+    if (!blob) return '';
+
+    const baseUrl = String(SUPABASE_CONFIG.url).replace(/\/+$/, '');
+    const safeBucket = encodeURIComponent(String(bucketName || 'media').trim());
+    const safeFolder = String(folder || 'general').replace(/^\/+|\/+$/g, '');
+    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const objectPath = safeFolder ? `${safeFolder}/${fileName}` : fileName;
+
+    const uploadRes = await fetch(`${baseUrl}/storage/v1/object/${safeBucket}/${objectPath}`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_CONFIG.anonKey,
+        'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
+        'Content-Type': blob.type || 'image/jpeg',
+        'x-upsert': 'true'
+      },
+      body: blob
+    });
+
+    if (!uploadRes.ok) return '';
+    return `${baseUrl}/storage/v1/object/public/${safeBucket}/${objectPath}`;
+  } catch (e) {
+    return '';
+  }
+}
 
       async function syncUserToSupabase(userObj) {
-        if (!userObj || !userObj.email || !isSupabaseReady()) return;
-        const em = normalizeEmail(userObj.email);
-        const socialPayload = Object.assign({}, userObj.social || {}, {
-          avatarPrivacy: userObj.avatarPrivacy || 'public',
-          friendsListPrivacy: userObj.friendsListPrivacy || 'public',
-          profileLocked: Boolean(userObj.profileLocked)
-        });
-        await sbRequest('gb_users', 'POST', '', [{
-          id: userObj.id || ('u-' + em),
-          email: em,
-          full_name: userObj.name || em,
-          password_hash: userObj.password || '',
-          dob: userObj.dob || '',
-          gender: userObj.gender || '',
-          avatar_photo: userObj.avatarPhoto || '',
-          cover_photo: userObj.coverPhoto || '',
-          social_json: socialPayload,
-          updated_at: new Date().toISOString()
-        }]);
-      }
+  if (!userObj || !userObj.email || !isSupabaseReady()) return;
+  const em = normalizeEmail(userObj.email);
+  const socialPayload = Object.assign({}, userObj.social || {}, {
+    avatarPrivacy: userObj.avatarPrivacy || 'public',
+    friendsListPrivacy: userObj.friendsListPrivacy || 'public',
+    profileLocked: Boolean(userObj.profileLocked)
+  });
+  await sbRequest('gb_users', 'POST', '', [{
+    id: userObj.id || ('u-' + em),
+    email: em,
+    full_name: userObj.name || em,
+    password_hash: userObj.password || '',
+    dob: userObj.dob || '',
+    gender: userObj.gender || '',
+    avatar_photo: userObj.avatarPhoto || '',
+    cover_photo: userObj.coverPhoto || '',
+    social_json: socialPayload,
+    updated_at: new Date().toISOString()
+  }]);
+}
 
-      async function syncPageToSupabase(pg, ownerEmail) {
-        if (!pg || !pg.id || !isSupabaseReady()) return;
-        await sbRequest('gb_pages', 'POST', '', [{
-          id: String(pg.id),
-          owner_email: normalizeEmail(ownerEmail || pg.owner_email || currentUser.email),
-          name: pg.name,
-          category: pg.category,
-          bio: pg.bio || '',
-          phone: pg.phone || '',
-          website: pg.website || '',
-          avatar_photo: pg.avatarPhoto || '',
-          cover_photo: pg.coverPhoto || '',
-          posts_json: Array.isArray(pg.posts) ? pg.posts : [],
-          updated_at: new Date().toISOString()
-        }]);
-      }
+async function syncPageToSupabase(pg, ownerEmail) {
+  if (!pg || !pg.id || !isSupabaseReady()) return;
+  const fallbackOwner = (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : '';
+  await sbRequest('gb_pages', 'POST', '', [{
+    id: String(pg.id),
+    owner_email: normalizeEmail(ownerEmail || pg.owner_email || fallbackOwner),
+    name: pg.name,
+    category: pg.category,
+    bio: pg.bio || '',
+    phone: pg.phone || '',
+    website: pg.website || '',
+    avatar_photo: pg.avatarPhoto || '',
+    cover_photo: pg.coverPhoto || '',
+    posts_json: Array.isArray(pg.posts) ? pg.posts : [],
+    updated_at: new Date().toISOString()
+  }]);
+}
 
       async function deletePageFromSupabase(pageId) {
-        if (!pageId || !isSupabaseReady()) return;
-        await sbRequest('gb_pages', 'DELETE', `?id=eq.${encodeURIComponent(String(pageId))}`);
-      }
+  if (!pageId || !isSupabaseReady()) return;
+  await sbRequest('gb_pages', 'DELETE', `?id=eq.${encodeURIComponent(String(pageId))}`);
+}
 
-      async function syncGroupToSupabase(grp, ownerEmail) {
-        if (!grp || !grp.id || !isSupabaseReady()) return;
-        await sbRequest('gb_groups', 'POST', '', [{
-          id: String(grp.id),
-          owner_email: normalizeEmail(ownerEmail || grp.owner_email || currentUser.email),
-          name: grp.name,
-          privacy: grp.privacy || 'Public',
-          description: grp.desc || '',
-          member_approval: Boolean(grp.memberApproval),
-          post_approval: Boolean(grp.postApproval),
-          avatar_photo: grp.avatarPhoto || '',
-          cover_photo: grp.coverPhoto || '',
-          posts_json: Array.isArray(grp.posts) ? grp.posts : [],
-          updated_at: new Date().toISOString()
-        }]);
-      }
+async function syncGroupToSupabase(grp, ownerEmail) {
+  if (!grp || !grp.id || !isSupabaseReady()) return;
+  const fallbackOwner = (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : '';
+  await sbRequest('gb_groups', 'POST', '', [{
+    id: String(grp.id),
+    owner_email: normalizeEmail(ownerEmail || grp.owner_email || fallbackOwner),
+    name: grp.name,
+    privacy: grp.privacy || 'Public',
+    description: grp.desc || '',
+    member_approval: Boolean(grp.memberApproval),
+    post_approval: Boolean(grp.postApproval),
+    avatar_photo: grp.avatarPhoto || '',
+    cover_photo: grp.coverPhoto || '',
+    posts_json: Array.isArray(grp.posts) ? grp.posts : [],
+    updated_at: new Date().toISOString()
+  }]);
+}
 
-      async function deleteGroupFromSupabase(groupId) {
-        if (!groupId || !isSupabaseReady()) return;
-        await sbRequest('gb_groups', 'DELETE', `?id=eq.${encodeURIComponent(String(groupId))}`);
-      }
+async function deleteGroupFromSupabase(groupId) {
+  if (!groupId || !isSupabaseReady()) return;
+  await sbRequest('gb_groups', 'DELETE', `?id=eq.${encodeURIComponent(String(groupId))}`);
+}
 
-      const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
-      const ALL_REACTION_EMOJIS = [
-        '👍', '❤️', '😍', '😂', '😡', '🤗', '🔥', '👏', '😢', '🎉', '🤲', '😊',
-        '🤩', '🥰', '😎', '🤔', '🙌', '💯', '✨', '🌹', '💐', '🎶', '💖', '🙏'
-      ];
-      const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
+const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
+const ALL_REACTION_EMOJIS = [
+  '👍', '❤️', '😍', '😂', '😡', '🤗', '🔥', '👏', '😢', '🎉', '🤲', '😊',
+  '🤩', '🥰', '😎', '🤔', '🙌', '💯', '✨', '🌹', '💐', '🎶', '💖', '🙏'
+];
+const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
 
-      function playFacebookReactionSound() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const now = ctx.currentTime;
+function playFacebookReactionSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
 
-          const osc1 = ctx.createOscillator();
-          const gain1 = ctx.createGain();
-          osc1.type = 'sine';
-          osc1.frequency.setValueAtTime(520, now);
-          osc1.frequency.exponentialRampToValueAtTime(780, now + 0.08);
-          gain1.gain.setValueAtTime(0.001, now);
-          gain1.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
-          gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-          osc1.connect(gain1);
-          gain1.connect(ctx.destination);
-          osc1.start(now);
-          osc1.stop(now + 0.12);
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(520, now);
+    osc1.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+    gain1.gain.setValueAtTime(0.001, now);
+    gain1.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+    osc1.connect(gain1);
+    gain1.connect(ctx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.12);
 
-          const osc2 = ctx.createOscillator();
-          const gain2 = ctx.createGain();
-          osc2.type = 'triangle';
-          osc2.frequency.setValueAtTime(780, now + 0.06);
-          osc2.frequency.exponentialRampToValueAtTime(1046, now + 0.18);
-          gain2.gain.setValueAtTime(0.001, now + 0.06);
-          gain2.gain.exponentialRampToValueAtTime(0.12, now + 0.08);
-          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc2.connect(gain2);
-          gain2.connect(ctx.destination);
-          osc2.start(now + 0.06);
-          osc2.stop(now + 0.23);
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(780, now + 0.06);
+    osc2.frequency.exponentialRampToValueAtTime(1046, now + 0.18);
+    gain2.gain.setValueAtTime(0.001, now + 0.06);
+    gain2.gain.exponentialRampToValueAtTime(0.12, now + 0.08);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    osc2.start(now + 0.06);
+    osc2.stop(now + 0.23);
 
-          setTimeout(() => { try { ctx.close(); } catch (e) {} }, 320);
-        } catch (e) {}
-      }
+    setTimeout(() => { try { ctx.close(); } catch (e) {} }, 320);
+  } catch (e) {}
+}
 
       function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
-      function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
+function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
 
-      function makeFirstLastInitials(name) {
-        const parts = String(name || 'GB').trim().split(/\s+/).filter(Boolean);
-        if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-        return 'GB';
-      }
+function makeFirstLastInitials(name) {
+  const parts = String(name || 'GB').trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return 'GB';
+}
 
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
       function makeUserRecord(override = {}) {
-        const base = (override && typeof override === 'object') ? override : {};
-        const soc = (base.social && typeof base.social === 'object') ? base.social : {};
-        return Object.assign({
-          id: '',
-          name: 'GREAT BOOK Member',
-          email: '',
-          mobile: '',
-          password: '',
-          dob: '',
-          gender: '',
-          policyAcceptedAt: '',
-          contactsAllowed: false,
-          rememberLogin: true,
-          avatarPhoto: '',
-          avatarPrivacy: soc.avatarPrivacy || 'public',
-          friendsListPrivacy: soc.friendsListPrivacy || 'public',
-          profileLocked: Boolean(soc.profileLocked),
-          coverPhoto: '',
-          social: {
-            friends: [],
-            sentRequests: [],
-            incomingRequests: [],
-            dismissedSuggestions: [],
-            followedPages: [],
-            joinedGroups: [],
-            savedPosts: [],
-            hiddenPosts: []
-          }
-        }, base, {
-          avatarPhoto: base.avatarPhoto !== undefined ? base.avatarPhoto : '',
-          coverPhoto: base.coverPhoto !== undefined ? base.coverPhoto : '',
-          avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
-          friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
-          profileLocked: Boolean(base.profileLocked || soc.profileLocked),
-          social: {
-            friends: Array.isArray(soc.friends) ? soc.friends.map(normalizeEmail).filter(Boolean) : [],
-            sentRequests: Array.isArray(soc.sentRequests) ? soc.sentRequests.map(normalizeEmail).filter(Boolean) : [],
-            incomingRequests: Array.isArray(soc.incomingRequests) ? soc.incomingRequests.map(normalizeEmail).filter(Boolean) : [],
-            dismissedSuggestions: Array.isArray(soc.dismissedSuggestions) ? soc.dismissedSuggestions.map(normalizeEmail).filter(Boolean) : [],
-            followedPages: Array.isArray(soc.followedPages) ? soc.followedPages.slice() : [],
-            joinedGroups: Array.isArray(soc.joinedGroups) ? soc.joinedGroups.slice() : [],
-            savedPosts: Array.isArray(soc.savedPosts) ? soc.savedPosts.slice() : [],
-            hiddenPosts: Array.isArray(soc.hiddenPosts) ? soc.hiddenPosts.slice() : []
-          }
-        });
-      }
-
+  const base = (override && typeof override === 'object') ? override : {};
+  const soc = (base.social && typeof base.social === 'object') ? base.social : {};
+  return Object.assign({
+    id: '',
+    name: 'GREAT BOOK Member',
+    email: '',
+    mobile: '',
+    password: '',
+    dob: '',
+    gender: '',
+    policyAcceptedAt: '',
+    contactsAllowed: false,
+    rememberLogin: true,
+    avatarPhoto: '',
+    avatarPrivacy: soc.avatarPrivacy || 'public',
+    friendsListPrivacy: soc.friendsListPrivacy || 'public',
+    profileLocked: Boolean(soc.profileLocked),
+    coverPhoto: '',
+    social: {
+      friends: [],
+      sentRequests: [],
+      incomingRequests: [],
+      dismissedSuggestions: [],
+      followedPages: [],
+      joinedGroups: [],
+      savedPosts: [],
+      hiddenPosts: []
+    }
+  }, base, {
+    avatarPhoto: base.avatarPhoto !== undefined ? String(base.avatarPhoto || '').trim() : '',
+    coverPhoto: base.coverPhoto !== undefined ? String(base.coverPhoto || '').trim() : '',
+    avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
+    friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
+    profileLocked: Boolean(base.profileLocked || soc.profileLocked),
+    social: {
+      friends: Array.isArray(soc.friends) ? soc.friends.map(normalizeEmail).filter(Boolean) : [],
+      sentRequests: Array.isArray(soc.sentRequests) ? soc.sentRequests.map(normalizeEmail).filter(Boolean) : [],
+      incomingRequests: Array.isArray(soc.incomingRequests) ? soc.incomingRequests.map(normalizeEmail).filter(Boolean) : [],
+      dismissedSuggestions: Array.isArray(soc.dismissedSuggestions) ? soc.dismissedSuggestions.map(normalizeEmail).filter(Boolean) : [],
+      followedPages: Array.isArray(soc.followedPages) ? soc.followedPages.slice() : [],
+      joinedGroups: Array.isArray(soc.joinedGroups) ? soc.joinedGroups.slice() : [],
+      savedPosts: Array.isArray(soc.savedPosts) ? soc.savedPosts.slice() : [],
+      hiddenPosts: Array.isArray(soc.hiddenPosts) ? soc.hiddenPosts.slice() : []
+    }
+  });
+}
       function writeStorageSafe(key, serializedVal) {
-        try {
-          localStorage.setItem(key, serializedVal);
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
+  try {
+    localStorage.setItem(key, serializedVal);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
-      function loadJsonArray(key) {
-        try {
-          const raw = JSON.parse(localStorage.getItem(key) || '[]');
-          return Array.isArray(raw) ? raw : [];
-        } catch (e) { return []; }
-      }
-      function saveJsonArray(key, arr) {
-        const safeArr = Array.isArray(arr) ? arr : [];
-        gbIdbSet(key, safeArr);
-        writeStorageSafe(key, JSON.stringify(safeArr));
-      }
+function loadJsonArray(key) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) {
+    return [];
+  }
+}
 
-      function loadJsonObject(key) {
-        try {
-          const raw = JSON.parse(localStorage.getItem(key) || '{}');
-          return raw && typeof raw === 'object' ? raw : {};
-        } catch (e) { return {}; }
-      }
-      function saveJsonObject(key, obj) {
-        const safeObj = (obj && typeof obj === 'object') ? obj : {};
-        gbIdbSet(key, safeObj);
-        writeStorageSafe(key, JSON.stringify(safeObj));
-      }
+function saveJsonArray(key, arr) {
+  const safeArr = Array.isArray(arr) ? arr : [];
+  gbIdbSet(key, safeArr);
+  writeStorageSafe(key, JSON.stringify(safeArr));
+}
 
       function loadPersistentPrivacy() {
-        try {
-          const v = localStorage.getItem(STORAGE_PERSISTENT_PRIVACY_KEY);
-          return (v === 'public' || v === 'friends' || v === 'onlyme') ? v : 'public';
-        } catch (e) { return 'public'; }
-      }
-      function savePersistentPrivacy(val) {
-        if (val !== 'public' && val !== 'friends' && val !== 'onlyme') return;
-        gbIdbSet(STORAGE_PERSISTENT_PRIVACY_KEY, val);
-        writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
-      }
+  try {
+    const v = localStorage.getItem(STORAGE_PERSISTENT_PRIVACY_KEY);
+    return (v === 'public' || v === 'friends' || v === 'onlyme') ? v : 'public';
+  } catch (e) {
+    return 'public';
+  }
+}
 
-      function loadAccountsRegistry() {
-        const rawObj = loadJsonObject(STORAGE_ACCOUNTS_KEY);
-        const normalized = {};
-        Object.keys(rawObj).forEach(k => {
-          const rec = rawObj[k];
-          if (rec && typeof rec === 'object') {
-            const em = normalizeEmail(rec.email || k);
-            if (em) normalized[em] = makeUserRecord(Object.assign({}, rec, { email: em }));
-          }
-        });
-        return normalized;
-      }
+function savePersistentPrivacy(val) {
+  if (val !== 'public' && val !== 'friends' && val !== 'onlyme') return;
+  gbIdbSet(STORAGE_PERSISTENT_PRIVACY_KEY, val);
+  writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
+}
+
+function loadAccountsRegistry() {
+  const rawObj = (typeof loadJsonObject === 'function') ? loadJsonObject(STORAGE_ACCOUNTS_KEY) : {};
+  const normalized = {};
+  Object.keys(rawObj).forEach(k => {
+    const rec = rawObj[k];
+    if (rec && typeof rec === 'object') {
+      const em = normalizeEmail(rec.email || k);
+      if (em) normalized[em] = makeUserRecord(Object.assign({}, rec, { email: em }));
+    }
+  });
+  return normalized;
+}
 
       function saveAccountsRegistry(reg) {
-        const cleanReg = {};
-        Object.keys(reg || {}).forEach(k => {
-          const rec = reg[k];
-          if (rec && typeof rec === 'object') {
-            const em = normalizeEmail(rec.email || k);
-            if (em) cleanReg[em] = makeUserRecord(Object.assign({}, rec, { email: em }));
-          }
-        });
-        saveJsonObject(STORAGE_ACCOUNTS_KEY, cleanReg);
-      }
+  const cleanReg = {};
+  Object.keys(reg || {}).forEach(k => {
+    const rec = reg[k];
+    if (rec && typeof rec === 'object') {
+      const em = normalizeEmail(rec.email || k);
+      if (em) cleanReg[em] = makeUserRecord(Object.assign({}, rec, { email: em }));
+    }
+  });
+  if (typeof saveJsonObject === 'function') {
+    saveJsonObject(STORAGE_ACCOUNTS_KEY, cleanReg);
+  }
+}
 
-      function setSessionUrlMarker(email) {
-        try {
-          const clean = normalizeEmail(email);
-          const nextHash = clean ? `#gb-session=${encodeURIComponent(clean)}` : '';
-          if (window.location.hash !== nextHash) {
-            history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
-          }
-        } catch (e) {}
-      }
+function setSessionUrlMarker(email) {
+  try {
+    const clean = normalizeEmail(email);
+    const nextHash = clean ? `#gb-session=${encodeURIComponent(clean)}` : '';
+    if (window.location.hash !== nextHash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+    }
+  } catch (e) {}
+}
 
-      function getSessionUrlMarker() {
-        try {
-          const m = String(window.location.hash || '').match(/gb-session=([^&]+)/i);
-          return m ? normalizeEmail(decodeURIComponent(m[1])) : '';
-        } catch (e) { return ''; }
-      }
-
+function getSessionUrlMarker() {
+  try {
+    const m = String(window.location.hash || '').match(/gb-session=([^&]+)/i);
+    return m ? normalizeEmail(decodeURIComponent(m[1])) : '';
+  } catch (e) {
+    return '';
+  }
+}
       function saveActiveSession(email) {
-        const clean = normalizeEmail(email);
-        if (!clean) return;
-        writeStorageSafe(STORAGE_SESSION_EMAIL_KEY, clean);
-        writeStorageSafe(STORAGE_SESSION_ACTIVE_KEY, '1');
-        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, clean);
-        gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '1');
-        setSessionUrlMarker(clean);
-      }
+  const clean = normalizeEmail(email);
+  if (!clean) return;
+  writeStorageSafe(STORAGE_SESSION_EMAIL_KEY, clean);
+  writeStorageSafe(STORAGE_SESSION_ACTIVE_KEY, '1');
+  gbIdbSet(STORAGE_SESSION_EMAIL_KEY, clean);
+  gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '1');
+  setSessionUrlMarker(clean);
+}
 
-      function clearActiveSessionOnly() {
-        try {
-          localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY);
-          localStorage.removeItem(STORAGE_SESSION_ACTIVE_KEY);
-        } catch (e) {}
-        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, '');
-        gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '');
-        setSessionUrlMarker('');
-      }
+function clearActiveSessionOnly() {
+  try {
+    localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY);
+    localStorage.removeItem(STORAGE_SESSION_ACTIVE_KEY);
+  } catch (e) {}
+  gbIdbSet(STORAGE_SESSION_EMAIL_KEY, '');
+  gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '');
+  setSessionUrlMarker('');
+}
 
-      let accountsRegistry = loadAccountsRegistry();
-      let currentUser = makeUserRecord();
-      let viewedProfileEmail = '';
-      let posts = loadJsonArray(STORAGE_POSTS_KEY);
-      let pages = loadJsonArray(STORAGE_PAGES_KEY);
-      let groups = loadJsonArray(STORAGE_GROUPS_KEY);
-      let greatReels = loadJsonArray(STORAGE_REELS_KEY);
-      let topStories = loadJsonArray(STORAGE_STORIES_KEY);
-      let messengerThreads = loadJsonObject(STORAGE_MESSAGES_KEY);
-      let scannedContacts = loadJsonArray(STORAGE_SCANNED_CONTACTS_KEY);
-      let policyReports = loadJsonArray(STORAGE_POLICY_REPORTS_KEY);
+let accountsRegistry = loadAccountsRegistry();
+let currentUser = makeUserRecord();
+let viewedProfileEmail = '';
+let posts = loadJsonArray(STORAGE_POSTS_KEY);
+let pages = loadJsonArray(STORAGE_PAGES_KEY);
+let groups = loadJsonArray(STORAGE_GROUPS_KEY);
+let greatReels = loadJsonArray(STORAGE_REELS_KEY);
+let topStories = loadJsonArray(STORAGE_STORIES_KEY);
+let messengerThreads = (typeof loadJsonObject === 'function') ? loadJsonObject(STORAGE_MESSAGES_KEY) : {};
+let scannedContacts = loadJsonArray(STORAGE_SCANNED_CONTACTS_KEY);
+let policyReports = loadJsonArray(STORAGE_POLICY_REPORTS_KEY);
 
-      let pendingReportPostId = null;
+let pendingReportPostId = null;
 
-      /* POLICY MODAL HANDLERS */
+/* POLICY MODAL HANDLERS */
       function openPolicyModal(tabKey = 'terms') {
-        const validKey = GREAT_BOOK_POLICIES[tabKey] ? tabKey : 'terms';
-        document.querySelectorAll('.policy-tab-btn').forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-policy-tab') === validKey);
-        });
-        document.getElementById('policyTabContentBox').innerHTML = GREAT_BOOK_POLICIES[validKey];
-        document.getElementById('policyCenterModal').classList.remove('hidden');
-      }
+  const validKey = (typeof GREAT_BOOK_POLICIES !== 'undefined' && GREAT_BOOK_POLICIES[tabKey]) ? tabKey : 'terms';
+  document.querySelectorAll('.policy-tab-btn').forEach(btn => {
+    btn.classList.toggle('is-active', btn.getAttribute('data-policy-tab') === validKey);
+  });
+  const contentBox = document.getElementById('policyTabContentBox');
+  if (contentBox && typeof GREAT_BOOK_POLICIES !== 'undefined') {
+    contentBox.innerHTML = GREAT_BOOK_POLICIES[validKey];
+  }
+  const modal = document.getElementById('policyCenterModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+  }
+}
 
-      document.addEventListener('click', e => {
-        const policyBtn = e.target.closest('.open-policy-btn');
-        if (policyBtn) {
-          openPolicyModal(policyBtn.getAttribute('data-open-policy') || 'terms');
-          return;
-        }
-        const tabBtn = e.target.closest('.policy-tab-btn');
-        if (tabBtn) {
-          openPolicyModal(tabBtn.getAttribute('data-policy-tab') || 'terms');
-        }
-      });
+document.addEventListener('click', e => {
+  const target = e.target && e.target.closest ? e.target : null;
+  if (!target) return;
 
-      document.getElementById('closePolicyCenterBtn').addEventListener('click', () => {
-        document.getElementById('policyCenterModal').classList.add('hidden');
-      });
+  const policyBtn = target.closest('.open-policy-btn');
+  if (policyBtn) {
+    openPolicyModal(policyBtn.getAttribute('data-open-policy') || 'terms');
+    return;
+  }
 
-      document.getElementById('acceptPolicyFromModalBtn').addEventListener('click', () => {
-        const agreeBox = document.getElementById('signupPolicyAgreeCheck');
-        if (agreeBox) agreeBox.checked = true;
-        document.getElementById('policyCenterModal').classList.add('hidden');
-        showNotice('Policies Accepted', 'Thank you for reviewing GREAT BOOK Terms, Privacy Policy & Community Guidelines.', 3500, 'success');
-      });
+  const tabBtn = target.closest('.policy-tab-btn');
+  if (tabBtn) {
+    openPolicyModal(tabBtn.getAttribute('data-policy-tab') || 'terms');
+  }
+});
 
-      /* REPORT POST MODAL HANDLERS */
+const closePolicyBtn = document.getElementById('closePolicyCenterBtn');
+if (closePolicyBtn) {
+  closePolicyBtn.addEventListener('click', () => {
+    const modal = document.getElementById('policyCenterModal');
+    if (modal) modal.classList.add('hidden');
+  });
+}
+
+const acceptPolicyBtn = document.getElementById('acceptPolicyFromModalBtn');
+if (acceptPolicyBtn) {
+  acceptPolicyBtn.addEventListener('click', () => {
+    const agreeBox = document.getElementById('signupPolicyAgreeCheck');
+    if (agreeBox) agreeBox.checked = true;
+    const modal = document.getElementById('policyCenterModal');
+    if (modal) modal.classList.add('hidden');
+    if (typeof showNotice === 'function') {
+      showNotice('Policies Accepted', 'Thank you for reviewing GREAT BOOK Terms, Privacy Policy & Community Guidelines.', 3500, 'success');
+    }
+  });
+}
+
+/* REPORT POST MODAL HANDLERS */
       function openReportModalForPost(postId) {
-        pendingReportPostId = String(postId || '');
-        document.getElementById('reportPostModal').classList.remove('hidden');
-      }
+  pendingReportPostId = String(postId || '');
+  const modal = document.getElementById('reportPostModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+  }
+}
 
-      document.getElementById('closeReportPostModalBtn').addEventListener('click', () => {
-        pendingReportPostId = null;
-        document.getElementById('reportPostModal').classList.add('hidden');
+const closeReportBtn = document.getElementById('closeReportPostModalBtn');
+if (closeReportBtn) {
+  closeReportBtn.addEventListener('click', () => {
+    pendingReportPostId = null;
+    const modal = document.getElementById('reportPostModal');
+    if (modal) modal.classList.add('hidden');
+  });
+}
+
+const cancelReportBtn = document.getElementById('cancelReportPostBtn');
+if (cancelReportBtn) {
+  cancelReportBtn.addEventListener('click', () => {
+    pendingReportPostId = null;
+    const modal = document.getElementById('reportPostModal');
+    if (modal) modal.classList.add('hidden');
+  });
+}
+
+const submitReportBtn = document.getElementById('submitReportPostBtn');
+if (submitReportBtn) {
+  submitReportBtn.addEventListener('click', () => {
+    if (!pendingReportPostId) return;
+    const checkedRadio = document.querySelector('input[name="reportReasonRadio"]:checked');
+    const reason = (checkedRadio && checkedRadio.value) ? checkedRadio.value : 'Policy Violation';
+    const hideCheck = document.getElementById('hideReportedPostCheck');
+    const shouldHide = Boolean(hideCheck && hideCheck.checked);
+
+    const reporterEmail = (typeof ensureActiveAccountEmail === 'function')
+      ? (ensureActiveAccountEmail() || 'member')
+      : 'member';
+
+    if (Array.isArray(policyReports)) {
+      policyReports.unshift({
+        id: 'rep-' + Date.now(),
+        postId: pendingReportPostId,
+        reporter: reporterEmail,
+        reason,
+        createdAt: new Date().toISOString()
       });
-
-      document.getElementById('cancelReportPostBtn').addEventListener('click', () => {
-        pendingReportPostId = null;
-        document.getElementById('reportPostModal').classList.add('hidden');
-      });
-
-      document.getElementById('submitReportPostBtn').addEventListener('click', () => {
-        if (!pendingReportPostId) return;
-        const reason = (document.querySelector('input[name="reportReasonRadio"]:checked') || {}).value || 'Policy Violation';
-        const shouldHide = document.getElementById('hideReportedPostCheck').checked;
-
-        policyReports.unshift({
-          id: 'rep-' + Date.now(),
-          postId: pendingReportPostId,
-          reporter: ensureActiveAccountEmail() || 'member',
-          reason,
-          createdAt: new Date().toISOString()
-        });
+      if (typeof saveJsonArray === 'function') {
         saveJsonArray(STORAGE_POLICY_REPORTS_KEY, policyReports);
+      }
+    }
 
-        if (shouldHide) {
-          const h = new Set(currentUser.social.hiddenPosts || []);
-          h.add(pendingReportPostId);
-          currentUser.social.hiddenPosts = Array.from(h);
-          persistAccount();
-        }
+    if (shouldHide && currentUser && currentUser.social) {
+      const h = new Set(Array.isArray(currentUser.social.hiddenPosts) ? currentUser.social.hiddenPosts : []);
+      h.add(pendingReportPostId);
+      currentUser.social.hiddenPosts = Array.from(h);
+      if (typeof persistAccount === 'function') {
+        persistAccount();
+      }
+    }
 
-        pendingReportPostId = null;
-        document.getElementById('reportPostModal').classList.add('hidden');
-        refreshAllPostViews();
-        showNotice('Report Submitted', `Thank you. Content reported for "${reason}" under GREAT BOOK Safety Policy.`, 5000, 'success');
-      });
+    pendingReportPostId = null;
+    const modal = document.getElementById('reportPostModal');
+    if (modal) modal.classList.add('hidden');
 
+    if (typeof refreshAllPostViews === 'function') {
+      refreshAllPostViews();
+    }
+    if (typeof showNotice === 'function') {
+      showNotice('Report Submitted', `Thank you. Content reported for "${reason}" under GREAT BOOK Safety Policy.`, 5000, 'success');
+    }
+  });
+}
       let selectedMessengerPeerId = '';
-      let draftMessengerPhotoUrl = '';
-      let draftMessengerVoiceUrl = '';
-      let activeMediaRecorder = null;
-      let recordedVoiceChunks = [];
+let draftMessengerPhotoUrl = '';
+let draftMessengerVoiceUrl = '';
+let activeMediaRecorder = null;
+let recordedVoiceChunks = [];
 
-      let currentAuthStep = 'welcome';
-      let signupWizardState = {
-        firstName: '',
-        surname: '',
-        fullName: '',
-        contactsAllowed: false,
-        gender: '',
-        dob: '',
-        password: '',
-        policyAcceptedAt: '',
-        rememberLogin: true,
-        countryFlag: '🇵🇰',
-        countryDial: '+92',
-        mobileNumber: '',
-        email: ''
-      };
-      let generatedOtpCode = '';
-      let otpExpiresAt = 0;
+let currentAuthStep = 'welcome';
+let signupWizardState = {
+  firstName: '',
+  surname: '',
+  fullName: '',
+  contactsAllowed: false,
+  gender: '',
+  dob: '',
+  password: '',
+  policyAcceptedAt: '',
+  rememberLogin: true,
+  countryFlag: '🇵🇰',
+  countryDial: '+92',
+  mobileNumber: '',
+  email: ''
+};
+let generatedOtpCode = '';
+let otpExpiresAt = 0;
 
-      let draftPageAvatar = '';
-      let draftPageCover = '';
-      let draftGroupCover = '';
-      let activePageId = null;
-      let activePageSubtab = 'posts';
-      let activeGroupId = null;
-      let activeGroupSubtab = 'posts';
+let draftPageAvatar = '';
+let draftPageCover = '';
+let draftGroupCover = '';
+let activePageId = null;
+let activePageSubtab = 'posts';
+let activeGroupId = null;
+let activeGroupSubtab = 'posts';
 
-      let studioMediaList = [];
-      let profileDirectMediaList = [];
-      let pagePostMediaList = [];
-      let groupPostMediaList = [];
+let studioMediaList = [];
+let profileDirectMediaList = [];
+let pagePostMediaList = [];
+let groupPostMediaList = [];
 
-      let avatarPickerTarget = 'user';
+let avatarPickerTarget = 'user';
 
-      let pageComposerStyle = {
-        bold: false,
-        fontSize: '18px',
-        fontFamily: 'inherit',
-        frameClass: 'gb-frame-none',
-        bgColor: '#ffffff'
-      };
-      let groupComposerStyle = {
-        bold: false,
-        fontSize: '18px',
-        fontFamily: 'inherit',
-        frameClass: 'gb-frame-none',
-        bgColor: '#ffffff'
-      };
+let pageComposerStyle = {
+  bold: false,
+  fontSize: '18px',
+  fontFamily: 'inherit',
+  frameClass: 'gb-frame-none',
+  bgColor: '#ffffff'
+};
+let groupComposerStyle = {
+  bold: false,
+  fontSize: '18px',
+  fontFamily: 'inherit',
+  frameClass: 'gb-frame-none',
+  bgColor: '#ffffff'
+};
 
       let studioFontSizePx = 18;
-      let studioBgColor = '#ffffff';
-      let studioTextColor = '#050505';
-      let activePrivacy = loadPersistentPrivacy();
+let studioBgColor = '#ffffff';
+let studioTextColor = '#050505';
+let activePrivacy = loadPersistentPrivacy();
 
-      let photoEditorTargetComposer = 'studio';
-      let photoEditorReplaceIndex = -1;
-      let photoRotationDeg = 0;
-      let cropBoxRect = { left: 0.1, top: 0.1, width: 0.8, height: 0.8 };
-      let textPosNorm = { x: 0.5, y: 0.75 };
-      let draggingCropBox = false;
-      let cropDragStart = { x: 0, y: 0, left: 0.1, top: 0.1 };
-      let draggingPhotoText = false;
-      let textDragStart = { x: 0, y: 0, px: 0.5, py: 0.75 };
+let photoEditorTargetComposer = 'studio';
+let photoEditorReplaceIndex = -1;
+let photoRotationDeg = 0;
+let cropBoxRect = { left: 0.1, top: 0.1, width: 0.8, height: 0.8 };
+let textPosNorm = { x: 0.5, y: 0.75 };
+let draggingCropBox = false;
+let cropDragStart = { x: 0, y: 0, left: 0.1, top: 0.1 };
+let draggingPhotoText = false;
+let textDragStart = { x: 0, y: 0, px: 0.5, py: 0.75 };
 
-      let openThreeDotsPostKey = '';
-      let openTrayPostKey = '';
-      let openAllEmojisPostKey = '';
-      let poppedReactionPostId = '';
-      let openCommentBoxPostKey = '';
-      let activeReplyTargetCommentId = null;
-      let pendingSharePostId = null;
-      let shareModalMode = 'share';
-      let pendingDeleteTarget = null;
-      let editingPostId = null;
-      let editingPostBg = '#ffffff';
-      let rightSuggestExpanded = false;
-      let longPressTimer = null;
-      let longPressFiredForKey = '';
-      let alertTimer = null;
+let openThreeDotsPostKey = '';
+let openTrayPostKey = '';
+let openAllEmojisPostKey = '';
+let poppedReactionPostId = '';
+let openCommentBoxPostKey = '';
+let activeReplyTargetCommentId = null;
+let pendingSharePostId = null;
+let shareModalMode = 'share';
+let pendingDeleteTarget = null;
+let editingPostId = null;
+let editingPostBg = '#ffffff';
+let rightSuggestExpanded = false;
+let longPressTimer = null;
+let longPressFiredForKey = '';
+let alertTimer = null;
 
       function getEntityCircleHtml(name, photoUrl, sizePx = 36, fontSizePx = 12, extraClass = '') {
-        const safeSize = Number(sizePx) || 36;
-        const safeFont = Number(fontSizePx) || 12;
-        const hasPhoto = Boolean(photoUrl && String(photoUrl).trim());
-        const initials = makeFirstLastInitials(name || 'GB');
-        return `<div class="gb-avatar-circle ${escapeHtml(extraClass)}" style="width:${safeSize}px;height:${safeSize}px;font-size:${safeFont}px;cursor:default;">${
-          hasPhoto
-            ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(name || 'Avatar')}" />`
-            : escapeHtml(initials)
-        }</div>`;
-      }
+  const safeSize = Number(sizePx) || 36;
+  const safeFont = Number(fontSizePx) || 12;
+  const hasPhoto = Boolean(photoUrl && String(photoUrl).trim());
+  const initials = makeFirstLastInitials(name || 'GB');
+  return `<div class="gb-avatar-circle ${escapeHtml(extraClass)}" style="width:${safeSize}px;height:${safeSize}px;font-size:${safeFont}px;cursor:default;">${
+    hasPhoto
+      ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(name || 'Avatar')}" />`
+      : escapeHtml(initials)
+  }</div>`;
+}
 
-      function resolveUserPhotoAndName(emailOrName, fallbackName = '') {
-        accountsRegistry = loadAccountsRegistry();
-        const key = normalizeEmail(emailOrName);
-        const me = ensureActiveAccountEmail();
-        if (key && key === me) {
-          return {
-            name: currentUser.name || fallbackName || key,
-            photo: currentUser.avatarPhoto || '',
-            email: me
-          };
-        }
-        const acc = key && accountsRegistry[key] ? makeUserRecord(accountsRegistry[key]) : null;
-        if (acc) {
-          return {
-            name: acc.name || fallbackName || key,
-            photo: acc.avatarPhoto || '',
-            email: key
-          };
-        }
-        return {
-          name: fallbackName || emailOrName || 'GREAT BOOK Member',
-          photo: '',
-          email: key
-        };
-      }
-
+function resolveUserPhotoAndName(emailOrName, fallbackName = '') {
+  accountsRegistry = loadAccountsRegistry();
+  const key = normalizeEmail(emailOrName);
+  const me = (typeof ensureActiveAccountEmail === 'function') ? ensureActiveAccountEmail() : '';
+  if (key && key === me) {
+    return {
+      name: (currentUser && currentUser.name) || fallbackName || key,
+      photo: (currentUser && currentUser.avatarPhoto) || '',
+      email: me
+    };
+  }
+  const acc = key && accountsRegistry[key] ? makeUserRecord(accountsRegistry[key]) : null;
+  if (acc) {
+    return {
+      name: acc.name || fallbackName || key,
+      photo: acc.avatarPhoto || '',
+      email: key
+    };
+  }
+  return {
+    name: fallbackName || emailOrName || 'GREAT BOOK Member',
+    photo: '',
+    email: key
+  };
+}
       function ensureActiveAccountEmail() {
-        if (currentUser && currentUser.email) return normalizeEmail(currentUser.email);
-        const stored = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '') || getSessionUrlMarker();
-        if (stored) {
-          currentUser.email = stored;
-          return stored;
-        }
-        return '';
-      }
+  if (currentUser && currentUser.email) return normalizeEmail(currentUser.email);
+  const stored = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '') || getSessionUrlMarker();
+  if (stored) {
+    if (!currentUser || typeof currentUser !== 'object') {
+      currentUser = makeUserRecord({ email: stored });
+    } else {
+      currentUser.email = stored;
+    }
+    return stored;
+  }
+  return '';
+}
 
-      function persistAllPermanentData() {
-        const em = ensureActiveAccountEmail();
-        if (em) {
-          currentUser.email = em;
-          currentUser = makeUserRecord(currentUser);
-          accountsRegistry[em] = makeUserRecord(currentUser);
-          saveAccountsRegistry(accountsRegistry);
-          saveActiveSession(em);
-          syncUserToSupabase(currentUser);
-        }
-        saveJsonArray(STORAGE_PAGES_KEY, pages);
-        saveJsonArray(STORAGE_GROUPS_KEY, groups);
-        saveJsonArray(STORAGE_POSTS_KEY, posts);
-        saveJsonArray(STORAGE_REELS_KEY, greatReels);
-        saveJsonArray(STORAGE_STORIES_KEY, topStories);
-      }
+function persistAllPermanentData() {
+  const em = ensureActiveAccountEmail();
+  if (em) {
+    currentUser.email = em;
+    currentUser = makeUserRecord(currentUser);
+    accountsRegistry[em] = makeUserRecord(currentUser);
+    saveAccountsRegistry(accountsRegistry);
+    saveActiveSession(em);
+    if (typeof syncUserToSupabase === 'function') {
+      syncUserToSupabase(currentUser);
+    }
+  }
+  saveJsonArray(STORAGE_PAGES_KEY, pages);
+  saveJsonArray(STORAGE_GROUPS_KEY, groups);
+  saveJsonArray(STORAGE_POSTS_KEY, posts);
+  saveJsonArray(STORAGE_REELS_KEY, greatReels);
+  saveJsonArray(STORAGE_STORIES_KEY, topStories);
+}
 
-      /* MULTI-STEP SIGNUP WIZARD NAVIGATION */
+/* MULTI-STEP SIGNUP WIZARD NAVIGATION */
       const STEP_BACK_MAP = {
-        'name': 'welcome',
-        'gender': 'name',
-        'dob': 'gender',
-        'password': 'dob',
-        'contact': 'password',
-        'otp': 'contact',
-        'login': 'welcome',
-        'find': 'dob'
-      };
+        const STEP_BACK_MAP = {
+  'name': 'welcome',
+  'gender': 'name',
+  'dob': 'gender',
+  'password': 'dob',
+  'contact': 'password',
+  'otp': 'contact',
+  'login': 'welcome',
+  'find': 'dob'
+};
 
-      function showAuthStep(stepName) {
-        currentAuthStep = stepName;
-        document.querySelectorAll('.auth-panel').forEach(p => p.classList.add('hidden'));
-        const panel = document.getElementById('auth-panel-' + stepName);
-        if (panel) panel.classList.remove('hidden');
+function showAuthStep(stepName) {
+  currentAuthStep = stepName;
+  document.querySelectorAll('.auth-panel').forEach(p => p.classList.add('hidden'));
+  const panel = document.getElementById('auth-panel-' + stepName);
+  if (panel) panel.classList.remove('hidden');
 
-        const backBtn = document.getElementById('authGlobalBackBtn');
-        if (backBtn) backBtn.classList.toggle('hidden', stepName === 'welcome');
-      }
+  const backBtn = document.getElementById('authGlobalBackBtn');
+  if (backBtn) backBtn.classList.toggle('hidden', stepName === 'welcome');
+}
 
-      document.getElementById('authGlobalBackBtn').addEventListener('click', () => {
-        showAuthStep(STEP_BACK_MAP[currentAuthStep] || 'welcome');
-      });
+const authGlobalBackBtn = document.getElementById('authGlobalBackBtn');
+if (authGlobalBackBtn) {
+  authGlobalBackBtn.addEventListener('click', () => {
+    showAuthStep(STEP_BACK_MAP[currentAuthStep] || 'welcome');
+  });
+}
 
-      document.getElementById('welcomeGetStartedBtn').addEventListener('click', () => {
-        showAuthStep('name');
-        document.getElementById('contactsPermissionSheet').classList.remove('hidden');
-      });
+const welcomeGetStartedBtn = document.getElementById('welcomeGetStartedBtn');
+if (welcomeGetStartedBtn) {
+  welcomeGetStartedBtn.addEventListener('click', () => {
+    showAuthStep('name');
+    const contactsSheet = document.getElementById('contactsPermissionSheet');
+    if (contactsSheet) contactsSheet.classList.remove('hidden');
+  });
+}
 
-      document.getElementById('welcomeAlreadyProfileBtn').addEventListener('click', () => {
-        showAuthStep('login');
-      });
+const welcomeAlreadyProfileBtn = document.getElementById('welcomeAlreadyProfileBtn');
+if (welcomeAlreadyProfileBtn) {
+  welcomeAlreadyProfileBtn.addEventListener('click', () => {
+    showAuthStep('login');
+  });
+}
 
-      function addScannedContacts(items) {
-        if (!Array.isArray(items) || !items.length) return;
-        const map = new Map();
-        scannedContacts.forEach(c => map.set((c.phone || c.email || c.name).toLowerCase(), c));
-        items.forEach(c => {
-          const key = String(c.phone || c.email || c.name || '').trim().toLowerCase();
-          if (key) map.set(key, c);
-        });
-        scannedContacts = Array.from(map.values());
-        saveJsonArray(STORAGE_SCANNED_CONTACTS_KEY, scannedContacts);
-      }
+function addScannedContacts(items) {
+        function addScannedContacts(items) {
+  if (!Array.isArray(items) || !items.length) return;
+  const map = new Map();
+  if (Array.isArray(scannedContacts)) {
+    scannedContacts.forEach(c => {
+      if (!c || typeof c !== 'object') return;
+      const k = String(c.phone || c.email || c.name || '').trim().toLowerCase();
+      if (k) map.set(k, c);
+    });
+  }
+  items.forEach(c => {
+    if (!c || typeof c !== 'object') return;
+    const key = String(c.phone || c.email || c.name || '').trim().toLowerCase();
+    if (key) map.set(key, c);
+  });
+  scannedContacts = Array.from(map.values());
+  if (typeof saveJsonArray === 'function') {
+    saveJsonArray(STORAGE_SCANNED_CONTACTS_KEY, scannedContacts);
+  }
+}
 
-      document.getElementById('allowContactsBtn').addEventListener('click', async () => {
-        signupWizardState.contactsAllowed = true;
-        const statusEl = document.getElementById('contactsSyncStatusText');
-        statusEl.textContent = 'Scanning contacts for GREAT BOOK friend suggestions...';
+const allowContactsBtn = document.getElementById('allowContactsBtn');
+if (allowContactsBtn) {
+  allowContactsBtn.addEventListener('click', async () => {
+    signupWizardState.contactsAllowed = true;
+    const statusEl = document.getElementById('contactsSyncStatusText');
+    if (statusEl) {
+      statusEl.textContent = 'Scanning contacts for GREAT BOOK friend suggestions...';
+    }
 
-        if ('contacts' in navigator && 'select' in navigator.contacts) {
-          try {
-            const picked = await navigator.contacts.select(['name', 'tel', 'email'], { multiple: true });
-            if (Array.isArray(picked) && picked.length) {
-              const formatted = picked.map(p => ({
-                name: (p.name && p.name[0]) || 'Contact',
-                phone: (p.tel && p.tel[0]) || '',
-                email: (p.email && p.email[0]) || ''
-              }));
-              addScannedContacts(formatted);
-              statusEl.textContent = `${formatted.length} contact(s) scanned and saved!`;
-              showNotice('Contacts Allowed', `${formatted.length} contact(s) synced to Great Book.`, 4500, 'success');
-              document.getElementById('contactsPermissionSheet').classList.add('hidden');
-              return;
-            }
-          } catch (err) {}
+    if ('contacts' in navigator && navigator.contacts && 'select' in navigator.contacts) {
+      try {
+        const picked = await navigator.contacts.select(['name', 'tel', 'email'], { multiple: true });
+        if (Array.isArray(picked) && picked.length) {
+          const formatted = picked.map(p => ({
+            name: (p.name && p.name[0]) || 'Contact',
+            phone: (p.tel && p.tel[0]) || '',
+            email: (p.email && p.email[0]) || ''
+          }));
+          addScannedContacts(formatted);
+          if (statusEl) {
+            statusEl.textContent = `${formatted.length} contact(s) scanned and saved!`;
+          }
+          if (typeof showNotice === 'function') {
+            showNotice('Contacts Allowed', `${formatted.length} contact(s) synced to Great Book.`, 4500, 'success');
+          }
+          const contactsSheet = document.getElementById('contactsPermissionSheet');
+          if (contactsSheet) contactsSheet.classList.add('hidden');
+          return;
         }
+      } catch (err) {}
+    }
 
-        const existingProfiles = Object.values(accountsRegistry || {}).map(acc => ({
-          name: acc.name || acc.email,
-          phone: acc.mobile || '',
-          email: acc.email || ''
-        }));
-        addScannedContacts(existingProfiles);
-        statusEl.textContent = 'Contacts access allowed. Great Book will match your contacts.';
-        document.getElementById('contactsPermissionSheet').classList.add('hidden');
-        document.getElementById('manualContactsScanModal').classList.remove('hidden');
-      });
+    const existingProfiles = Object.values(accountsRegistry || {}).map(acc => ({
+      name: acc.name || acc.email,
+      phone: acc.mobile || '',
+      email: acc.email || ''
+    }));
+    addScannedContacts(existingProfiles);
+    if (statusEl) {
+      statusEl.textContent = 'Contacts access allowed. Great Book will match your contacts.';
+    }
+    const contactsSheet = document.getElementById('contactsPermissionSheet');
+    if (contactsSheet) contactsSheet.classList.add('hidden');
+    const manualModal = document.getElementById('manualContactsScanModal');
+    if (manualModal) manualModal.classList.remove('hidden');
+  });
+}
 
-      document.getElementById('dontAllowContactsBtn').addEventListener('click', () => {
-        signupWizardState.contactsAllowed = false;
-        document.getElementById('contactsPermissionSheet').classList.add('hidden');
-        showNotice('Contacts Not Allowed', 'You can turn on contact syncing later in settings.', 4000, 'info');
-      });
+      const dontAllowContactsBtn = document.getElementById('dontAllowContactsBtn');
+if (dontAllowContactsBtn) {
+  dontAllowContactsBtn.addEventListener('click', () => {
+    signupWizardState.contactsAllowed = false;
+    const contactsSheet = document.getElementById('contactsPermissionSheet');
+    if (contactsSheet) contactsSheet.classList.add('hidden');
+    if (typeof showNotice === 'function') {
+      showNotice('Contacts Not Allowed', 'You can turn on contact syncing later in settings.', 4000, 'info');
+    }
+  });
+}
 
-      document.getElementById('closeManualContactsBtn').addEventListener('click', () => {
-        document.getElementById('manualContactsScanModal').classList.add('hidden');
-      });
+const closeManualContactsBtn = document.getElementById('closeManualContactsBtn');
+if (closeManualContactsBtn) {
+  closeManualContactsBtn.addEventListener('click', () => {
+    const manualModal = document.getElementById('manualContactsScanModal');
+    if (manualModal) manualModal.classList.add('hidden');
+  });
+}
 
-      document.getElementById('saveManualContactBtn').addEventListener('click', () => {
-        const cName = document.getElementById('manualContactNameInp').value.trim();
-        const cVal = document.getElementById('manualContactPhoneInp').value.trim();
-        if (!cName && !cVal) return;
-        addScannedContacts([{ name: cName || cVal, phone: cVal.includes('@') ? '' : cVal, email: cVal.includes('@') ? cVal : '' }]);
-        document.getElementById('manualContactNameInp').value = '';
-        document.getElementById('manualContactPhoneInp').value = '';
-        document.getElementById('manualContactsScanModal').classList.add('hidden');
-        showNotice('Contact Synced', `${cName || cVal} saved to Great Book contacts.`, 4000, 'success');
-      });
+const saveManualContactBtn = document.getElementById('saveManualContactBtn');
+if (saveManualContactBtn) {
+  saveManualContactBtn.addEventListener('click', () => {
+    const nameInp = document.getElementById('manualContactNameInp');
+    const phoneInp = document.getElementById('manualContactPhoneInp');
+    const cName = nameInp ? nameInp.value.trim() : '';
+    const cVal = phoneInp ? phoneInp.value.trim() : '';
+    if (!cName && !cVal) return;
 
-      document.getElementById('vcfContactsFileInput').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const text = String(reader.result || '');
-          const cards = text.split(/BEGIN:VCARD/i).slice(1);
-          const parsed = [];
-          cards.forEach(card => {
-            const fnMatch = card.match(/FN[^:]*:([^\r\n]+)/i);
-            const telMatch = card.match(/TEL[^:]*:([^\r\n]+)/i);
-            const emailMatch = card.match(/EMAIL[^:]*:([^\r\n]+)/i);
-            if (fnMatch || telMatch || emailMatch) {
-              parsed.push({
-                name: fnMatch ? fnMatch[1].trim() : 'Contact',
-                phone: telMatch ? telMatch[1].trim() : '',
-                email: emailMatch ? emailMatch[1].trim() : ''
-              });
-            }
+    if (typeof addScannedContacts === 'function') {
+      addScannedContacts([{
+        name: cName || cVal,
+        phone: cVal.includes('@') ? '' : cVal,
+        email: cVal.includes('@') ? cVal : ''
+      }]);
+    }
+
+    if (nameInp) nameInp.value = '';
+    if (phoneInp) phoneInp.value = '';
+    const manualModal = document.getElementById('manualContactsScanModal');
+    if (manualModal) manualModal.classList.add('hidden');
+    if (typeof showNotice === 'function') {
+      showNotice('Contact Synced', `${cName || cVal} saved to Great Book contacts.`, 4000, 'success');
+    }
+  });
+}
+
+const vcfContactsFileInput = document.getElementById('vcfContactsFileInput');
+if (vcfContactsFileInput) {
+  vcfContactsFileInput.addEventListener('change', e => {
+    const file = e.target && e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || '');
+      const cards = text.split(/BEGIN:VCARD/i).slice(1);
+      const parsed = [];
+      cards.forEach(card => {
+        const fnMatch = card.match(/FN[^:]*:([^\r\n]+)/i);
+        const telMatch = card.match(/TEL[^:]*:([^\r\n]+)/i);
+        const emailMatch = card.match(/EMAIL[^:]*:([^\r\n]+)/i);
+        if (fnMatch || telMatch || emailMatch) {
+          parsed.push({
+            name: fnMatch ? fnMatch[1].trim() : 'Contact',
+            phone: telMatch ? telMatch[1].trim() : '',
+            email: emailMatch ? emailMatch[1].trim() : ''
           });
-          addScannedContacts(parsed);
-          document.getElementById('manualContactsScanModal').classList.add('hidden');
-          showNotice('Contacts Imported', `${parsed.length} contact(s) scanned from VCF file.`, 4500, 'success');
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      document.getElementById('stepNameNextBtn').addEventListener('click', () => {
-        const fn = document.getElementById('signupFirstName').value.trim();
-        const ln = document.getElementById('signupSurname').value.trim();
-        if (!fn || !ln) {
-          showNotice('Name Required', 'Please enter your First name and Last name.', 5000, 'error');
-          return;
         }
-        signupWizardState.firstName = fn;
-        signupWizardState.surname = ln;
-        signupWizardState.fullName = `${fn} ${ln}`;
-        showAuthStep('gender');
       });
+      if (typeof addScannedContacts === 'function') {
+        addScannedContacts(parsed);
+      }
+      const manualModal = document.getElementById('manualContactsScanModal');
+      if (manualModal) manualModal.classList.add('hidden');
+      if (typeof showNotice === 'function') {
+        showNotice('Contacts Imported', `${parsed.length} contact(s) scanned from VCF file.`, 4500, 'success');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+}
 
-      document.getElementById('stepGenderNextBtn').addEventListener('click', () => {
-        const genderRadio = document.querySelector('input[name="signupGender"]:checked');
-        if (!genderRadio) {
-          showNotice('Gender Required', 'Please select a gender option to continue.', 5000, 'error');
-          return;
-        }
-        signupWizardState.gender = genderRadio.value;
-        showAuthStep('dob');
-      });
+      const stepNameNextBtn = document.getElementById('stepNameNextBtn');
+if (stepNameNextBtn) {
+  stepNameNextBtn.addEventListener('click', () => {
+    const firstInp = document.getElementById('signupFirstName');
+    const lastInp = document.getElementById('signupSurname');
+    const fn = firstInp ? firstInp.value.trim() : '';
+    const ln = lastInp ? lastInp.value.trim() : '';
+    if (!fn || !ln) {
+      if (typeof showNotice === 'function') {
+        showNotice('Name Required', 'Please enter your First name and Last name.', 5000, 'error');
+      }
+      return;
+    }
+    signupWizardState.firstName = fn;
+    signupWizardState.surname = ln;
+    signupWizardState.fullName = `${fn} ${ln}`;
+    showAuthStep('gender');
+  });
+}
 
-      (function populateDobSelects() {
-        const daySel = document.getElementById('signupDobDay');
-        daySel.innerHTML = `<option value="">Day</option>` + Array.from({ length: 31 }, (_, i) => {
-          const d = String(i + 1).padStart(2, '0');
-          return `<option value="${d}">${d}</option>`;
-        }).join('');
+const stepGenderNextBtn = document.getElementById('stepGenderNextBtn');
+if (stepGenderNextBtn) {
+  stepGenderNextBtn.addEventListener('click', () => {
+    const genderRadio = document.querySelector('input[name="signupGender"]:checked');
+    if (!genderRadio) {
+      if (typeof showNotice === 'function') {
+        showNotice('Gender Required', 'Please select a gender option to continue.', 5000, 'error');
+      }
+      return;
+    }
+    signupWizardState.gender = genderRadio.value;
+    showAuthStep('dob');
+  });
+}
 
-        const yearSel = document.getElementById('signupDobYear');
-        const currentYear = new Date().getFullYear();
-        yearSel.innerHTML = `<option value="">Year</option>` + Array.from({ length: 85 }, (_, i) => {
-          const y = currentYear - 13 - i;
-          return `<option value="${y}">${y}</option>`;
-        }).join('');
-      })();
+(function populateDobSelects() {
+  const daySel = document.getElementById('signupDobDay');
+  if (daySel) {
+    daySel.innerHTML = `<option value="">Day</option>` + Array.from({ length: 31 }, (_, i) => {
+      const d = String(i + 1).padStart(2, '0');
+      return `<option value="${d}">${d}</option>`;
+    }).join('');
+  }
 
-      document.getElementById('stepDobNextBtn').addEventListener('click', () => {
-        const d = document.getElementById('signupDobDay').value;
-        const m = document.getElementById('signupDobMonth').value;
-        const y = document.getElementById('signupDobYear').value;
-        if (!d || !m || !y) {
-          showNotice('Date of Birth Required', 'Please choose Day, Month, and Year.', 5000, 'error');
-          return;
-        }
-        signupWizardState.dob = `${d} ${m} ${y}`;
-        showAuthStep('password');
-      });
+  const yearSel = document.getElementById('signupDobYear');
+  if (yearSel) {
+    const currentYear = new Date().getFullYear();
+    yearSel.innerHTML = `<option value="">Year</option>` + Array.from({ length: 85 }, (_, i) => {
+      const y = currentYear - 13 - i;
+      return `<option value="${y}">${y}</option>`;
+    }).join('');
+  }
+})();
 
-      document.getElementById('openFindMyAccountBtn').addEventListener('click', () => showAuthStep('find'));
-      document.getElementById('loginFindAccountLinkBtn').addEventListener('click', () => showAuthStep('find'));
-      document.getElementById('loginCreateNewBtn').addEventListener('click', () => showAuthStep('welcome'));
+const stepDobNextBtn = document.getElementById('stepDobNextBtn');
+if (stepDobNextBtn) {
+  stepDobNextBtn.addEventListener('click', () => {
+    const dayEl = document.getElementById('signupDobDay');
+    const monthEl = document.getElementById('signupDobMonth');
+    const yearEl = document.getElementById('signupDobYear');
+    const d = dayEl ? dayEl.value : '';
+    const m = monthEl ? monthEl.value : '';
+    const y = yearEl ? yearEl.value : '';
+    if (!d || !m || !y) {
+      if (typeof showNotice === 'function') {
+        showNotice('Date of Birth Required', 'Please choose Day, Month, and Year.', 5000, 'error');
+      }
+      return;
+    }
+    signupWizardState.dob = `${d} ${m} ${y}`;
+    showAuthStep('password');
+  });
+}
 
-      document.getElementById('searchAccountSubmitBtn').addEventListener('click', () => {
-        accountsRegistry = loadAccountsRegistry();
-        const q = document.getElementById('findAccountQueryInput').value.trim().toLowerCase();
-        const resultsEl = document.getElementById('findAccountResultsList');
-        if (!q) {
-          showNotice('Enter Details', 'Type your mobile number, Gmail, or name to search.', 5000, 'error');
-          return;
-        }
-        const matches = Object.values(accountsRegistry || {}).filter(acc => {
-          if (!acc) return false;
-          const em = String(acc.email || '').toLowerCase();
-          const nm = String(acc.name || '').toLowerCase();
-          const mb = String(acc.mobile || '').toLowerCase();
-          return em.includes(q) || nm.includes(q) || mb.includes(q);
-        });
+const openFindMyAccountBtn = document.getElementById('openFindMyAccountBtn');
+if (openFindMyAccountBtn) {
+  openFindMyAccountBtn.addEventListener('click', () => showAuthStep('find'));
+}
 
-        if (!matches.length) {
-          resultsEl.innerHTML = `<div class="gb-inline-status-box is-error">No matching account found. You can create a new account.</div>`;
-          return;
-        }
+const loginFindAccountLinkBtn = document.getElementById('loginFindAccountLinkBtn');
+if (loginFindAccountLinkBtn) {
+  loginFindAccountLinkBtn.addEventListener('click', () => showAuthStep('find'));
+}
 
-        resultsEl.innerHTML = matches.map(acc => `
-          <div style="border:1.5px solid #0b5d56;border-radius:12px;padding:10px 12px;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-              ${getEntityCircleHtml(acc.name, acc.avatarPhoto, 38, 12)}
-              <div style="min-width:0;">
-                <strong style="font-size:14px;color:#050505;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(acc.name || 'GREAT BOOK Member')}</strong>
-                <span style="font-size:12px;color:#084c46;">${escapeHtml(acc.mobile || acc.email || '')}</span>
-              </div>
-            </div>
-            <button type="button" data-recover-email="${escapeHtml(acc.email)}" class="recover-found-acc-btn gb-btn gb-btn-primary" style="padding:7px 12px;font-size:12px;">Log In</button>
-          </div>
-        `).join('');
-      });
+const loginCreateNewBtn = document.getElementById('loginCreateNewBtn');
+if (loginCreateNewBtn) {
+  loginCreateNewBtn.addEventListener('click', () => showAuthStep('welcome'));
+}
 
-      document.getElementById('findAccountResultsList').addEventListener('click', e => {
-        const btn = e.target.closest('.recover-found-acc-btn');
-        if (!btn) return;
-        const em = btn.getAttribute('data-recover-email') || '';
-        document.getElementById('loginEmail').value = em;
-        showAuthStep('login');
-        showNotice('Account Found', 'Enter your password to sign in to your profile.', 5000, 'success');
-      });
+const searchAccountSubmitBtn = document.getElementById('searchAccountSubmitBtn');
+if (searchAccountSubmitBtn) {
+  searchAccountSubmitBtn.addEventListener('click', () => {
+    accountsRegistry = (typeof loadAccountsRegistry === 'function') ? loadAccountsRegistry() : (accountsRegistry || {});
+    const queryInp = document.getElementById('findAccountQueryInput');
+    const q = queryInp ? queryInp.value.trim().toLowerCase() : '';
+    const resultsEl = document.getElementById('findAccountResultsList');
+    if (!q) {
+      if (typeof showNotice === 'function') {
+        showNotice('Enter Details', 'Type your mobile number, Gmail, or name to search.', 5000, 'error');
+      }
+      return;
+    }
+    const matches = Object.values(accountsRegistry || {}).filter(acc => {
+      if (!acc) return false;
+      const em = String(acc.email || '').toLowerCase();
+      const nm = String(acc.name || '').toLowerCase();
+      const mb = String(acc.mobile || '').toLowerCase();
+      return em.includes(q) || nm.includes(q) || mb.includes(q);
+    });
 
-      document.getElementById('stepPasswordNextBtn').addEventListener('click', () => {
-        const pass = document.getElementById('signupPass').value.trim();
-        const policyChecked = document.getElementById('signupPolicyAgreeCheck').checked;
-        if (pass.length < 6) {
-          showNotice('Password Too Short', 'Create a password with at least 6 letters or numbers.', 5000, 'error');
-          return;
-        }
-        if (!policyChecked) {
-          showNotice('Policy Agreement Required', 'Please check the box to accept GREAT BOOK Terms, Privacy Policy & Community Guidelines.', 6000, 'error');
-          return;
-        }
-        signupWizardState.password = pass;
-        signupWizardState.policyAcceptedAt = new Date().toISOString();
-        signupWizardState.rememberLogin = document.getElementById('rememberLoginInfoCheck').checked;
-        showAuthStep('contact');
-      });
+    if (!matches.length) {
+      if (resultsEl) {
+        resultsEl.innerHTML = `<div class="gb-inline-status-box is-error">No matching account found. You can create a new account.</div>`;
+      }
+      return;
+    }
+  });
+}
+
+        if (resultsEl) {
+  resultsEl.innerHTML = matches.map(acc => `
+    <div style="border:1.5px solid #0b5d56;border-radius:12px;padding:10px 12px;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        ${typeof getEntityCircleHtml === 'function' ? getEntityCircleHtml(acc.name, acc.avatarPhoto, 38, 12) : ''}
+        <div style="min-width:0;">
+          <strong style="font-size:14px;color:#050505;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${typeof escapeHtml === 'function' ? escapeHtml(acc.name || 'GREAT BOOK Member') : (acc.name || 'GREAT BOOK Member')}</strong>
+          <span style="font-size:12px;color:#084c46;">${typeof escapeHtml === 'function' ? escapeHtml(acc.mobile || acc.email || '') : (acc.mobile || acc.email || '')}</span>
+        </div>
+      </div>
+      <button type="button" data-recover-email="${typeof escapeHtml === 'function' ? escapeHtml(acc.email || '') : (acc.email || '')}" class="recover-found-acc-btn gb-btn gb-btn-primary" style="padding:7px 12px;font-size:12px;">Log In</button>
+    </div>
+  `).join('');
+}
+
+const findResultsList = document.getElementById('findAccountResultsList');
+if (findResultsList) {
+  findResultsList.addEventListener('click', e => {
+    const target = e.target && e.target.closest ? e.target : null;
+    if (!target) return;
+    const btn = target.closest('.recover-found-acc-btn');
+    if (!btn) return;
+    const em = btn.getAttribute('data-recover-email') || '';
+    const loginEmailInp = document.getElementById('loginEmail');
+    if (loginEmailInp) loginEmailInp.value = em;
+    if (typeof showAuthStep === 'function') showAuthStep('login');
+    if (typeof showNotice === 'function') {
+      showNotice('Account Found', 'Enter your password to sign in to your profile.', 5000, 'success');
+    }
+  });
+}
+
+const stepPasswordNextBtn = document.getElementById('stepPasswordNextBtn');
+if (stepPasswordNextBtn) {
+  stepPasswordNextBtn.addEventListener('click', () => {
+    const passInp = document.getElementById('signupPass');
+    const policyCheck = document.getElementById('signupPolicyAgreeCheck');
+    const rememberCheck = document.getElementById('rememberLoginInfoCheck');
+    const pass = passInp ? passInp.value.trim() : '';
+    const policyChecked = Boolean(policyCheck && policyCheck.checked);
+
+    if (pass.length < 6) {
+      if (typeof showNotice === 'function') {
+        showNotice('Password Too Short', 'Create a password with at least 6 letters or numbers.', 5000, 'error');
+      }
+      return;
+    }
+    if (!policyChecked) {
+      if (typeof showNotice === 'function') {
+        showNotice('Policy Agreement Required', 'Please check the box to accept GREAT BOOK Terms, Privacy Policy & Community Guidelines.', 6000, 'error');
+      }
+      return;
+    }
+
+    signupWizardState.password = pass;
+    signupWizardState.policyAcceptedAt = new Date().toISOString();
+    signupWizardState.rememberLogin = Boolean(rememberCheck && rememberCheck.checked);
+    if (typeof showAuthStep === 'function') showAuthStep('contact');
+  });
+}
 
       function renderCountryCodeOptions(filterText = '') {
-        const container = document.getElementById('countryCodeListContainer');
-        if (!container) return;
-        const q = String(filterText || '').trim().toLowerCase();
-        const filtered = ALL_COUNTRIES_AZ.filter(c =>
-          !q || c.name.toLowerCase().includes(q) || c.dial.includes(q)
-        );
-        container.innerHTML = filtered.map(c => `
-          <button type="button" data-flag="${escapeHtml(c.flag)}" data-dial="${escapeHtml(c.dial)}" class="pick-country-code-btn gb-country-option-row">
-            <span>${escapeHtml(c.flag)} ${escapeHtml(c.name)}</span>
-            <strong style="color:#0b5d56;">${escapeHtml(c.dial)}</strong>
-          </button>
-        `).join('');
+  const container = document.getElementById('countryCodeListContainer');
+  if (!container) return;
+  const countries = Array.isArray(ALL_COUNTRIES_AZ) ? ALL_COUNTRIES_AZ : [];
+  const q = String(filterText || '').trim().toLowerCase();
+  const filtered = countries.filter(c => {
+    if (!c || typeof c !== 'object') return false;
+    const name = String(c.name || '').toLowerCase();
+    const dial = String(c.dial || '');
+    return !q || name.includes(q) || dial.includes(q);
+  });
+
+  container.innerHTML = filtered.map(c => {
+    const safeFlag = typeof escapeHtml === 'function' ? escapeHtml(c.flag || '') : (c.flag || '');
+    const safeName = typeof escapeHtml === 'function' ? escapeHtml(c.name || '') : (c.name || '');
+    const safeDial = typeof escapeHtml === 'function' ? escapeHtml(c.dial || '') : (c.dial || '');
+    return `
+      <button type="button" data-flag="${safeDial ? safeFlag : ''}" data-dial="${safeDial}" class="pick-country-code-btn gb-country-option-row">
+        <span>${safeFlag} ${safeName}</span>
+        <strong style="color:#0b5d56;">${safeDial}</strong>
+      </button>
+    `;
+  }).join('');
+}
+      if (typeof renderCountryCodeOptions === 'function') {
+  renderCountryCodeOptions('');
+}
+
+const countryCodePlusBtn = document.getElementById('countryCodePlusBtn');
+if (countryCodePlusBtn) {
+  countryCodePlusBtn.addEventListener('click', () => {
+    const dd = document.getElementById('countryCodeDropdown');
+    if (!dd) return;
+    dd.classList.toggle('hidden');
+    if (!dd.classList.contains('hidden')) {
+      const searchInp = document.getElementById('countryCodeSearchInput');
+      if (searchInp) searchInp.focus();
+    }
+  });
+}
+
+const countryCodeSearchInput = document.getElementById('countryCodeSearchInput');
+if (countryCodeSearchInput) {
+  countryCodeSearchInput.addEventListener('input', e => {
+    if (typeof renderCountryCodeOptions === 'function') {
+      renderCountryCodeOptions(e.target ? e.target.value : '');
+    }
+  });
+}
+
+const countryCodeListContainer = document.getElementById('countryCodeListContainer');
+if (countryCodeListContainer) {
+  countryCodeListContainer.addEventListener('click', e => {
+    const target = e.target && e.target.closest ? e.target : null;
+    if (!target) return;
+    const row = target.closest('.pick-country-code-btn');
+    if (!row) return;
+    const flag = row.getAttribute('data-flag') || '🇵🇰';
+    const dial = row.getAttribute('data-dial') || '+92';
+    signupWizardState.countryFlag = flag;
+    signupWizardState.countryDial = dial;
+
+    const flagEl = document.getElementById('selectedCountryFlag');
+    const dialEl = document.getElementById('selectedCountryDial');
+    const dd = document.getElementById('countryCodeDropdown');
+    if (flagEl) flagEl.textContent = flag;
+    if (dialEl) dialEl.textContent = dial;
+    if (dd) dd.classList.add('hidden');
+  });
+}
+
+const openEmailSignupBoxBtn = document.getElementById('openEmailSignupBoxBtn');
+if (openEmailSignupBoxBtn) {
+  openEmailSignupBoxBtn.addEventListener('click', () => {
+    const box = document.getElementById('emailSignupExpandBox');
+    const emailInp = document.getElementById('signupEmail');
+    if (box) box.classList.remove('hidden');
+    if (emailInp) emailInp.focus();
+  });
+}
+
+function finalizeNewAccountCreation(draft) {
+
+      const mobileStepNextBtn = document.getElementById('mobileStepNextBtn');
+if (mobileStepNextBtn) {
+  mobileStepNextBtn.addEventListener('click', () => {
+    const mobileInp = document.getElementById('signupMobileInput');
+    const rawNum = mobileInp ? mobileInp.value.trim().replace(/\s+/g, '') : '';
+    if (!rawNum || rawNum.length < 6) {
+      if (typeof showNotice === 'function') {
+        showNotice('Mobile Number Required', 'Enter your mobile number or tap Sign up with Email.', 5000, 'error');
       }
-      renderCountryCodeOptions('');
+      return;
+    }
+    signupWizardState.mobileNumber = rawNum;
+    signupWizardState.fullMobile = `${signupWizardState.countryDial} ${rawNum}`;
+    if (typeof finalizeNewAccountCreation === 'function') {
+      finalizeNewAccountCreation(signupWizardState);
+    }
+  });
+}
 
-      document.getElementById('countryCodePlusBtn').addEventListener('click', () => {
-        const dd = document.getElementById('countryCodeDropdown');
-        dd.classList.toggle('hidden');
-        if (!dd.classList.contains('hidden')) document.getElementById('countryCodeSearchInput').focus();
-      });
+async function sendEmailJsOtpCode(draft, isResend = false) {
+  const safeDraft = (draft && typeof draft === 'object') ? draft : {};
+  generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+  otpExpiresAt = Date.now() + 10 * 60 * 1000;
 
-      document.getElementById('countryCodeSearchInput').addEventListener('input', e => {
-        renderCountryCodeOptions(e.target.value);
-      });
+  const actionText = isResend ? 'Resending' : 'Sending';
+  const otpNoticeEl = document.getElementById('otpSentToNotice');
+  if (otpNoticeEl) {
+    otpNoticeEl.textContent = `${actionText} 6-digit OTP to ${safeDraft.email || ''}...`;
+  }
+  if (typeof setAuthLiveStatus === 'function') {
+    setAuthLiveStatus(`${actionText} 6-digit OTP to ${safeDraft.email || ''}...`, 'info');
+  }
 
-      document.getElementById('countryCodeListContainer').addEventListener('click', e => {
-        const row = e.target.closest('.pick-country-code-btn');
-        if (!row) return;
-        const flag = row.getAttribute('data-flag') || '🇵🇰';
-        const dial = row.getAttribute('data-dial') || '+92';
-        signupWizardState.countryFlag = flag;
-        signupWizardState.countryDial = dial;
-        document.getElementById('selectedCountryFlag').textContent = flag;
-        document.getElementById('selectedCountryDial').textContent = dial;
-        document.getElementById('countryCodeDropdown').classList.add('hidden');
-      });
+  const hasEmailJsConfig = Boolean(
+    window.emailjs &&
+    typeof EMAILJS_CONFIG !== 'undefined' &&
+    EMAILJS_CONFIG &&
+    EMAILJS_CONFIG.serviceId &&
+    EMAILJS_CONFIG.templateId &&
+    EMAILJS_CONFIG.publicKey
+  );
 
-      document.getElementById('openEmailSignupBoxBtn').addEventListener('click', () => {
-        document.getElementById('emailSignupExpandBox').classList.remove('hidden');
-        document.getElementById('signupEmail').focus();
-      });
+  if (!hasEmailJsConfig) {
+    if (otpNoticeEl) {
+      otpNoticeEl.textContent = `Enter the 6-digit code sent to ${safeDraft.email || ''}. Code: ${generatedOtpCode}`;
+    }
+    if (typeof showNotice === 'function') {
+      showNotice('OTP Code', `Gmail: ${safeDraft.email || ''} | Code: ${generatedOtpCode}`, 15000, 'info');
+    }
+    return;
+  }
 
-      function finalizeNewAccountCreation(draft) {
-        accountsRegistry = loadAccountsRegistry();
-        const primaryKey = normalizeEmail(draft.email || (draft.fullMobile ? draft.fullMobile + '@mobile.greatbook' : 'user' + Date.now() + '@gmail.com'));
-        currentUser = makeUserRecord({
-          id: 'u-' + Date.now(),
-          name: draft.fullName,
-          email: primaryKey,
-          mobile: draft.fullMobile || '',
-          password: draft.password,
-          dob: draft.dob,
-          gender: draft.gender,
-          policyAcceptedAt: draft.policyAcceptedAt || new Date().toISOString(),
-          contactsAllowed: Boolean(draft.contactsAllowed),
-          rememberLogin: Boolean(draft.rememberLogin)
-        });
-        viewedProfileEmail = '';
-        generatedOtpCode = '';
-        otpExpiresAt = 0;
-        persistAccount();
-        enterApp();
+  const templateParams = {
+    to_email: safeDraft.email || '',
+    email: safeDraft.email || '',
+    to_name: safeDraft.fullName || '',
+    user_name: safeDraft.fullName || '',
+    otp_code: generatedOtpCode,
+    otp: generatedOtpCode,
+    passcode: generatedOtpCode,
+    code: generatedOtpCode
+  };
+
+  try {
+    await window.emailjs.send(
+      EMAILJS_CONFIG.serviceId,
+      EMAILJS_CONFIG.templateId,
+      templateParams,
+      { publicKey: EMAILJS_CONFIG.publicKey }
+    );
+    if (otpNoticeEl) {
+      otpNoticeEl.textContent = `We sent a 6-digit confirmation code to ${safeDraft.email || ''}. Paste it below and tap Verify the code.`;
+    }
+    if (typeof showNotice === 'function') {
+      showNotice('OTP Sent', `6-digit verification code sent to ${safeDraft.email || ''}.`, 9000, 'success');
+    }
+  } catch (err) {
+    const errDetail = (err && (err.text || err.message)) ? String(err.text || err.message) : 'EmailJS send error';
+    if (otpNoticeEl) {
+      otpNoticeEl.textContent = `Fallback OTP for ${safeDraft.email || ''}: ${generatedOtpCode}`;
+    }
+    if (typeof showNotice === 'function') {
+      showNotice('OTP Fallback Code', `${errDetail} | Enter code: ${generatedOtpCode}`, 15000, 'error');
+    }
+  }
+}
+
+const sendGmailOtpBtn = document.getElementById('sendGmailOtpBtn');
+if (sendGmailOtpBtn) {
+  sendGmailOtpBtn.addEventListener('click', async () => {
+    const emailInp = document.getElementById('signupEmail');
+    const rawEmail = emailInp ? emailInp.value : '';
+    const email = (typeof normalizeEmail === 'function') ? normalizeEmail(rawEmail) : String(rawEmail || '').trim().toLowerCase();
+    const validGmail = (typeof isValidGmailAddress === 'function') ? isValidGmailAddress(email) : email.endsWith('@gmail.com');
+
+    if (!validGmail) {
+      if (typeof showNotice === 'function') {
+        showNotice('Valid Gmail Required', 'Please enter a valid @gmail.com address.', 6000, 'error');
       }
+      return;
+    }
 
-      document.getElementById('mobileStepNextBtn').addEventListener('click', () => {
-        const rawNum = document.getElementById('signupMobileInput').value.trim().replace(/\s+/g, '');
-        if (!rawNum || rawNum.length < 6) {
-          showNotice('Mobile Number Required', 'Enter your mobile number or tap Sign up with Email.', 5000, 'error');
-          return;
-        }
-        signupWizardState.mobileNumber = rawNum;
-        signupWizardState.fullMobile = `${signupWizardState.countryDial} ${rawNum}`;
-        finalizeNewAccountCreation(signupWizardState);
-      });
-
-      async function sendEmailJsOtpCode(draft, isResend = false) {
-        generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
-        otpExpiresAt = Date.now() + 10 * 60 * 1000;
-
-        const actionText = isResend ? 'Resending' : 'Sending';
-        document.getElementById('otpSentToNotice').textContent = `${actionText} 6-digit OTP to ${draft.email}...`;
-        setAuthLiveStatus(`${actionText} 6-digit OTP to ${draft.email}...`, 'info');
-
-        if (!window.emailjs || !EMAILJS_CONFIG.serviceId || !EMAILJS_CONFIG.templateId || !EMAILJS_CONFIG.publicKey) {
-          document.getElementById('otpSentToNotice').textContent = `Enter the 6-digit code sent to ${draft.email}. Code: ${generatedOtpCode}`;
-          showNotice('OTP Code', `Gmail: ${draft.email} | Code: ${generatedOtpCode}`, 15000, 'info');
-          return;
-        }
-
-        const templateParams = {
-          to_email: draft.email,
-          email: draft.email,
-          to_name: draft.fullName,
-          user_name: draft.fullName,
-          otp_code: generatedOtpCode,
-          otp: generatedOtpCode,
-          passcode: generatedOtpCode,
-          code: generatedOtpCode
-        };
-
-        try {
-          await window.emailjs.send(
-            EMAILJS_CONFIG.serviceId,
-            EMAILJS_CONFIG.templateId,
-            templateParams,
-            { publicKey: EMAILJS_CONFIG.publicKey }
-          );
-          document.getElementById('otpSentToNotice').textContent = `We sent a 6-digit confirmation code to ${draft.email}. Paste it below and tap Verify the code.`;
-          showNotice('OTP Sent', `6-digit verification code sent to ${draft.email}.`, 9000, 'success');
-        } catch (err) {
-          const errDetail = (err && (err.text || err.message)) ? String(err.text || err.message) : 'EmailJS send error';
-          document.getElementById('otpSentToNotice').textContent = `Fallback OTP for ${draft.email}: ${generatedOtpCode}`;
-          showNotice('OTP Fallback Code', `${errDetail} | Enter code: ${generatedOtpCode}`, 15000, 'error');
-        }
-      }
-
-      document.getElementById('sendGmailOtpBtn').addEventListener('click', async () => {
-        const sendBtn = document.getElementById('sendGmailOtpBtn');
-        const email = normalizeEmail(document.getElementById('signupEmail').value);
-        if (!isValidGmailAddress(email)) {
-          showNotice('Valid Gmail Required', 'Please enter a valid @gmail.com address.', 6000, 'error');
-          return;
-        }
-        const rawNum = document.getElementById('signupMobileInput').value.trim().replace(/\s+/g, '');
-        if (rawNum) {
-          signupWizardState.mobileNumber = rawNum;
-          signupWizardState.fullMobile = `${signupWizardState.countryDial} ${rawNum}`;
-        }
+    const mobileInp = document.getElementById('signupMobileInput');
+    const rawNum = mobileInp ? mobileInp.value.trim().replace(/\s+/g, '') : '';
+    if (rawNum) {
+      signupWizardState.mobileNumber = rawNum;
+      signupWizardState.fullMobile = `${signupWizardState.countryDial} ${rawNum}`;
+    }
+  });
+}
         signupWizardState.email = email;
 
-        sendBtn.disabled = true;
-        try {
-          document.getElementById('signupOtpCodeInput').value = '';
-          showAuthStep('otp');
-          await sendEmailJsOtpCode(signupWizardState, false);
-        } finally {
-          sendBtn.disabled = false;
-        }
-      });
+const sendBtn = document.getElementById('sendGmailOtpBtn');
+if (sendBtn) sendBtn.disabled = true;
+try {
+  const otpInp = document.getElementById('signupOtpCodeInput');
+  if (otpInp) otpInp.value = '';
+  if (typeof showAuthStep === 'function') showAuthStep('otp');
+  if (typeof sendEmailJsOtpCode === 'function') {
+    await sendEmailJsOtpCode(signupWizardState, false);
+  }
+} finally {
+  if (sendBtn) sendBtn.disabled = false;
+}
 
-      document.getElementById('resendOtpBtn').addEventListener('click', async () => {
-        if (!signupWizardState.email) { showAuthStep('contact'); return; }
-        const btn = document.getElementById('resendOtpBtn');
-        btn.disabled = true;
-        try { await sendEmailJsOtpCode(signupWizardState, true); } finally { btn.disabled = false; }
-      });
-
-      document.getElementById('verifyOtpAndCreateBtn').addEventListener('click', () => {
-        const enteredCode = document.getElementById('signupOtpCodeInput').value.trim();
-        if (!/^\d{6}$/.test(enteredCode)) { showNotice('Invalid Code', 'Please paste the 6-digit code.', 6000, 'error'); return; }
-        if (!generatedOtpCode || Date.now() > otpExpiresAt) { showNotice('Code Expired', 'Tap Resend 6-Digit Code for a fresh OTP.', 7000, 'error'); return; }
-        if (enteredCode !== generatedOtpCode) { showNotice('Code Mismatch', 'The 6-digit OTP entered does not match.', 7000, 'error'); return; }
-        finalizeNewAccountCreation(signupWizardState);
-      });
-
-      document.getElementById('loginSubmitBtn').addEventListener('click', () => {
-        accountsRegistry = loadAccountsRegistry();
-        const identifier = document.getElementById('loginEmail').value.trim();
-        const pass = document.getElementById('loginPass').value.trim();
-        if (!identifier || !pass) { showNotice('Sign In Failed', 'Enter your Gmail/Mobile and password.', 6000, 'error'); return; }
-
-        const normId = normalizeEmail(identifier);
-        let acc = accountsRegistry[normId];
-        if (!acc) {
-          acc = Object.values(accountsRegistry || {}).find(item =>
-            item && (normalizeEmail(item.email) === normId || String(item.mobile || '').replace(/\s+/g, '') === identifier.replace(/\s+/g, ''))
-          );
-        }
-
-        if (!acc || (acc.password && acc.password !== pass)) {
-          showNotice('Sign In Failed', 'Account not found or wrong password.', 6000, 'error');
-          return;
-        }
-        currentUser = makeUserRecord(acc);
-        viewedProfileEmail = '';
-        persistAccount();
-        enterApp();
-      });
-
-      document.getElementById('headerLogoutBtn').addEventListener('click', () => {
-        persistAllPermanentData();
-        clearActiveSessionOnly();
-        currentUser = makeUserRecord();
-        viewedProfileEmail = '';
-        document.getElementById('mainApp').classList.add('hidden');
-        document.getElementById('authScreen').classList.remove('hidden');
-        setAuthLiveStatus('Logged out safely. Your User ID, Posts, Pages, and Groups remain permanently saved.', 'success');
-        showAuthStep('welcome');
-      });
-
-      document.getElementById('deleteMyAccountBtn').addEventListener('click', () => {
-        openDeleteConfirmModal(
-          'account',
-          ensureActiveAccountEmail(),
-          'Delete Your Account Permanently?',
-          'This will permanently remove your user account and stored profile data.'
-        );
-      });
-
-      /* OFFICE FONT SIZE */
-      function setOfficeFontSize(prefix, pxVal) {
-        const clamped = Math.max(14, Math.min(42, Number(pxVal) || 18));
-        if (prefix === 'studio') {
-          studioFontSizePx = clamped;
-          const ta = document.getElementById('studioPostTextarea');
-          const slider = document.getElementById('studioSizeRangeInput');
-          const badge = document.getElementById('studioSizePxBadge');
-          if (ta) ta.style.fontSize = clamped + 'px';
-          if (slider) slider.value = String(clamped);
-          if (badge) badge.textContent = clamped + 'px';
-        } else if (prefix === 'page') {
-          pageComposerStyle.fontSize = clamped + 'px';
-          const slider = document.getElementById('pageSizeRangeInput');
-          const badge = document.getElementById('pageSizePxBadge');
-          if (slider) slider.value = String(clamped);
-          if (badge) badge.textContent = clamped + 'px';
-          applyEntityComposerStyle('page');
-        } else if (prefix === 'group') {
-          groupComposerStyle.fontSize = clamped + 'px';
-          const slider = document.getElementById('groupSizeRangeInput');
-          const badge = document.getElementById('groupSizePxBadge');
-          if (slider) slider.value = String(clamped);
-          if (badge) badge.textContent = clamped + 'px';
-          applyEntityComposerStyle('group');
-        }
+const resendOtpBtn = document.getElementById('resendOtpBtn');
+if (resendOtpBtn) {
+  resendOtpBtn.addEventListener('click', async () => {
+    if (!signupWizardState.email) {
+      if (typeof showAuthStep === 'function') showAuthStep('contact');
+      return;
+    }
+    resendOtpBtn.disabled = true;
+    try {
+      if (typeof sendEmailJsOtpCode === 'function') {
+        await sendEmailJsOtpCode(signupWizardState, true);
       }
+    } finally {
+      resendOtpBtn.disabled = false;
+    }
+  });
+}
 
-      document.getElementById('studioSizeDecBtn').addEventListener('click', () => setOfficeFontSize('studio', studioFontSizePx - 2));
-      document.getElementById('studioSizeIncBtn').addEventListener('click', () => setOfficeFontSize('studio', studioFontSizePx + 2));
-      document.getElementById('studioSizeRangeInput').addEventListener('input', e => setOfficeFontSize('studio', e.target.value));
+const verifyOtpAndCreateBtn = document.getElementById('verifyOtpAndCreateBtn');
+if (verifyOtpAndCreateBtn) {
+  verifyOtpAndCreateBtn.addEventListener('click', () => {
+    const otpInp = document.getElementById('signupOtpCodeInput');
+    const enteredCode = otpInp ? otpInp.value.trim() : '';
+    if (!/^\d{6}$/.test(enteredCode)) {
+      if (typeof showNotice === 'function') {
+        showNotice('Invalid Code', 'Please paste the 6-digit code.', 6000, 'error');
+      }
+      return;
+    }
+    if (!generatedOtpCode || Date.now() > otpExpiresAt) {
+      if (typeof showNotice === 'function') {
+        showNotice('Code Expired', 'Tap Resend 6-Digit Code for a fresh OTP.', 7000, 'error');
+      }
+      return;
+    }
+    if (enteredCode !== generatedOtpCode) {
+      if (typeof showNotice === 'function') {
+        showNotice('Code Mismatch', 'The 6-digit OTP entered does not match.', 7000, 'error');
+      }
+      return;
+    }
+    if (typeof finalizeNewAccountCreation === 'function') {
+      finalizeNewAccountCreation(signupWizardState);
+    }
+  });
+}
 
-      document.getElementById('pageSizeDecBtn').addEventListener('click', () => setOfficeFontSize('page', parseInt(pageComposerStyle.fontSize, 10) - 2));
-      document.getElementById('pageSizeIncBtn').addEventListener('click', () => setOfficeFontSize('page', parseInt(pageComposerStyle.fontSize, 10) + 2));
-      document.getElementById('pageSizeRangeInput').addEventListener('input', e => setOfficeFontSize('page', e.target.value));
+const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+if (loginSubmitBtn) {
+  loginSubmitBtn.addEventListener('click', () => {
+    accountsRegistry = (typeof loadAccountsRegistry === 'function') ? loadAccountsRegistry() : (accountsRegistry || {});
+    const emailInp = document.getElementById('loginEmail');
+    const passInp = document.getElementById('loginPass');
+    const identifier = emailInp ? emailInp.value.trim() : '';
+    const pass = passInp ? passInp.value.trim() : '';
+    if (!identifier || !pass) {
+      if (typeof showNotice === 'function') {
+        showNotice('Sign In Failed', 'Enter your Gmail/Mobile and password.', 6000, 'error');
+      }
+      return;
+    }
 
-      document.getElementById('groupSizeDecBtn').addEventListener('click', () => setOfficeFontSize('group', parseInt(groupComposerStyle.fontSize, 10) - 2));
-      document.getElementById('groupSizeIncBtn').addEventListener('click', () => setOfficeFontSize('group', parseInt(groupComposerStyle.fontSize, 10) + 2));
-      document.getElementById('groupSizeRangeInput').addEventListener('input', e => setOfficeFontSize('group', e.target.value));
+    const normId = (typeof normalizeEmail === 'function') ? normalizeEmail(identifier) : identifier.toLowerCase();
+    let acc = accountsRegistry[normId];
+    if (!acc) {
+      acc = Object.values(accountsRegistry || {}).find(item => {
+        if (!item) return false;
+        const itemEmail = (typeof normalizeEmail === 'function') ? normalizeEmail(item.email) : String(item.email || '').toLowerCase();
+        const itemMobile = String(item.mobile || '').replace(/\s+/g, '');
+        return itemEmail === normId || itemMobile === identifier.replace(/\s+/g, '');
+      });
+    }
 
-      /* POPUP PHOTO EDITOR */
+    if (!acc || (acc.password && acc.password !== pass)) {
+      if (typeof showNotice === 'function') {
+        showNotice('Sign In Failed', 'Account not found or wrong password.', 6000, 'error');
+      }
+      return;
+    }
+  });
+}
+        currentUser = (typeof makeUserRecord === 'function') ? makeUserRecord(acc) : acc;
+viewedProfileEmail = '';
+if (typeof persistAccount === 'function') persistAccount();
+if (typeof enterApp === 'function') enterApp();
+
+const headerLogoutBtn = document.getElementById('headerLogoutBtn');
+if (headerLogoutBtn) {
+  headerLogoutBtn.addEventListener('click', () => {
+    if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+    if (typeof clearActiveSessionOnly === 'function') clearActiveSessionOnly();
+    currentUser = (typeof makeUserRecord === 'function') ? makeUserRecord() : {};
+    viewedProfileEmail = '';
+
+    const mainAppEl = document.getElementById('mainApp');
+    const authScreenEl = document.getElementById('authScreen');
+    if (mainAppEl) mainAppEl.classList.add('hidden');
+    if (authScreenEl) authScreenEl.classList.remove('hidden');
+
+    if (typeof setAuthLiveStatus === 'function') {
+      setAuthLiveStatus('Logged out safely. Your User ID, Posts, Pages, and Groups remain permanently saved.', 'success');
+    }
+    if (typeof showAuthStep === 'function') showAuthStep('welcome');
+  });
+}
+
+const deleteMyAccountBtn = document.getElementById('deleteMyAccountBtn');
+if (deleteMyAccountBtn) {
+  deleteMyAccountBtn.addEventListener('click', () => {
+    if (typeof openDeleteConfirmModal === 'function') {
+      const activeEmail = (typeof ensureActiveAccountEmail === 'function') ? ensureActiveAccountEmail() : '';
+      openDeleteConfirmModal(
+        'account',
+        activeEmail,
+        'Delete Your Account Permanently?',
+        'This will permanently remove your user account and stored profile data.'
+      );
+    }
+  });
+}
+
+/* OFFICE FONT SIZE */
+function setOfficeFontSize(prefix, pxVal) {
+  const clamped = Math.max(14, Math.min(42, Number(pxVal) || 18));
+  if (prefix === 'studio') {
+    studioFontSizePx = clamped;
+    const ta = document.getElementById('studioPostTextarea');
+    const slider = document.getElementById('studioSizeRangeInput');
+    const badge = document.getElementById('studioSizePxBadge');
+    if (ta) ta.style.fontSize = clamped + 'px';
+    if (slider) slider.value = String(clamped);
+    if (badge) badge.textContent = clamped + 'px';
+  } else if (prefix === 'page') {
+    if (pageComposerStyle && typeof pageComposerStyle === 'object') {
+      pageComposerStyle.fontSize = clamped + 'px';
+    }
+    const slider = document.getElementById('pageSizeRangeInput');
+    const badge = document.getElementById('pageSizePxBadge');
+    if (slider) slider.value = String(clamped);
+    if (badge) badge.textContent = clamped + 'px';
+    if (typeof applyEntityComposerStyle === 'function') {
+      applyEntityComposerStyle('page');
+    }
+  } else if (prefix === 'group') {
+    if (groupComposerStyle && typeof groupComposerStyle === 'object') {
+      groupComposerStyle.fontSize = clamped + 'px';
+    }
+    const slider = document.getElementById('groupSizeRangeInput');
+    const badge = document.getElementById('groupSizePxBadge');
+    if (slider) slider.value = String(clamped);
+    if (badge) badge.textContent = clamped + 'px';
+    if (typeof applyEntityComposerStyle === 'function') {
+      applyEntityComposerStyle('group');
+    }
+  }
+}
+
+      const studioSizeDecBtn = document.getElementById('studioSizeDecBtn');
+if (studioSizeDecBtn) {
+  studioSizeDecBtn.addEventListener('click', () => {
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('studio', studioFontSizePx - 2);
+  });
+}
+
+const studioSizeIncBtn = document.getElementById('studioSizeIncBtn');
+if (studioSizeIncBtn) {
+  studioSizeIncBtn.addEventListener('click', () => {
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('studio', studioFontSizePx + 2);
+  });
+}
+
+const studioSizeRangeInput = document.getElementById('studioSizeRangeInput');
+if (studioSizeRangeInput) {
+  studioSizeRangeInput.addEventListener('input', e => {
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('studio', e.target ? e.target.value : 18);
+  });
+}
+
+const pageSizeDecBtn = document.getElementById('pageSizeDecBtn');
+if (pageSizeDecBtn) {
+  pageSizeDecBtn.addEventListener('click', () => {
+    const currentPx = parseInt((pageComposerStyle && pageComposerStyle.fontSize) || '18px', 10) || 18;
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('page', currentPx - 2);
+  });
+}
+
+const pageSizeIncBtn = document.getElementById('pageSizeIncBtn');
+if (pageSizeIncBtn) {
+  pageSizeIncBtn.addEventListener('click', () => {
+    const currentPx = parseInt((pageComposerStyle && pageComposerStyle.fontSize) || '18px', 10) || 18;
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('page', currentPx + 2);
+  });
+}
+
+const pageSizeRangeInput = document.getElementById('pageSizeRangeInput');
+if (pageSizeRangeInput) {
+  pageSizeRangeInput.addEventListener('input', e => {
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('page', e.target ? e.target.value : 18);
+  });
+}
+
+const groupSizeDecBtn = document.getElementById('groupSizeDecBtn');
+if (groupSizeDecBtn) {
+  groupSizeDecBtn.addEventListener('click', () => {
+    const currentPx = parseInt((groupComposerStyle && groupComposerStyle.fontSize) || '18px', 10) || 18;
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('group', currentPx - 2);
+  });
+}
+
+const groupSizeIncBtn = document.getElementById('groupSizeIncBtn');
+if (groupSizeIncBtn) {
+  groupSizeIncBtn.addEventListener('click', () => {
+    const currentPx = parseInt((groupComposerStyle && groupComposerStyle.fontSize) || '18px', 10) || 18;
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('group', currentPx + 2);
+  });
+}
+
+const groupSizeRangeInput = document.getElementById('groupSizeRangeInput');
+if (groupSizeRangeInput) {
+  groupSizeRangeInput.addEventListener('input', e => {
+    if (typeof setOfficeFontSize === 'function') setOfficeFontSize('group', e.target ? e.target.value : 18);
+  });
+}
+
+/* POPUP PHOTO EDITOR */
       const photoPopupModal = document.getElementById('photoEditorPopupModal');
-      const photoEditorStage = document.getElementById('photoEditorStage');
-      const photoEditorImg = document.getElementById('photoEditorSourceImg');
-      const photoCropBox = document.getElementById('photoCropBox');
-      const photoDraggableTextEl = document.getElementById('photoDraggableTextEl');
+const photoEditorStage = document.getElementById('photoEditorStage');
+const photoEditorImg = document.getElementById('photoEditorSourceImg');
+const photoCropBox = document.getElementById('photoCropBox');
+const photoDraggableTextEl = document.getElementById('photoDraggableTextEl');
 
-      function syncPhotoPopupVisuals() {
-        const bright = document.getElementById('photoBrightnessRange').value || 100;
-        const contrast = document.getElementById('photoContrastRange').value || 100;
-        const rotBadge = document.getElementById('photoRotationAngleBadge');
+function syncPhotoPopupVisuals() {
+  const brightEl = document.getElementById('photoBrightnessRange');
+  const contrastEl = document.getElementById('photoContrastRange');
+  const bright = (brightEl && brightEl.value) || 100;
+  const contrast = (contrastEl && contrastEl.value) || 100;
+  const rotBadge = document.getElementById('photoRotationAngleBadge');
 
-        if (photoEditorImg) {
-          photoEditorImg.style.filter = `brightness(${bright}%) contrast(${contrast}%)`;
-          photoEditorImg.style.transform = `rotate(${photoRotationDeg}deg)`;
-        }
-        if (rotBadge) rotBadge.textContent = `${photoRotationDeg}°`;
+  if (photoEditorImg) {
+    photoEditorImg.style.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+    photoEditorImg.style.transform = `rotate(${photoRotationDeg}deg)`;
+  }
+  if (rotBadge) rotBadge.textContent = `${photoRotationDeg}°`;
 
-        if (photoCropBox) {
-          photoCropBox.style.left = (cropBoxRect.left * 100) + '%';
-          photoCropBox.style.top = (cropBoxRect.top * 100) + '%';
-          photoCropBox.style.width = (cropBoxRect.width * 100) + '%';
-          photoCropBox.style.height = (cropBoxRect.height * 100) + '%';
-        }
+  if (photoCropBox && cropBoxRect) {
+    photoCropBox.style.left = (cropBoxRect.left * 100) + '%';
+    photoCropBox.style.top = (cropBoxRect.top * 100) + '%';
+    photoCropBox.style.width = (cropBoxRect.width * 100) + '%';
+    photoCropBox.style.height = (cropBoxRect.height * 100) + '%';
+  }
 
-        const txt = document.getElementById('photoOverlayTextInput').value;
-        const sizeVal = Math.max(14, Math.min(84, Number(document.getElementById('photoOverlaySizeInput').value) || 26));
-        const colorVal = document.getElementById('photoOverlayColorInput').value || '#ffffff';
+  const textInp = document.getElementById('photoOverlayTextInput');
+  const sizeInp = document.getElementById('photoOverlaySizeInput');
+  const colorInp = document.getElementById('photoOverlayColorInput');
+  const txt = textInp ? textInp.value : '';
+  const sizeVal = Math.max(14, Math.min(84, Number(sizeInp && sizeInp.value) || 26));
+  const colorVal = (colorInp && colorInp.value) || '#ffffff';
 
-        if (txt && txt.trim()) {
-          photoDraggableTextEl.classList.remove('hidden');
-          photoDraggableTextEl.textContent = txt;
-          photoDraggableTextEl.style.fontSize = sizeVal + 'px';
-          photoDraggableTextEl.style.color = colorVal;
-          photoDraggableTextEl.style.left = (textPosNorm.x * 100) + '%';
-          photoDraggableTextEl.style.top = (textPosNorm.y * 100) + '%';
-        } else {
-          photoDraggableTextEl.classList.add('hidden');
-        }
-      }
+  if (photoDraggableTextEl && textPosNorm) {
+    if (txt && txt.trim()) {
+      photoDraggableTextEl.classList.remove('hidden');
+      photoDraggableTextEl.textContent = txt;
+      photoDraggableTextEl.style.fontSize = sizeVal + 'px';
+      photoDraggableTextEl.style.color = colorVal;
+      photoDraggableTextEl.style.left = (textPosNorm.x * 100) + '%';
+      photoDraggableTextEl.style.top = (textPosNorm.y * 100) + '%';
+    } else {
+      photoDraggableTextEl.classList.add('hidden');
+    }
+  }
+}
 
-      function openPhotoEditorPopup(dataUrl, targetComposer = 'studio', replaceIdx = -1) {
-        if (!dataUrl || !dataUrl.startsWith('data:image/')) return;
-        photoEditorTargetComposer = targetComposer;
-        photoEditorReplaceIndex = replaceIdx;
-        photoRotationDeg = 0;
-        cropBoxRect = { left: 0.08, top: 0.08, width: 0.84, height: 0.84 };
-        textPosNorm = { x: 0.5, y: 0.74 };
+function openPhotoEditorPopup(dataUrl, targetComposer = 'studio', replaceIdx = -1) {
+  if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) return;
+  photoEditorTargetComposer = targetComposer;
+  photoEditorReplaceIndex = replaceIdx;
+  photoRotationDeg = 0;
+  cropBoxRect = { left: 0.08, top: 0.08, width: 0.84, height: 0.84 };
+  textPosNorm = { x: 0.5, y: 0.74 };
 
-        document.getElementById('photoBrightnessRange').value = '100';
-        document.getElementById('photoContrastRange').value = '100';
-        document.getElementById('photoOverlayTextInput').value = '';
-        document.getElementById('photoOverlaySizeInput').value = '26';
-        document.getElementById('photoOverlayColorInput').value = '#ffffff';
+  const brightEl = document.getElementById('photoBrightnessRange');
+  const contrastEl = document.getElementById('photoContrastRange');
+  const textInp = document.getElementById('photoOverlayTextInput');
+  const sizeInp = document.getElementById('photoOverlaySizeInput');
+  const colorInp = document.getElementById('photoOverlayColorInput');
 
-        photoEditorImg.src = dataUrl;
-        photoEditorImg.onload = () => syncPhotoPopupVisuals();
-        syncPhotoPopupVisuals();
-        photoPopupModal.classList.remove('hidden');
-      }
+  if (brightEl) brightEl.value = '100';
+  if (contrastEl) contrastEl.value = '100';
+  if (textInp) textInp.value = '';
+  if (sizeInp) sizeInp.value = '26';
+  if (colorInp) colorInp.value = '#ffffff';
+
+  if (photoEditorImg) {
+    photoEditorImg.src = dataUrl;
+    photoEditorImg.onload = () => syncPhotoPopupVisuals();
+  }
+  syncPhotoPopupVisuals();
+  if (photoPopupModal) photoPopupModal.classList.remove('hidden');
+}
 
       function getPointerClientXY(ev) {
-        if (ev.touches && ev.touches[0]) return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
-        return { x: ev.clientX, y: ev.clientY };
-      }
+  if (!ev) return { x: 0, y: 0 };
+  if (ev.touches && ev.touches[0]) {
+    return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+  }
+  if (ev.changedTouches && ev.changedTouches[0]) {
+    return { x: ev.changedTouches[0].clientX, y: ev.changedTouches[0].clientY };
+  }
+  return { x: ev.clientX || 0, y: ev.clientY || 0 };
+}
 
-      photoCropBox.addEventListener('mousedown', e => {
-        e.preventDefault();
-        draggingCropBox = true;
-        const pt = getPointerClientXY(e);
-        cropDragStart = { x: pt.x, y: pt.y, left: cropBoxRect.left, top: cropBoxRect.top };
-      });
-      photoCropBox.addEventListener('touchstart', e => {
-        draggingCropBox = true;
-        const pt = getPointerClientXY(e);
-        cropDragStart = { x: pt.x, y: pt.y, left: cropBoxRect.left, top: cropBoxRect.top };
-      }, { passive: true });
+if (photoCropBox) {
+  photoCropBox.addEventListener('mousedown', e => {
+    e.preventDefault();
+    draggingCropBox = true;
+    const pt = getPointerClientXY(e);
+    cropDragStart = { x: pt.x, y: pt.y, left: cropBoxRect.left, top: cropBoxRect.top };
+  });
+  photoCropBox.addEventListener('touchstart', e => {
+    draggingCropBox = true;
+    const pt = getPointerClientXY(e);
+    cropDragStart = { x: pt.x, y: pt.y, left: cropBoxRect.left, top: cropBoxRect.top };
+  }, { passive: true });
+}
 
-      photoDraggableTextEl.addEventListener('mousedown', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        draggingPhotoText = true;
-        const pt = getPointerClientXY(e);
-        textDragStart = { x: pt.x, y: pt.y, px: textPosNorm.x, py: textPosNorm.y };
-      });
-      photoDraggableTextEl.addEventListener('touchstart', e => {
-        e.stopPropagation();
-        draggingPhotoText = true;
-        const pt = getPointerClientXY(e);
-        textDragStart = { x: pt.x, y: pt.y, px: textPosNorm.x, py: textPosNorm.y };
-      }, { passive: true });
+if (photoDraggableTextEl) {
+  photoDraggableTextEl.addEventListener('mousedown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    draggingPhotoText = true;
+    const pt = getPointerClientXY(e);
+    textDragStart = { x: pt.x, y: pt.y, px: textPosNorm.x, py: textPosNorm.y };
+  });
+  photoDraggableTextEl.addEventListener('touchstart', e => {
+    e.stopPropagation();
+    draggingPhotoText = true;
+    const pt = getPointerClientXY(e);
+    textDragStart = { x: pt.x, y: pt.y, px: textPosNorm.x, py: textPosNorm.y };
+  }, { passive: true });
+}
 
-      function onPhotoEditorPointerMove(ev) {
-        if (!draggingCropBox && !draggingPhotoText) return;
-        const rect = photoEditorStage.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const pt = getPointerClientXY(ev);
+function onPhotoEditorPointerMove(ev) {
+  if (!draggingCropBox && !draggingPhotoText) return;
+  if (!photoEditorStage) return;
+  const rect = photoEditorStage.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const pt = getPointerClientXY(ev);
 
-        if (draggingCropBox) {
-          const dx = (pt.x - cropDragStart.x) / rect.width;
-          const dy = (pt.y - cropDragStart.y) / rect.height;
-          cropBoxRect.left = Math.max(0, Math.min(1 - cropBoxRect.width, cropDragStart.left + dx));
-          cropBoxRect.top = Math.max(0, Math.min(1 - cropBoxRect.height, cropDragStart.top + dy));
-          syncPhotoPopupVisuals();
-        } else if (draggingPhotoText) {
-          const dx = (pt.x - textDragStart.x) / rect.width;
-          const dy = (pt.y - textDragStart.y) / rect.height;
-          textPosNorm.x = Math.max(0.08, Math.min(0.92, textDragStart.px + dx));
-          textPosNorm.y = Math.max(0.08, Math.min(0.92, textDragStart.py + dy));
-          syncPhotoPopupVisuals();
-        }
-      }
+  if (draggingCropBox) {
+    const dx = (pt.x - cropDragStart.x) / rect.width;
+    const dy = (pt.y - cropDragStart.y) / rect.height;
+    cropBoxRect.left = Math.max(0, Math.min(1 - cropBoxRect.width, cropDragStart.left + dx));
+    cropBoxRect.top = Math.max(0, Math.min(1 - cropBoxRect.height, cropDragStart.top + dy));
+    if (typeof syncPhotoPopupVisuals === 'function') syncPhotoPopupVisuals();
+  } else if (draggingPhotoText) {
+    const dx = (pt.x - textDragStart.x) / rect.width;
+    const dy = (pt.y - textDragStart.y) / rect.height;
+    textPosNorm.x = Math.max(0.08, Math.min(0.92, textDragStart.px + dx));
+    textPosNorm.y = Math.max(0.08, Math.min(0.92, textDragStart.py + dy));
+    if (typeof syncPhotoPopupVisuals === 'function') syncPhotoPopupVisuals();
+  }
+}
 
-      function onPhotoEditorPointerUp() {
+function onPhotoEditorPointerUp() {
         draggingCropBox = false;
         draggingPhotoText = false;
       }
@@ -5011,237 +5496,335 @@
       });
 
       /* HOME SETTINGS & PROFILE SETTINGS DRAWER */
-      function syncHomeProfileSettingsUI() {
-        const defPriv = document.getElementById('homeSettingsDefaultPrivacySelect');
-        const photoPriv = document.getElementById('homeSettingsPhotoPrivacySelect');
-        const friendsPriv = document.getElementById('homeSettingsFriendsPrivacySelect');
-        const lockBtn = document.getElementById('homeToggleProfileLockBtn');
-        const lockBadge = document.getElementById('profileLockPillBadge');
-        const friendsTag = document.getElementById('profileFriendsPrivacyTag');
+function syncHomeProfileSettingsUI() {
+  const user = (currentUser && typeof currentUser === 'object') ? currentUser : {};
+  const defPriv = document.getElementById('homeSettingsDefaultPrivacySelect');
+  const photoPriv = document.getElementById('homeSettingsPhotoPrivacySelect');
+  const friendsPriv = document.getElementById('homeSettingsFriendsPrivacySelect');
+  const lockBtn = document.getElementById('homeToggleProfileLockBtn');
+  const lockBadge = document.getElementById('profileLockPillBadge');
+  const friendsTag = document.getElementById('profileFriendsPrivacyTag');
 
-        if (defPriv) defPriv.value = activePrivacy || 'public';
-        if (photoPriv) photoPriv.value = currentUser.avatarPrivacy || 'public';
-        if (friendsPriv) friendsPriv.value = currentUser.friendsListPrivacy || 'public';
+  if (defPriv) defPriv.value = (typeof activePrivacy !== 'undefined' && activePrivacy) ? activePrivacy : 'public';
+  if (photoPriv) photoPriv.value = user.avatarPrivacy || 'public';
+  if (friendsPriv) friendsPriv.value = user.friendsListPrivacy || 'public';
 
-        const isLocked = Boolean(currentUser.profileLocked);
-        if (lockBtn) lockBtn.textContent = isLocked ? '🔓 Unlock Profile' : '🔒 Lock Profile';
-        if (lockBadge) lockBadge.classList.toggle('hidden', !isLocked);
+  const isLocked = Boolean(user.profileLocked);
+  if (lockBtn) lockBtn.textContent = isLocked ? '🔓 Unlock Profile' : '🔒 Lock Profile';
+  if (lockBadge) lockBadge.classList.toggle('hidden', !isLocked);
 
-        const fLabelMap = { public: 'Public', friends: 'Friends', onlyme: 'Only me' };
-        if (friendsTag) friendsTag.textContent = fLabelMap[currentUser.friendsListPrivacy || 'public'] || 'Public';
-      }
+  const fLabelMap = { public: 'Public', friends: 'Friends', onlyme: 'Only me' };
+  if (friendsTag) friendsTag.textContent = fLabelMap[user.friendsListPrivacy || 'public'] || 'Public';
+}
 
-      document.getElementById('homeTopSettingsToggleBtn').addEventListener('click', () => {
-        syncHomeProfileSettingsUI();
-        document.getElementById('homeTopSettingsDrawer').classList.toggle('hidden');
-      });
+const homeTopSettingsToggleBtn = document.getElementById('homeTopSettingsToggleBtn');
+if (homeTopSettingsToggleBtn) {
+  homeTopSettingsToggleBtn.addEventListener('click', () => {
+    syncHomeProfileSettingsUI();
+    const drawer = document.getElementById('homeTopSettingsDrawer');
+    if (drawer) drawer.classList.toggle('hidden');
+  });
+}
 
-      document.getElementById('leftRailOpenSettingsBtn').addEventListener('click', () => {
-        syncHomeProfileSettingsUI();
-        const drawer = document.getElementById('homeTopSettingsDrawer');
-        drawer.classList.remove('hidden');
-        document.getElementById('homeProfileSettingsSubPanel').classList.remove('hidden');
-        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
+const leftRailOpenSettingsBtn = document.getElementById('leftRailOpenSettingsBtn');
+if (leftRailOpenSettingsBtn) {
+  leftRailOpenSettingsBtn.addEventListener('click', () => {
+    syncHomeProfileSettingsUI();
+    const drawer = document.getElementById('homeTopSettingsDrawer');
+    const subPanel = document.getElementById('homeProfileSettingsSubPanel');
+    if (drawer) {
+      drawer.classList.remove('hidden');
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    if (subPanel) subPanel.classList.remove('hidden');
+  });
+}
 
-      document.getElementById('closeHomeTopSettingsDrawerBtn').addEventListener('click', () => {
-        document.getElementById('homeTopSettingsDrawer').classList.add('hidden');
-      });
+const closeHomeTopSettingsDrawerBtn = document.getElementById('closeHomeTopSettingsDrawerBtn');
+if (closeHomeTopSettingsDrawerBtn) {
+  closeHomeTopSettingsDrawerBtn.addEventListener('click', () => {
+    const drawer = document.getElementById('homeTopSettingsDrawer');
+    if (drawer) drawer.classList.add('hidden');
+  });
+}
 
-      document.getElementById('openHomeProfileSettingsBtn').addEventListener('click', () => {
-        syncHomeProfileSettingsUI();
-        document.getElementById('homeProfileSettingsSubPanel').classList.toggle('hidden');
-      });
+const openHomeProfileSettingsBtn = document.getElementById('openHomeProfileSettingsBtn');
+if (openHomeProfileSettingsBtn) {
+  openHomeProfileSettingsBtn.addEventListener('click', () => {
+    syncHomeProfileSettingsUI();
+    const subPanel = document.getElementById('homeProfileSettingsSubPanel');
+    if (subPanel) subPanel.classList.toggle('hidden');
+  });
+}
 
-      document.getElementById('homeToggleProfileLockBtn').addEventListener('click', () => {
-        currentUser.profileLocked = !Boolean(currentUser.profileLocked);
-        if (currentUser.profileLocked) {
-          currentUser.avatarPrivacy = 'friends';
-          currentUser.friendsListPrivacy = 'friends';
-          activePrivacy = 'friends';
-          savePersistentPrivacy('friends');
-          syncPrivacySelects();
-        }
-        persistAccount();
-        syncHomeProfileSettingsUI();
-        renderUserProfile();
-        showNotice(
-          currentUser.profileLocked ? 'Profile Locked' : 'Profile Unlocked',
-          currentUser.profileLocked
-            ? 'Your profile photos, friends list, and posts are now restricted to Friends.'
-            : 'Your profile is now unlocked.',
-          4500,
-          'success'
-        );
-      });
+const homeToggleProfileLockBtn = document.getElementById('homeToggleProfileLockBtn');
+if (homeToggleProfileLockBtn) {
+  homeToggleProfileLockBtn.addEventListener('click', () => {
+    if (!currentUser || typeof currentUser !== 'object') return;
+    currentUser.profileLocked = !Boolean(currentUser.profileLocked);
+    if (currentUser.profileLocked) {
+      currentUser.avatarPrivacy = 'friends';
+      currentUser.friendsListPrivacy = 'friends';
+      activePrivacy = 'friends';
+      if (typeof savePersistentPrivacy === 'function') savePersistentPrivacy('friends');
+      if (typeof syncPrivacySelects === 'function') syncPrivacySelects();
+    }
+    if (typeof persistAccount === 'function') persistAccount();
+    if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+    syncHomeProfileSettingsUI();
+    if (typeof renderUserProfile === 'function') renderUserProfile();
+    if (typeof showNotice === 'function') {
+      showNotice(
+        currentUser.profileLocked ? 'Profile Locked' : 'Profile Unlocked',
+        currentUser.profileLocked
+          ? 'Your profile photos, friends list, and posts are now restricted to Friends.'
+          : 'Your profile is now unlocked.',
+        4500,
+        'success'
+      );
+    }
+  });
+}
 
-      document.getElementById('saveHomeProfilePrivacyBtn').addEventListener('click', () => {
-        const defVal = document.getElementById('homeSettingsDefaultPrivacySelect').value || 'public';
-        const photoVal = document.getElementById('homeSettingsPhotoPrivacySelect').value || 'public';
-        const friendsVal = document.getElementById('homeSettingsFriendsPrivacySelect').value || 'public';
+const saveHomeProfilePrivacyBtn = document.getElementById('saveHomeProfilePrivacyBtn');
+if (saveHomeProfilePrivacyBtn) {
+  saveHomeProfilePrivacyBtn.addEventListener('click', () => {
+    if (!currentUser || typeof currentUser !== 'object') return;
+    const defSelect = document.getElementById('homeSettingsDefaultPrivacySelect');
+    const photoSelect = document.getElementById('homeSettingsPhotoPrivacySelect');
+    const friendsSelect = document.getElementById('homeSettingsFriendsPrivacySelect');
 
-        activePrivacy = defVal;
-        savePersistentPrivacy(defVal);
-        currentUser.avatarPrivacy = photoVal;
-        currentUser.friendsListPrivacy = friendsVal;
-        persistAccount();
-        syncPrivacySelects();
-        syncHomeProfileSettingsUI();
-        renderUserProfile();
-        document.getElementById('homeTopSettingsDrawer').classList.add('hidden');
-        showNotice('Profile Settings Saved', 'Your privacy settings are permanently saved.', 4500, 'success');
-      });
+    const defVal = (defSelect && defSelect.value) || 'public';
+    const photoVal = (photoSelect && photoSelect.value) || 'public';
+    const friendsVal = (friendsSelect && friendsSelect.value) || 'public';
 
-      document.getElementById('restoreHiddenPostsBtn').addEventListener('click', () => {
-        currentUser.social.hiddenPosts = [];
-        persistAccount();
-        refreshAllPostViews();
-        showNotice('Hidden Posts Restored', 'All hidden posts are visible again.', 4000, 'success');
-      });
+    activePrivacy = defVal;
+    if (typeof savePersistentPrivacy === 'function') savePersistentPrivacy(defVal);
+    currentUser.avatarPrivacy = photoVal;
+    currentUser.friendsListPrivacy = friendsVal;
 
-      /* PROFILE FRIENDS LIST RENDERING */
+    if (typeof persistAccount === 'function') persistAccount();
+    if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+    if (typeof syncPrivacySelects === 'function') syncPrivacySelects();
+    syncHomeProfileSettingsUI();
+    if (typeof renderUserProfile === 'function') renderUserProfile();
+
+    const drawer = document.getElementById('homeTopSettingsDrawer');
+    if (drawer) drawer.classList.add('hidden');
+    if (typeof showNotice === 'function') {
+      showNotice('Profile Settings Saved', 'Your privacy settings are permanently saved.', 4500, 'success');
+    }
+  });
+}
+
+const restoreHiddenPostsBtn = document.getElementById('restoreHiddenPostsBtn');
+if (restoreHiddenPostsBtn) {
+  restoreHiddenPostsBtn.addEventListener('click', () => {
+    if (!currentUser || typeof currentUser !== 'object') return;
+    if (!currentUser.social || typeof currentUser.social !== 'object') {
+      currentUser.social = {};
+    }
+    currentUser.social.hiddenPosts = [];
+    if (typeof persistAccount === 'function') persistAccount();
+    if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+    if (typeof refreshAllPostViews === 'function') refreshAllPostViews();
+    if (typeof showNotice === 'function') {
+      showNotice('Hidden Posts Restored', 'All hidden posts are visible again.', 4000, 'success');
+    }
+  });
+}
+
+/* PROFILE FRIENDS LIST RENDERING */
       function renderProfileFriendsList(targetUserObj, isSelf) {
-        const countEl = document.getElementById('profileFriendsCountSpan');
-        const listEl = document.getElementById('profileFriendsListRow');
-        const tagEl = document.getElementById('profileFriendsPrivacyTag');
-        if (!countEl || !listEl) return;
+  const countEl = document.getElementById('profileFriendsCountSpan');
+  const listEl = document.getElementById('profileFriendsListRow');
+  const tagEl = document.getElementById('profileFriendsPrivacyTag');
+  if (!countEl || !listEl) return;
 
-        const priv = targetUserObj.friendsListPrivacy || 'public';
-        const labelMap = { public: 'Public', friends: 'Friends', onlyme: 'Only me' };
-        if (tagEl) tagEl.textContent = labelMap[priv] || 'Public';
+  const targetUser = (targetUserObj && typeof targetUserObj === 'object') ? targetUserObj : {};
+  const priv = targetUser.friendsListPrivacy || 'public';
+  const labelMap = { public: 'Public', friends: 'Friends', onlyme: 'Only me' };
+  if (tagEl) tagEl.textContent = labelMap[priv] || 'Public';
 
-        const friendEmails = (targetUserObj.social && Array.isArray(targetUserObj.social.friends)) ? targetUserObj.social.friends : [];
-        countEl.textContent = String(friendEmails.length);
+  const friendEmails = (targetUser.social && Array.isArray(targetUser.social.friends))
+    ? targetUser.social.friends
+    : [];
+  countEl.textContent = String(friendEmails.length);
 
-        const me = ensureActiveAccountEmail();
-        const viewerIsFriend = friendEmails.includes(me);
-        const canSeeList = isSelf || (priv === 'public') || (priv === 'friends' && viewerIsFriend);
+  const me = (typeof ensureActiveAccountEmail === 'function') ? ensureActiveAccountEmail() : '';
+  const viewerIsFriend = Boolean(me && friendEmails.includes(me));
+  const canSeeList = Boolean(isSelf) || (priv === 'public') || (priv === 'friends' && viewerIsFriend);
 
-        if (!canSeeList) {
-          listEl.innerHTML = `<span style="font-size:12px;color:var(--gb-text-muted);font-weight:700;">🔒 Friends list is private (${escapeHtml(labelMap[priv] || 'Private')}).</span>`;
-          return;
-        }
+  if (!canSeeList) {
+    const safePrivLabel = (typeof escapeHtml === 'function')
+      ? escapeHtml(labelMap[priv] || 'Private')
+      : (labelMap[priv] || 'Private');
+    listEl.innerHTML = `<span style="font-size:12px;color:var(--gb-text-muted);font-weight:700;">🔒 Friends list is private (${safePrivLabel}).</span>`;
+    return;
+  }
 
-        if (!friendEmails.length) {
-          listEl.innerHTML = `<span style="font-size:12px;color:var(--gb-text-muted);">No friends added yet.</span>`;
-          return;
-        }
+  if (!friendEmails.length) {
+    listEl.innerHTML = `<span style="font-size:12px;color:var(--gb-text-muted);">No friends added yet.</span>`;
+    return;
+  }
 
-        accountsRegistry = loadAccountsRegistry();
-        listEl.innerHTML = friendEmails.map(fem => {
-          const info = resolveUserPhotoAndName(fem, fem);
-          return `
-            <button type="button" data-view-profile="${escapeHtml(fem)}" class="view-member-profile-btn" style="background:#f0f2f5;border:1px solid #cbd5e1;border-radius:10px;padding:6px 9px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;">
-              ${getEntityCircleHtml(info.name, info.photo, 28, 10)}
-              <strong style="font-size:12px;color:#050505;">${escapeHtml(info.name)}</strong>
-            </button>
-          `;
-        }).join('');
-      }
+  if (typeof loadAccountsRegistry === 'function') {
+    accountsRegistry = loadAccountsRegistry();
+  }
 
-      /* FRIEND & ACCOUNT HOLDER SUGGESTIONS */
+  listEl.innerHTML = friendEmails.map(fem => {
+    const info = (typeof resolveUserPhotoAndName === 'function')
+      ? resolveUserPhotoAndName(fem, fem)
+      : { name: fem, photo: '' };
+    const safeEmail = (typeof escapeHtml === 'function') ? escapeHtml(fem || '') : (fem || '');
+    const safeName = (typeof escapeHtml === 'function') ? escapeHtml(info.name || fem || '') : (info.name || fem || '');
+    const avatarHtml = (typeof getEntityCircleHtml === 'function')
+      ? getEntityCircleHtml(info.name, info.photo, 28, 10)
+      : '';
+
+    return `
+      <button type="button" data-view-profile="${safeEmail}" class="view-member-profile-btn" style="background:#f0f2f5;border:1px solid #cbd5e1;border-radius:10px;padding:6px 9px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;">
+        ${avatarHtml}
+        <strong style="font-size:12px;color:#050505;">${safeName}</strong>
+      </button>
+    `;
+  }).join('');
+}
+
+/* FRIEND & ACCOUNT HOLDER SUGGESTIONS */
       function getRegisteredMemberSuggestions() {
-        accountsRegistry = loadAccountsRegistry();
-        const me = ensureActiveAccountEmail();
-        const friendsSet = new Set((currentUser.social.friends || []).map(normalizeEmail));
-        const sentSet = new Set((currentUser.social.sentRequests || []).map(normalizeEmail));
-        const incomingSet = new Set((currentUser.social.incomingRequests || []).map(normalizeEmail));
-        const dismissedSet = new Set((currentUser.social.dismissedSuggestions || []).map(normalizeEmail));
+  if (typeof loadAccountsRegistry === 'function') {
+    accountsRegistry = loadAccountsRegistry();
+  }
+  const registry = (accountsRegistry && typeof accountsRegistry === 'object') ? accountsRegistry : {};
+  const me = (typeof ensureActiveAccountEmail === 'function') ? ensureActiveAccountEmail() : '';
+  const normEmail = (typeof normalizeEmail === 'function')
+    ? normalizeEmail
+    : (val => String(val || '').trim().toLowerCase());
 
-        const list = [];
-        Object.keys(accountsRegistry).forEach(k => {
-          const acc = accountsRegistry[k];
-          const em = normalizeEmail(acc && acc.email ? acc.email : k);
-          if (!em || em === me) return;
-          if (friendsSet.has(em) || incomingSet.has(em) || dismissedSet.has(em)) return;
-          list.push({
-            email: em,
-            name: acc.name || em,
-            avatarPhoto: acc.avatarPhoto || '',
-            sent: sentSet.has(em)
-          });
-        });
-        return list;
-      }
+  const social = (currentUser && currentUser.social && typeof currentUser.social === 'object')
+    ? currentUser.social
+    : {};
 
-      function renderRightSuggestFriends() {
-        const listEl = document.getElementById('rightSuggestFriendsList');
-        const seeMoreBtn = document.getElementById('rightSuggestSeeMoreBtn');
-        if (!listEl) return;
+  const friendsSet = new Set((Array.isArray(social.friends) ? social.friends : []).map(normEmail));
+  const sentSet = new Set((Array.isArray(social.sentRequests) ? social.sentRequests : []).map(normEmail));
+  const incomingSet = new Set((Array.isArray(social.incomingRequests) ? social.incomingRequests : []).map(normEmail));
+  const dismissedSet = new Set((Array.isArray(social.dismissedSuggestions) ? social.dismissedSuggestions : []).map(normEmail));
 
-        const suggestions = getRegisteredMemberSuggestions();
-        if (!suggestions.length) {
-          listEl.innerHTML = `<div class="gb-card" style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No new member suggestions right now.</div>`;
-          if (seeMoreBtn) seeMoreBtn.classList.add('hidden');
-          return;
-        }
+  const list = [];
+  Object.keys(registry).forEach(k => {
+    const acc = registry[k];
+    if (!acc || typeof acc !== 'object') return;
+    const em = normEmail(acc.email ? acc.email : k);
+    if (!em || em === me) return;
+    if (friendsSet.has(em) || incomingSet.has(em) || dismissedSet.has(em)) return;
+    list.push({
+      email: em,
+      name: acc.name || em,
+      avatarPhoto: acc.avatarPhoto || '',
+      sent: sentSet.has(em)
+    });
+  });
+  return list;
+}
 
-        const visibleItems = rightSuggestExpanded ? suggestions : suggestions.slice(0, 3);
-        listEl.innerHTML = visibleItems.map(item => `
-          <div class="gb-fb-suggest-card">
-            <div class="gb-fb-suggest-header">
-              <div data-view-profile="${escapeHtml(item.email)}" class="view-member-profile-btn" style="cursor:pointer;">
-                ${getEntityCircleHtml(item.name, item.avatarPhoto, 38, 12)}
-              </div>
-              <div style="min-width:0;flex:1;">
-                <strong data-view-profile="${escapeHtml(item.email)}" class="view-member-profile-btn" style="font-size:13px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">${escapeHtml(item.name)}</strong>
-                <span style="font-size:11px;color:var(--gb-text-muted);">${item.sent ? 'Request sent' : 'GREAT BOOK Member'}</span>
-              </div>
-            </div>
-            <div class="gb-fb-suggest-actions ${item.sent ? 'is-single' : ''}">
-              ${item.sent
-                ? `<button type="button" data-email="${escapeHtml(item.email)}" class="cancel-friend-req-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Cancel Request</button>`
-                : `<button type="button" data-email="${escapeHtml(item.email)}" class="add-friend-req-btn gb-btn gb-btn-primary" style="padding:6px 8px;font-size:12px;">Add Friend</button>
-                   <button type="button" data-email="${escapeHtml(item.email)}" class="remove-suggest-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Remove</button>`}
-            </div>
+function renderRightSuggestFriends() {
+  const listEl = document.getElementById('rightSuggestFriendsList');
+  const seeMoreBtn = document.getElementById('rightSuggestSeeMoreBtn');
+  if (!listEl) return;
+
+  const suggestions = (typeof getRegisteredMemberSuggestions === 'function') ? getRegisteredMemberSuggestions() : [];
+  if (!suggestions.length) {
+    listEl.innerHTML = `<div class="gb-card" style="font-size:12px;color:var(--gb-text-muted);text-align:center;">No new member suggestions right now.</div>`;
+    if (seeMoreBtn) seeMoreBtn.classList.add('hidden');
+    return;
+  }
+
+  const isExpanded = Boolean(typeof rightSuggestExpanded !== 'undefined' && rightSuggestExpanded);
+  const visibleItems = isExpanded ? suggestions : suggestions.slice(0, 3);
+
+  listEl.innerHTML = visibleItems.map(item => {
+    const safeEmail = (typeof escapeHtml === 'function') ? escapeHtml(item.email || '') : (item.email || '');
+    const safeName = (typeof escapeHtml === 'function') ? escapeHtml(item.name || item.email || '') : (item.name || item.email || '');
+    const avatarHtml = (typeof getEntityCircleHtml === 'function')
+      ? getEntityCircleHtml(item.name, item.avatarPhoto, 38, 12)
+      : '';
+
+    return `
+      <div class="gb-fb-suggest-card">
+        <div class="gb-fb-suggest-header">
+          <div data-view-profile="${safeEmail}" class="view-member-profile-btn" style="cursor:pointer;">
+            ${avatarHtml}
           </div>
-        `).join('');
+          <div style="min-width:0;flex:1;">
+            <strong data-view-profile="${safeEmail}" class="view-member-profile-btn" style="font-size:13px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">${safeName}</strong>
+            <span style="font-size:11px;color:var(--gb-text-muted);">${item.sent ? 'Request sent' : 'GREAT BOOK Member'}</span>
+          </div>
+        </div>
+        <div class="gb-fb-suggest-actions ${item.sent ? 'is-single' : ''}">
+          ${item.sent
+            ? `<button type="button" data-email="${safeEmail}" class="cancel-friend-req-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Cancel Request</button>`
+            : `<button type="button" data-email="${safeEmail}" class="add-friend-req-btn gb-btn gb-btn-primary" style="padding:6px 8px;font-size:12px;">Add Friend</button>
+               <button type="button" data-email="${safeEmail}" class="remove-suggest-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Remove</button>`}
+        </div>
+      </div>
+    `;
+  }).join('');
 
-        if (seeMoreBtn) {
-          if (suggestions.length > 3) {
-            seeMoreBtn.classList.remove('hidden');
-            seeMoreBtn.textContent = rightSuggestExpanded ? 'Show less' : `See more (${suggestions.length - 3})`;
-          } else {
-            seeMoreBtn.classList.add('hidden');
-          }
-        }
-      }
+  if (seeMoreBtn) {
+    if (suggestions.length > 3) {
+      seeMoreBtn.classList.remove('hidden');
+      seeMoreBtn.textContent = isExpanded ? 'Show less' : `See more (${suggestions.length - 3})`;
+    } else {
+      seeMoreBtn.classList.add('hidden');
+    }
+  }
+}
 
-      function renderMidFeedSuggestionsHtml() {
-        const suggestions = getRegisteredMemberSuggestions().slice(0, 6);
-        if (!suggestions.length) return '';
+function renderMidFeedSuggestionsHtml() {
+  const suggestions = (typeof getRegisteredMemberSuggestions === 'function')
+    ? getRegisteredMemberSuggestions().slice(0, 6)
+    : [];
+  if (!suggestions.length) return '';
 
-        return `
-          <div class="gb-midfeed-suggest-bar">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <strong style="font-size:14px;font-weight:800;">People You May Know</strong>
-              <button type="button" data-tab="friends" class="tab-trigger gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">See all</button>
-            </div>
-            <div class="gb-midfeed-suggest-grid">
-              ${suggestions.map(item => `
-                <div class="gb-fb-suggest-card">
-                  <div class="gb-fb-suggest-header">
-                    <div data-view-profile="${escapeHtml(item.email)}" class="view-member-profile-btn" style="cursor:pointer;">
-                      ${getEntityCircleHtml(item.name, item.avatarPhoto, 36, 11)}
-                    </div>
-                    <div style="min-width:0;flex:1;">
-                      <strong data-view-profile="${escapeHtml(item.email)}" class="view-member-profile-btn" style="font-size:13px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">${escapeHtml(item.name)}</strong>
-                      <span style="font-size:11px;color:var(--gb-text-muted);">${item.sent ? 'Request sent' : 'GREAT BOOK Member'}</span>
-                    </div>
-                  </div>
-                  <div class="gb-fb-suggest-actions ${item.sent ? 'is-single' : ''}">
-                    ${item.sent
-                      ? `<button type="button" data-email="${escapeHtml(item.email)}" class="cancel-friend-req-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Cancel Request</button>`
-                      : `<button type="button" data-email="${escapeHtml(item.email)}" class="add-friend-req-btn gb-btn gb-btn-primary" style="padding:6px 8px;font-size:12px;">Add Friend</button>
-                         <button type="button" data-email="${escapeHtml(item.email)}" class="remove-suggest-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Remove</button>`}
-                  </div>
+  return `
+    <div class="gb-midfeed-suggest-bar">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-size:14px;font-weight:800;">People You May Know</strong>
+        <button type="button" data-tab="friends" class="tab-trigger gb-btn gb-btn-ghost" style="padding:4px 10px;font-size:11px;">See all</button>
+      </div>
+      <div class="gb-midfeed-suggest-grid">
+        ${suggestions.map(item => {
+          const safeEmail = (typeof escapeHtml === 'function') ? escapeHtml(item.email || '') : (item.email || '');
+          const safeName = (typeof escapeHtml === 'function') ? escapeHtml(item.name || item.email || '') : (item.name || item.email || '');
+          const avatarHtml = (typeof getEntityCircleHtml === 'function')
+            ? getEntityCircleHtml(item.name, item.avatarPhoto, 36, 11)
+            : '';
+
+          return `
+            <div class="gb-fb-suggest-card">
+              <div class="gb-fb-suggest-header">
+                <div data-view-profile="${safeEmail}" class="view-member-profile-btn" style="cursor:pointer;">
+                  ${avatarHtml}
                 </div>
-              `).join('')}
+                <div style="min-width:0;flex:1;">
+                  <strong data-view-profile="${safeEmail}" class="view-member-profile-btn" style="font-size:13px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">${safeName}</strong>
+                  <span style="font-size:11px;color:var(--gb-text-muted);">${item.sent ? 'Request sent' : 'GREAT BOOK Member'}</span>
+                </div>
+              </div>
+              <div class="gb-fb-suggest-actions ${item.sent ? 'is-single' : ''}">
+                ${item.sent
+                  ? `<button type="button" data-email="${safeEmail}" class="cancel-friend-req-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Cancel Request</button>`
+                  : `<button type="button" data-email="${safeEmail}" class="add-friend-req-btn gb-btn gb-btn-primary" style="padding:6px 8px;font-size:12px;">Add Friend</button>
+                     <button type="button" data-email="${safeEmail}" class="remove-suggest-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:12px;">Remove</button>`}
+              </div>
             </div>
-          </div>
-        `;
-      }
-
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
       document.getElementById('rightSuggestSeeMoreBtn').addEventListener('click', () => {
         rightSuggestExpanded = !rightSuggestExpanded;
         renderRightSuggestFriends();
