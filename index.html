@@ -1862,6 +1862,167 @@
       font-size: 12px;
       color: var(--gb-text-muted);
     }
+    /* ==================== GREAT BOOK FB-STYLE ALL PAGES + DEEP TURQUOISE ==================== */
+:root {
+  --gb-deep-turq: #0077b6;       /* dark turquoise */
+  --gb-vibrant-turq: #0096c7;    /* fast turquoise */
+  --gb-rich-teal: #006d77;       /* dark tile/turquoise */
+  --gb-bright-turq: #00b4d8;     /* shiny turquoise accent */
+  --gb-navy-turq: #023e8a;       /* deep text/border */
+  --gb-fb-page-bg: #eef5f8;      /* facebook style light cool background */
+  --gb-fb-surface: #ffffff;      /* white surface of cards/panels */
+  --gb-fb-line: #0096c7;         /* turquoise border */
+  --gb-fb-text: #1c242b;
+  --gb-fb-muted: #526572;
+}
+
+/* Facebook-like background of the entire main app */
+#mainApp {
+  background: var(--gb-fb-page-bg);
+  color: var(--gb-fb-text);
+  min-height: 100vh;
+}
+
+/* header and navigation (space like Facebook + deep turquoise) */
+#mainApp header,
+.gb-header {
+  background: var(--gb-fb-surface);
+  border-bottom: 2px solid var(--gb-deep-turq);
+  box-shadow: 0 2px 10px rgba(0, 119, 182, 0.12);
+}
+
+.gb-logo-text,
+.gb-session-brand {
+  color: var(--gb-deep-turq) !important;
+  font-weight: 900 !important;
+}
+
+.gb-nav-btn,
+.gb-mobile-tab-btn {
+  border-radius: 8px;
+  font-weight: 700;
+  color: var(--gb-fb-text);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.gb-nav-btn:hover,
+.gb-mobile-tab-btn:hover {
+  background: rgba(0, 150, 199, 0.12);
+  color: var(--gb-deep-turq);
+}
+
+.gb-nav-btn.is-active,
+.gb-mobile-tab-btn.is-active {
+  background: linear-gradient(135deg, var(--gb-vibrant-turq), var(--gb-deep-turq)) !important;
+  color: #ffffff !important;
+  border-bottom: 3px solid var(--gb-bright-turq) !important;
+  font-weight: 800 !important;
+}
+
+/* Cards and sections of all pages (Home, Profile, Friends, Pages, Groups, Great Messenger) *
+#mainApp .gb-card,
+#mainApp .gb-post-card,
+#mainApp .gb-home-settings-card,
+#mainApp .gb-friend-card,
+#mainApp .gb-page-card,
+#mainApp .gb-group-card,
+#mainApp [data-tab-panel],
+#mainApp .tab-panel {
+  background: var(--gb-fb-surface);
+  border: 1.5px solid var(--gb-fb-line);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 119, 182, 0.12);
+}
+
+/* facebook style buttons (deep/fast turquoise) */
+#mainApp .gb-btn-primary,
+.gb-btn-primary {
+  background: linear-gradient(135deg, var(--gb-vibrant-turq), var(--gb-deep-turq)) !important;
+  border: 1px solid var(--gb-deep-turq) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+#mainApp .gb-btn-soft,
+.gb-btn-soft {
+  background: var(--gb-rich-teal) !important;
+  border: 1px solid var(--gb-deep-turq) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+/* input and select fields */
+#mainApp input[type="text"],
+#mainApp input[type="search"],
+#mainApp textarea,
+#mainApp select,
+.gb-select {
+  border: 1.5px solid #0096c7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--gb-fb-text);
+}
+
+#mainApp input:focus,
+#mainApp textarea:focus,
+#mainApp select:focus {
+  outline: none;
+  border-color: var(--gb-deep-turq);
+  box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.22);
+}
+
+/* layout and ratio of photos like facebook */
+#mainApp img {
+  max-width: 100%;
+  display: block;
+}
+
+/* pictures of feed and posts */
+#mainApp .gb-post-card img,
+#mainApp .gb-feed-item img,
+#mainApp [data-tab="feed"] img:not(.gb-avatar-img):not(.gb-mini-avatar),
+#mainApp .post-media img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--gb-vibrant-turq);
+  background: var(--gb-deep-turq);
+}
+
+/* profile cover and profile photo */
+#mainApp .gb-cover-photo,
+#mainApp .profile-cover,
+#mainApp .profile-cover img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+  border-bottom: 2px solid var(--gb-deep-turq);
+  background: linear-gradient(135deg, var(--gb-vibrant-turq), var(--gb-deep-turq));
+}
+
+#mainApp .gb-profile-avatar,
+#mainApp .profile-avatar,
+#mainApp .profile-avatar img,
+#mainApp #headerAvatar,
+#mainApp #headerAvatar img {
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2.5px solid var(--gb-vibrant-turq);
+}
+
+/* photos of friends, pages, groups and messengers */
+#mainApp .gb-friend-card img,
+#mainApp .gb-page-card img,
+#mainApp .gb-group-card img,
+#mainApp .gb-messenger-thread img {
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--gb-vibrant-turq);
+    }
   </style>
 </head>
 <body>
@@ -2588,14 +2749,14 @@
   }
 </style>
 
-<!-- مین ایپ میں نظر آنے والی لاگ ان / لاگ آؤٹ بار -->
+<!-- Login / Logout bar visible in the main app -->
 <div id="gb-session-bar">
   <div class="gb-session-brand">GREAT BOOK</div>
   <div class="gb-session-user" id="gb-current-user-label">Welcome to GREAT BOOK</div>
   <button type="button" class="gb-btn-outline" id="gb-logout-btn" onclick="GreatBookAuth.logout()">Log Out</button>
 </div>
 
-<!-- سائن اپ اور لاگ ان اسکرین -->
+<!-- Sign Up and Login Screen -->
 <div id="gb-auth-wrapper">
   <div class="gb-auth-container">
     <div class="gb-brand-box">
@@ -2634,7 +2795,7 @@
   </div>
 </div>
 
-<!-- فیس بک طرز کا مرحلہ وار سائن اپ ماڈل -->
+<!-- Facebook style step by step sign up model -->
 <div id="gb-signup-modal" class="gb-modal-backdrop" aria-hidden="true">
   <div class="gb-modal">
     <div class="gb-modal-header">
@@ -2765,7 +2926,7 @@
 
 <script>
   const GreatBookAuth = (() => {
-    // اپنے Supabase اور EmailJS کی قدریں یہاں رکھیں (یا اگر مین کوڈ میں پہلے سے موجود ہوں تو وہی استعمال ہوں گی)
+    // Place values of your supabase and emailjs here (or if they are already present in the main code, the same will be used
     const SUPABASE_URL = window.GB_SUPABASE_URL || "https://iwxxvprwcmvjcqfcgwlm.supabase.co";
     const SUPABASE_ANON_KEY = window.GB_SUPABASE_ANON_KEY || "sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws";
 
@@ -3052,7 +3213,7 @@
           document.getElementById("gb-next-btn").textContent = "Verify & Create Account";
           setMsg("gb-signup-msg", `6-digit verification code sent to ${draft.email}.`, "success");
         } else {
-          // اگر EmailJS کیز ابھی ٹیسٹنگ کے لیے نہیں بھری گئیں تو محفوظ ڈیمو کوڈ دکھایا جائے گا
+       // If EmailJs keys are not filled for testing yet, the secure demo code will be displayed
           otpSentOnce = true;
           document.getElementById("gb-otp-section").style.display = "block";
           document.getElementById("gb-next-btn").textContent = "Verify & Create Account";
@@ -8026,6 +8187,59 @@
       window.addEventListener('pagehide', () => { persistAllPermanentData(); });
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
     });
+  </script>
+  <script>
+  (function () {
+    const GB_DEFAULT_AVATAR =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+          <rect width="160" height="160" rx="80" fill="#e0fbfc"/>
+          <circle cx="80" cy="62" r="28" fill="#00b4d8"/>
+          <path d="M28 138c8-24 28-36 52-36s44 12 52 36" fill="#0077b6"/>
+        </svg>`
+      );
+
+    const GB_DEFAULT_COVER =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00b4d8"/>
+              <stop offset="100%" stop-color="#0077b6"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="260" fill="url(#g)"/>
+          <text x="40" y="145" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="800">GREAT BOOK</text>
+        </svg>`
+      );
+
+    document.addEventListener(
+      "error",
+      function (e) {
+        const target = e.target;
+        if (!target || target.tagName !== "IMG") return;
+        if (target.dataset.gbFallbackApplied === "1") return;
+        target.dataset.gbFallbackApplied = "1";
+        target.dataset.gbBroken = "true";
+
+        const isAvatar =
+          target.closest("#headerAvatar, .gb-avatar-circle, .gb-profile-avatar, .profile-avatar") !== null;
+        const isCover =
+          target.closest(".gb-cover-photo, .profile-cover") !== null;
+
+        if (isCover) {
+          target.src = GB_DEFAULT_COVER;
+        } else if (isAvatar) {
+          target.src = GB_DEFAULT_AVATAR;
+        } else {
+          target.style.display = "none";
+        }
+      },
+      true
+    );
+  })();
   </script>
 </body>
 </html>
