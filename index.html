@@ -1989,7 +1989,7 @@
   border-radius: 10px;
   border: 1.5px solid var(--gb-vibrant-turq);
   background: var(--gb-deep-turq);
-}
+  }
 
 /* profile cover and profile photo */
 #mainApp .gb-cover-photo,
@@ -2021,351 +2021,272 @@
   object-fit: cover;
   border-radius: 10px;
   border: 1.5px solid var(--gb-vibrant-turq);
-    }
+}
   </style>
   
   <style>
-  /* ==================== GREAT BOOK COMPLETE 20-SCREEN DEEP TURQUOISE UI ==================== */
+  /* === GREAT BOOK DEEP TURQUOISE THEME & ATTRACTIVE HERO === */
 :root {
-  --gb-all-deep: #0077b6;
-  --gb-all-vibrant: #0096c7;
-  --gb-all-dark: #023e8a;
-  --gb-all-bg: #e7f4f8;
-  --gb-all-surface: #ffffff;
-  --gb-all-soft: #d4eef6;
-  --gb-all-border: #0096c7;
-  --gb-all-text: #0f293a;
-  --gb-all-muted: #4a6b7c;
+  --gb-deep-navy: #023e8a;
+  --gb-turq-dark: #0077b6;
+  --gb-turq-mid: #0096c7;
+  --gb-turq-light: #48cae4;
+  --gb-ice-tint: #caf0f8;
+  --gb-card-bg: #ffffff;
 }
 
-.gb-all-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 12px;
-  color: var(--gb-all-text);
+body {
+  background: linear-gradient(180deg, #023e8a 0%, #0077b6 36%, #e0f7fa 36.1%, #f0fbff 100%) !important;
+  min-height: 100vh;
 }
 
-.gb-all-card {
-  background: var(--gb-all-surface);
-  border: 1.5px solid var(--gb-all-border);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 5px 18px rgba(0, 119, 182, 0.14);
+.gb-join-hero {
+  background: linear-gradient(145deg, #023e8a 0%, #0077b6 55%, #0096c7 100%) !important;
+  border-radius: 24px !important;
+  padding: 24px 18px 22px !important;
+  margin: 12px auto 16px !important;
+  max-width: 440px !important;
+  text-align: center !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 14px 32px rgba(2, 62, 138, 0.32) !important;
 }
 
-.gb-all-btn-primary {
-  width: 100%;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--gb-all-vibrant), var(--gb-all-deep));
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 119, 182, 0.25);
+.gb-collage-wrap {
+  position: relative;
+  width: 268px;
+  height: 218px;
+  margin: 0 auto 18px;
 }
 
-.gb-all-btn-primary:hover {
-  background: linear-gradient(135deg, var(--gb-all-deep), var(--gb-all-dark));
-}
-
-.gb-all-btn-secondary {
-  width: 100%;
-  padding: 11px 16px;
-  border: 1.5px solid var(--gb-all-vibrant);
-  border-radius: 999px;
-  background: var(--gb-all-soft);
-  color: var(--gb-all-dark);
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.gb-all-input,
-.gb-all-select {
-  width: 100%;
-  padding: 11px 13px;
-  border: 1.5px solid #7ec8dc;
-  border-radius: 10px;
-  background: #ffffff;
-  color: var(--gb-all-text);
-  font-size: 14px;
-  box-sizing: border-box;
-}
-
-.gb-all-input:focus,
-.gb-all-select:focus {
-  outline: none;
-  border-color: var(--gb-all-deep);
-  box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.2);
-}
-
-/* Welcome & Interface Banner */
-.gb-all-banner {
-  background: linear-gradient(160deg, #dff3f9 0%, #ffffff 65%, #e6f6fa 100%);
-  border: 1.5px solid var(--gb-all-border);
-  border-radius: 16px;
-  padding: 18px 14px;
-  text-align: center;
-}
-
-.gb-all-badges {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.gb-all-badge {
-  background: var(--gb-all-surface);
-  border: 1.5px solid var(--gb-all-vibrant);
-  color: var(--gb-all-dark);
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-/* Wizard & Setup Steps */
-.gb-all-step-tabs {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-}
-
-.gb-all-step-pill {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #9ad4e6;
-  background: var(--gb-all-bg);
-  color: var(--gb-all-dark);
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.gb-all-step-pill.is-active {
-  background: linear-gradient(135deg, var(--gb-all-vibrant), var(--gb-all-deep));
-  color: #ffffff;
-  border-color: var(--gb-all-deep);
-}
-
-.gb-all-radio-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11px 13px;
-  border: 1.5px solid #b8dfea;
-  border-radius: 12px;
-  margin-bottom: 8px;
-  cursor: pointer;
-  background: #ffffff;
-}
-
-.gb-all-radio-row.is-selected {
-  border-color: var(--gb-all-deep);
-  background: var(--gb-all-soft);
-}
-
-/* Progress & Creator Tasks */
-.gb-all-progress-track {
-  width: 100%;
-  height: 8px;
-  background: #cde8f0;
-  border-radius: 999px;
+.gb-col-card-main {
+  position: absolute;
+  right: 22px;
+  top: 6px;
+  width: 136px;
+  height: 170px;
+  border-radius: 18px;
   overflow: hidden;
-  margin: 8px 0 12px;
+  border: 3px solid #90e0ef;
+  box-shadow: 0 12px 24px rgba(1, 22, 56, 0.35);
+  background: #0077b6;
 }
 
-.gb-all-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--gb-all-vibrant), var(--gb-all-deep));
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
-
-.gb-all-task-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 8px;
-  border-bottom: 1px solid #d7ecf2;
-  cursor: pointer;
-}
-
-.gb-all-task-row:last-child {
-  border-bottom: none;
-}
-
-.gb-all-task-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--gb-all-soft);
-  border: 1.5px solid var(--gb-all-vibrant);
-  color: var(--gb-all-deep);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  flex-shrink: 0;
-}
-
-/* Avatar, Stories & Menu */
-.gb-all-avatar-circle {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  margin: 14px auto;
-  background: var(--gb-all-soft);
-  border: 2.5px solid var(--gb-all-vibrant);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.gb-col-card-back {
+  position: absolute;
+  left: 14px;
+  top: 24px;
+  width: 114px;
+  height: 122px;
+  border-radius: 16px;
   overflow: hidden;
-  font-size: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 20px rgba(1, 22, 56, 0.28);
 }
 
-.gb-all-avatar-circle img {
+.gb-col-card-front {
+  position: absolute;
+  left: 32px;
+  bottom: 6px;
+  width: 108px;
+  height: 118px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 4px 4px 16px;
+  box-shadow: 0 12px 24px rgba(1, 22, 56, 0.32);
+}
+
+.gb-col-card-main img,
+.gb-col-card-back img,
+.gb-col-card-front img,
+.gb-col-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 11px;
+  display: block;
 }
 
-.gb-all-stories-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
+.gb-col-avatar {
+  position: absolute;
+  right: 46px;
+  bottom: 4px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #48cae4, #00b4d8);
+  box-shadow: 0 10px 20px rgba(1, 22, 56, 0.35);
 }
 
-.gb-all-story-tile {
-  height: 160px;
-  border-radius: 12px;
-  border: 1.5px solid var(--gb-all-border);
-  background: linear-gradient(180deg, var(--gb-all-vibrant), var(--gb-all-dark));
+.gb-col-avatar img {
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.gb-col-dot {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #00f5d4;
+  border: 2.5px solid #023e8a;
+}
+
+.gb-col-pill {
+  position: absolute;
+  right: 6px;
+  top: 22px;
+  background: #023e8a;
   color: #ffffff;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 11px;
   font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
 }
 
-.gb-all-menu-box {
-  background: var(--gb-all-bg);
-  border: 1.5px solid var(--gb-all-border);
-  border-radius: 16px;
-  padding: 14px;
-}
-
-.gb-all-menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 8px;
-  margin: 10px 0;
-}
-
-.gb-all-menu-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  background: #ffffff;
-  border: 1px solid #9ad4e6;
-  border-radius: 10px;
-  color: var(--gb-all-text);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  text-align: left;
-}
-
-.gb-all-menu-btn:hover {
-  background: var(--gb-all-soft);
-  border-color: var(--gb-all-deep);
-}
-
-.gb-all-upgrades-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: 10px;
-  margin: 10px 0;
-}
-
-.gb-all-upgrade-card {
-  background: #ffffff;
-  border: 1.5px solid var(--gb-all-border);
-  border-radius: 12px;
-  padding: 10px;
-}
-
-.gb-all-upgrade-banner {
-  height: 72px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--gb-all-vibrant), var(--gb-all-dark));
+.gb-col-heart {
+  position: absolute;
+  left: 6px;
+  bottom: 50px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #48cae4, #0077b6);
   color: #ffffff;
+  border: 2px solid #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: 13px;
-  margin-bottom: 8px;
+  font-size: 17px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
 }
 
-.gb-all-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 62, 138, 0.45);
+.gb-col-emoji {
+  position: absolute;
+  right: 2px;
+  top: 84px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffd166;
+  border: 2px solid #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  z-index: 9999;
+  font-size: 22px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
 }
 
-.gb-all-modal-card {
+.gb-join-title {
+  margin: 0 0 8px !important;
+  font-size: 25px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+}
+
+.gb-join-sub {
+  margin: 0 auto 18px !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: #e0fbfc !important;
+  max-width: 330px !important;
+}
+
+.gb-btn-turq-pill {
+  display: block;
   width: 100%;
-  max-width: 380px;
-  background: #ffffff;
-  border: 2px solid var(--gb-all-deep);
-  border-radius: 16px;
-  padding: 18px;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #48cae4, #00b4d8);
+  color: #023e8a;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
 }
-    <section class="gb-hero-showcase" aria-label="GREAT BOOK Showcase Banner">
-  <div class="gb-hero-top">
-    <div>
-      <span class="gb-hero-badge">✦ GREAT BOOK • DEEP TURQUOISE EDITION</span>
-      <h2 class="gb-hero-title">Connect, Create &amp; Share Without Limits</h2>
-      <p class="gb-hero-sub">
-        Stories, Reels, Creator Tools, Communities, and instant messaging in one clean turquoise space.
-      </p>
+
+.gb-btn-soft-pill {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Attractive Turquoise Cards & Buttons Across Inner Pages */
+#mainApp .gb-card,
+#mainApp .gb-post-card,
+#mainApp .gb-home-settings-card,
+#mainApp .gb-friend-card,
+#mainApp .gb-page-card,
+#mainApp .gb-group-card,
+#mainApp [data-tab-panel],
+#mainApp .tab-panel,
+#authScreen > div {
+  background: #ffffff !important;
+  border: 1.5px solid #90e0ef !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 18px rgba(0, 119, 182, 0.12) !important;
+}
+
+#mainApp .gb-btn-primary,
+#mainApp .gb-btn-deep-turquoise,
+#authScreen .gb-btn-deep-turquoise {
+  background: linear-gradient(135deg, #0096c7, #0077b6) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 14px rgba(0, 119, 182, 0.22) !important;
+}
+  <style>
+  
+
+    <section class="gb-join-hero">
+  <div class="gb-collage-wrap">
+    <div class="gb-col-card-back">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Community" />
     </div>
-    <span class="gb-hero-badge">🌐 Global &amp; Multi-Language</span>
+    <div class="gb-col-card-main">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Turquoise Vibes" />
+    </div>
+    <div class="gb-col-card-front">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" alt="Friends" />
+    </div>
+    <div class="gb-col-avatar">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Member" />
+      <span class="gb-col-dot"></span>
+    </div>
+    <span class="gb-col-pill">🕒 3:11</span>
+    <span class="gb-col-heart">❤️</span>
+    <span class="gb-love-heart">🥰</span>
+    <span class="gb-col-emoji">😍</span>
   </div>
 
-  <div class="gb-hero-gallery">
-    <div class="gb-hero-tile">
-      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Friends and community moments" />
-      <span class="gb-hero-caption">Friends &amp; Feed</span>
-    </div>
-    <div class="gb-hero-tile">
-      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Creator studio and reels" />
-      <span class="gb-hero-caption">Reels &amp; Creators</span>
-    </div>
-    <div class="gb-hero-tile">
-      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Turquoise ocean and stories" />
-      <span class="gb-hero-caption">Stories &amp; Vibes</span>
-    </div>
-  </div>
+  <h1 class="gb-join-title">Join GREAT BOOK</h1>
+  <p class="gb-join-sub">
+    Connect with friends, family and communities of people who share your interests.
+  </p>
+
+  <button type="button" class="gb-btn-turq-pill" onclick="document.querySelector('[onclick*=openSignup], #openSignupBtn, .gb-signup-trigger')?.click()">
+    Get started
+  </button>
+  <button type="button" class="gb-btn-soft-pill" onclick="document.querySelector('input[type=email], #loginEmail')?.focus()">
+    I already have a profile
+  </button>
 </section>
   .gb-hero-showcase {
   background: linear-gradient(135deg, #023e8a 0%, #0077b6 52%, #00b4d8 100%);
