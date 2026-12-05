@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GREAT BOOK — گریٹ بک</title>
+  <title>GREAT BOOK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
       --bg-app: #eef7f8;
       --bg-card: #ffffff;
       --bg-soft: #e3f3f5;
-      --bg-hover: #d7eef1;
       --turquoise: #0891b2;
       --turquoise-dark: #0e7490;
       --turquoise-deep: #155e75;
@@ -21,9 +20,6 @@
       --turquoise-glow: rgba(8, 145, 178, 0.22);
       --text-main: #0f172a;
       --text-muted: #475569;
-      --border-soft: #bae6fd;
-      --danger: #dc2626;
-      --success: #059669;
       --shadow-sm: 0 2px 10px rgba(14, 116, 144, 0.08);
       --shadow-md: 0 8px 24px rgba(14, 116, 144, 0.14);
       --radius-lg: 18px;
@@ -38,15 +34,15 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", "Noto Nastaliq Urdu", sans-serif;
+      font-family: "Plus Jakarta Sans", sans-serif;
       background: linear-gradient(180deg, #e6f6f8 0%, #f4fbfc 100%);
       color: var(--text-main);
       min-height: 100vh;
       padding-bottom: 84px;
-      line-height: 1.65;
+      line-height: 1.5;
     }
 
-    /* Top Header */
+    /* Header */
     .gb-header {
       position: sticky;
       top: 0;
@@ -93,7 +89,6 @@
     .gb-search-wrap {
       flex: 1;
       max-width: 360px;
-      position: relative;
     }
 
     .gb-search-input {
@@ -144,7 +139,7 @@
       box-shadow: 0 4px 12px var(--turquoise-glow);
     }
 
-    /* Main Container */
+    /* Main Layout */
     .gb-container {
       max-width: 720px;
       margin: 18px auto;
@@ -162,9 +157,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* =========================================================
-       FACEBOOK "WHAT'S IN YOUR MIND" MINI WINDOW & COMPOSER
-       ========================================================= */
+    /* Facebook "What's in your mind" Mini Window */
     .wtym-card {
       background: #ffffff;
       border: 1px solid #bce9ef;
@@ -195,12 +188,12 @@
 
     .wtym-trigger-btn {
       flex: 1;
-      text-align: right;
+      text-align: left;
       background: #eef8fa;
       border: 1.5px solid #cbeff3;
       border-radius: var(--radius-pill);
       padding: 11px 18px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #475569;
       cursor: pointer;
       transition: 0.2s ease;
@@ -220,12 +213,13 @@
       background: var(--bg-soft);
       color: var(--turquoise-deep);
       border: 1px solid #a5f3fc;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
     }
 
     .wtym-divider {
@@ -262,7 +256,7 @@
       color: var(--turquoise-deep);
     }
 
-    /* Expanded Composer Box inside Feed */
+    /* Expanded Composer */
     .wtym-composer-panel {
       display: none;
       margin-top: 14px;
@@ -322,7 +316,6 @@
       background: transparent;
     }
 
-    /* Background Theme Presets for Text Posts */
     .wtym-textarea-wrap.bg-turquoise {
       background: linear-gradient(135deg, #06b6d4, #0e7490);
     }
@@ -457,7 +450,7 @@
     .remove-media-btn {
       position: absolute;
       top: 8px;
-      left: 8px;
+      right: 8px;
       background: rgba(15, 23, 42, 0.75);
       color: #fff;
       border: none;
@@ -528,9 +521,7 @@
       font-family: inherit;
     }
 
-    /* =========================================================
-       FEED POST CARDS
-       ========================================================= */
+    /* Feed Posts */
     .post-card {
       background: #fff;
       border: 1px solid #d5eff3;
@@ -669,7 +660,7 @@
       outline: none;
     }
 
-    /* Mobile Bottom Nav */
+    /* Mobile Nav */
     .gb-mobile-tabs {
       display: none;
       position: fixed;
@@ -722,7 +713,7 @@
     <div class="gb-header-inner">
       <a href="#top" class="gb-brand" onclick="switchTab('feed'); return false;">
         <div class="gb-logo-badge">GB</div>
-        <span>گریٹ بک</span>
+        <span>GREAT BOOK</span>
       </a>
 
       <div class="gb-search-wrap">
@@ -730,15 +721,15 @@
           type="search"
           id="feedSearchInput"
           class="gb-search-input"
-          placeholder="پوسٹس، دوست یا فیلنگز تلاش کریں..."
+          placeholder="Search posts, people, feelings..."
           oninput="renderFeed()"
         />
       </div>
 
-      <nav class="gb-nav-desktop" aria-label="مین نیویگیشن">
-        <button type="button" class="tab-trigger active" data-tab="feed" onclick="switchTab('feed')">ہوم فیڈ</button>
-        <button type="button" class="tab-trigger" data-tab="profile" onclick="switchTab('profile')">پروفائل</button>
-        <button type="button" class="tab-trigger" data-tab="settings" onclick="switchTab('settings')">سیٹنگز</button>
+      <nav class="gb-nav-desktop" aria-label="Main navigation">
+        <button type="button" class="tab-trigger active" data-tab="feed" onclick="switchTab('feed')">Feed</button>
+        <button type="button" class="tab-trigger" data-tab="profile" onclick="switchTab('profile')">Profile</button>
+        <button type="button" class="tab-trigger" data-tab="settings" onclick="switchTab('settings')">Settings</button>
       </nav>
     </div>
   </header>
@@ -752,24 +743,24 @@
       <!-- FACEBOOK "WHAT'S IN YOUR MIND" MINI WINDOW -->
       <div class="wtym-card" id="whatsInYourMindCard">
         <div class="wtym-top-row">
-          <div class="gb-avatar" id="wtymUserAvatar">ع</div>
+          <div class="gb-avatar" id="wtymUserAvatar">A</div>
           <button
             type="button"
             class="wtym-trigger-btn"
             id="wtymOpenBtn"
             onclick="toggleComposer(true)"
           >
-            <span id="wtymPromptText">آپ کے ذہن میں کیا چل رہا ہے، علی؟</span>
+            <span id="wtymPromptText">What's in your mind, Alex?</span>
           </button>
           <button
             type="button"
             class="wtym-privacy-pill"
             id="wtymPrivacyBadge"
             onclick="cyclePrivacy()"
-            title="پوسٹ پرائیویسی تبدیل کریں"
+            title="Change post privacy"
           >
             <span id="wtymPrivacyIcon">🌍</span>
-            <span id="wtymPrivacyLabel">سب کے لیے</span>
+            <span id="wtymPrivacyLabel">Public</span>
           </button>
         </div>
 
@@ -778,15 +769,15 @@
         <div class="wtym-actions-bar">
           <button type="button" class="wtym-action-btn" onclick="openComposerWithSubpanel('media')">
             <span>🖼️</span>
-            <span>تصویر / ویڈیو</span>
+            <span>Photo / Video</span>
           </button>
           <button type="button" class="wtym-action-btn" onclick="openComposerWithSubpanel('feeling')">
             <span>😊</span>
-            <span>فیلنگ / سرگرمی</span>
+            <span>Feeling / Activity</span>
           </button>
           <button type="button" class="wtym-action-btn" onclick="openComposerWithSubpanel('bg')">
             <span>🎨</span>
-            <span>بیک گراؤنڈ تھیم</span>
+            <span>Background</span>
           </button>
         </div>
 
@@ -794,14 +785,14 @@
         <div class="wtym-composer-panel" id="wtymComposerPanel">
           <div class="wtym-meta-bar">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong style="font-size:0.9rem; color:var(--turquoise-deep);">پوسٹ بنائیں</strong>
+              <strong style="font-size:0.9rem; color:var(--turquoise-deep);">Create Post</strong>
               <span id="wtymActiveTagBadge" style="font-size:0.82rem; color:var(--turquoise-dark); font-weight:700;"></span>
             </div>
 
             <select id="postPrivacySelect" class="wtym-select" onchange="syncPrivacyFromSelect()">
-              <option value="public">🌍 سب کے لیے (Public)</option>
-              <option value="friends">👥 دوستوں کے لیے (Friends)</option>
-              <option value="only_me">🔒 صرف میرے لیے (Only Me)</option>
+              <option value="public">🌍 Public</option>
+              <option value="friends">👥 Friends</option>
+              <option value="only_me">🔒 Only Me</option>
             </select>
           </div>
 
@@ -809,66 +800,66 @@
             <textarea
               id="wtymTextarea"
               class="wtym-textarea"
-              placeholder="یہاں لکھیں کہ آپ کے ذہن میں کیا ہے..."
+              placeholder="What's in your mind?"
             ></textarea>
           </div>
 
           <!-- Background Color Swatches -->
           <div class="wtym-bg-swatches" id="wtymBgSwatches" style="display:none;">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">تھیم:</span>
-            <button type="button" class="bg-swatch plain active" title="سادہ" onclick="setPostBg('', this)"></button>
-            <button type="button" class="bg-swatch turquoise" title="فیروزی" onclick="setPostBg('bg-turquoise', this)"></button>
-            <button type="button" class="bg-swatch sunset" title="غروبِ آفتاب" onclick="setPostBg('bg-sunset', this)"></button>
-            <button type="button" class="bg-swatch mint" title="پودینہ سبز" onclick="setPostBg('bg-mint', this)"></button>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Background:</span>
+            <button type="button" class="bg-swatch plain active" title="Plain" onclick="setPostBg('', this)"></button>
+            <button type="button" class="bg-swatch turquoise" title="Turquoise" onclick="setPostBg('bg-turquoise', this)"></button>
+            <button type="button" class="bg-swatch sunset" title="Sunset" onclick="setPostBg('bg-sunset', this)"></button>
+            <button type="button" class="bg-swatch mint" title="Mint" onclick="setPostBg('bg-mint', this)"></button>
           </div>
 
           <!-- Feeling / Activity Subpanel -->
           <div class="wtym-subpanel" id="subpanel-feeling">
-            <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px; color:var(--turquoise-deep);">اپنی فیلنگ یا سرگرمی منتخب کریں:</div>
+            <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px; color:var(--turquoise-deep);">Choose a feeling or activity:</div>
             <div class="feeling-chips">
-              <button type="button" class="feeling-chip" onclick="selectFeeling('😊 خوش محسوس کر رہا ہوں')">😊 خوش</button>
-              <button type="button" class="feeling-chip" onclick="selectFeeling('❤️ پیار بھرا موڈ')">❤️ پیار بھرا</button>
-              <button type="button" class="feeling-chip" onclick="selectFeeling('🚀 نئے پروجیکٹ پر کام جاری ہے')">🚀 کام جاری</button>
-              <button type="button" class="feeling-chip" onclick="selectFeeling('☕ چائے پی رہا ہوں')">☕ چائے</button>
-              <button type="button" class="feeling-chip" onclick="selectFeeling('🕌 نماز / ذکر میں مصروف')">🕌 ذکر</button>
-              <button type="button" class="feeling-chip" onclick="selectFeeling('')">صاف کریں</button>
+              <button type="button" class="feeling-chip" onclick="selectFeeling('😊 feeling happy')">😊 Happy</button>
+              <button type="button" class="feeling-chip" onclick="selectFeeling('❤️ feeling loved')">❤️ Loved</button>
+              <button type="button" class="feeling-chip" onclick="selectFeeling('🚀 building GREAT BOOK')">🚀 Building</button>
+              <button type="button" class="feeling-chip" onclick="selectFeeling('☕ drinking coffee')">☕ Coffee</button>
+              <button type="button" class="feeling-chip" onclick="selectFeeling('🎧 listening to music')">🎧 Music</button>
+              <button type="button" class="feeling-chip" onclick="selectFeeling('')">Clear</button>
             </div>
           </div>
 
           <!-- Tag & Location Subpanel -->
           <div class="wtym-subpanel" id="subpanel-extras">
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-              <input type="text" id="wtymTagInput" class="wtym-extra-input" placeholder="دوست ٹیگ کریں (مثلاً: احمد، بلال)" oninput="updateActiveMetaPreview()" />
-              <input type="text" id="wtymLocationInput" class="wtym-extra-input" placeholder="مقام شامل کریں (مثلاً: جدہ، لاہور)" oninput="updateActiveMetaPreview()" />
+              <input type="text" id="wtymTagInput" class="wtym-extra-input" placeholder="Tag friends (e.g. Sam, Jordan)" oninput="updateActiveMetaPreview()" />
+              <input type="text" id="wtymLocationInput" class="wtym-extra-input" placeholder="Add location (e.g. Jeddah)" oninput="updateActiveMetaPreview()" />
             </div>
           </div>
 
           <!-- Media Upload Subpanel -->
           <div class="wtym-subpanel" id="subpanel-media">
             <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px; color:var(--turquoise-deep);">
-              تصویر یا ویڈیو فائل منتخب کریں:
+              Upload photo or video:
             </label>
             <input type="file" id="wtymMediaInput" accept="image/*,video/*" onchange="handleMediaUpload(event)" />
           </div>
 
           <!-- Media Preview -->
           <div class="wtym-media-preview" id="wtymMediaPreview">
-            <button type="button" class="remove-media-btn" onclick="clearMedia()" title="میڈیا ہٹائیں">✕</button>
+            <button type="button" class="remove-media-btn" onclick="clearMedia()" title="Remove media">✕</button>
             <div id="wtymMediaContainer"></div>
           </div>
 
           <!-- Footer Controls -->
           <div class="wtym-footer-controls">
             <div class="wtym-tool-icons">
-              <button type="button" class="wtym-icon-btn" onclick="toggleSubpanel('media')">🖼️ میڈیا</button>
-              <button type="button" class="wtym-icon-btn" onclick="toggleSubpanel('feeling')">😊 فیلنگ</button>
-              <button type="button" class="wtym-icon-btn" onclick="toggleSubpanel('extras')">📍 مقام / ٹیگ</button>
-              <button type="button" class="wtym-icon-btn" onclick="toggleBgSwatches()">🎨 رنگ</button>
+              <button type="button" class="wtym-icon-btn" onclick="toggleSubpanel('media')">🖼️ Media</button>
+              <button type="button" class="wtym-icon-btn" onclick="toggleSubpanel('feeling')">😊 Feeling</button>
+              <button type="button" class="wtym-icon-btn" onclick="toggleSubpanel('extras')">📍 Tag / Location</button>
+              <button type="button" class="wtym-icon-btn" onclick="toggleBgSwatches()">🎨 Style</button>
             </div>
 
             <div style="display:flex; gap:8px;">
-              <button type="button" class="btn-cancel-gb" onclick="toggleComposer(false)">منسوخ</button>
-              <button type="button" class="btn-primary-gb" onclick="publishPost()">پوسٹ کریں</button>
+              <button type="button" class="btn-cancel-gb" onclick="toggleComposer(false)">Cancel</button>
+              <button type="button" class="btn-primary-gb" onclick="publishPost()">Post</button>
             </div>
           </div>
         </div>
@@ -883,10 +874,10 @@
     <section id="pane-profile" class="tab-pane">
       <div class="gb-card">
         <div style="display:flex; align-items:center; gap:14px;">
-          <div class="gb-avatar" style="width:64px; height:64px; font-size:1.4rem;" id="profileAvatarLarge">ع</div>
+          <div class="gb-avatar" style="width:64px; height:64px; font-size:1.4rem;" id="profileAvatarLarge">A</div>
           <div>
-            <h2 id="profileDisplayName" style="font-size:1.25rem; color:var(--turquoise-deep);">علی رضا</h2>
-            <p id="profileBioText" style="font-size:0.9rem; color:var(--text-muted);">گریٹ بک ممبر • فیروزی دنیا میں خوش آمدید</p>
+            <h2 id="profileDisplayName" style="font-size:1.25rem; color:var(--turquoise-deep);">Alex Morgan</h2>
+            <p id="profileBioText" style="font-size:0.9rem; color:var(--text-muted);">GREAT BOOK member • Turquoise feed active</p>
           </div>
         </div>
       </div>
@@ -896,26 +887,26 @@
     <!-- SETTINGS TAB -->
     <section id="pane-settings" class="tab-pane">
       <div class="gb-card">
-        <h2 style="font-size:1.15rem; margin-bottom:12px; color:var(--turquoise-deep);">پروفائل اور پوسٹ سیٹنگز</h2>
+        <h2 style="font-size:1.15rem; margin-bottom:12px; color:var(--turquoise-deep);">Profile & Post Settings</h2>
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div>
-            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">آپ کا نام</label>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">Display Name</label>
             <input type="text" id="settingsNameInput" class="wtym-extra-input" />
           </div>
           <div>
-            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">بائیو (Bio)</label>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">Bio</label>
             <input type="text" id="settingsBioInput" class="wtym-extra-input" />
           </div>
           <div>
-            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">ڈیفالٹ پوسٹ پرائیویسی</label>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">Default Post Privacy</label>
             <select id="settingsDefaultPrivacy" class="wtym-select" style="width:100%;">
-              <option value="public">🌍 سب کے لیے (Public)</option>
-              <option value="friends">👥 دوستوں کے لیے (Friends)</option>
-              <option value="only_me">🔒 صرف میرے لیے (Only Me)</option>
+              <option value="public">🌍 Public</option>
+              <option value="friends">👥 Friends</option>
+              <option value="only_me">🔒 Only Me</option>
             </select>
           </div>
           <div>
-            <button type="button" class="btn-primary-gb" onclick="saveProfileSettings()">سیٹنگز محفوظ کریں</button>
+            <button type="button" class="btn-primary-gb" onclick="saveProfileSettings()">Save Settings</button>
           </div>
         </div>
       </div>
@@ -924,27 +915,27 @@
   </main>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="gb-mobile-tabs" aria-label="موبائل نیویگیشن">
-    <button type="button" class="tab-trigger active" data-tab="feed" onclick="switchTab('feed')">🏠 فیڈ</button>
-    <button type="button" class="tab-trigger" data-tab="profile" onclick="switchTab('profile')">👤 پروفائل</button>
-    <button type="button" class="tab-trigger" data-tab="settings" onclick="switchTab('settings')">⚙️ سیٹنگز</button>
+  <nav class="gb-mobile-tabs" aria-label="Mobile navigation">
+    <button type="button" class="tab-trigger active" data-tab="feed" onclick="switchTab('feed')">🏠 Feed</button>
+    <button type="button" class="tab-trigger" data-tab="profile" onclick="switchTab('profile')">👤 Profile</button>
+    <button type="button" class="tab-trigger" data-tab="settings" onclick="switchTab('settings')">⚙️ Settings</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "GREAT_BOOK_WTYM_STATE_V1";
+    const STORAGE_KEY = "GREAT_BOOK_WTYM_EN_V1";
 
     const PRIVACY_META = {
-      public: { icon: "🌍", label: "سب کے لیے" },
-      friends: { icon: "👥", label: "دوستوں کے لیے" },
-      only_me: { icon: "🔒", label: "صرف میرے لیے" }
+      public: { icon: "🌍", label: "Public" },
+      friends: { icon: "👥", label: "Friends" },
+      only_me: { icon: "🔒", label: "Only Me" }
     };
 
     const PRIVACY_ORDER = ["public", "friends", "only_me"];
 
     let state = {
       user: {
-        name: "علی رضا",
-        bio: "گریٹ بک ممبر • فیروزی دنیا میں خوش آمدید",
+        name: "Alex Morgan",
+        bio: "GREAT BOOK member • Turquoise feed active",
         defaultPrivacy: "public"
       },
       draftMeta: {
@@ -956,20 +947,20 @@
       posts: [
         {
           id: "post-seed-1",
-          author: "علی رضا",
+          author: "Alex Morgan",
           privacy: "public",
-          feeling: "🚀 نئے پروجیکٹ پر کام جاری ہے",
+          feeling: "🚀 building GREAT BOOK",
           tag: "",
-          location: "جدہ",
+          location: "Jeddah",
           bgClass: "bg-turquoise",
-          text: "گریٹ بک میں واٹس ان یور مائینڈ کی نئی فیروزی ونڈو تیار ہے!",
+          text: "What's in your mind mini composer is now live on GREAT BOOK!",
           mediaDataUrl: "",
           mediaType: "",
           createdAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString(),
           liked: false,
           likesCount: 4,
           comments: [
-            { author: "بلال احمد", text: "بہت شاندار ڈیزائن ہے!" }
+            { author: "Jordan Lee", text: "Clean turquoise styling and smooth controls." }
           ]
         }
       ]
@@ -1005,7 +996,7 @@
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
       } catch (err) {
-        alert("اسٹوریج کی جگہ بھر گئی ہے۔ بڑی فائل کے بجائے چھوٹی تصویر استعمال کریں۔");
+        alert("Storage quota exceeded. Try a smaller image or clear old posts.");
       }
     }
 
@@ -1017,20 +1008,21 @@
         .replace(/"/g, "&quot;");
     }
 
-    function formatTimeUrdu(isoStr) {
+    function formatTime(isoStr) {
       try {
         const d = new Date(isoStr);
-        return d.toLocaleTimeString("ur-PK", { hour: "2-digit", minute: "2-digit" });
+        return d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
       } catch {
-        return "ابھی";
+        return "Just now";
       }
     }
 
     function syncUserUI() {
-      const firstChar = (state.user.name || "گ").trim().charAt(0) || "گ";
+      const firstChar = (state.user.name || "G").trim().charAt(0).toUpperCase() || "G";
+      const firstName = (state.user.name || "there").trim().split(/\s+/)[0];
       document.getElementById("wtymUserAvatar").textContent = firstChar;
       document.getElementById("profileAvatarLarge").textContent = firstChar;
-      document.getElementById("wtymPromptText").textContent = `آپ کے ذہن میں کیا چل رہا ہے، ${state.user.name}؟`;
+      document.getElementById("wtymPromptText").textContent = `What's in your mind, ${firstName}?`;
       document.getElementById("profileDisplayName").textContent = state.user.name;
       document.getElementById("profileBioText").textContent = state.user.bio;
 
@@ -1109,8 +1101,8 @@
       const loc = document.getElementById("wtymLocationInput").value.trim();
       const parts = [];
       if (state.draftMeta.feeling) parts.push(state.draftMeta.feeling);
-      if (tag) parts.push("👥 ساتھ: " + tag);
-      if (loc) parts.push("📍 مقام: " + loc);
+      if (tag) parts.push("👥 with " + tag);
+      if (loc) parts.push("📍 at " + loc);
       document.getElementById("wtymActiveTagBadge").textContent = parts.join(" • ");
     }
 
@@ -1139,7 +1131,7 @@
       if (state.draftMeta.mediaType === "video") {
         container.innerHTML = `<video src="${state.draftMeta.mediaDataUrl}" controls></video>`;
       } else {
-        container.innerHTML = `<img src="${state.draftMeta.mediaDataUrl}" alt="پوسٹ میڈیا پریویو" />`;
+        container.innerHTML = `<img src="${state.draftMeta.mediaDataUrl}" alt="Post media preview" />`;
       }
     }
 
@@ -1155,7 +1147,7 @@
       const hasMedia = Boolean(state.draftMeta.mediaDataUrl);
 
       if (!text && !hasMedia && !state.draftMeta.feeling) {
-        alert("براہ کرم کچھ لکھیں، فیلنگ منتخب کریں یا تصویر/ویڈیو شامل کریں۔");
+        alert("Write something, pick a feeling, or attach photo/video first.");
         return;
       }
 
@@ -1179,7 +1171,6 @@
       state.posts.unshift(newPost);
       saveState();
 
-      // Reset composer
       document.getElementById("wtymTextarea").value = "";
       document.getElementById("wtymTagInput").value = "";
       document.getElementById("wtymLocationInput").value = "";
@@ -1199,8 +1190,8 @@
       const pMeta = PRIVACY_META[post.privacy] || PRIVACY_META.public;
       const extras = [];
       if (post.feeling) extras.push(escapeHtml(post.feeling));
-      if (post.tag) extras.push("👥 " + escapeHtml(post.tag));
-      if (post.location) extras.push("📍 " + escapeHtml(post.location));
+      if (post.tag) extras.push("👥 with " + escapeHtml(post.tag));
+      if (post.location) extras.push("📍 at " + escapeHtml(post.location));
 
       const bodyHTML = post.text
         ? (post.bgClass && !post.mediaDataUrl
@@ -1212,7 +1203,7 @@
       if (post.mediaDataUrl) {
         mediaHTML = post.mediaType === "video"
           ? `<div class="post-media"><video src="${post.mediaDataUrl}" controls></video></div>`
-          : `<div class="post-media"><img src="${post.mediaDataUrl}" alt="پوسٹ تصویر" /></div>`;
+          : `<div class="post-media"><img src="${post.mediaDataUrl}" alt="Post attachment" /></div>`;
       }
 
       const commentsHTML = (post.comments || [])
@@ -1223,37 +1214,37 @@
         <article class="post-card" id="${post.id}">
           <div class="post-header">
             <div class="post-author-info">
-              <div class="gb-avatar">${escapeHtml((post.author || "گ").charAt(0))}</div>
+              <div class="gb-avatar">${escapeHtml((post.author || "G").charAt(0))}</div>
               <div>
                 <div class="post-author-name">${escapeHtml(post.author)}</div>
                 <div class="post-meta-line">
-                  <span>${formatTimeUrdu(post.createdAt)}</span>
+                  <span>${formatTime(post.createdAt)}</span>
                   <span>•</span>
                   <span>${pMeta.icon} ${pMeta.label}</span>
                   ${extras.length ? `<span>• ${extras.join(" • ")}</span>` : ""}
                 </div>
               </div>
             </div>
-            <button type="button" class="wtym-icon-btn" onclick="deletePost('${post.id}')" title="پوسٹ حذف کریں">🗑️</button>
+            <button type="button" class="wtym-icon-btn" onclick="deletePost('${post.id}')" title="Delete post">🗑️</button>
           </div>
 
           ${bodyHTML}
           ${mediaHTML}
 
           <div class="post-stats-bar">
-            <span id="likes-count-${post.id}">👍 ${post.likesCount || 0} پسند</span>
-            <span id="comments-count-${post.id}">💬 ${(post.comments || []).length} تبصرے</span>
+            <span id="likes-count-${post.id}">👍 ${post.likesCount || 0} Likes</span>
+            <span id="comments-count-${post.id}">💬 ${(post.comments || []).length} Comments</span>
           </div>
 
           <div class="post-actions-row">
             <button type="button" class="post-action-btn ${post.liked ? "liked" : ""}" onclick="toggleLike('${post.id}')">
-              ${post.liked ? "👍 پسندیدہ" : "👍 پسند کریں"}
+              ${post.liked ? "👍 Liked" : "👍 Like"}
             </button>
             <button type="button" class="post-action-btn" onclick="toggleCommentsBox('${post.id}')">
-              💬 تبصرہ
+              💬 Comment
             </button>
             <button type="button" class="post-action-btn" onclick="sharePostNotice('${post.id}')">
-              ↗️ شیئر
+              ↗️ Share
             </button>
           </div>
 
@@ -1262,8 +1253,8 @@
               ${commentsHTML}
             </div>
             <form class="comment-form" onsubmit="addComment(event, '${post.id}')">
-              <input type="text" class="comment-input" id="comment-input-${post.id}" placeholder="اپنا تبصرہ لکھیں..." required />
-              <button type="submit" class="wtym-icon-btn">بھیجیں</button>
+              <input type="text" class="comment-input" id="comment-input-${post.id}" placeholder="Write a comment..." required />
+              <button type="submit" class="wtym-icon-btn">Send</button>
             </form>
           </div>
         </article>
@@ -1281,7 +1272,7 @@
       });
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">کوئی پوسٹ نہیں ملی۔ اوپر "واٹس ان یور مائینڈ" سے نئی پوسٹ بنائیں!</div>`;
+        listEl.innerHTML = `<div class="empty-state">No posts found. Create one using the What's in your mind box above.</div>`;
         return;
       }
 
@@ -1292,7 +1283,7 @@
       const listEl = document.getElementById("profilePostsList");
       const mine = state.posts.filter((p) => p.author === state.user.name);
       if (!mine.length) {
-        listEl.innerHTML = `<div class="empty-state">ابھی آپ کی کوئی پوسٹ موجود نہیں ہے۔</div>`;
+        listEl.innerHTML = `<div class="empty-state">You haven't published any posts yet.</div>`;
         return;
       }
       listEl.innerHTML = mine.map(buildPostCardHTML).join("");
@@ -1334,11 +1325,11 @@
           .map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`)
           .join("");
       }
-      if (countEl) countEl.textContent = `💬 ${post.comments.length} تبصرے`;
+      if (countEl) countEl.textContent = `💬 ${post.comments.length} Comments`;
     }
 
     function deletePost(postId) {
-      if (!confirm("کیا آپ واقعی یہ پوسٹ حذف کرنا چاہتے ہیں؟")) return;
+      if (!confirm("Delete this post?")) return;
       state.posts = state.posts.filter((p) => p.id !== postId);
       saveState();
       renderFeed();
@@ -1346,7 +1337,7 @@
     }
 
     function sharePostNotice(postId) {
-      alert("پوسٹ کا لنک کاپی / شیئر کے لیے تیار ہے!");
+      alert("Post ready to share.");
     }
 
     function saveProfileSettings() {
@@ -1360,7 +1351,7 @@
 
       saveState();
       syncUserUI();
-      alert("سیٹنگز محفوظ ہو گئیں!");
+      alert("Settings saved.");
       switchTab("feed");
     }
 
