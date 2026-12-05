@@ -2258,7 +2258,1056 @@
       <div id="authLiveStatusBox" class="gb-inline-status-box" style="margin-top:12px;">GREAT BOOK — Ready</div>
     </div>
   </div>
+<!-- ==================== GREAT BOOK AUTH MODULE (START) ==================== -->
+<style>
+  :root {
+    --gb-turquoise: #00b4d8;
+    --gb-turquoise-dark: #0077b6;
+    --gb-turquoise-deep: #03045e;
+    --gb-turquoise-soft: #e0fbfc;
+    --gb-turquoise-border: #90e0ef;
+    --gb-bg: #f0f7f9;
+    --gb-card: #ffffff;
+    --gb-text: #1c242b;
+    --gb-muted: #5c6f7b;
+    --gb-danger: #d62828;
+    --gb-success: #008000;
+  }
 
+  #gb-auth-wrapper {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--gb-bg);
+    color: var(--gb-text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  #gb-auth-wrapper * {
+    box-sizing: border-box;
+  }
+
+  .gb-auth-container {
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .gb-auth-container {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  .gb-brand-box {
+    padding: 12px;
+  }
+
+  .gb-brand-logo {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--gb-turquoise-dark);
+    letter-spacing: -0.5px;
+    margin: 0 0 8px 0;
+  }
+
+  .gb-brand-tagline {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--gb-text);
+    margin: 0;
+  }
+
+  .gb-card {
+    background: var(--gb-card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 24px rgba(0, 119, 182, 0.12);
+    border: 1px solid var(--gb-turquoise-border);
+  }
+
+  .gb-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1.5px solid #cfe3e8;
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--gb-text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .gb-input:focus {
+    border-color: var(--gb-turquoise);
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+  }
+
+  .gb-btn-primary {
+    width: 100%;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--gb-turquoise), var(--gb-turquoise-dark));
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.2s;
+  }
+
+  .gb-btn-primary:hover {
+    opacity: 0.95;
+  }
+
+  .gb-btn-primary:active {
+    transform: scale(0.99);
+  }
+
+  .gb-btn-secondary {
+    width: 100%;
+    padding: 11px 16px;
+    background: var(--gb-turquoise-soft);
+    color: var(--gb-turquoise-dark);
+    border: 1.5px solid var(--gb-turquoise);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .gb-btn-outline {
+    padding: 8px 14px;
+    background: transparent;
+    color: var(--gb-turquoise-dark);
+    border: 1.5px solid var(--gb-turquoise);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .gb-divider {
+    height: 1px;
+    background: #e1eef2;
+    margin: 16px 0;
+  }
+
+  /* Modal Wizard */
+  .gb-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 4, 94, 0.45);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .gb-modal-backdrop.active {
+    display: flex;
+  }
+
+  .gb-modal {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    border: 2px solid var(--gb-turquoise);
+  }
+
+  .gb-modal-header {
+    background: linear-gradient(135deg, var(--gb-turquoise), var(--gb-turquoise-dark));
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .gb-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .gb-close-btn {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .gb-progress-bar {
+    height: 6px;
+    background: var(--gb-turquoise-soft);
+    width: 100%;
+  }
+
+  .gb-progress-fill {
+    height: 100%;
+    width: 16%;
+    background: var(--gb-turquoise);
+    transition: width 0.25s ease;
+  }
+
+  .gb-modal-body {
+    padding: 18px;
+  }
+
+  .gb-step {
+    display: none;
+  }
+
+  .gb-step.active {
+    display: block;
+  }
+
+  .gb-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gb-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .gb-gender-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .gb-gender-option {
+    border: 1.5px solid #cfe3e8;
+    border-radius: 8px;
+    padding: 10px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .gb-gender-option.selected {
+    border-color: var(--gb-turquoise-dark);
+    background: var(--gb-turquoise-soft);
+    color: var(--gb-turquoise-dark);
+  }
+
+  .gb-policy-box {
+    background: var(--gb-turquoise-soft);
+    border: 1px solid var(--gb-turquoise-border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .gb-policy-box a {
+    color: var(--gb-turquoise-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .gb-msg {
+    font-size: 13px;
+    margin-top: 8px;
+    min-height: 18px;
+    font-weight: 600;
+  }
+
+  .gb-msg.error { color: var(--gb-danger); }
+  .gb-msg.success { color: var(--gb-success); }
+
+  .gb-step-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .gb-step-actions .gb-btn-outline {
+    flex: 0.4;
+  }
+
+  .gb-step-actions .gb-btn-primary {
+    flex: 1;
+  }
+
+  /* Top Session Bar inside Main App */
+  #gb-session-bar {
+    display: none;
+    background: #ffffff;
+    border-bottom: 2px solid var(--gb-turquoise);
+    padding: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+  }
+
+  #gb-session-bar.active {
+    display: flex;
+  }
+
+  .gb-session-brand {
+    font-weight: 800;
+    color: var(--gb-turquoise-dark);
+    font-size: 18px;
+  }
+
+  .gb-session-user {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gb-text);
+  }
+</style>
+
+<!-- مین ایپ میں نظر آنے والی لاگ ان / لاگ آؤٹ بار -->
+<div id="gb-session-bar">
+  <div class="gb-session-brand">GREAT BOOK</div>
+  <div class="gb-session-user" id="gb-current-user-label">Welcome to GREAT BOOK</div>
+  <button type="button" class="gb-btn-outline" id="gb-logout-btn" onclick="GreatBookAuth.logout()">Log Out</button>
+</div>
+
+<!-- سائن اپ اور لاگ ان اسکرین -->
+<div id="gb-auth-wrapper">
+  <div class="gb-auth-container">
+    <div class="gb-brand-box">
+      <h1 class="gb-brand-logo">GREAT BOOK</h1>
+      <p class="gb-brand-tagline">
+        Connect with friends, share moments, and explore communities on GREAT BOOK.
+      </p>
+    </div>
+
+    <div class="gb-card">
+      <form id="gb-login-form" onsubmit="GreatBookAuth.handleLogin(event)">
+        <input
+          type="email"
+          id="gb-login-email"
+          class="gb-input"
+          placeholder="Email address on GREAT BOOK"
+          required
+        />
+        <input
+          type="password"
+          id="gb-login-password"
+          class="gb-input"
+          placeholder="Password"
+          required
+        />
+        <button type="submit" class="gb-btn-primary" id="gb-login-submit">Log In to GREAT BOOK</button>
+        <div id="gb-login-msg" class="gb-msg"></div>
+      </form>
+
+      <div class="gb-divider"></div>
+
+      <button type="button" class="gb-btn-secondary" onclick="GreatBookAuth.openSignup()">
+        Create new GREAT BOOK account
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- فیس بک طرز کا مرحلہ وار سائن اپ ماڈل -->
+<div id="gb-signup-modal" class="gb-modal-backdrop" aria-hidden="true">
+  <div class="gb-modal">
+    <div class="gb-modal-header">
+      <div>
+        <h3>Sign Up for GREAT BOOK</h3>
+        <small id="gb-step-counter">Step 1 of 6 — Name</small>
+      </div>
+      <button type="button" class="gb-close-btn" onclick="GreatBookAuth.closeSignup()">&times;</button>
+    </div>
+
+    <div class="gb-progress-bar">
+      <div class="gb-progress-fill" id="gb-progress-fill"></div>
+    </div>
+
+    <div class="gb-modal-body">
+      <!-- STEP 1: NAME (Facebook order #1) -->
+      <div class="gb-step active" data-step="1">
+        <h4>What's your name?</h4>
+        <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Enter the name you use in real life on GREAT BOOK.</p>
+        <div class="gb-row-2">
+          <input type="text" id="gb-first-name" class="gb-input" placeholder="First name" />
+          <input type="text" id="gb-last-name" class="gb-input" placeholder="Last name" />
+        </div>
+      </div>
+
+      <!-- STEP 2: BIRTHDAY (Facebook order #2) -->
+      <div class="gb-step" data-step="2">
+        <h4>What's your birthday?</h4>
+        <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Choose your date of birth. You can change who sees this later on GREAT BOOK.</p>
+        <div class="gb-row-3">
+          <select id="gb-birth-month" class="gb-input"></select>
+          <select id="gb-birth-day" class="gb-input"></select>
+          <select id="gb-birth-year" class="gb-input"></select>
+        </div>
+      </div>
+
+      <!-- STEP 3: GENDER (Facebook order #3) -->
+      <div class="gb-step" data-step="3">
+        <h4>What's your gender?</h4>
+        <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">You can change who sees your gender on your GREAT BOOK profile later.</p>
+        <div class="gb-gender-grid">
+          <label class="gb-gender-option" onclick="GreatBookAuth.selectGender('female', this)">
+            <span>Female</span>
+            <input type="radio" name="gb_gender" value="female" />
+          </label>
+          <label class="gb-gender-option" onclick="GreatBookAuth.selectGender('male', this)">
+            <span>Male</span>
+            <input type="radio" name="gb_gender" value="male" />
+          </label>
+          <label class="gb-gender-option" onclick="GreatBookAuth.selectGender('custom', this)">
+            <span>Custom</span>
+            <input type="radio" name="gb_gender" value="custom" />
+          </label>
+        </div>
+
+        <div id="gb-custom-gender-wrap" style="display:none;">
+          <select id="gb-pronoun" class="gb-input">
+            <option value="">Select your pronoun</option>
+            <option value="She: Wish her a happy birthday!">She: "Wish her a happy birthday!"</option>
+            <option value="He: Wish him a happy birthday!">He: "Wish him a happy birthday!"</option>
+            <option value="They: Wish them a happy birthday!">They: "Wish them a happy birthday!"</option>
+          </select>
+          <input type="text" id="gb-custom-gender" class="gb-input" placeholder="Gender (optional)" />
+        </div>
+      </div>
+
+      <!-- STEP 4: EMAIL / CONTACT (Facebook order #4) -->
+      <div class="gb-step" data-step="4">
+        <h4>What's your email address?</h4>
+        <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Enter the email where you can be reached and receive your GREAT BOOK verification code.</p>
+        <input type="email" id="gb-signup-email" class="gb-input" placeholder="Email address" />
+        <input type="tel" id="gb-signup-phone" class="gb-input" placeholder="Mobile number (optional)" />
+      </div>
+
+      <!-- STEP 5: PASSWORD (Facebook order #5) -->
+      <div class="gb-step" data-step="5">
+        <h4>Create a password</h4>
+        <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Create a password with at least 6 characters for your GREAT BOOK account.</p>
+        <input type="password" id="gb-signup-password" class="gb-input" placeholder="New password (min 6 chars)" />
+        <input type="password" id="gb-signup-password-confirm" class="gb-input" placeholder="Confirm password" />
+      </div>
+
+      <!-- STEP 6: POLICIES + 6-DIGIT OTP VERIFICATION (Facebook order #6) -->
+      <div class="gb-step" data-step="6">
+        <h4>Terms, Policies & Verification</h4>
+        <div class="gb-policy-box">
+          By signing up for <strong>GREAT BOOK</strong>, you agree to our
+          <a onclick="GreatBookAuth.showPolicySummary('terms')">Terms</a>,
+          <a onclick="GreatBookAuth.showPolicySummary('privacy')">Privacy Policy</a>, and
+          <a onclick="GreatBookAuth.showPolicySummary('cookies')">Cookies Policy</a>
+          (aligned with standard social platform safety & media rules without disrupting GREAT BOOK features).
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="gb-accept-policies" checked />
+          <span>I agree to the GREAT BOOK Terms, Privacy Policy, and Cookies Policy.</span>
+        </label>
+
+        <div id="gb-otp-section" style="display:none;">
+          <p style="font-size:13px;color:var(--gb-turquoise-dark);font-weight:600;margin:0 0 8px 0;">
+            Enter the 6-digit verification code sent to your email:
+          </p>
+          <input
+            type="text"
+            id="gb-otp-input"
+            class="gb-input"
+            maxlength="6"
+            placeholder="6-digit code (e.g. 123456)"
+          />
+          <button type="button" class="gb-btn-outline" onclick="GreatBookAuth.sendOtpCode(true)">
+            Resend Code
+          </button>
+        </div>
+      </div>
+
+      <div id="gb-signup-msg" class="gb-msg"></div>
+
+      <div class="gb-step-actions">
+        <button type="button" class="gb-btn-outline" id="gb-back-btn" onclick="GreatBookAuth.prevStep()">Back</button>
+        <button type="button" class="gb-btn-primary" id="gb-next-btn" onclick="GreatBookAuth.nextStep()">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  const GreatBookAuth = (() => {
+    // اپنے Supabase اور EmailJS کی قدریں یہاں رکھیں (یا اگر مین کوڈ میں پہلے سے موجود ہوں تو وہی استعمال ہوں گی)
+    const SUPABASE_URL = window.GB_SUPABASE_URL || "https://iwxxvprwcmvjcqfcgwlm.supabase.co";
+    const SUPABASE_ANON_KEY = window.GB_SUPABASE_ANON_KEY || "sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws";
+
+    const EMAILJS_PUBLIC_KEY = window.GB_EMAILJS_PUBLIC_KEY || "publicKey: 'COcrs9v_ohD0x3_yj";
+    const EMAILJS_SERVICE_ID = window.GB_EMAILJS_SERVICE_ID || "serviceId: 'service_s6h1x4j";
+    const EMAILJS_TEMPLATE_ID = window.GB_EMAILJS_TEMPLATE_ID || "templateId: 'template_up4ucub";
+
+    const STORAGE_KEY = "gb_auth_session_v1";
+    const TOTAL_STEPS = 6;
+
+    let currentStep = 1;
+    let generatedOtp = null;
+    let otpExpiresAt = 0;
+    let otpSentOnce = false;
+
+    const draft = {
+      first_name: "",
+      last_name: "",
+      birth_date: "",
+      gender: "",
+      pronoun: "",
+      custom_gender: "",
+      email: "",
+      phone: "",
+      password: ""
+    };
+
+    function initDateSelectors() {
+      const monthEl = document.getElementById("gb-birth-month");
+      const dayEl = document.getElementById("gb-birth-day");
+      const yearEl = document.getElementById("gb-birth-year");
+      if (!monthEl || !dayEl || !yearEl || monthEl.options.length > 0) return;
+
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      months.forEach((m, idx) => {
+        const val = String(idx + 1).padStart(2, "0");
+        monthEl.add(new Option(m, val));
+      });
+
+      for (let d = 1; d <= 31; d++) {
+        const val = String(d).padStart(2, "0");
+        dayEl.add(new Option(String(d), val));
+      }
+
+      const maxYear = new Date().getFullYear() - 13;
+      const minYear = 1920;
+      for (let y = maxYear; y >= minYear; y--) {
+        yearEl.add(new Option(String(y), String(y)));
+      }
+      yearEl.value = String(Math.max(minYear, maxYear - 10));
+    }
+
+    function initEmailJs() {
+      if (window.emailjs && EMAILJS_PUBLIC_KEY && !EMAILJS_PUBLIC_KEY.startsWith("YOUR_")) {
+        window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      }
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function saveSession(sessionData) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionData));
+      syncMainAppState();
+    }
+
+    function clearSession() {
+      localStorage.removeItem(STORAGE_KEY);
+      syncMainAppState();
+    }
+
+    function syncMainAppState() {
+      const session = getSession();
+      const authWrapper = document.getElementById("gb-auth-wrapper");
+      const sessionBar = document.getElementById("gb-session-bar");
+      const userLabel = document.getElementById("gb-current-user-label");
+      const mainApp = document.getElementById("gb-main-app");
+
+      if (session && session.user) {
+        if (authWrapper) authWrapper.style.display = "none";
+        if (sessionBar) sessionBar.classList.add("active");
+        if (mainApp) mainApp.style.display = "block";
+        if (userLabel) {
+          const displayName = session.profile?.full_name || session.user.email || "GREAT BOOK Member";
+          userLabel.textContent = `${displayName} • GREAT BOOK`;
+        }
+        window.dispatchEvent(new CustomEvent("greatbook:auth-changed", { detail: { loggedIn: true, session } }));
+      } else {
+        if (authWrapper) authWrapper.style.display = "flex";
+        if (sessionBar) sessionBar.classList.remove("active");
+        if (mainApp) mainApp.style.display = "none";
+        window.dispatchEvent(new CustomEvent("greatbook:auth-changed", { detail: { loggedIn: false, session: null } }));
+      }
+    }
+
+    function setMsg(id, text, type = "") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = `gb-msg ${type}`.trim();
+    }
+
+    function openSignup() {
+      initDateSelectors();
+      initEmailJs();
+      currentStep = 1;
+      otpSentOnce = false;
+      generatedOtp = null;
+      setMsg("gb-signup-msg", "");
+      const otpSec = document.getElementById("gb-otp-section");
+      if (otpSec) otpSec.style.display = "none";
+      renderStep();
+      const modal = document.getElementById("gb-signup-modal");
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSignup() {
+      const modal = document.getElementById("gb-signup-modal");
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function renderStep() {
+      document.querySelectorAll("#gb-signup-modal .gb-step").forEach((stepEl) => {
+        stepEl.classList.toggle("active", Number(stepEl.dataset.step) === currentStep);
+      });
+
+      const stepTitles = {
+        1: "Name",
+        2: "Birthday",
+        3: "Gender",
+        4: "Email",
+        5: "Password",
+        6: "Policies & OTP"
+      };
+
+      document.getElementById("gb-step-counter").textContent =
+        `Step ${currentStep} of ${TOTAL_STEPS} — ${stepTitles[currentStep]}`;
+      document.getElementById("gb-progress-fill").style.width =
+        `${Math.round((currentStep / TOTAL_STEPS) * 100)}%`;
+
+      document.getElementById("gb-back-btn").style.display = currentStep === 1 ? "none" : "block";
+      const nextBtn = document.getElementById("gb-next-btn");
+      if (currentStep < TOTAL_STEPS) {
+        nextBtn.textContent = "Continue";
+      } else {
+        nextBtn.textContent = otpSentOnce ? "Verify & Create Account" : "Send Code & Sign Up";
+      }
+      setMsg("gb-signup-msg", "");
+    }
+
+    function selectGender(value, labelEl) {
+      draft.gender = value;
+      document.querySelectorAll(".gb-gender-option").forEach((el) => el.classList.remove("selected"));
+      if (labelEl) {
+        labelEl.classList.add("selected");
+        const radio = labelEl.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+      }
+      document.getElementById("gb-custom-gender-wrap").style.display =
+        value === "custom" ? "block" : "none";
+    }
+
+    function validateCurrentStep() {
+      if (currentStep === 1) {
+        const fn = document.getElementById("gb-first-name").value.trim();
+        const ln = document.getElementById("gb-last-name").value.trim();
+        if (!fn || !ln) {
+          setMsg("gb-signup-msg", "Please enter both your first name and last name.", "error");
+          return false;
+        }
+        draft.first_name = fn;
+        draft.last_name = ln;
+        return true;
+      }
+
+      if (currentStep === 2) {
+        const m = document.getElementById("gb-birth-month").value;
+        const d = document.getElementById("gb-birth-day").value;
+        const y = document.getElementById("gb-birth-year").value;
+        const birth = new Date(`${y}-${m}-${d}T00:00:00`);
+        if (isNaN(birth.getTime())) {
+          setMsg("gb-signup-msg", "Please select a valid birthday.", "error");
+          return false;
+        }
+        const today = new Date();
+        let age = today.getFullYear() - birth.getFullYear();
+        const mDiff = today.getMonth() - birth.getMonth();
+        if (mDiff < 0 || (mDiff === 0 && today.getDate() < birth.getDate())) age--;
+        if (age < 13) {
+          setMsg("gb-signup-msg", "You must be at least 13 years old to join GREAT BOOK.", "error");
+          return false;
+        }
+        draft.birth_date = `${y}-${m}-${d}`;
+        return true;
+      }
+
+      if (currentStep === 3) {
+        if (!draft.gender) {
+          setMsg("gb-signup-msg", "Please select a gender option.", "error");
+          return false;
+        }
+        if (draft.gender === "custom") {
+          draft.pronoun = document.getElementById("gb-pronoun").value.trim();
+          draft.custom_gender = document.getElementById("gb-custom-gender").value.trim();
+          if (!draft.pronoun) {
+            setMsg("gb-signup-msg", "Please select a pronoun for your GREAT BOOK profile.", "error");
+            return false;
+          }
+        } else {
+          draft.pronoun = "";
+          draft.custom_gender = "";
+        }
+        return true;
+      }
+
+      if (currentStep === 4) {
+        const email = document.getElementById("gb-signup-email").value.trim().toLowerCase();
+        const phone = document.getElementById("gb-signup-phone").value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          setMsg("gb-signup-msg", "Please enter a valid email address.", "error");
+          return false;
+        }
+        draft.email = email;
+        draft.phone = phone;
+        return true;
+      }
+
+      if (currentStep === 5) {
+        const p1 = document.getElementById("gb-signup-password").value;
+        const p2 = document.getElementById("gb-signup-password-confirm").value;
+        if (p1.length < 6) {
+          setMsg("gb-signup-msg", "Password must be at least 6 characters.", "error");
+          return false;
+        }
+        if (p1 !== p2) {
+          setMsg("gb-signup-msg", "Passwords do not match.", "error");
+          return false;
+        }
+        draft.password = p1;
+        return true;
+      }
+
+      if (currentStep === 6) {
+        const agreed = document.getElementById("gb-accept-policies").checked;
+        if (!agreed) {
+          setMsg("gb-signup-msg", "Please accept the GREAT BOOK Terms and Policies to continue.", "error");
+          return false;
+        }
+        return true;
+      }
+
+      return true;
+    }
+
+    async function sendOtpCode(isResend = false) {
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      otpExpiresAt = Date.now() + 10 * 60 * 1000;
+
+      const templateParams = {
+        to_email: draft.email,
+        user_name: `${draft.first_name} ${draft.last_name}`.trim(),
+        otp_code: generatedOtp,
+        app_name: "GREAT BOOK"
+      };
+
+      try {
+        if (
+          window.emailjs &&
+          !EMAILJS_PUBLIC_KEY.startsWith("YOUR_") &&
+          !EMAILJS_SERVICE_ID.startsWith("YOUR_") &&
+          !EMAILJS_TEMPLATE_ID.startsWith("YOUR_")
+        ) {
+          await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+          otpSentOnce = true;
+          document.getElementById("gb-otp-section").style.display = "block";
+          document.getElementById("gb-next-btn").textContent = "Verify & Create Account";
+          setMsg("gb-signup-msg", `6-digit verification code sent to ${draft.email}.`, "success");
+        } else {
+          // اگر EmailJS کیز ابھی ٹیسٹنگ کے لیے نہیں بھری گئیں تو محفوظ ڈیمو کوڈ دکھایا جائے گا
+          otpSentOnce = true;
+          document.getElementById("gb-otp-section").style.display = "block";
+          document.getElementById("gb-next-btn").textContent = "Verify & Create Account";
+          setMsg("gb-signup-msg", `Test mode OTP for GREAT BOOK: ${generatedOtp}`, "success");
+        }
+      } catch (err) {
+        setMsg("gb-signup-msg", "Could not send verification email. Check EmailJS settings.", "error");
+      }
+    }
+
+    async function registerInSupabase() {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify({
+          email: draft.email,
+          password: draft.password,
+          data: {
+            first_name: draft.first_name,
+            last_name: draft.last_name,
+            birth_date: draft.birth_date,
+            gender: draft.gender,
+            custom_gender: draft.custom_gender,
+            pronoun: draft.pronoun,
+            phone: draft.phone,
+            app_name: "GREAT BOOK"
+          }
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.msg || data.error_description || "Supabase signup failed.");
+      }
+      return data;
+    }
+
+    async function upsertProfileRow(userId, accessToken) {
+      const payload = {
+        id: userId,
+        first_name: draft.first_name,
+        last_name: draft.last_name,
+        email: draft.email,
+        phone: draft.phone || null,
+        birth_date: draft.birth_date || null,
+        gender: draft.gender || "male",
+        custom_gender: draft.custom_gender || null,
+        pronoun: draft.pronoun || null,
+        is_verified: true,
+        accepted_terms: true,
+        accepted_privacy: true,
+        policy_version: "gb-fb-aligned-v1"
+      };
+
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?on_conflict=id`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${accessToken || SUPABASE_ANON_KEY}`,
+          "Prefer": "resolution=merge-duplicates,return=representation"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        // ٹرگر پہلے ہی پروفائل بنا چکا ہو سکتا ہے، اس لیے ٹکراؤ سے بچنے کے لیے خاموش فال بیک
+        return {
+          ...payload,
+          full_name: `${draft.first_name} ${draft.last_name}`.trim()
+        };
+      }
+
+      const rows = await res.json();
+      return rows[0] || {
+        ...payload,
+        full_name: `${draft.first_name} ${draft.last_name}`.trim()
+      };
+    }
+
+    async function nextStep() {
+      if (!validateCurrentStep()) return;
+
+      if (currentStep < TOTAL_STEPS) {
+        currentStep++;
+        renderStep();
+        return;
+      }
+
+      // Step 6: Send OTP first, then verify OTP & complete GREAT BOOK signup
+      if (!otpSentOnce) {
+        await sendOtpCode(false);
+        return;
+      }
+
+      const enteredOtp = document.getElementById("gb-otp-input").value.trim();
+      if (!enteredOtp || enteredOtp.length !== 6) {
+        setMsg("gb-signup-msg", "Please enter the 6-digit verification code.", "error");
+        return;
+      }
+      if (Date.now() > otpExpiresAt) {
+        setMsg("gb-signup-msg", "Code expired. Click Resend Code for a new one.", "error");
+        return;
+      }
+      if (enteredOtp !== generatedOtp) {
+        setMsg("gb-signup-msg", "Invalid verification code. Please try again.", "error");
+        return;
+      }
+
+      try {
+        setMsg("gb-signup-msg", "Creating your GREAT BOOK account...", "success");
+        const authData = await registerInSupabase();
+        const user = authData.user || (authData.session && authData.session.user);
+        const token = authData.access_token || (authData.session && authData.session.access_token);
+
+        const profile = user
+          ? await upsertProfileRow(user.id, token)
+          : {
+              full_name: `${draft.first_name} ${draft.last_name}`.trim(),
+              email: draft.email
+            };
+
+        saveSession({
+          user: user || { email: draft.email },
+          access_token: token || null,
+          profile,
+          logged_in_at: new Date().toISOString()
+        });
+
+        closeSignup();
+      } catch (err) {
+        setMsg("gb-signup-msg", err.message || "Signup error occurred.", "error");
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        renderStep();
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("gb-login-email").value.trim().toLowerCase();
+      const password = document.getElementById("gb-login-password").value;
+
+      if (!email || !password) {
+        setMsg("gb-login-msg", "Please enter email and password.", "error");
+        return;
+      }
+
+      try {
+        setMsg("gb-login-msg", "Signing in to GREAT BOOK...", "success");
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.msg || data.error_description || "Invalid GREAT BOOK credentials.");
+        }
+
+        let profile = null;
+        if (data.user?.id) {
+          const pRes = await fetch(
+            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(data.user.id)}&select=*`,
+            {
+              headers: {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": `Bearer ${data.access_token}`
+              }
+            }
+          );
+          if (pRes.ok) {
+            const pRows = await pRes.json();
+            profile = pRows[0] || null;
+          }
+        }
+
+        saveSession({
+          user: data.user,
+          access_token: data.access_token,
+          profile,
+          logged_in_at: new Date().toISOString()
+        });
+
+        setMsg("gb-login-msg", "");
+      } catch (err) {
+        setMsg("gb-login-msg", err.message || "Login failed.", "error");
+      }
+    }
+
+    async function logout() {
+      const session = getSession();
+      try {
+        if (session?.access_token && SUPABASE_URL && !SUPABASE_URL.includes("YOUR-PROJECT-ID")) {
+          await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${session.access_token}`
+            }
+          });
+        }
+      } catch {
+        // لوکل سیشن بہرحال صاف کیا جائے گا
+      } finally {
+        clearSession();
+      }
+    }
+
+    function showPolicySummary(type) {
+      const messages = {
+        terms: "GREAT BOOK Terms: Respect community standards, original content, and account authenticity.",
+        privacy: "GREAT BOOK Privacy Policy: Profile fields, birthday/gender visibility, and media access follow your privacy controls without breaking feed & profile features.",
+        cookies: "GREAT BOOK Cookies Policy: Local storage & session tokens keep you signed in and preserve your turquoise UI preferences."
+      };
+      setMsg("gb-signup-msg", messages[type] || messages.terms, "success");
+    }
+
+    // صفحہ لوڈ ہوتے ہی سیشن چیک کریں
+    window.addEventListener("DOMContentLoaded", () => {
+      initDateSelectors();
+      initEmailJs();
+      syncMainAppState();
+    });
+
+    return {
+      openSignup,
+      closeSignup,
+      selectGender,
+      nextStep,
+      prevStep,
+      sendOtpCode,
+      handleLogin,
+      logout,
+      showPolicySummary,
+      getSession
+    };
+  })();
+</script>
+<!-- ==================== GREAT BOOK AUTH MODULE (END) ==================== -->
+  
   <!-- MAIN APPLICATION -->
   <div id="mainApp" class="gb-app-shell hidden">
     <header class="gb-header">
