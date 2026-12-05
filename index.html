@@ -2024,6 +2024,321 @@
   border: 1.5px solid var(--gb-vibrant-turq);
     }
   </style>
+  /* ==================== GREAT BOOK COMPLETE 20-SCREEN DEEP TURQUOISE UI ==================== */
+:root {
+  --gb-all-deep: #0077b6;
+  --gb-all-vibrant: #0096c7;
+  --gb-all-dark: #023e8a;
+  --gb-all-bg: #e7f4f8;
+  --gb-all-surface: #ffffff;
+  --gb-all-soft: #d4eef6;
+  --gb-all-border: #0096c7;
+  --gb-all-text: #0f293a;
+  --gb-all-muted: #4a6b7c;
+}
+
+.gb-all-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 12px;
+  color: var(--gb-all-text);
+}
+
+.gb-all-card {
+  background: var(--gb-all-surface);
+  border: 1.5px solid var(--gb-all-border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 5px 18px rgba(0, 119, 182, 0.14);
+}
+
+.gb-all-btn-primary {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gb-all-vibrant), var(--gb-all-deep));
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 119, 182, 0.25);
+}
+
+.gb-all-btn-primary:hover {
+  background: linear-gradient(135deg, var(--gb-all-deep), var(--gb-all-dark));
+}
+
+.gb-all-btn-secondary {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid var(--gb-all-vibrant);
+  border-radius: 999px;
+  background: var(--gb-all-soft);
+  color: var(--gb-all-dark);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gb-all-input,
+.gb-all-select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid #7ec8dc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--gb-all-text);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.gb-all-input:focus,
+.gb-all-select:focus {
+  outline: none;
+  border-color: var(--gb-all-deep);
+  box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.2);
+}
+
+/* Welcome & Interface Banner */
+.gb-all-banner {
+  background: linear-gradient(160deg, #dff3f9 0%, #ffffff 65%, #e6f6fa 100%);
+  border: 1.5px solid var(--gb-all-border);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.gb-all-badges {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.gb-all-badge {
+  background: var(--gb-all-surface);
+  border: 1.5px solid var(--gb-all-vibrant);
+  color: var(--gb-all-dark);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Wizard & Setup Steps */
+.gb-all-step-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.gb-all-step-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #9ad4e6;
+  background: var(--gb-all-bg);
+  color: var(--gb-all-dark);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gb-all-step-pill.is-active {
+  background: linear-gradient(135deg, var(--gb-all-vibrant), var(--gb-all-deep));
+  color: #ffffff;
+  border-color: var(--gb-all-deep);
+}
+
+.gb-all-radio-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border: 1.5px solid #b8dfea;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.gb-all-radio-row.is-selected {
+  border-color: var(--gb-all-deep);
+  background: var(--gb-all-soft);
+}
+
+/* Progress & Creator Tasks */
+.gb-all-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #cde8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 12px;
+}
+
+.gb-all-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gb-all-vibrant), var(--gb-all-deep));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.gb-all-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 8px;
+  border-bottom: 1px solid #d7ecf2;
+  cursor: pointer;
+}
+
+.gb-all-task-row:last-child {
+  border-bottom: none;
+}
+
+.gb-all-task-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gb-all-soft);
+  border: 1.5px solid var(--gb-all-vibrant);
+  color: var(--gb-all-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* Avatar, Stories & Menu */
+.gb-all-avatar-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 14px auto;
+  background: var(--gb-all-soft);
+  border: 2.5px solid var(--gb-all-vibrant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 44px;
+}
+
+.gb-all-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gb-all-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gb-all-story-tile {
+  height: 160px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gb-all-border);
+  background: linear-gradient(180deg, var(--gb-all-vibrant), var(--gb-all-dark));
+  color: #ffffff;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gb-all-menu-box {
+  background: var(--gb-all-bg);
+  border: 1.5px solid var(--gb-all-border);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.gb-all-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.gb-all-menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #9ad4e6;
+  border-radius: 10px;
+  color: var(--gb-all-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gb-all-menu-btn:hover {
+  background: var(--gb-all-soft);
+  border-color: var(--gb-all-deep);
+}
+
+.gb-all-upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.gb-all-upgrade-card {
+  background: #ffffff;
+  border: 1.5px solid var(--gb-all-border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.gb-all-upgrade-banner {
+  height: 72px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--gb-all-vibrant), var(--gb-all-dark));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.gb-all-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 62, 138, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.gb-all-modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border: 2px solid var(--gb-all-deep);
+  border-radius: 16px;
+  padding: 18px;
+}
 </head>
 <body>
 
@@ -4065,6 +4380,379 @@
         </div>
       </div>
     </footer>
+    <!-- GREAT BOOK COMPLETE 20-SCREEN SUITE -->
+<section id="gbComplete20Suite" class="gb-all-shell">
+  <!-- 1. Welcome & Interface Banner -->
+  <div class="gb-all-banner">
+    <div class="gb-all-badges">
+      <span class="gb-all-badge">👍 Reactions</span>
+      <span class="gb-all-badge">📸 Stories &amp; Reels</span>
+      <span class="gb-all-badge">💬 Great Messenger</span>
+    </div>
+    <h3 style="margin:0 0 6px;color:var(--gb-all-dark);font-size:20px;font-weight:900;">
+      Welcome to GREAT BOOK
+    </h3>
+    <p style="margin:0 0 14px;color:var(--gb-all-muted);font-size:13px;">
+      Deep turquoise interface for profiles, pages, setup steps, feeds, and full menu settings.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:360px;margin:0 auto;">
+      <button type="button" id="gbAllGetStartedBtn" class="gb-all-btn-primary">Get started</button>
+      <button type="button" id="gbAllExistingProfileBtn" class="gb-all-btn-secondary">I already have a profile</button>
+    </div>
+  </div>
+
+  <!-- 2. Profile & Account Setup Wizard (Name, Birthday, Gender, Contact, Password, Avatar) -->
+  <div class="gb-all-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:15px;color:var(--gb-all-dark);">Profile &amp; Account Setup</strong>
+      <span style="font-size:12px;font-weight:800;color:var(--gb-all-deep);">GREAT BOOK</span>
+    </div>
+
+    <div class="gb-all-step-tabs" id="gbAllStepTabs">
+      <button type="button" class="gb-all-step-pill is-active" data-step="name">Name</button>
+      <button type="button" class="gb-all-step-pill" data-step="birthday">Birthday</button>
+      <button type="button" class="gb-all-step-pill" data-step="gender">Gender</button>
+      <button type="button" class="gb-all-step-pill" data-step="contact">Phone / Email</button>
+      <button type="button" class="gb-all-step-pill" data-step="password">Password</button>
+      <button type="button" class="gb-all-step-pill" data-step="avatar">Profile Picture</button>
+    </div>
+
+    <!-- Step: Name -->
+    <div class="gb-all-step-pane" data-pane="name">
+      <strong style="font-size:15px;color:var(--gb-all-dark);display:block;margin-bottom:4px;">Enter your name</strong>
+      <span style="font-size:12px;color:var(--gb-all-muted);display:block;margin-bottom:10px;">
+        Enter the name you use in real life.
+      </span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <input type="text" id="gbAllFirstName" class="gb-all-input" placeholder="First name" />
+        <input type="text" id="gbAllLastName" class="gb-all-input" placeholder="Last name" />
+      </div>
+      <button type="button" class="gb-all-btn-primary" data-next-step="birthday">Next</button>
+    </div>
+
+    <!-- Step: Birthday -->
+    <div class="gb-all-step-pane hidden" data-pane="birthday">
+      <strong style="font-size:15px;color:var(--gb-all-dark);display:block;margin-bottom:4px;">What's your birthday?</strong>
+      <span style="font-size:12px;color:var(--gb-all-muted);display:block;margin-bottom:10px;">
+        Choose your date of birth. You can make this private later.
+      </span>
+      <input type="date" id="gbAllBirthdayInput" class="gb-all-input" value="1995-01-01" style="margin-bottom:12px;" />
+      <button type="button" class="gb-all-btn-primary" data-next-step="gender">Next</button>
+    </div>
+
+    <!-- Step: Gender -->
+    <div class="gb-all-step-pane hidden" data-pane="gender">
+      <strong style="font-size:15px;color:var(--gb-all-dark);display:block;margin-bottom:4px;">What's your gender?</strong>
+      <span style="font-size:12px;color:var(--gb-all-muted);display:block;margin-bottom:10px;">
+        You can change who sees your gender on your profile later.
+      </span>
+      <div id="gbAllGenderOptions">
+        <div class="gb-all-radio-row" data-gender="Female"><span>Female</span><span>○</span></div>
+        <div class="gb-all-radio-row is-selected" data-gender="Male"><span>Male</span><span>●</span></div>
+        <div class="gb-all-radio-row" data-gender="More options"><span>More options</span><span>○</span></div>
+      </div>
+      <button type="button" class="gb-all-btn-primary" data-next-step="contact" style="margin-top:8px;">Next</button>
+    </div>
+
+    <!-- Step: Contact (Mobile & Email toggle) -->
+    <div class="gb-all-step-pane hidden" data-pane="contact">
+      <div id="gbAllPhoneMode">
+        <strong style="font-size:15px;color:var(--gb-all-dark);display:block;margin-bottom:4px;">Add a mobile number</strong>
+        <span style="font-size:12px;color:var(--gb-all-muted);display:block;margin-bottom:10px;">
+          Use your mobile number to help log in and connect.
+        </span>
+        <div style="display:grid;grid-template-columns:96px 1fr;gap:8px;margin-bottom:10px;">
+          <input type="text" id="gbAllAreaCode" class="gb-all-input" value="+966" />
+          <input type="tel" id="gbAllPhone" class="gb-all-input" placeholder="Phone number" />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="gb-all-btn-primary" data-next-step="password">Add number</button>
+          <button type="button" id="gbAllSwitchToEmailBtn" class="gb-all-btn-secondary">Sign up with email</button>
+          <button type="button" class="gb-all-btn-secondary" data-next-step="password">Skip</button>
+        </div>
+      </div>
+
+      <div id="gbAllEmailMode" class="hidden">
+        <strong style="font-size:15px;color:var(--gb-all-dark);display:block;margin-bottom:4px;">What's your email?</strong>
+        <span style="font-size:12px;color:var(--gb-all-muted);display:block;margin-bottom:10px;">
+          Enter the email where you can be contacted.
+        </span>
+        <input type="email" id="gbAllEmail" class="gb-all-input" placeholder="Email" style="margin-bottom:10px;" />
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="gb-all-btn-primary" data-next-step="password">Next</button>
+          <button type="button" id="gbAllSwitchToPhoneBtn" class="gb-all-btn-secondary">Sign up with mobile number</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step: Password -->
+    <div class="gb-all-step-pane hidden" data-pane="password">
+      <strong style="font-size:15px;color:var(--gb-all-dark);display:block;margin-bottom:4px;">Create a password</strong>
+      <span style="font-size:12px;color:var(--gb-all-muted);display:block;margin-bottom:10px;">
+        Create a password with at least 6 letters or numbers.
+      </span>
+      <input type="password" id="gbAllPassword" class="gb-all-input" placeholder="Password" style="margin-bottom:10px;" />
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:12px;">
+        <input type="checkbox" id="gbAllRememberLogin" checked />
+        <span>Remember login info</span>
+      </label>
+      <button type="button" class="gb-all-btn-primary" data-next-step="avatar">Next</button>
+    </div>
+
+    <!-- Step: Profile Picture -->
+    <div class="gb-all-step-pane hidden" data-pane="avatar">
+      <strong style="font-size:15px;color:var(--gb-all-dark);display:block;margin-bottom:4px;">Add a profile picture</strong>
+      <span style="font-size:12px;color:var(--gb-all-muted);display:block;">
+        Add a profile picture so your friends know it's you.
+      </span>
+      <div class="gb-all-avatar-circle" id="gbAllAvatarPreview">👤</div>
+      <input type="file" id="gbAllAvatarInput" accept="image/*" style="display:none;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" id="gbAllAddPicBtn" class="gb-all-btn-primary">Add picture</button>
+        <button type="button" id="gbAllSkipPicBtn" class="gb-all-btn-secondary">Skip</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:12px;">
+      <button type="button" id="gbAllFindAccountBtn" style="background:none;border:none;color:var(--gb-all-deep);font-weight:800;font-size:13px;cursor:pointer;">
+        Find my account
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. Creator / Page Dashboard & Progress -->
+  <div class="gb-all-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <strong style="font-size:16px;color:var(--gb-all-dark);display:block;">Creator Dashboard</strong>
+        <span style="font-size:12px;color:var(--gb-all-muted);">Your progress • Goals &amp; Tasks</span>
+      </div>
+      <span id="gbAllRemainingLabel" style="font-size:12px;font-weight:800;color:var(--gb-all-deep);">80% remaining</span>
+    </div>
+
+    <div class="gb-all-progress-track">
+      <div id="gbAllProgressBar" class="gb-all-progress-fill" style="width:20%;"></div>
+    </div>
+
+    <div class="gb-all-task-row" data-task="1">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="gb-all-task-icon">👤</span>
+        <div>
+          <strong style="font-size:13px;display:block;">Add profile picture</strong>
+          <span style="font-size:11px;color:var(--gb-all-muted);">Make it easy for people to recognize your Page or profile.</span>
+        </div>
+      </div>
+      <span style="color:var(--gb-all-deep);font-weight:900;">›</span>
+    </div>
+
+    <div class="gb-all-task-row" data-task="2">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="gb-all-task-icon">🖼️</span>
+        <div>
+          <strong style="font-size:13px;display:block;">Add cover photo</strong>
+          <span style="font-size:11px;color:var(--gb-all-muted);">Make a positive first impression with a cover banner.</span>
+        </div>
+      </div>
+      <span style="color:var(--gb-all-deep);font-weight:900;">›</span>
+    </div>
+
+    <div class="gb-all-task-row" data-task="3">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="gb-all-task-icon">A</span>
+        <div>
+          <strong style="font-size:13px;display:block;">Add a bio &amp; introduce yourself</strong>
+          <span style="font-size:11px;color:var(--gb-all-muted);">Let people know who you are and share your first reel.</span>
+        </div>
+      </div>
+      <span style="color:var(--gb-all-deep);font-weight:900;">›</span>
+    </div>
+  </div>
+
+  <!-- 4. Stories, Reels & Contacts Prompt Strip -->
+  <div class="gb-all-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:15px;color:var(--gb-all-dark);">Stories &amp; Reels</strong>
+      <button type="button" id="gbAllOpenContactsModalBtn" class="gb-all-btn-secondary" style="width:auto;padding:6px 12px;font-size:12px;">
+        Allow contacts
+      </button>
+    </div>
+    <div class="gb-all-stories-grid">
+      <div class="gb-all-story-tile" style="justify-content:center;align-items:center;background:#dff3f9;color:var(--gb-all-dark);">
+        <span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gb-all-vibrant),var(--gb-all-deep));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:6px;">+</span>
+        <span>Create story</span>
+      </div>
+      <div class="gb-all-story-tile"><span>Stories</span></div>
+      <div class="gb-all-story-tile"><span>Reels</span></div>
+    </div>
+  </div>
+
+  <!-- 5. Full Menu, Settings, Upgrades & Logout -->
+  <div class="gb-all-menu-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:16px;color:var(--gb-all-dark);">Menu</strong>
+      <button type="button" data-tab="pages" class="tab-trigger gb-all-btn-secondary" style="width:auto;padding:6px 12px;font-size:12px;">
+        + Create Page
+      </button>
+    </div>
+
+    <div class="gb-all-menu-grid">
+      <button type="button" data-tab="feed" class="tab-trigger gb-all-menu-btn">📰 Feeds</button>
+      <button type="button" data-tab="friends" class="tab-trigger gb-all-menu-btn">👥 Find friends</button>
+      <button type="button" data-tab="pages" class="tab-trigger gb-all-menu-btn">🚩 Pages</button>
+      <button type="button" data-tab="groups" class="tab-trigger gb-all-menu-btn">👥 Groups</button>
+      <button type="button" data-tab="messenger" class="tab-trigger gb-all-menu-btn">💬 Messenger</button>
+      <button type="button" class="gb-all-menu-btn" onclick="document.getElementById('homeTopSettingsDrawer')?.classList.remove('hidden')">
+        ⚙️ Settings &amp; privacy
+      </button>
+    </div>
+
+    <div id="gbAllMoreMenu" class="gb-all-menu-grid hidden">
+      <button type="button" class="gb-all-menu-btn">🔖 Saved</button>
+      <button type="button" class="gb-all-menu-btn">🕒 Memories</button>
+      <button type="button" class="gb-all-menu-btn">🛍️ Marketplace</button>
+      <button type="button" class="gb-all-menu-btn">🎭 Avatars</button>
+      <button type="button" class="gb-all-menu-btn">🎂 Birthdays</button>
+      <button type="button" class="gb-all-menu-btn">📅 Events</button>
+      <button type="button" class="gb-all-menu-btn">🏷️ Finds</button>
+      <button type="button" class="gb-all-menu-btn">🎮 Games</button>
+      <button type="button" class="gb-all-menu-btn">👉 Pokes</button>
+      <button type="button" class="gb-all-menu-btn">🎬 Reels</button>
+      <button type="button" class="gb-all-menu-btn">❓ Help and support</button>
+    </div>
+
+    <button type="button" id="gbAllSeeMoreBtn" class="gb-all-btn-secondary">See more</button>
+
+    <div class="gb-all-upgrades-grid">
+      <div class="gb-all-upgrade-card">
+        <div class="gb-all-upgrade-banner">Public Presence</div>
+        <strong style="font-size:13px;color:var(--gb-all-dark);display:block;">Grow on GREAT BOOK</strong>
+        <span style="font-size:11px;color:var(--gb-all-muted);">Creator &amp; page growth tools.</span>
+      </div>
+      <div class="gb-all-upgrade-card">
+        <div class="gb-all-upgrade-banner">GREAT BOOK Plus</div>
+        <strong style="font-size:13px;color:var(--gb-all-dark);display:block;">Extra Features</strong>
+        <span style="font-size:11px;color:var(--gb-all-muted);">Badges, highlights &amp; themes.</span>
+      </div>
+    </div>
+
+    <button type="button" id="gbAllLogoutBtn" class="gb-all-btn-secondary" style="margin-top:6px;color:#b91c1c;border-color:#ef4444;">
+      Log out
+    </button>
+  </div>
+</section>
+
+<!-- Contacts Skip Confirmation Modal -->
+<div id="gbAllContactsModal" class="gb-all-modal-backdrop hidden">
+  <div class="gb-all-modal-card">
+    <strong style="font-size:16px;color:var(--gb-all-dark);display:block;margin-bottom:8px;">
+      Are you sure you want to skip this step?
+    </strong>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--gb-all-muted);">
+      Importing contacts helps find friends faster on GREAT BOOK. You can change this anytime in settings.
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button type="button" id="gbAllSkipContactsBtn" class="gb-all-btn-secondary" style="width:auto;padding:8px 14px;">Skip</button>
+      <button type="button" id="gbAllImportContactsBtn" class="gb-all-btn-primary" style="width:auto;padding:8px 14px;">Import contacts</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const suite = document.getElementById("gbComplete20Suite");
+    if (!suite) return;
+
+    const pills = suite.querySelectorAll(".gb-all-step-pill");
+    const panes = suite.querySelectorAll(".gb-all-step-pane");
+    function openStep(stepName) {
+      pills.forEach((p) => p.classList.toggle("is-active", p.dataset.step === stepName));
+      panes.forEach((pn) => pn.classList.toggle("hidden", pn.dataset.pane !== stepName));
+    }
+    pills.forEach((p) => p.addEventListener("click", () => openStep(p.dataset.step)));
+    suite.querySelectorAll("[data-next-step]").forEach((btn) => {
+      btn.addEventListener("click", () => openStep(btn.getAttribute("data-next-step")));
+    });
+
+    const genderRows = suite.querySelectorAll("#gbAllGenderOptions .gb-all-radio-row");
+    genderRows.forEach((row) => {
+      row.addEventListener("click", () => {
+        genderRows.forEach((r) => {
+          r.classList.remove("is-selected");
+          r.lastElementChild.textContent = "○";
+        });
+        row.classList.add("is-selected");
+        row.lastElementChild.textContent = "●";
+      });
+    });
+
+    const phoneMode = document.getElementById("gbAllPhoneMode");
+    const emailMode = document.getElementById("gbAllEmailMode");
+    document.getElementById("gbAllSwitchToEmailBtn")?.addEventListener("click", () => {
+      phoneMode?.classList.add("hidden");
+      emailMode?.classList.remove("hidden");
+    });
+    document.getElementById("gbAllSwitchToPhoneBtn")?.addEventListener("click", () => {
+      emailMode?.classList.add("hidden");
+      phoneMode?.classList.remove("hidden");
+    });
+
+    const picBtn = document.getElementById("gbAllAddPicBtn");
+    const fileInput = document.getElementById("gbAllAvatarInput");
+    const preview = document.getElementById("gbAllAvatarPreview");
+    picBtn?.addEventListener("click", () => fileInput?.click());
+    fileInput?.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (!f || !preview) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        preview.innerHTML = `<img src="${ev.target.result}" alt="Profile picture" />`;
+      };
+      reader.readAsDataURL(f);
+    });
+
+    const tasks = suite.querySelectorAll("[data-task]");
+    const bar = document.getElementById("gbAllProgressBar");
+    const remLabel = document.getElementById("gbAllRemainingLabel");
+    const doneSet = new Set();
+    tasks.forEach((row) => {
+      row.addEventListener("click", () => {
+        const id = row.getAttribute("data-task");
+        if (doneSet.has(id)) {
+          doneSet.delete(id);
+          row.style.background = "";
+        } else {
+          doneSet.add(id);
+          row.style.background = "#e7f4f8";
+        }
+        const pct = Math.round((doneSet.size / tasks.length) * 100);
+        if (bar) bar.style.width = pct + "%";
+        if (remLabel) remLabel.textContent = (100 - pct) + "% remaining";
+      });
+    });
+
+    const seeMoreBtn = document.getElementById("gbAllSeeMoreBtn");
+    const moreMenu = document.getElementById("gbAllMoreMenu");
+    seeMoreBtn?.addEventListener("click", () => {
+      if (!moreMenu) return;
+      const hiddenNow = moreMenu.classList.contains("hidden");
+      moreMenu.classList.toggle("hidden", !hiddenNow);
+      seeMoreBtn.textContent = hiddenNow ? "See less" : "See more";
+    });
+
+    const modal = document.getElementById("gbAllContactsModal");
+    document.getElementById("gbAllOpenContactsModalBtn")?.addEventListener("click", () => modal?.classList.remove("hidden"));
+    document.getElementById("gbAllSkipContactsBtn")?.addEventListener("click", () => modal?.classList.add("hidden"));
+    document.getElementById("gbAllImportContactsBtn")?.addEventListener("click", () => modal?.classList.add("hidden"));
+
+    document.getElementById("gbAllLogoutBtn")?.addEventListener("click", () => {
+      if (window.GreatBookAuth && typeof window.GreatBookAuth.logout === "function") {
+        window.GreatBookAuth.logout();
+      } else {
+        document.getElementById("headerLogoutBtn")?.click();
+      }
+    });
+  })();
+</script>
   </div>
 
   <script>
