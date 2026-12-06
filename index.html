@@ -2088,7 +2088,7 @@ body {
   border-radius: 999px !important;
   font-weight: 800 !important;
   box-shadow: 0 6px 14px rgba(0, 119, 182, 0.22) !important;
-      }
+}
   </style>
 </head>
 <body>
@@ -2262,7 +2262,40 @@ body {
       <button type="button" id="saveManualContactBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:9px;">Save &amp; Sync Contact</button>
     </div>
   </div>
+<section class="gb-join-hero">
+  <div class="gb-collage-wrap">
+    <div class="gb-col-card-back">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Community" />
+    </div>
+    <div class="gb-col-card-main">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Turquoise Vibes" />
+    </div>
+    <div class="gb-col-card-front">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" alt="Friends" />
+    </div>
+    <div class="gb-col-avatar">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Member" />
+      <span class="gb-col-dot"></span>
+    </div>
+    <span class="gb-col-pill">🕒 3:11</span>
+    <span class="gb-col-heart">❤️</span>
+    <span class="gb-col-felling">🥰</span>
+    <span class="gb-col-emoji">😍</span>
+  </div>
 
+  <h1 class="gb-join-title">Join GREAT BOOK</h1>
+  <p class="gb-join-sub">
+    Connect with friends, family and communities of people who share your interests.
+  </p>
+
+  <button type="button" class="gb-btn-turq-pill" onclick="document.querySelector('[onclick*=openSignup], #openSignupBtn, .gb-signup-trigger')?.click()">
+    Get started
+  </button>
+  <button type="button" class="gb-btn-soft-pill" onclick="document.querySelector('input[type=email], #loginEmail')?.focus()">
+    I already have a profile
+  </button>
+</section>
+  
   <!-- AUTH SCREEN -->
   <div id="authScreen" class="gb-auth-shell">
     <div class="gb-auth-container">
@@ -2729,37 +2762,36 @@ body {
             <button type="button" id="backToMyProfileBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">My Profile</button>
           </div>
 
-          <section class="gb-join-hero">
-  <div class="gb-collage-wrap">
-    <div class="gb-col-card-back">
-      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Community" />
-    </div>
-    <div class="gb-col-card-main">
-      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Turquoise Vibes" />
-    </div>
-    <div class="gb-col-card-front">
-      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" alt="Friends" />
-    </div>
-    <div class="gb-col-avatar">
-      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Member" />
-      <span class="gb-col-dot"></span>
-    </div>
-    <span class="gb-col-pill">🕒 3:11</span>
-    <span class="gb-col-heart">❤️</span>
-    <span class="gb-col-emoji">😍</span>
-  </div>
+          <section class="fb-profile-hero">
+            <div id="fbProfileCover" class="gb-profile-cover-box">
+              <button type="button" id="profileCoverUploadLabel" class="gb-btn gb-btn-soft" style="padding:6px 11px;font-size:11px;">
+                <span>📷 Edit Cover Photo</span>
+              </button>
+            </div>
 
-  <h1 class="gb-join-title">Join GREAT BOOK</h1>
-  <p class="gb-join-sub">
-    Connect with friends, family and communities of people who share your interests.
-  </p>
+            <div class="gb-profile-hero-body">
+              <div class="gb-profile-avatar-row">
+                <div style="position:relative;">
+                  <div id="fbProfileAvatar" class="gb-avatar-circle gb-profile-avatar-lg">GB</div>
+                  <button type="button" id="bigProfileCameraBtn" title="Change Profile Photo" class="gb-big-camera-badge">📷</button>
+                </div>
+                <div style="min-width:0;flex:1;padding-top:44px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong id="fbProfileName" style="font-size:20px;font-weight:900;">GREAT BOOK Member</strong>
+                    <span id="profileLockPillBadge" class="hidden" style="background:#ccfbf1;color:#084c46;border:1px solid #14b8a6;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;">🔒 Profile Locked</span>
+                  </div>
+                  <div id="fbProfileBio" style="font-size:12px;color:var(--gb-text-muted);margin-top:2px;"></div>
+                </div>
+              </div>
 
-  <button type="button" class="gb-btn-turq-pill" onclick="document.querySelector('[onclick*=openSignup], #openSignupBtn, .gb-signup-trigger')?.click()">
-    Get started
-  </button>
-  <button type="button" class="gb-btn-soft-pill" onclick="document.querySelector('input[type=email], #loginEmail')?.focus()">
-    I already have a profile
-  </button>
+              <div style="border-top:1px solid #e4e6eb;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:13px;font-weight:800;">Friends (<span id="profileFriendsCountSpan">0</span>)</strong>
+                  <span id="profileFriendsPrivacyTag" style="font-size:11px;font-weight:700;color:var(--gb-text-muted);">Public</span>
+                </div>
+                <div id="profileFriendsListRow" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+              </div>
+            </div>
           </section>
 
           <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
