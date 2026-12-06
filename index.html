@@ -7354,30 +7354,102 @@ body::before {
         document.getElementById('authScreen').classList.remove('hidden');
         showAuthStep('welcome');
       }
-
+      
       restorePersistedSessionOnLoad();
       window.addEventListener('pagehide', () => { persistAllPermanentData(); });
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
       </script>
-
-      <script>
-    window.addEventListener("error", function () {
-      var hero = document.querySelector(".gb-join-hero");
-      if (hero) hero.style.removeProperty("display");
-    });
-
-    document.addEventListener("click", function (e) {
-      var btn = e.target.closest("button, a, [role='button']");
-      if (!btn) return;
-      var txt = (btn.innerText || btn.textContent || "").trim().toLowerCase();
-      var hero = document.querySelector(".gb-join-hero");
-
-      if (btn.id === "welcomeGetStartedBtn" || txt.indexOf("get started") !== -1) {
-        if (hero) hero.style.setProperty("display", "none", "important");
-      } else if (btn.id === "authGlobalBackBtn" || txt === "←") {
-        if (hero) hero.style.removeProperty("display");
+  <script>
+    (function () {
+      function hideHeroBanner() {
+        var hero = document.querySelector(".gb-join-hero");
+        if (hero) {
+          hero.style.setProperty("display", "none", "important");
+        }
       }
-    });
+
+      function showHeroBanner() {
+        var hero = document.querySelector(".gb-join-hero");
+        if (hero) {
+          hero.style.removeProperty("display");
+        }
+      }
+
+      function activateAuthStep(stepNames, fallbackSelectors) {
+        hideHeroBanner();
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        if (typeof window.showAuthStep === "function") {
+          for (var i = 0; i < stepNames.length; i++) {
+            try {
+              window.showAuthStep(stepNames[i]);
+              break;
+            } catch (_) {}
+          }
+        }
+
+        var panels = document.querySelectorAll("[id^='auth-panel-'], [data-auth-step]");
+        var targetPanel = null;
+
+        for (var j = 0; j < fallbackSelectors.length; j++) {
+          targetPanel = document.querySelector(fallbackSelectors[j]);
+          if (targetPanel) break;
+        }
+
+        if (targetPanel && panels.length) {
+          panels.forEach(function (p) {
+            if (p !== targetPanel) {
+              p.classList.add("hidden");
+              p.style.display = "none";
+            }
+          });
+          targetPanel.classList.remove("hidden");
+          targetPanel.style.display = "block";
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest("button, a, [role='button'], input[type='submit']");
+        if (!btn) return;
+
+        var label = (btn.innerText || btn.textContent || btn.value || "").trim().toLowerCase();
+
+        if (btn.id === "welcomeGetStartedBtn" || label.indexOf("get started") !== -1) {
+          activateAuthStep(
+            ["name", "signup-name", "first-name"],
+            [
+              "#auth-panel-name",
+              "[data-auth-step='name']",
+              "[id*='name'][id*='panel']"
+            ]
+          );
+        } else if (
+          btn.id === "welcomeAlreadyProfileBtn" ||
+          label.indexOf("already have a profile") !== -1 ||
+          label.indexOf("already have an account") !== -1
+        ) {
+          activateAuthStep(
+            ["login", "signin", "sign-in", "profile"],
+            [
+              "#auth-panel-login",
+              "#auth-panel-signin",
+              "[data-auth-step='login']",
+              "[data-auth-step='signin']",
+              "[id*='login'][id*='panel']",
+              "[id*='signin'][id*='panel']"
+            ]
+          );
+        } else if (btn.id === "authGlobalBackBtn" || label === "←") {
+          showHeroBanner();
+          if (typeof window.showAuthStep === "function") {
+            try {
+              window.showAuthStep("welcome");
+            } catch (_) {}
+          }
+        }
+      });
+    })();
   </script>
 </body>
 </html>
+      
