@@ -51,6 +51,7 @@
     }
 
     /* FLOATING NOTICE & STATUS */
+    
     .gb-floating-notice {
       position: fixed;
       top: 14px;
@@ -90,6 +91,7 @@
     }
 
     /* MODALS & LIGHTBOX */
+    
     .gb-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -143,6 +145,7 @@
     }
 
     /* SIGNUP & AUTH FLOW */
+    
     .gb-auth-shell {
       min-height: 100vh;
       min-height: 100dvh;
@@ -490,6 +493,7 @@
     }
 
     /* POLICY LINKS & LEGAL MODAL STYLES */
+    
     .gb-policy-link-inline {
       background: none;
       border: none;
@@ -550,6 +554,7 @@
     }
 
     /* CARDS & CONTAINERS */
+    
     .gb-card,
     .gb-fb-composer-box,
     .gb-sketch-post-card,
@@ -582,6 +587,7 @@
     }
 
     /* FRAMES & FULL STYLED POSTS */
+    
     .gb-frame-none { border-color: var(--gb-border-light); }
     .gb-frame-teal { border: 2.5px solid #0d9488; box-shadow: 0 0 0 2px #ccfbf1; }
     .gb-frame-gold { border: 2.5px solid #eab308; box-shadow: 0 0 0 2px #fef9c3; }
@@ -626,6 +632,7 @@
     }
 
     /* BUTTONS & INPUTS */
+    
     .gb-btn {
       border: none;
       border-radius: 8px;
@@ -695,6 +702,7 @@
     }
 
     /* HEADER & NAVIGATION */
+    
     .gb-header {
       position: sticky;
       top: 0;
@@ -836,6 +844,7 @@
     }
 
     /* STORIES */
+    
     .gb-top-stories-strip {
       background: #ffffff;
       border-radius: 10px;
@@ -883,6 +892,7 @@
     .gb-story-media-video { background: #000000; }
 
     /* MAIN GRID & RAILS */
+    
     .gb-main-grid {
       max-width: 1520px;
       width: 100%;
@@ -1008,7 +1018,8 @@
       }
     }
 
-    /* FACEBOOK-STYLE "CREATE YOUR POST" BAR & COMPOSER */
+    /* Great BOOK-STYLE "CREATE YOUR POST" BAR & COMPOSER */
+    
     .gb-mind-trigger-bar {
       background: #ffffff;
       border-radius: 10px;
@@ -1124,7 +1135,8 @@
       line-height: 1.5;
     }
 
-    /* FACEBOOK COMPOSER SETTINGS STRIPS */
+    /* Great BOOK COMPOSER SETTINGS STRIPS */
+    
     .gb-composer-settings-panel {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -1261,6 +1273,7 @@
     }
 
     /* PROFILE HERO */
+    
     .fb-profile-hero {
       padding: 0;
       overflow: hidden;
@@ -1296,6 +1309,7 @@
     }
 
     /* POST CARDS, REACTIONS & COMMENTS */
+    
     .gb-sketch-post-card {
       display: flex;
       flex-direction: column;
@@ -1501,6 +1515,7 @@
     }
 
     /* REELS & SUGGESTIONS */
+    
     .gb-great-reels-box {
       display: flex;
       flex-direction: column;
@@ -1572,6 +1587,7 @@
     }
 
     /* PAGES & GROUPS */
+    
     .gb-fb-entity-builder {
       border: 1.5px solid #14b8a6;
       background: #f0fdfa;
@@ -1733,6 +1749,7 @@
     }
 
     /* MESSENGER */
+    
     .gb-messenger-shell {
       display: grid;
       grid-template-columns: 1fr;
@@ -1855,6 +1872,7 @@
     }
 
     /* FOOTER */
+    
     .gb-footer {
       background: #ffffff;
       border-top: 1px solid #e4e6eb;
@@ -1862,7 +1880,9 @@
       font-size: 12px;
       color: var(--gb-text-muted);
     }
+    
     /* ==================== GREAT BOOK FB-STYLE ALL PAGES + DEEP TURQUOISE ==================== */
+    
 :root {
   --gb-deep-turq: #0077b6;       /* dark turquoise */
   --gb-vibrant-turq: #0096c7;    /* fast turquoise */
@@ -1876,14 +1896,16 @@
   --gb-fb-muted: #526572;
 }
 
-/* Facebook-like background of the entire main app */
+/* Great book-like background of the entire main app */
+    
 #mainApp {
   background: var(--gb-fb-page-bg);
   color: var(--gb-fb-text);
   min-height: 100vh;
 }
 
-/* header and navigation (space like Facebook + deep turquoise) */
+/* header and navigation (space like Great book + deep turquoise) */
+    
 #mainApp header,
 .gb-header {
   background: var(--gb-fb-surface);
@@ -1919,7 +1941,8 @@
   font-weight: 800 !important;
 }
 
-/* Cards and sections of all pages (Home, Profile, Friends, Pages, Groups, Great Messenger) *
+/* Cards and sections of all pages (Home, Profile, Friends, Pages, Groups, Great Messenger) */
+    
 #mainApp .gb-card,
 #mainApp .gb-post-card,
 #mainApp .gb-home-settings-card,
@@ -1934,8 +1957,9 @@
   box-shadow: 0 3px 12px rgba(0, 119, 182, 0.12);
 }
 
-/* facebook style buttons (deep/fast turquoise) */
-#mainApp .gb-btn-primary,
+/* Great book style buttons (deep turquoise) */
+    
+#mainApp .gb-btn-primary {
 .gb-btn-primary {
   background: linear-gradient(135deg, var(--gb-vibrant-turq), var(--gb-deep-turq)) !important;
   border: 1px solid var(--gb-deep-turq) !important;
@@ -1954,6 +1978,7 @@
 }
 
 /* input and select fields */
+  
 #mainApp input[type="text"],
 #mainApp input[type="search"],
 #mainApp textarea,
@@ -1973,13 +1998,15 @@
   box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.22);
 }
 
-/* layout and ratio of photos like facebook */
+/* layout and ratio of photos like Great book */
+  
 #mainApp img {
   max-width: 100%;
   display: block;
 }
 
 /* pictures of feed and posts */
+  
 #mainApp .gb-post-card img,
 #mainApp .gb-feed-item img,
 #mainApp [data-tab="feed"] img:not(.gb-avatar-img):not(.gb-mini-avatar),
@@ -1993,6 +2020,7 @@
 }
 
 /* profile cover and profile photo */
+  
 #mainApp .gb-cover-photo,
 #mainApp .profile-cover,
 #mainApp .profile-cover img {
@@ -2015,6 +2043,7 @@
 }
 
 /* photos of friends, pages, groups and messengers */
+  
 #mainApp .gb-friend-card img,
 #mainApp .gb-page-card img,
 #mainApp .gb-group-card img,
@@ -2025,7 +2054,9 @@
     }
   </style>
   <style>
+    
   /* ==================== GREAT BOOK COMPLETE 20-SCREEN DEEP TURQUOISE UI ==================== */
+    
 :root {
   --gb-all-deep: #0077b6;
   --gb-all-vibrant: #0096c7;
@@ -2340,33 +2371,7 @@
   border-radius: 16px;
   padding: 18px;
 }
-    <section class="gb-hero-showcase" aria-label="GREAT BOOK Showcase Banner">
-  <div class="gb-hero-top">
-    <div>
-      <span class="gb-hero-badge">✦ GREAT BOOK • DEEP TURQUOISE EDITION</span>
-      <h2 class="gb-hero-title">Connect, Create &amp; Share Without Limits</h2>
-      <p class="gb-hero-sub">
-        Stories, Reels, Creator Tools, Communities, and instant messaging in one clean turquoise space.
-      </p>
-    </div>
-    <span class="gb-hero-badge">🌐 Global &amp; Multi-Language</span>
-  </div>
-
-  <div class="gb-hero-gallery">
-    <div class="gb-hero-tile">
-      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Friends and community moments" />
-      <span class="gb-hero-caption">Friends &amp; Feed</span>
-    </div>
-    <div class="gb-hero-tile">
-      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Creator studio and reels" />
-      <span class="gb-hero-caption">Reels &amp; Creators</span>
-    </div>
-    <div class="gb-hero-tile">
-      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Turquoise ocean and stories" />
-      <span class="gb-hero-caption">Stories &amp; Vibes</span>
-    </div>
-  </div>
-</section>
+    
   .gb-hero-showcase {
   background: linear-gradient(135deg, #023e8a 0%, #0077b6 52%, #00b4d8 100%);
   border-radius: 18px;
@@ -2376,7 +2381,6 @@
   box-shadow: 0 10px 24px rgba(2, 62, 138, 0.22);
   border: 1.5px solid rgba(255, 255, 255, 0.28);
 }
-
 .gb-hero-top {
   display: flex;
   flex-wrap: wrap;
@@ -2458,6 +2462,7 @@
 <body>
 
   <!-- FLOATING STATUS / NOTICE BANNER -->
+  
   <div id="emailAlertBanner" class="gb-floating-notice hidden">
     <div>
       <strong id="emailAlertTitle" style="display:block;font-size:13px;font-weight:800;">Notice</strong>
@@ -2467,13 +2472,15 @@
   </div>
 
   <!-- HIDDEN FILE INPUTS FOR PROFILE, COVER & COMPOSER MEDIA -->
+  
   <input id="topAvatarGalleryInput" type="file" accept="image/*" class="hidden" />
   <input id="topAvatarCameraInput" type="file" accept="image/*" capture="user" class="hidden" />
   <input id="profileCoverInput" type="file" accept="image/*" class="hidden" />
   <input id="studioPhotoInput" type="file" accept="image/*" multiple class="hidden" />
   <input id="studioVideoInput" type="file" accept="video/*" multiple class="hidden" />
 
-  <!-- FACEBOOK-STYLE PHOTO PICKER MODAL -->
+  <!-- Great BOOK-STYLE PHOTO PICKER MODAL -->
+  
   <div id="headerAvatarModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:340px;text-align:center;display:flex;flex-direction:column;gap:10px;">
       <h3 id="avatarModalTitle" style="margin:0;font-size:15px;font-weight:800;">Update Profile Photo</h3>
@@ -2484,6 +2491,7 @@
   </div>
 
   <!-- POLICY CENTER MODAL -->
+  
   <div id="policyCenterModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:520px;display:flex;flex-direction:column;gap:12px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -2504,6 +2512,7 @@
   </div>
 
   <!-- REPORT POST MODAL -->
+  
   <div id="reportPostModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:380px;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -2539,6 +2548,7 @@
   </div>
 
   <!-- MEDIA LIGHTBOX MODAL -->
+  
   <div id="mediaLightboxModal" class="gb-lightbox-backdrop hidden">
     <div style="width:100%;max-width:920px;display:flex;justify-content:flex-end;margin-bottom:8px;">
       <button type="button" id="closeMediaLightboxBtn" class="gb-btn gb-btn-ghost" style="padding:6px 12px;font-size:12px;">✕ Close</button>
@@ -2547,6 +2557,7 @@
   </div>
 
   <!-- REACTIONS LIST MODAL -->
+  
   <div id="reactionsListModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:360px;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -2558,6 +2569,7 @@
   </div>
 
   <!-- EDIT POST MODAL -->
+  
   <div id="editPostModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:420px;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -2574,6 +2586,7 @@
   </div>
 
   <!-- SHARE AUDIENCE MODAL -->
+  
   <div id="shareAudienceModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:360px;display:flex;flex-direction:column;gap:10px;">
       <strong id="shareAudienceModalTitle" style="font-size:15px;font-weight:900;">Share Post</strong>
@@ -2596,6 +2609,7 @@
   </div>
 
   <!-- DELETE CONFIRMATION MODAL -->
+  
   <div id="profileDeleteConfirmModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:360px;display:flex;flex-direction:column;gap:10px;">
       <strong id="deleteConfirmTitle" style="font-size:15px;font-weight:900;color:#dc2626;">Delete Item?</strong>
@@ -2608,6 +2622,7 @@
   </div>
 
   <!-- MANUAL CONTACT SCAN MODAL -->
+  
   <div id="manualContactsScanModal" class="gb-modal-backdrop hidden">
     <div class="gb-modal-box" style="max-width:360px;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -2628,6 +2643,7 @@
   </div>
 
   <!-- AUTH SCREEN -->
+  
   <div id="authScreen" class="gb-auth-shell">
     <div class="gb-auth-container">
       <div class="gb-auth-topbar">
@@ -2637,6 +2653,7 @@
       </div>
 
       <!-- STEP 1: WELCOME -->
+      
       <div id="auth-panel-welcome" class="auth-panel" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;padding-bottom:10px;">
         <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:8px;">
           <div class="gb-welcome-collage">
@@ -2647,7 +2664,7 @@
               <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=500&q=80" alt="Community" class="gb-collage-img" />
             </div>
             <div class="gb-collage-card-front">
-              <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80" alt="Moments" class="gb-collage-img" />
+              <img src="founder.jpeg.-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80" alt="Moments" class="founder.jpeg" />
             </div>
             <div class="gb-collage-pill-time">🕒 3:11</div>
             <div class="gb-collage-circle-avatar">
@@ -2678,6 +2695,7 @@
       </div>
 
       <!-- STEP 2: NAME + CONTACTS PERMISSION -->
+      
       <div id="auth-panel-name" class="auth-panel hidden" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;">
         <div>
           <h2 class="gb-step-title">Enter your name to create a Great Book account</h2>
@@ -2704,6 +2722,7 @@
       </div>
 
       <!-- STEP 3: GENDER -->
+      
       <div id="auth-panel-gender" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:10px;">
         <h2 class="gb-step-title" style="margin-bottom:4px;">What's your gender?</h2>
         <p class="gb-step-subtitle" style="margin-bottom:12px;">
@@ -2729,6 +2748,7 @@
       </div>
 
       <!-- STEP 4: DOB + FIND MY ACCOUNT -->
+      
       <div id="auth-panel-dob" class="auth-panel hidden" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;">
         <div>
           <h2 class="gb-step-title">What's your date of birth ?</h2>
@@ -2773,7 +2793,7 @@
         <div class="gb-policy-consent-box">
           <input id="signupPolicyAgreeCheck" type="checkbox" checked style="width:18px;height:18px;margin-top:2px;accent-color:#0b5d56;flex-shrink:0;" />
           <div>
-            I agree to GREAT BOOK's
+            I agree to GREAT BOOK'
             <button type="button" data-open-policy="terms" class="open-policy-btn gb-policy-link-inline">Terms of Service</button>,
             <button type="button" data-open-policy="privacy" class="open-policy-btn gb-policy-link-inline">Privacy Policy</button>, and
             <button type="button" data-open-policy="community" class="open-policy-btn gb-policy-link-inline">Community Guidelines</button>,
@@ -2785,6 +2805,7 @@
       </div>
 
       <!-- STEP 6: MOBILE NUMBER (A-Z) & EMAIL OTP -->
+      
       <div id="auth-panel-contact" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
         <h2 class="gb-step-title">Mobile number</h2>
         <p class="gb-step-subtitle" style="margin-bottom:8px;">
@@ -2818,6 +2839,7 @@
       </div>
 
       <!-- STEP 7: VERIFY OTP -->
+      
       <div id="auth-panel-otp" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
         <h2 class="gb-step-title">Enter the confirmation code</h2>
         <p id="otpSentToNotice" class="gb-step-subtitle" style="margin-bottom:6px;"></p>
@@ -2827,6 +2849,7 @@
       </div>
 
       <!-- STEP 8: SIGN IN -->
+      
       <div id="auth-panel-login" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
         <h2 class="gb-step-title">Sign In to GREAT BOOK</h2>
         <p class="gb-step-subtitle" style="margin-bottom:6px;">Log in with your saved Gmail or Mobile Number and Password.</p>
@@ -2838,6 +2861,7 @@
       </div>
 
       <!-- STEP 9: FIND MY ACCOUNT -->
+      
       <div id="auth-panel-find" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
         <h2 class="gb-step-title">Find your account</h2>
         <p class="gb-step-subtitle" style="margin-bottom:6px;">Enter your mobile number, Gmail address, or full name to locate your profile.</p>
@@ -2849,8 +2873,11 @@
       <div id="authLiveStatusBox" class="gb-inline-status-box" style="margin-top:12px;">GREAT BOOK — Ready</div>
     </div>
   </div>
+  
 <!-- ==================== GREAT BOOK AUTH MODULE (START) ==================== -->
+  
 <style>
+  
   :root {
     --gb-turquoise: #00b4d8;
     --gb-turquoise-dark: #0077b6;
@@ -2994,6 +3021,7 @@
   }
 
   /* Modal Wizard */
+  
   .gb-modal-backdrop {
     display: none;
     position: fixed;
@@ -3149,6 +3177,7 @@
   }
 
   /* Top Session Bar inside Main App */
+  
   #gb-session-bar {
     display: none;
     background: #ffffff;
@@ -3225,7 +3254,8 @@
   </div>
 </div>
 
-<!-- Facebook style step by step sign up model -->
+<!-- Great book style step by step sign up model -->
+  
 <div id="gb-signup-modal" class="gb-modal-backdrop" aria-hidden="true">
   <div class="gb-modal">
     <div class="gb-modal-header">
@@ -3241,7 +3271,9 @@
     </div>
 
     <div class="gb-modal-body">
-      <!-- STEP 1: NAME (Facebook order #1) -->
+      
+      <!-- STEP 1: NAME (Great ebook order #1) -->
+      
       <div class="gb-step active" data-step="1">
         <h4>What's your name?</h4>
         <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Enter the name you use in real life on GREAT BOOK.</p>
@@ -3251,7 +3283,8 @@
         </div>
       </div>
 
-      <!-- STEP 2: BIRTHDAY (Facebook order #2) -->
+      <!-- STEP 2: BIRTHDAY (Great book order #2) -->
+      
       <div class="gb-step" data-step="2">
         <h4>What's your birthday?</h4>
         <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Choose your date of birth. You can change who sees this later on GREAT BOOK.</p>
@@ -3262,7 +3295,8 @@
         </div>
       </div>
 
-      <!-- STEP 3: GENDER (Facebook order #3) -->
+      <!-- STEP 3: GENDER (Great book order #3) -->
+      
       <div class="gb-step" data-step="3">
         <h4>What's your gender?</h4>
         <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">You can change who sees your gender on your GREAT BOOK profile later.</p>
@@ -3292,7 +3326,8 @@
         </div>
       </div>
 
-      <!-- STEP 4: EMAIL / CONTACT (Facebook order #4) -->
+      <!-- STEP 4: EMAIL / CONTACT (Great book order #4) -->
+      
       <div class="gb-step" data-step="4">
         <h4>What's your email address?</h4>
         <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Enter the email where you can be reached and receive your GREAT BOOK verification code.</p>
@@ -3300,7 +3335,8 @@
         <input type="tel" id="gb-signup-phone" class="gb-input" placeholder="Mobile number (optional)" />
       </div>
 
-      <!-- STEP 5: PASSWORD (Facebook order #5) -->
+      <!-- STEP 5: PASSWORD (Great book order #5) -->
+      
       <div class="gb-step" data-step="5">
         <h4>Create a password</h4>
         <p style="font-size:13px;color:var(--gb-muted);margin-top:0;">Create a password with at least 6 characters for your GREAT BOOK account.</p>
@@ -3308,7 +3344,8 @@
         <input type="password" id="gb-signup-password-confirm" class="gb-input" placeholder="Confirm password" />
       </div>
 
-      <!-- STEP 6: POLICIES + 6-DIGIT OTP VERIFICATION (Facebook order #6) -->
+      <!-- STEP 6: POLICIES + 6-DIGIT OTP VERIFICATION (Great book order #6) -->
+      
       <div class="gb-step" data-step="6">
         <h4>Terms, Policies & Verification</h4>
         <div class="gb-policy-box">
@@ -3352,6 +3389,7 @@
 </div>
 
 <!-- EmailJS SDK -->
+  
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
@@ -3714,7 +3752,9 @@
       });
 
       if (!res.ok) {
-        // ٹرگر پہلے ہی پروفائل بنا چکا ہو سکتا ہے، اس لیے ٹکراؤ سے بچنے کے لیے خاموش فال بیک
+        
+        // The trigger may have already created the profile, so silent fallback to avoid collisions 
+        
         return {
           ...payload,
           full_name: `${draft.first_name} ${draft.last_name}`.trim()
@@ -3738,6 +3778,7 @@
       }
 
       // Step 6: Send OTP first, then verify OTP & complete GREAT BOOK signup
+      
       if (!otpSentOnce) {
         await sendOtpCode(false);
         return;
@@ -3861,7 +3902,9 @@
           });
         }
       } catch {
-        // لوکل سیشن بہرحال صاف کیا جائے گا
+        
+        // Local session will be cleared anyway
+        
       } finally {
         clearSession();
       }
@@ -3875,8 +3918,9 @@
       };
       setMsg("gb-signup-msg", messages[type] || messages.terms, "success");
     }
-
-    // صفحہ لوڈ ہوتے ہی سیشن چیک کریں
+    
+// Check the session as soon as the page loads
+    
     window.addEventListener("DOMContentLoaded", () => {
       initDateSelectors();
       initEmailJs();
@@ -3897,9 +3941,11 @@
     };
   })();
 </script>
+  
 <!-- ==================== GREAT BOOK AUTH MODULE (END) ==================== -->
   
   <!-- MAIN APPLICATION -->
+  
   <div id="mainApp" class="gb-app-shell hidden">
     <header class="gb-header">
       <div class="gb-header-inner">
@@ -4496,6 +4542,7 @@
       </div>
     </footer>
     <!-- GREAT BOOK COMPLETE 20-SCREEN SUITE -->
+    
 <section id="gbComplete20Suite" class="gb-all-shell">
   <!-- 1. Welcome & Interface Banner -->
   <div class="gb-all-banner">
