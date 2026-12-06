@@ -2094,6 +2094,11 @@ body.gb-logged-in .gb-join-hero,
 #mainApp:not(.hidden) ~ .gb-join-hero {
   display: none !important;
 }
+    /* Hide legacy duplicate welcome banner below English (US) topbar */
+#auth-panel-welcome {
+  display: none !important;
+}
+    
   </style>
 </head>
 <body>
@@ -2278,9 +2283,10 @@ body.gb-logged-in .gb-join-hero,
       <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" alt="Friends" />
     </div>
     <div class="gb-col-avatar">
-      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Member" />
-      <span class="gb-col-dot"></span>
-    </div>
+  <img src="founder.jpg" alt="GREAT BOOK Founder" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+  <span class="gb-col-dot"></span>
+</div>
+
     <span class="gb-col-pill">🕒 3:11</span>
     <span class="gb-col-heart">♥</span>
     <span class="gb-col-emoji">😄</span>
@@ -2291,12 +2297,13 @@ body.gb-logged-in .gb-join-hero,
     Connect with friends, family and communities of people who share your interests.
   </p>
 
-  <button type="button" class="gb-btn-turq-pill" onclick="document.querySelector('[onclick*=openSignup], #openSignupBtn, .gb-signup-trigger')?.click()">
+    <button type="button" class="gb-btn-turq-pill" onclick="document.getElementById('welcomeGetStartedBtn')?.click()">
     Get started
   </button>
-  <button type="button" class="gb-btn-soft-pill" onclick="document.querySelector('input[type=email], #loginEmail')?.focus()">
+  <button type="button" class="gb-btn-soft-pill" onclick="document.getElementById('welcomeAlreadyProfileBtn')?.click()">
     I already have a profile
   </button>
+
 </section>
   <!-- AUTH SCREEN -->
   <div id="authScreen" class="gb-auth-shell">
@@ -2910,7 +2917,7 @@ body.gb-logged-in .gb-join-hero,
             </div>
 
             <div id="activePageTabPosts" style="display:flex;flex-direction:column;gap:12px;width:100%;">
-              <!-- FACEBOOK-STYLE "CREATE YOUR POST" BAR FOR PAGE -->
+              <!-- GREAT BOOK-STYLE "CREATE YOUR POST" BAR FOR PAGE -->
               <div id="pageMindTriggerBar" class="gb-mind-trigger-bar">
                 <div id="pageMindTopRow" class="gb-mind-top-row">
                   <div id="pageMindSmallAvatar" class="gb-avatar-circle" style="width:38px;height:38px;font-size:11px;">GB</div>
