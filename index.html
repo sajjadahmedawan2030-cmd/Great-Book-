@@ -2097,7 +2097,6 @@ body.gb-logged-in .gb-join-hero,
   </style>
 </head>
 <body>
-
   <!-- FLOATING STATUS / NOTICE BANNER -->
   <div id="emailAlertBanner" class="gb-floating-notice hidden">
     <div>
@@ -3119,7 +3118,81 @@ body.gb-logged-in .gb-join-hero,
       </div>
     </footer>
   </div>
+  <style>
+  /* Hide Join Hero automatically when user is logged in (#mainApp visible) */
+body.gb-logged-in .gb-join-hero,
+#mainApp:not(.hidden) ~ .gb-join-hero {
+  display: none !important;
+}
+    /* === TRUE DEEP TURQUOISE THEME (RICH, DARK & PREMIUM) === */
+:root {
+  --gb-deep-turq-1: #023e8a;
+  --gb-deep-turq-2: #005f73;
+  --gb-deep-turq-3: #0077b6;
+  --gb-deep-turq-4: #0a9396;
+  --gb-turq-accent: #0096c7;
+  --gb-turq-border: #1982c4;
+}
 
+body {
+  background: linear-gradient(165deg, #023e8a 0%, #005f73 38%, #0077b6 72%, #0a9396 100%) !important;
+  background-attachment: fixed !important;
+  min-height: 100vh !important;
+  color: #ffffff;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(10, 147, 150, 0.35) 0%, rgba(2, 62, 138, 0.25) 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.gb-join-hero {
+  background: linear-gradient(155deg, #023e8a 0%, #005f73 52%, #0077b6 100%) !important;
+  border: 1.5px solid rgba(144, 224, 239, 0.45) !important;
+  box-shadow: 0 18px 40px rgba(1, 22, 56, 0.55) !important;
+  color: #ffffff !important;
+}
+
+.gb-btn-turq-pill {
+  background: linear-gradient(135deg, #0a9396 0%, #0077b6 55%, #023e8a 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 8px 20px rgba(1, 22, 56, 0.45) !important;
+}
+
+.gb-btn-soft-pill {
+  background: rgba(2, 62, 138, 0.45) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+#authScreen > div,
+#mainApp .gb-card,
+#mainApp .gb-post-card,
+#mainApp .gb-home-settings-card,
+#mainApp .gb-friend-card,
+#mainApp .gb-page-card,
+#mainApp .gb-group-card,
+#mainApp [data-tab-panel],
+#mainApp .tab-panel {
+  background: #ffffff !important;
+  color: #023e8a !important;
+  border: 1.5px solid #0077b6 !important;
+  box-shadow: 0 10px 24px rgba(1, 22, 56, 0.28) !important;
+}
+
+#mainApp .gb-btn-primary,
+#mainApp .gb-btn-deep-turquoise,
+#authScreen .gb-btn-deep-turquoise {
+  background: linear-gradient(135deg, #0077b6 0%, #023e8a 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+</style>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const EMAILJS_CONFIG = {
@@ -3140,6 +3213,46 @@ body.gb-logged-in .gb-join-hero,
           try { window.emailjs.init(EMAILJS_CONFIG.publicKey); } catch (e2) {}
         }
       }
+
+(function () {
+  function syncJoinHeroVisibility() {
+    var hero = document.querySelector('.gb-join-hero');
+    var authScreen = document.getElementById('authScreen');
+    var mainApp = document.getElementById('mainApp');
+    if (!hero) return;
+
+    var isMainAppVisible = false;
+    if (mainApp) {
+      var mainStyle = window.getComputedStyle(mainApp);
+      isMainAppVisible =
+        !mainApp.classList.contains('hidden') &&
+        mainStyle.display !== 'none' &&
+        mainStyle.visibility !== 'hidden';
+    }
+
+    var isAuthVisible = false;
+    if (authScreen) {
+      var authStyle = window.getComputedStyle(authScreen);
+      isAuthVisible =
+        !authScreen.classList.contains('hidden') &&
+        authStyle.display !== 'none' &&
+        authStyle.visibility !== 'hidden';
+    }
+
+    if (isMainAppVisible && !isAuthVisible) {
+      hero.style.setProperty('display', 'none', 'important');
+      document.body.classList.add('gb-logged-in');
+    } else {
+      hero.style.removeProperty('display');
+      document.body.classList.remove('gb-logged-in');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', syncJoinHeroVisibility);
+  window.addEventListener('load', syncJoinHeroVisibility);
+  window.addEventListener('hashchange', syncJoinHeroVisibility);
+  setInterval(syncJoinHeroVisibility, 400);
+})();
 
       const GREAT_BOOK_POLICIES = {
         terms: `
