@@ -7362,54 +7362,63 @@ body::before {
     });
   </script>
 
-    <script>
-    function setJoinHeroHidden(hide) {
-      const hero = document.querySelector('.gb-join-hero');
-      if (!hero) return;
-      if (hide) {
-        hero.style.setProperty('display', 'none', 'important');
-      } else {
-        hero.style.removeProperty('display');
+      <script>
+    (function () {
+      function isVisible(el) {
+        if (!el || el.classList.contains('hidden')) return false;
+        const s = window.getComputedStyle(el);
+        return s.display !== 'none' && s.visibility !== 'hidden';
       }
-    }
 
-    function syncJoinHeroVisibility() {
-      const authScreen = document.getElementById('authScreen');
-      const mainApp = document.getElementById('mainApp');
+      function syncHero() {
+        const hero = document.querySelector('.gb-join-hero');
+        if (!hero) return;
 
-      const isMainAppVisible =
-        mainApp &&
-        !mainApp.classList.contains('hidden') &&
-        window.getComputedStyle(mainApp).display !== 'none';
+        const mainApp = document.getElementById('mainApp');
+        const authScreen = document.getElementById('authScreen');
+        const firstNameInput = document.querySelector('input[placeholder*="First name" i], #firstName, [name*="first" i]');
+        const isNameStepVisible = Boolean(firstNameInput && isVisible(firstNameInput));
+        const isLoggedIn = Boolean(isVisible(mainApp) && (!authScreen || !isVisible(authScreen)));
 
-      const isAuthVisible =
-        !authScreen ||
-        (!authScreen.classList.contains('hidden') &&
-          window.getComputedStyle(authScreen).display !== 'none');
+        document.body.classList.toggle('gb-logged-in', isLoggedIn);
 
-      const isLoggedIn = Boolean(isMainAppVisible && !isAuthVisible);
-      document.body.classList.toggle('gb-logged-in', isLoggedIn);
-
-      if (isLoggedIn) {
-        setJoinHeroHidden(true);
+        if (isLoggedIn || isNameStepVisible) {
+          hero.style.setProperty('display', 'none', 'important');
+        } else {
+          hero.style.removeProperty('display');
+        }
       }
-    }
 
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('#welcomeGetStartedBtn, #welcomeAlreadyProfileBtn')) {
-        setJoinHeroHidden(true);
-        setTimeout(() => setJoinHeroHidden(true), 80);
-      } else if (e.target.closest('#authGlobalBackBtn')) {
-        setJoinHeroHidden(false);
-        setTimeout(syncJoinHeroVisibility, 80);
-      }
-    });
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('button, a, [role="button"]');
+        if (!btn) return;
+        const txt = (btn.innerText || btn.textContent || '').trim().toLowerCase();
 
-    document.addEventListener('DOMContentLoaded', function () {
-      setJoinHeroHidden(false);
-      syncJoinHeroVisibility();
-    });
-    window.addEventListener('load', syncJoinHeroVisibility);
+        if (txt.includes('get started') || txt.includes('already have a profile')) {
+          const hero = document.querySelector('.gb-join-hero');
+          if (hero) hero.style.setProperty('display', 'none', 'important');
+          setTimeout(syncHero, 50);
+          setTimeout(syncHero, 200);
+        } else if (txt === '←' || btn.matches('#authGlobalBackBtn, [data-auth-back]')) {
+          const hero = document.querySelector('.gb-join-hero');
+          if (hero) hero.style.removeProperty('display');
+          setTimeout(syncHero, 50);
+          setTimeout(syncHero, 200);
+        }
+      }, true);
+
+      const observer = new MutationObserver(syncHero);
+      document.addEventListener('DOMContentLoaded', function () {
+        syncHero();
+        observer.observe(document.body, {
+          attributes: true,
+          childList: true,
+          subtree: true,
+          attributeFilter: ['class', 'style']
+        });
+      });
+      window.addEventListener('load', syncHero);
+    })();
   </script>
 </body>
 </html>
