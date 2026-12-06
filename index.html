@@ -2089,6 +2089,11 @@ body {
   font-weight: 800 !important;
   box-shadow: 0 6px 14px rgba(0, 119, 182, 0.22) !important;
 }
+    /* Hide Join Hero automatically when user is logged in (#mainApp visible) */
+body.gb-logged-in .gb-join-hero,
+#mainApp:not(.hidden) ~ .gb-join-hero {
+  display: none !important;
+}
   </style>
 </head>
 <body>
@@ -7235,6 +7240,40 @@ body {
       window.addEventListener('pagehide', () => { persistAllPermanentData(); });
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
     });
+  </script>
+  <script>
+(function () {
+  function syncJoinHeroVisibility() {
+    var hero = document.querySelector('.gb-join-hero');
+    var authScreen = document.getElementById('authScreen');
+    var mainApp = document.getElementById('mainApp');
+    if (!hero) return;
+
+    var isMainAppVisible = false;
+    if (mainApp) {
+      var style = window.getComputedStyle(mainApp);
+      isMainAppVisible = !mainApp.classList.contains('hidden') && style.display !== 'none';
+    }
+
+    var isAuthVisible = true;
+    if (authScreen) {
+      var aStyle = window.getComputedStyle(authScreen);
+      isAuthVisible = !authScreen.classList.contains('hidden') && aStyle.display !== 'none';
+    }
+
+    if (isMainAppVisible && !isAuthVisible) {
+      hero.style.setProperty('display', 'none', 'important');
+      document.body.classList.add('gb-logged-in');
+    } else {
+      hero.style.removeProperty('display');
+      document.body.classList.remove('gb-logged-in');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', syncJoinHeroVisibility);
+  window.addEventListener('load', syncJoinHeroVisibility);
+  setInterval(syncJoinHeroVisibility, 500);
+})();
   </script>
 </body>
 </html>
