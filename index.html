@@ -7361,39 +7361,39 @@ body::before {
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
     });
   </script>
+
   <script>
-(function () {
-  function syncJoinHeroVisibility() {
-    var hero = document.querySelector('.gb-join-hero');
-    var authScreen = document.getElementById('authScreen');
-    var mainApp = document.getElementById('mainApp');
-    if (!hero) return;
+    function syncJoinHeroVisibility() {
+      const hero = document.querySelector('.gb-join-hero');
+      const mainApp = document.getElementById('mainApp');
+      const welcomePanel = document.getElementById('auth-panel-welcome');
+      if (!hero) return;
 
-    var isMainAppVisible = false;
-    if (mainApp) {
-      var style = window.getComputedStyle(mainApp);
-      isMainAppVisible = !mainApp.classList.contains('hidden') && style.display !== 'none';
+      const isLoggedIn =
+        document.body.classList.contains('gb-logged-in') ||
+        (mainApp && !mainApp.classList.contains('hidden'));
+
+      const isOnWelcomeStep =
+        welcomePanel &&
+        !welcomePanel.classList.contains('hidden') &&
+        getComputedStyle(welcomePanel).display !== 'none';
+
+      const shouldHide = Boolean(isLoggedIn || !isOnWelcomeStep);
+      hero.style.display = shouldHide ? 'none' : '';
     }
 
-    var isAuthVisible = true;
-    if (authScreen) {
-      var aStyle = window.getComputedStyle(authScreen);
-      isAuthVisible = !authScreen.classList.contains('hidden') && aStyle.display !== 'none';
-    }
+    document.addEventListener('click', function (e) {
+      if (
+        e.target.closest('#welcomeGetStartedBtn, #welcomeAlreadyProfileBtn, #authGlobalBackBtn')
+      ) {
+        setTimeout(syncJoinHeroVisibility, 40);
+      }
+    });
 
-    if (isMainAppVisible && !isAuthVisible) {
-      hero.style.setProperty('display', 'none', 'important');
-      document.body.classList.add('gb-logged-in');
-    } else {
-      hero.style.removeProperty('display');
-      document.body.classList.remove('gb-logged-in');
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', syncJoinHeroVisibility);
-  window.addEventListener('load', syncJoinHeroVisibility);
-  setInterval(syncJoinHeroVisibility, 500);
-})();
+    document.addEventListener('DOMContentLoaded', function () {
+      syncJoinHeroVisibility();
+      setTimeout(syncJoinHeroVisibility, 150);
+    });
   </script>
 </body>
 </html>
