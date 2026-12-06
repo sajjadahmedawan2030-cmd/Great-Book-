@@ -2166,33 +2166,40 @@
       </div>
 
       <!-- STEP 5: PASSWORD + MANDATORY POLICY CONSENT -->
-      <div id="auth-panel-password" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
-        <h2 class="gb-step-title">Create a password</h2>
-        <p class="gb-step-subtitle">
-          Create a password with at least 6 letters or numbers. It should be something others can't guess.
-        </p>
+<div id="auth-panel-password" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+  <h2 class="gb-step-title">Create a password</h2>
+  <p class="gb-step-subtitle">
+    Create a password with at least 6 letters or numbers. It should be something others can't guess.
+  </p>
 
-        <input id="signupPass" type="password" placeholder="Password" class="gb-turquoise-input-box" />
+  <div style="position:relative;display:flex;align-items:center;">
+    <input id="signupPass" type="password" placeholder="Password" class="gb-turquoise-input-box" style="width:100%;padding-right:44px;" />
+    <button
+      type="button"
+      id="toggleSignupPassEye"
+      aria-label="Show or hide password"
+      style="position:absolute;right:12px;background:none;border:none;cursor:pointer;font-size:18px;line-height:1;padding:4px;color:#0b5d56;"
+    >👁️</button>
+  </div>
 
-        <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#050505;cursor:pointer;margin:2px 0;">
-          <input id="rememberLoginInfoCheck" type="checkbox" checked style="width:18px;height:18px;accent-color:#0b5d56;" />
-          <span>Remember Log in info.</span>
-        </label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#050505;cursor:pointer;margin:2px 0;">
+    <input id="rememberLoginInfoCheck" type="checkbox" checked style="width:18px;height:18px;accent-color:#0b5d56;" />
+    <span>Remember Log in info.</span>
+  </label>
 
-        <div class="gb-policy-consent-box">
-          <input id="signupPolicyAgreeCheck" type="checkbox" checked style="width:18px;height:18px;margin-top:2px;accent-color:#0b5d56;flex-shrink:0;" />
-          <div>
-            I agree to GREAT BOOK's
-            <button type="button" data-open-policy="terms" class="open-policy-btn gb-policy-link-inline">Terms of Service</button>,
-            <button type="button" data-open-policy="privacy" class="open-policy-btn gb-policy-link-inline">Privacy Policy</button>, and
-            <button type="button" data-open-policy="community" class="open-policy-btn gb-policy-link-inline">Community Guidelines</button>,
-            and confirm I am at least 13 years old.
-          </div>
-        </div>
+  <div class="gb-policy-consent-box">
+    <input id="signupPolicyAgreeCheck" type="checkbox" checked style="width:18px;height:18px;margin-top:2px;accent-color:#0b5d56;flex-shrink:0;" />
+    <div>
+      I agree to GREAT BOOK's
+      <button type="button" data-open-policy="terms" class="open-policy-btn gb-policy-link-inline">Terms of Service</button>,
+      <button type="button" data-open-policy="privacy" class="open-policy-btn gb-policy-link-inline">Privacy Policy</button>, and
+      <button type="button" data-open-policy="community" class="open-policy-btn gb-policy-link-inline">Community Guidelines</button>,
+      and confirm I am at least 13 years old.
+    </div>
+  </div>
 
-        <button type="button" id="stepPasswordNextBtn" class="gb-btn-deep-turquoise">Next</button>
-      </div>
-
+  <button type="button" id="stepPasswordNextBtn" class="gb-btn-deep-turquoise">Next</button>
+</div>
       <!-- STEP 6: MOBILE NUMBER (A-Z) & EMAIL OTP -->
       <div id="auth-panel-contact" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
         <h2 class="gb-step-title">Mobile number</h2>
@@ -2235,17 +2242,32 @@
         <button type="button" id="resendOtpBtn" class="gb-btn-outline-pill">Resend 6-Digit Code</button>
       </div>
 
-      <!-- STEP 8: SIGN IN -->
-      <div id="auth-panel-login" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
-        <h2 class="gb-step-title">Sign In to GREAT BOOK</h2>
-        <p class="gb-step-subtitle" style="margin-bottom:6px;">Log in with your saved Gmail or Mobile Number and Password.</p>
-        <input id="loginEmail" type="text" placeholder="Gmail Address or Mobile Number" class="gb-turquoise-input-box" />
-        <input id="loginPass" type="password" placeholder="Password" class="gb-turquoise-input-box" />
-        <button type="button" id="loginSubmitBtn" class="gb-btn-deep-turquoise">Log In</button>
-        <button type="button" id="loginFindAccountLinkBtn" style="background:none;border:none;color:#0b5d56;font-size:13px;font-weight:800;cursor:pointer;">Forgot password / Find my account</button>
-        <button type="button" id="loginCreateNewBtn" class="gb-btn-gold-darktext" style="margin-top:6px;">Create new account</button>
-      </div>
+            <!-- STEP 8: SIGN IN -->
+<div id="auth-panel-login" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+  <h2 class="gb-step-title">Sign In to GREAT BOOK</h2>
+  <p class="gb-step-subtitle" style="margin-bottom:6px;">Log in with your saved Gmail or Mobile Number and Password.</p>
+  <input id="loginEmail" type="text" placeholder="Gmail Address or Mobile Number" class="gb-turquoise-input-box" />
 
+  <div style="position:relative;display:flex;align-items:center;">
+    <input id="loginPass" type="password" placeholder="Password" class="gb-turquoise-input-box" style="width:100%;padding-right:44px;" />
+    <button
+      type="button"
+      id="toggleLoginPassEye"
+      aria-label="Show or hide password"
+      style="position:absolute;right:12px;background:none;border:none;cursor:pointer;font-size:18px;line-height:1;padding:4px;color:#0b5d56;"
+    >👁️</button>
+  </div>
+
+  <button type="button" id="loginSubmitBtn" class="gb-btn-deep-turquoise">Log In</button>
+
+  <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#050505;cursor:pointer;margin-top:-2px;">
+    <input id="rememberLoginCheckbox" type="checkbox" style="width:17px;height:17px;accent-color:#0b5d56;cursor:pointer;" />
+    <span>Remember me</span>
+  </label>
+
+  <button type="button" id="loginFindAccountLinkBtn" style="background:none;border:none;color:#0b5d56;font-size:13px;font-weight:800;cursor:pointer;">Forgot password / Find my account</button>
+  <button type="button" id="loginCreateNewBtn" class="gb-btn-gold-darktext" style="margin-top:6px;">Create new account</button>
+</div>
       <!-- STEP 9: FIND MY ACCOUNT -->
       <div id="auth-panel-find" class="auth-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
         <h2 class="gb-step-title">Find your account</h2>
@@ -2367,7 +2389,7 @@
         </div>
       </div>
 
-      <!-- FACEBOOK-STYLE HOME HERO COVER & AVATAR -->
+      <!-- Great BOOK-STYLE HOME HERO COVER & AVATAR -->
       <section id="homeCoverBanner" class="gb-home-hero-cover">
         <div class="gb-cover-avatar-wrap">
           <div id="homeCoverLargeCircle" title="User Profile" class="gb-cover-large-user-circle">GB</div>
@@ -2404,7 +2426,7 @@
             <div id="topStoriesRow" class="gb-stories-row"></div>
           </section>
 
-          <!-- FACEBOOK-STYLE "CREATE YOUR POST" BAR -->
+          <!-- Great BOOK-STYLE "CREATE YOUR POST" BAR -->
           <div id="openMindComposerBar" class="gb-mind-trigger-bar">
             <div id="mindTopTriggerRow" class="gb-mind-top-row">
               <div id="mindSmallCircleAvatar" class="gb-avatar-circle" style="width:38px;height:38px;font-size:11px;">GB</div>
@@ -2417,7 +2439,7 @@
             </div>
           </div>
 
-          <!-- SHARED FACEBOOK-STYLE "CREATE YOUR POST" COMPOSER POPUP & SETTINGS -->
+          <!-- SHARED Great BOOK-STYLE "CREATE YOUR POST" COMPOSER POPUP & SETTINGS -->
           <div id="postStudioWindow" class="hidden gb-fb-composer-box">
             <div class="gb-fb-composer-header">
               <strong id="studioModalTitleText" style="font-size:15px;font-weight:900;">Create your post</strong>
@@ -3269,11 +3291,27 @@ const ALL_REACTION_EMOJIS = [
 const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
 const TEXT_COLOR_RANGE = ['#050505', '#084c46', '#0f766e', '#1d4ed8', '#be123c', '#7e22ce', '#b45309', '#ffffff'];
 
+// Reusable AudioContext for reliable playback on mobile and desktop browsers
+let sharedReactionAudioCtx = null;
+
+function getReactionAudioContext() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!sharedReactionAudioCtx) {
+    sharedReactionAudioCtx = new AudioCtx();
+  }
+  if (sharedReactionAudioCtx.state === 'suspended') {
+    sharedReactionAudioCtx.resume().catch(() => {});
+  }
+  return sharedReactionAudioCtx;
+}
+
 // Distinct sweet reaction sound for every emoji in ALL_REACTION_EMOJIS
 function playReactionSound(reactionType = 'default') {
   try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioContext();
+    const ctx = getReactionAudioContext();
+    if (!ctx) return;
+
     const now = ctx.currentTime;
     const type = String(reactionType || 'default').toLowerCase().trim();
 
@@ -3281,8 +3319,8 @@ function playReactionSound(reactionType = 'default') {
       startFreq,
       endFreq,
       startTime = 0,
-      duration = 0.15,
-      peakGain = 0.13,
+      duration = 0.16,
+      peakGain = 0.22,
       wave = 'sine'
     }) {
       const osc = ctx.createOscillator();
@@ -3295,115 +3333,136 @@ function playReactionSound(reactionType = 'default') {
       osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t1);
 
       gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(peakGain, t0 + Math.min(0.025, duration * 0.25));
+      gain.gain.linearRampToValueAtTime(peakGain, t0 + Math.min(0.02, duration * 0.2));
       gain.gain.exponentialRampToValueAtTime(0.0001, t1);
 
       osc.connect(gain);
       gain.connect(ctx.destination);
 
       osc.start(t0);
-      osc.stop(t1 + 0.01);
+      osc.stop(t1 + 0.02);
     }
 
-    if (type === 'like' || type === '👍') {
+    if (type.includes('like') || type.includes('👍')) {
       // Like: warm single bubble
-      playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.15, peakGain: 0.14 });
-    } else if (type === 'love' || type === '❤️' || type === '❤') {
+      playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.15, peakGain: 0.22 });
+    } else if (type.includes('love') || type.includes('❤️') || type.includes('❤')) {
       // Love: soft double heartbeat chime
-      playTone({ startFreq: 523.25, endFreq: 659.25, startTime: 0, duration: 0.12, peakGain: 0.13 });
-      playTone({ startFreq: 659.25, endFreq: 880.0, startTime: 0.085, duration: 0.15, peakGain: 0.14 });
-    } else if (type === '😍') {
+      playTone({ startFreq: 523.25, endFreq: 659.25, startTime: 0, duration: 0.12, peakGain: 0.20 });
+      playTone({ startFreq: 659.25, endFreq: 880.0, startTime: 0.085, duration: 0.15, peakGain: 0.22 });
+    } else if (type.includes('😍')) {
       // Heart-eyes: dreamy rising double chime
-      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.13, peakGain: 0.13 });
-      playTone({ startFreq: 880.0, endFreq: 1174.66, startTime: 0.07, duration: 0.15, peakGain: 0.10 });
-    } else if (type === 'haha' || type === 'laugh' || type === '😂' || type === '🤣') {
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.13, peakGain: 0.20 });
+      playTone({ startFreq: 880.0, endFreq: 1174.66, startTime: 0.07, duration: 0.15, peakGain: 0.16 });
+    } else if (type.includes('haha') || type.includes('laugh') || type.includes('😂') || type.includes('🤣')) {
       // Haha: light playful triple bubble
-      playTone({ startFreq: 587.33, endFreq: 740.0, startTime: 0, duration: 0.08, peakGain: 0.12 });
-      playTone({ startFreq: 659.25, endFreq: 830.61, startTime: 0.065, duration: 0.08, peakGain: 0.12 });
-      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0.13, duration: 0.10, peakGain: 0.12 });
-    } else if (type === 'angry' || type === '😠' || type === '😡') {
+      playTone({ startFreq: 587.33, endFreq: 740.0, startTime: 0, duration: 0.08, peakGain: 0.19 });
+      playTone({ startFreq: 659.25, endFreq: 830.61, startTime: 0.065, duration: 0.08, peakGain: 0.19 });
+      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0.13, duration: 0.10, peakGain: 0.20 });
+    } else if (type.includes('angry') || type.includes('😠') || type.includes('😡')) {
       // Angry: gentle low soft pulse
-      playTone({ startFreq: 349.23, endFreq: 293.66, startTime: 0, duration: 0.10, peakGain: 0.12, wave: 'triangle' });
-      playTone({ startFreq: 349.23, endFreq: 293.66, startTime: 0.095, duration: 0.10, peakGain: 0.11, wave: 'triangle' });
-    } else if (type === '🤗') {
+      playTone({ startFreq: 349.23, endFreq: 293.66, startTime: 0, duration: 0.10, peakGain: 0.19, wave: 'triangle' });
+      playTone({ startFreq: 349.23, endFreq: 293.66, startTime: 0.095, duration: 0.10, peakGain: 0.18, wave: 'triangle' });
+    } else if (type.includes('🤗')) {
       // Hugging face: cozy warm glide
-      playTone({ startFreq: 440.0, endFreq: 659.25, duration: 0.17, peakGain: 0.13 });
-    } else if (type === '🔥') {
+      playTone({ startFreq: 440.0, endFreq: 659.25, duration: 0.17, peakGain: 0.20 });
+    } else if (type.includes('🔥')) {
       // Fire: energetic bright spark
-      playTone({ startFreq: 659.25, endFreq: 1046.5, startTime: 0, duration: 0.11, peakGain: 0.13 });
-      playTone({ startFreq: 783.99, endFreq: 1318.51, startTime: 0.06, duration: 0.12, peakGain: 0.09 });
-    } else if (type === '👏') {
+      playTone({ startFreq: 659.25, endFreq: 1046.5, startTime: 0, duration: 0.11, peakGain: 0.20 });
+      playTone({ startFreq: 783.99, endFreq: 1318.51, startTime: 0.06, duration: 0.12, peakGain: 0.15 });
+    } else if (type.includes('👏')) {
       // Clapping hands: crisp soft double tap
-      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0, duration: 0.07, peakGain: 0.12 });
-      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.08, duration: 0.08, peakGain: 0.12 });
-    } else if (type === '😢' || type === '😭') {
+      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0, duration: 0.07, peakGain: 0.19 });
+      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.08, duration: 0.08, peakGain: 0.19 });
+    } else if (type.includes('😢') || type.includes('😭')) {
       // Crying / Sad: gentle descending sigh
-      playTone({ startFreq: 587.33, endFreq: 440.0, duration: 0.21, peakGain: 0.11 });
-    } else if (type === '🎉') {
+      playTone({ startFreq: 587.33, endFreq: 440.0, duration: 0.21, peakGain: 0.18 });
+    } else if (type.includes('🎉')) {
       // Party popper: celebratory quick arpeggio
-      playTone({ startFreq: 523.25, endFreq: 659.25, startTime: 0, duration: 0.08, peakGain: 0.12 });
-      playTone({ startFreq: 659.25, endFreq: 783.99, startTime: 0.06, duration: 0.08, peakGain: 0.12 });
-      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.12, duration: 0.13, peakGain: 0.13 });
-    } else if (type === '🤲') {
+      playTone({ startFreq: 523.25, endFreq: 659.25, startTime: 0, duration: 0.08, peakGain: 0.19 });
+      playTone({ startFreq: 659.25, endFreq: 783.99, startTime: 0.06, duration: 0.08, peakGain: 0.19 });
+      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.12, duration: 0.13, peakGain: 0.20 });
+    } else if (type.includes('🤲')) {
       // Palms up together: calm soft chime
-      playTone({ startFreq: 493.88, endFreq: 739.99, duration: 0.16, peakGain: 0.12 });
-    } else if (type === '😊') {
+      playTone({ startFreq: 493.88, endFreq: 739.99, duration: 0.16, peakGain: 0.19 });
+    } else if (type.includes('😊')) {
       // Smiling face with smiling eyes: sweet gentle lift
-      playTone({ startFreq: 523.25, endFreq: 698.46, duration: 0.14, peakGain: 0.13 });
-    } else if (type === '🤩') {
+      playTone({ startFreq: 523.25, endFreq: 698.46, duration: 0.14, peakGain: 0.20 });
+    } else if (type.includes('🤩')) {
       // Star-struck: sparkling high sweet pop
-      playTone({ startFreq: 698.46, endFreq: 1174.66, startTime: 0, duration: 0.12, peakGain: 0.12 });
-      playTone({ startFreq: 1046.5, endFreq: 1318.51, startTime: 0.06, duration: 0.13, peakGain: 0.08 });
-    } else if (type === '🥰') {
+      playTone({ startFreq: 698.46, endFreq: 1174.66, startTime: 0, duration: 0.12, peakGain: 0.19 });
+      playTone({ startFreq: 1046.5, endFreq: 1318.51, startTime: 0.06, duration: 0.13, peakGain: 0.14 });
+    } else if (type.includes('🥰')) {
       // Smiling face with hearts: tender two-note melody
-      playTone({ startFreq: 493.88, endFreq: 659.25, startTime: 0, duration: 0.12, peakGain: 0.13 });
-      playTone({ startFreq: 659.25, endFreq: 987.77, startTime: 0.08, duration: 0.15, peakGain: 0.12 });
-    } else if (type === '😎') {
+      playTone({ startFreq: 493.88, endFreq: 659.25, startTime: 0, duration: 0.12, peakGain: 0.20 });
+      playTone({ startFreq: 659.25, endFreq: 987.77, startTime: 0.08, duration: 0.15, peakGain: 0.18 });
+    } else if (type.includes('😎')) {
       // Smiling face with sunglasses: smooth cool glide
-      playTone({ startFreq: 440.0, endFreq: 587.33, duration: 0.16, peakGain: 0.13 });
-    } else if (type === '🤔') {
+      playTone({ startFreq: 440.0, endFreq: 587.33, duration: 0.16, peakGain: 0.20 });
+    } else if (type.includes('🤔')) {
       // Thinking face: curious gentle rise
-      playTone({ startFreq: 493.88, endFreq: 622.25, duration: 0.15, peakGain: 0.12 });
-    } else if (type === '🙌') {
+      playTone({ startFreq: 493.88, endFreq: 622.25, duration: 0.15, peakGain: 0.19 });
+    } else if (type.includes('🙌')) {
       // Raising hands: joyful upward sweep
-      playTone({ startFreq: 523.25, endFreq: 880.0, startTime: 0, duration: 0.14, peakGain: 0.13 });
-      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.07, duration: 0.13, peakGain: 0.09 });
-    } else if (type === '💯') {
+      playTone({ startFreq: 523.25, endFreq: 880.0, startTime: 0, duration: 0.14, peakGain: 0.20 });
+      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.07, duration: 0.13, peakGain: 0.15 });
+    } else if (type.includes('💯')) {
       // Hundred points: clean confident chime
-      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.11, peakGain: 0.13 });
-      playTone({ startFreq: 880.0, endFreq: 1174.66, startTime: 0.075, duration: 0.12, peakGain: 0.11 });
-    } else if (type === '✨') {
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.11, peakGain: 0.20 });
+      playTone({ startFreq: 880.0, endFreq: 1174.66, startTime: 0.075, duration: 0.12, peakGain: 0.17 });
+    } else if (type.includes('✨')) {
       // Sparkles: delicate shimmer
-      playTone({ startFreq: 880.0, endFreq: 1318.51, startTime: 0, duration: 0.10, peakGain: 0.10 });
-      playTone({ startFreq: 1046.5, endFreq: 1567.98, startTime: 0.055, duration: 0.12, peakGain: 0.08 });
-    } else if (type === '🌹') {
+      playTone({ startFreq: 880.0, endFreq: 1318.51, startTime: 0, duration: 0.10, peakGain: 0.16 });
+      playTone({ startFreq: 1046.5, endFreq: 1567.98, startTime: 0.055, duration: 0.12, peakGain: 0.13 });
+    } else if (type.includes('🌹')) {
       // Rose: romantic soft note
-      playTone({ startFreq: 523.25, endFreq: 783.99, startTime: 0, duration: 0.14, peakGain: 0.13 });
-      playTone({ startFreq: 659.25, endFreq: 880.0, startTime: 0.07, duration: 0.15, peakGain: 0.09 });
-    } else if (type === '💐') {
+      playTone({ startFreq: 523.25, endFreq: 783.99, startTime: 0, duration: 0.14, peakGain: 0.20 });
+      playTone({ startFreq: 659.25, endFreq: 880.0, startTime: 0.07, duration: 0.15, peakGain: 0.15 });
+    } else if (type.includes('💐')) {
       // Bouquet: fresh soft bloom
-      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.13, peakGain: 0.12 });
-      playTone({ startFreq: 783.99, endFreq: 1174.66, startTime: 0.065, duration: 0.14, peakGain: 0.09 });
-    } else if (type === '🎶') {
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.13, peakGain: 0.19 });
+      playTone({ startFreq: 783.99, endFreq: 1174.66, startTime: 0.065, duration: 0.14, peakGain: 0.15 });
+    } else if (type.includes('🎶')) {
       // Musical notes: sweet two-note tune
-      playTone({ startFreq: 659.25, endFreq: 783.99, startTime: 0, duration: 0.10, peakGain: 0.12 });
-      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0.085, duration: 0.13, peakGain: 0.12 });
-    } else if (type === '💖') {
+      playTone({ startFreq: 659.25, endFreq: 783.99, startTime: 0, duration: 0.10, peakGain: 0.19 });
+      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0.085, duration: 0.13, peakGain: 0.19 });
+    } else if (type.includes('💖')) {
       // Sparkling heart: sweet double sparkle
-      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.12, peakGain: 0.13 });
-      playTone({ startFreq: 987.77, endFreq: 1318.51, startTime: 0.07, duration: 0.14, peakGain: 0.10 });
-    } else if (type === '🙏') {
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.12, peakGain: 0.20 });
+      playTone({ startFreq: 987.77, endFreq: 1318.51, startTime: 0.07, duration: 0.14, peakGain: 0.16 });
+    } else if (type.includes('🙏')) {
       // Folded hands: peaceful soft tone
-      playTone({ startFreq: 440.0, endFreq: 587.33, duration: 0.18, peakGain: 0.12 });
+      playTone({ startFreq: 440.0, endFreq: 587.33, duration: 0.18, peakGain: 0.19 });
     } else {
       // Default: soft and sweet sound
-      playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.14, peakGain: 0.13 });
-      playTone({ startFreq: 1046.5, endFreq: 1174.66, startTime: 0.045, duration: 0.12, peakGain: 0.06 });
+      playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.14, peakGain: 0.20 });
+      playTone({ startFreq: 1046.5, endFreq: 1174.66, startTime: 0.045, duration: 0.12, peakGain: 0.11 });
     }
   } catch (e) {
     console.log("Audio play error:", e);
   }
 }
+
+// Unlock AudioContext on first user interaction and trigger sound on reaction clicks
+document.addEventListener('pointerdown', function () {
+  getReactionAudioContext();
+}, { passive: true });
+
+document.addEventListener('click', function (e) {
+  const target = e.target.closest('button, [role="button"], .reaction-btn, .emoji-btn, [data-reaction], [data-emoji], span');
+  if (!target) return;
+
+  const rawText = (target.dataset.reaction || target.dataset.emoji || target.textContent || '').trim();
+  if (!rawText || rawText.length > 16) return;
+
+  const matchedEmoji = ALL_REACTION_EMOJIS.find((em) => rawText.includes(em));
+  if (matchedEmoji) {
+    playReactionSound(matchedEmoji);
+  } else if (/like|love|haha|laugh|angry|sad|wow/i.test(rawText)) {
+    playReactionSound(rawText);
+  }
+});
+
       function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
       function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
 
@@ -4650,7 +4709,7 @@ function playReactionSound(reactionType = 'default') {
         return newPost;
       }
 
-      /* SHARED FACEBOOK-STYLE "CREATE YOUR POST" COMPOSER & SETTINGS */
+      /* SHARED Great BOOK-STYLE "CREATE YOUR POST" COMPOSER & SETTINGS */
       const studioTextarea = document.getElementById('studioPostTextarea');
       const studioCanvasBox = document.getElementById('studioCanvasBox');
       const postStudioWindow = document.getElementById('postStudioWindow');
@@ -7255,6 +7314,75 @@ function playReactionSound(reactionType = 'default') {
 
       hydrateAllDataFromIdbAndStorage();
     });
+  </script>
+  
+  <script>
+    /* LOGIN EYE TOGGLE & REMEMBER ME */
+    (function initLoginEyeAndRememberMe() {
+      const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPass');
+      const eyeBtn = document.getElementById('toggleLoginPassEye');
+      const loginBtn = document.getElementById('loginSubmitBtn');
+      const rememberBox = document.getElementById('rememberLoginCheckbox');
+      const STORAGE_KEY = 'gb_login_remember_data';
+      let autoLoginTriggered = false;
+
+      if (!passInput || !eyeBtn || !loginBtn || !rememberBox) return;
+
+      eyeBtn.addEventListener('click', () => {
+        const shouldShow = passInput.type === 'password';
+        passInput.type = shouldShow ? 'text' : 'password';
+        eyeBtn.textContent = shouldShow ? '🙈' : '👁️';
+      });
+
+      function syncRememberStorage() {
+        try {
+          if (!rememberBox.checked) {
+            localStorage.removeItem(STORAGE_KEY);
+            return;
+          }
+          const payload = {
+            remember: true,
+            account: emailInput ? emailInput.value.trim() : '',
+            secret: passInput.value
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.log('Remember me save error:', err);
+        }
+      }
+
+      try {
+        const rawSaved = localStorage.getItem(STORAGE_KEY);
+        if (rawSaved) {
+          const parsed = JSON.parse(rawSaved);
+          if (parsed && parsed.remember) {
+            rememberBox.checked = true;
+            if (emailInput && parsed.account) emailInput.value = parsed.account;
+            if (parsed.secret) passInput.value = parsed.secret;
+
+            const hasAccount = emailInput ? Boolean(emailInput.value.trim()) : true;
+            const hasSecret = Boolean(passInput.value.trim());
+
+            if (hasAccount && hasSecret && !autoLoginTriggered) {
+              autoLoginTriggered = true;
+              setTimeout(() => {
+                if (typeof window.triggerAutoLogin === 'function') {
+                  window.triggerAutoLogin();
+                } else {
+                  loginBtn.click();
+                }
+              }, 250);
+            }
+          }
+        }
+      } catch (err) {
+        console.log('Remember me auto-login error:', err);
+      }
+
+      rememberBox.addEventListener('change', syncRememberStorage);
+      loginBtn.addEventListener('click', syncRememberStorage);
+    })();
   </script>
 </body>
 </html>
