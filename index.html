@@ -7360,85 +7360,24 @@ body::before {
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
       </script>
 
-    <script>
-    (function () {
-      function isElVisible(el) {
-        if (!el || el.classList.contains('hidden')) return false;
-        const cs = window.getComputedStyle(el);
-        return cs.display !== 'none' && cs.visibility !== 'hidden';
+      <script>
+    window.addEventListener("error", function () {
+      var hero = document.querySelector(".gb-join-hero");
+      if (hero) hero.style.removeProperty("display");
+    });
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, a, [role='button']");
+      if (!btn) return;
+      var txt = (btn.innerText || btn.textContent || "").trim().toLowerCase();
+      var hero = document.querySelector(".gb-join-hero");
+
+      if (btn.id === "welcomeGetStartedBtn" || txt.indexOf("get started") !== -1) {
+        if (hero) hero.style.setProperty("display", "none", "important");
+      } else if (btn.id === "authGlobalBackBtn" || txt === "←") {
+        if (hero) hero.style.removeProperty("display");
       }
-
-      function syncAuthAndHeroUI() {
-        const hero = document.querySelector('.gb-join-hero');
-        const mainApp = document.getElementById('mainApp');
-        const authScreen = document.getElementById('authScreen');
-        const welcomePanel = document.getElementById('auth-panel-welcome');
-
-        const mainVisible = isElVisible(mainApp);
-        const authVisible = !authScreen || isElVisible(authScreen);
-        const loggedIn = Boolean(mainVisible && !authVisible);
-
-        document.body.classList.toggle('gb-logged-in', loggedIn);
-
-        const firstNameInput = document.querySelector(
-          'input[placeholder*="First name" i], #firstName, [name*="first" i]'
-        );
-        const nameStepActive = Boolean(firstNameInput && isElVisible(firstNameInput));
-
-        if (hero) {
-          if (loggedIn || nameStepActive) {
-            hero.style.setProperty('display', 'none', 'important');
-          } else {
-            hero.style.removeProperty('display');
-          }
-        }
-
-        if (!loggedIn && welcomePanel && !nameStepActive) {
-          const anyPanelVisible = Array.from(
-            document.querySelectorAll('[id^="auth-panel-"], [data-auth-step]')
-          ).some(p => isElVisible(p));
-
-          if (!anyPanelVisible && typeof window.showAuthStep === 'function') {
-            try {
-              window.showAuthStep('welcome');
-            } catch (_) {}
-          }
-        }
-      }
-
-      document.addEventListener('click', function (e) {
-        const btn = e.target.closest('button, a, [role="button"], input[type="submit"]');
-        if (!btn) return;
-
-        const label = (btn.innerText || btn.textContent || btn.value || '').trim().toLowerCase();
-        const hero = document.querySelector('.gb-join-hero');
-
-        if (btn.id === 'welcomeGetStartedBtn' || label.includes('get started')) {
-          if (hero) hero.style.setProperty('display', 'none', 'important');
-          setTimeout(syncAuthAndHeroUI, 60);
-        } else if (btn.id === 'welcomeAlreadyProfileBtn' || label.includes('already have a profile')) {
-          if (hero) hero.style.setProperty('display', 'none', 'important');
-          setTimeout(syncAuthAndHeroUI, 60);
-        } else if (btn.id === 'authGlobalBackBtn' || label === '←') {
-          if (hero) hero.style.removeProperty('display');
-          setTimeout(syncAuthAndHeroUI, 60);
-        } else if (label === 'next') {
-          setTimeout(syncAuthAndHeroUI, 80);
-        } else if (label === 'allow' || label === "don't allow" || label === 'dont allow') {
-          setTimeout(syncAuthAndHeroUI, 80);
-        }
-      }, false);
-
-      document.addEventListener('DOMContentLoaded', function () {
-        syncAuthAndHeroUI();
-        setTimeout(syncAuthAndHeroUI, 200);
-      });
-
-      window.addEventListener('load', function () {
-        syncAuthAndHeroUI();
-        setTimeout(syncAuthAndHeroUI, 250);
-      });
-    })();
+    });
   </script>
 </body>
-</html>                
+</html>
