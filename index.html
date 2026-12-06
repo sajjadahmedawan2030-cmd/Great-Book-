@@ -3262,43 +3262,148 @@
       }
 
       const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
-      const ALL_REACTION_EMOJIS = [
-        '👍', '❤️', '😍', '😂', '😡', '🤗', '🔥', '👏', '😢', '🎉', '🤲', '😊',
-        '🤩', '🥰', '😎', '🤔', '🙌', '💯', '✨', '🌹', '💐', '🎶', '💖', '🙏'
-      ];
-      const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
-     
-      const TEXT_COLOR_RANGE = ['#050505', '#084c46', '#0f766e', '#1d4ed8', '#be123c', '#7e22ce', '#b45309', '#ffffff'];
-      
-    // emoji reaction sound playing function
-function playReactionSound() {
+const ALL_REACTION_EMOJIS = [
+  '👍', '❤️', '😍', '😂', '😡', '🤗', '🔥', '👏', '😢', '🎉', '🤲', '😊',
+  '🤩', '🥰', '😎', '🤔', '🙌', '💯', '✨', '🌹', '💐', '🎶', '💖', '🙏'
+];
+const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
+const TEXT_COLOR_RANGE = ['#050505', '#084c46', '#0f766e', '#1d4ed8', '#be123c', '#7e22ce', '#b45309', '#ffffff'];
+
+// Distinct sweet reaction sound for every emoji in ALL_REACTION_EMOJIS
+function playReactionSound(reactionType = 'default') {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     const ctx = new AudioContext();
-
-    // create audio source and volume control
-    const osc = ctx.createOscillator();
-    const gainNode = ctx.createGain();
-
-    osc.type = 'sine';
-
     const now = ctx.currentTime;
-    osc.frequency.setValueAtTime(320, now);
-    osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+    const type = String(reactionType || 'default').toLowerCase().trim();
 
-    gainNode.gain.setValueAtTime(0.01, now);
-    gainNode.gain.linearRampToValueAtTime(0.25, now + 0.015);
-    gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    function playTone({
+      startFreq,
+      endFreq,
+      startTime = 0,
+      duration = 0.15,
+      peakGain = 0.13,
+      wave = 'sine'
+    }) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t0 = now + startTime;
+      const t1 = t0 + duration;
 
-    osc.connect(gainNode);
-    gainNode.connect(ctx.destination);
+      osc.type = wave;
+      osc.frequency.setValueAtTime(startFreq, t0);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t1);
 
-    osc.start(now);
-    osc.stop(now + 0.095);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(peakGain, t0 + Math.min(0.025, duration * 0.25));
+      gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(t0);
+      osc.stop(t1 + 0.01);
+    }
+
+    if (type === 'like' || type === '👍') {
+      // Like: warm single bubble
+      playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.15, peakGain: 0.14 });
+    } else if (type === 'love' || type === '❤️' || type === '❤') {
+      // Love: soft double heartbeat chime
+      playTone({ startFreq: 523.25, endFreq: 659.25, startTime: 0, duration: 0.12, peakGain: 0.13 });
+      playTone({ startFreq: 659.25, endFreq: 880.0, startTime: 0.085, duration: 0.15, peakGain: 0.14 });
+    } else if (type === '😍') {
+      // Heart-eyes: dreamy rising double chime
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.13, peakGain: 0.13 });
+      playTone({ startFreq: 880.0, endFreq: 1174.66, startTime: 0.07, duration: 0.15, peakGain: 0.10 });
+    } else if (type === 'haha' || type === 'laugh' || type === '😂' || type === '🤣') {
+      // Haha: light playful triple bubble
+      playTone({ startFreq: 587.33, endFreq: 740.0, startTime: 0, duration: 0.08, peakGain: 0.12 });
+      playTone({ startFreq: 659.25, endFreq: 830.61, startTime: 0.065, duration: 0.08, peakGain: 0.12 });
+      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0.13, duration: 0.10, peakGain: 0.12 });
+    } else if (type === 'angry' || type === '😠' || type === '😡') {
+      // Angry: gentle low soft pulse
+      playTone({ startFreq: 349.23, endFreq: 293.66, startTime: 0, duration: 0.10, peakGain: 0.12, wave: 'triangle' });
+      playTone({ startFreq: 349.23, endFreq: 293.66, startTime: 0.095, duration: 0.10, peakGain: 0.11, wave: 'triangle' });
+    } else if (type === '🤗') {
+      // Hugging face: cozy warm glide
+      playTone({ startFreq: 440.0, endFreq: 659.25, duration: 0.17, peakGain: 0.13 });
+    } else if (type === '🔥') {
+      // Fire: energetic bright spark
+      playTone({ startFreq: 659.25, endFreq: 1046.5, startTime: 0, duration: 0.11, peakGain: 0.13 });
+      playTone({ startFreq: 783.99, endFreq: 1318.51, startTime: 0.06, duration: 0.12, peakGain: 0.09 });
+    } else if (type === '👏') {
+      // Clapping hands: crisp soft double tap
+      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0, duration: 0.07, peakGain: 0.12 });
+      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.08, duration: 0.08, peakGain: 0.12 });
+    } else if (type === '😢' || type === '😭') {
+      // Crying / Sad: gentle descending sigh
+      playTone({ startFreq: 587.33, endFreq: 440.0, duration: 0.21, peakGain: 0.11 });
+    } else if (type === '🎉') {
+      // Party popper: celebratory quick arpeggio
+      playTone({ startFreq: 523.25, endFreq: 659.25, startTime: 0, duration: 0.08, peakGain: 0.12 });
+      playTone({ startFreq: 659.25, endFreq: 783.99, startTime: 0.06, duration: 0.08, peakGain: 0.12 });
+      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.12, duration: 0.13, peakGain: 0.13 });
+    } else if (type === '🤲') {
+      // Palms up together: calm soft chime
+      playTone({ startFreq: 493.88, endFreq: 739.99, duration: 0.16, peakGain: 0.12 });
+    } else if (type === '😊') {
+      // Smiling face with smiling eyes: sweet gentle lift
+      playTone({ startFreq: 523.25, endFreq: 698.46, duration: 0.14, peakGain: 0.13 });
+    } else if (type === '🤩') {
+      // Star-struck: sparkling high sweet pop
+      playTone({ startFreq: 698.46, endFreq: 1174.66, startTime: 0, duration: 0.12, peakGain: 0.12 });
+      playTone({ startFreq: 1046.5, endFreq: 1318.51, startTime: 0.06, duration: 0.13, peakGain: 0.08 });
+    } else if (type === '🥰') {
+      // Smiling face with hearts: tender two-note melody
+      playTone({ startFreq: 493.88, endFreq: 659.25, startTime: 0, duration: 0.12, peakGain: 0.13 });
+      playTone({ startFreq: 659.25, endFreq: 987.77, startTime: 0.08, duration: 0.15, peakGain: 0.12 });
+    } else if (type === '😎') {
+      // Smiling face with sunglasses: smooth cool glide
+      playTone({ startFreq: 440.0, endFreq: 587.33, duration: 0.16, peakGain: 0.13 });
+    } else if (type === '🤔') {
+      // Thinking face: curious gentle rise
+      playTone({ startFreq: 493.88, endFreq: 622.25, duration: 0.15, peakGain: 0.12 });
+    } else if (type === '🙌') {
+      // Raising hands: joyful upward sweep
+      playTone({ startFreq: 523.25, endFreq: 880.0, startTime: 0, duration: 0.14, peakGain: 0.13 });
+      playTone({ startFreq: 783.99, endFreq: 1046.5, startTime: 0.07, duration: 0.13, peakGain: 0.09 });
+    } else if (type === '💯') {
+      // Hundred points: clean confident chime
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.11, peakGain: 0.13 });
+      playTone({ startFreq: 880.0, endFreq: 1174.66, startTime: 0.075, duration: 0.12, peakGain: 0.11 });
+    } else if (type === '✨') {
+      // Sparkles: delicate shimmer
+      playTone({ startFreq: 880.0, endFreq: 1318.51, startTime: 0, duration: 0.10, peakGain: 0.10 });
+      playTone({ startFreq: 1046.5, endFreq: 1567.98, startTime: 0.055, duration: 0.12, peakGain: 0.08 });
+    } else if (type === '🌹') {
+      // Rose: romantic soft note
+      playTone({ startFreq: 523.25, endFreq: 783.99, startTime: 0, duration: 0.14, peakGain: 0.13 });
+      playTone({ startFreq: 659.25, endFreq: 880.0, startTime: 0.07, duration: 0.15, peakGain: 0.09 });
+    } else if (type === '💐') {
+      // Bouquet: fresh soft bloom
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.13, peakGain: 0.12 });
+      playTone({ startFreq: 783.99, endFreq: 1174.66, startTime: 0.065, duration: 0.14, peakGain: 0.09 });
+    } else if (type === '🎶') {
+      // Musical notes: sweet two-note tune
+      playTone({ startFreq: 659.25, endFreq: 783.99, startTime: 0, duration: 0.10, peakGain: 0.12 });
+      playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0.085, duration: 0.13, peakGain: 0.12 });
+    } else if (type === '💖') {
+      // Sparkling heart: sweet double sparkle
+      playTone({ startFreq: 587.33, endFreq: 880.0, startTime: 0, duration: 0.12, peakGain: 0.13 });
+      playTone({ startFreq: 987.77, endFreq: 1318.51, startTime: 0.07, duration: 0.14, peakGain: 0.10 });
+    } else if (type === '🙏') {
+      // Folded hands: peaceful soft tone
+      playTone({ startFreq: 440.0, endFreq: 587.33, duration: 0.18, peakGain: 0.12 });
+    } else {
+      // Default: soft and sweet sound
+      playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.14, peakGain: 0.13 });
+      playTone({ startFreq: 1046.5, endFreq: 1174.66, startTime: 0.045, duration: 0.12, peakGain: 0.06 });
+    }
   } catch (e) {
     console.log("Audio play error:", e);
   }
-} 
+}
       function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
       function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
 
