@@ -7320,7 +7320,6 @@ body::before {
           idbSessionActive: String(idbSessionActive || '')
         };
       }
-
       async function restorePersistedSessionOnLoad() {
         const idbMeta = await hydrateAllDataFromIdbAndStorage();
         const lsSessionEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
@@ -7359,10 +7358,9 @@ body::before {
       restorePersistedSessionOnLoad();
       window.addEventListener('pagehide', () => { persistAllPermanentData(); });
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
-    });
   </script>
 
-        <script>
+  <script>
     (function () {
       function isVisible(el) {
         if (!el || el.classList.contains('hidden')) return false;
