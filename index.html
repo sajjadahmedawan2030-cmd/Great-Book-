@@ -7359,26 +7359,37 @@ body::before {
       window.addEventListener('pagehide', () => { persistAllPermanentData(); });
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
       </script>
-  <script>
+  
+    <script>
     (function () {
-      function hideHeroBanner() {
-        var hero = document.querySelector(".gb-join-hero");
-        if (hero) {
-          hero.style.setProperty("display", "none", "important");
+      function hideContactsPrompt() {
+        var nodes = document.querySelectorAll("div, section, aside");
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          if (el === document.body || el === document.documentElement) continue;
+          var text = (el.innerText || "").trim();
+          if (text.indexOf("Allow Great Book to access your contacts?") !== -1 && text.length < 400) {
+            el.classList.add("hidden");
+            el.style.setProperty("display", "none", "important");
+          }
         }
       }
 
-      function showHeroBanner() {
-        var hero = document.querySelector(".gb-join-hero");
-        if (hero) {
-          hero.style.removeProperty("display");
+      function showContactsPrompt() {
+        var nodes = document.querySelectorAll("div, section, aside");
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          if (el === document.body || el === document.documentElement) continue;
+          var text = (el.innerText || "").trim();
+          if (text.indexOf("Allow Great Book to access your contacts?") !== -1 && text.length < 400) {
+            el.classList.remove("hidden");
+            el.style.setProperty("display", "block", "important");
+            return;
+          }
         }
       }
 
-      function activateAuthStep(stepNames, fallbackSelectors) {
-        hideHeroBanner();
-        window.scrollTo({ top: 0, behavior: "instant" });
-
+      function goToStepByCandidates(stepNames, panelSelectors) {
         if (typeof window.showAuthStep === "function") {
           for (var i = 0; i < stepNames.length; i++) {
             try {
@@ -7388,23 +7399,22 @@ body::before {
           }
         }
 
-        var panels = document.querySelectorAll("[id^='auth-panel-'], [data-auth-step]");
-        var targetPanel = null;
-
-        for (var j = 0; j < fallbackSelectors.length; j++) {
-          targetPanel = document.querySelector(fallbackSelectors[j]);
-          if (targetPanel) break;
+        var allPanels = document.querySelectorAll("[id^='auth-panel-'], [data-auth-step]");
+        var target = null;
+        for (var j = 0; j < panelSelectors.length; j++) {
+          target = document.querySelector(panelSelectors[j]);
+          if (target) break;
         }
 
-        if (targetPanel && panels.length) {
-          panels.forEach(function (p) {
-            if (p !== targetPanel) {
-              p.classList.add("hidden");
-              p.style.display = "none";
+        if (target && allPanels.length) {
+          for (var k = 0; k < allPanels.length; k++) {
+            if (allPanels[k] !== target) {
+              allPanels[k].classList.add("hidden");
+              allPanels[k].style.display = "none";
             }
-          });
-          targetPanel.classList.remove("hidden");
-          targetPanel.style.display = "block";
+          }
+          target.classList.remove("hidden");
+          target.style.display = "block";
         }
       }
 
@@ -7413,43 +7423,94 @@ body::before {
         if (!btn) return;
 
         var label = (btn.innerText || btn.textContent || btn.value || "").trim().toLowerCase();
+        var hero = document.querySelector(".gb-join-hero");
 
         if (btn.id === "welcomeGetStartedBtn" || label.indexOf("get started") !== -1) {
-          activateAuthStep(
+          if (hero) hero.style.setProperty("display", "none", "important");
+          goToStepByCandidates(
             ["name", "signup-name", "first-name"],
-            [
-              "#auth-panel-name",
-              "[data-auth-step='name']",
-              "[id*='name'][id*='panel']"
-            ]
+            ["#auth-panel-name", "[data-auth-step='name']", "[id*='name'][id*='panel']"]
           );
-        } else if (
+          return;
+        }
+
+        if (
           btn.id === "welcomeAlreadyProfileBtn" ||
           label.indexOf("already have a profile") !== -1 ||
           label.indexOf("already have an account") !== -1
         ) {
-          activateAuthStep(
+          if (hero) hero.style.setProperty("display", "none", "important");
+          hideContactsPrompt();
+          goToStepByCandidates(
             ["login", "signin", "sign-in", "profile"],
-            [
-              "#auth-panel-login",
-              "#auth-panel-signin",
-              "[data-auth-step='login']",
-              "[data-auth-step='signin']",
-              "[id*='login'][id*='panel']",
-              "[id*='signin'][id*='panel']"
-            ]
+            ["#auth-panel-login", "#auth-panel-signin", "[data-auth-step='login']", "[id*='login'][id*='panel']"]
           );
-        } else if (btn.id === "authGlobalBackBtn" || label === "←") {
-          showHeroBanner();
-          if (typeof window.showAuthStep === "function") {
+          return;
+        }
+
+        if (label === "create new account") {
+          if (hero) hero.style.setProperty("display", "none", "important");
+          hideContactsPrompt();
+          goToStepByCandidates(
+            ["name", "signup-name", "register"],
+            ["#auth-panel-name", "#auth-panel-signup", "[data-auth-step='name']"]
+          );
+          return;
+        }
+
+        if (label === "next") {
+          var firstName = document.querySelector("input[placeholder*='First name' i], #firstName");
+          if (firstName && !firstName.value.trim()) {
+            firstName.focus();
+            return;
+          }
+          goToStepByCandidates(
+            ["email", "phone", "birthday", "password", "contacts", "next"],
+            ["#auth-panel-email", "#auth-panel-phone", "#auth-panel-birthday", "#auth-panel-password", "#auth-panel-contacts"]
+          );
+          setTimeout(showContactsPrompt, 120);
+          return;
+        }
+
+        if (label === "allow" || btn.id === "allowContactsBtn") {
+          hideContactsPrompt();
+          goToStepByCandidates(
+            ["contacts", "friends", "suggestions", "home", "feed"],
+            ["#auth-panel-contacts", "#auth-panel-friends", "#auth-panel-suggestions"]
+          );
+          return;
+        }
+
+        if (label === "don't allow" || label === "dont allow" || btn.id === "denyContactsBtn") {
+          hideContactsPrompt();
+          goToStepByCandidates(
+            ["email", "phone", "password", "next"],
+            ["#auth-panel-email", "#auth-panel-phone", "#auth-panel-password"]
+          );
+          return;
+        }
+
+        if (label === "log in" || label === "login") {
+          var mainApp = document.getElementById("mainApp");
+          var authScreen = document.getElementById("authScreen");
+          if (typeof window.enterApp === "function") {
             try {
-              window.showAuthStep("welcome");
+              window.enterApp();
             } catch (_) {}
           }
+          if (authScreen) authScreen.classList.add("hidden");
+          if (mainApp) mainApp.classList.remove("hidden");
+          if (hero) hero.style.setProperty("display", "none", "important");
+          return;
+        }
+
+        if (btn.id === "authGlobalBackBtn" || label === "←") {
+          hideContactsPrompt();
+          if (hero) hero.style.removeProperty("display");
+          goToStepByCandidates(["welcome"], ["#auth-panel-welcome", "[data-auth-step='welcome']"]);
         }
       });
     })();
   </script>
 </body>
 </html>
-      
