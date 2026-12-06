@@ -1862,6 +1862,148 @@
       font-size: 12px;
       color: var(--gb-text-muted);
     }
+    /* GREAT BOOK REACTIONS WHO-REACTED MODAL */
+.gb-reactors-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 9999;
+  padding: 12px;
+}
+
+.gb-reactors-backdrop.open {
+  display: flex;
+}
+
+.gb-reactors-sheet {
+  width: 100%;
+  max-width: 440px;
+  max-height: 75vh;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #99f6e4;
+  box-shadow: 0 12px 32px rgba(11, 93, 86, 0.24);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gb-reactors-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #f0fdfa;
+  border-bottom: 1px solid #ccfbf1;
+}
+
+.gb-reactors-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #084c46;
+  margin: 0;
+}
+
+.gb-reactors-close-btn {
+  background: #ccfbf1;
+  color: #084c46;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gb-reactors-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.gb-reactors-tab {
+  background: #f8fafc;
+  color: #0f766e;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gb-reactors-tab.active {
+  background: #0b5d56;
+  color: #ffffff;
+  border-color: #0b5d56;
+}
+
+.gb-reactors-list {
+  padding: 8px 14px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gb-reactor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 4px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.gb-reactor-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gb-reactor-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #99f6e4;
+  background: #ccfbf1;
+  color: #084c46;
+  font-weight: 800;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gb-reactor-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gb-reactor-emoji {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
   </style>
 </head>
 <body>
@@ -3319,8 +3461,8 @@ function playReactionSound(reactionType = 'default') {
       startFreq,
       endFreq,
       startTime = 0,
-      duration = 0.16,
-      peakGain = 0.22,
+      duration = 0.15,
+      peakGain = 0.25,
       wave = 'sine'
     }) {
       const osc = ctx.createOscillator();
@@ -3330,7 +3472,7 @@ function playReactionSound(reactionType = 'default') {
 
       osc.type = wave;
       osc.frequency.setValueAtTime(startFreq, t0);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t1);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(45, endFreq), t1);
 
       gain.gain.setValueAtTime(0.0001, t0);
       gain.gain.linearRampToValueAtTime(peakGain, t0 + Math.min(0.02, duration * 0.2));
@@ -7383,6 +7525,481 @@ document.addEventListener('click', function (e) {
       rememberBox.addEventListener('change', syncRememberStorage);
       loginBtn.addEventListener('click', syncRememberStorage);
     })();
+    
+    /* GREAT BOOK WHO REACTED / LIKED LIST MODAL */
+(function initGreatBookReactorsModal() {
+  const SAMPLE_USERS = [
+    { name: 'Bilal Ahmed', emoji: '👍', avatar: '' },
+    { name: 'Ayesha Khan', emoji: '❤️', avatar: '' },
+    { name: 'Usman Tariq', emoji: '😍', avatar: '' },
+    { name: 'Zainab Ali', emoji: '😂', avatar: '' },
+    { name: 'Hamza Raza', emoji: '🔥', avatar: '' },
+    { name: 'Hina Siddiqui', emoji: '🥰', avatar: '' }
+  ];
+
+  // Store per-post reactor entries: { [postKey]: [{ name, avatar, emoji }] }
+  const postReactorsMap = new Map();
+
+  function getPostKey(bar) {
+    const card = bar ? bar.closest('[data-post-id], .post-card, .gb-post-card, .feed-post, article') : null;
+    if (card && card.dataset.postId) return 'post_' + card.dataset.postId;
+    const allBars = Array.from(document.querySelectorAll('.gb-post-footer-bar'));
+    const idx = allBars.indexOf(bar);
+    return 'bar_idx_' + (idx >= 0 ? idx : 0);
+  }
+
+  function getCurrentUserInfo() {
+    const u = window.currentUser || window.activeUser || window.gbCurrentUser || null;
+    if (u && typeof u === 'object') {
+      return {
+        name: u.name || u.fullName || u.displayName || 'You',
+        avatar: u.avatar || u.photoURL || u.avatarUrl || ''
+      };
+    }
+    const nameEl = document.querySelector('.gb-current-user-name, [data-current-user-name]');
+    const imgEl = document.querySelector('.gb-current-user-avatar, [data-current-user-avatar]');
+    return {
+      name: nameEl ? nameEl.textContent.trim() || 'You' : 'You',
+      avatar: imgEl ? imgEl.src || '' : ''
+    };
+  }
+
+  function ensureReactorsForBar(bar) {
+    const key = getPostKey(bar);
+    if (postReactorsMap.has(key)) return postReactorsMap.get(key);
+
+    const card = bar ? bar.closest('[data-post-id], .post-card, .gb-post-card, .feed-post, article') : null;
+    const customAttr = card ? card.getAttribute('data-reactors') : null;
+
+    let list = [];
+    if (customAttr) {
+      try {
+        const parsed = JSON.parse(customAttr);
+        if (Array.isArray(parsed)) list = parsed.slice();
+      } catch (e) {}
+    }
+
+    if (!list.length) {
+      const badgeEmojis = Array.from(bar.querySelectorAll('.gb-reaction-badge-emoji'))
+        .map((el) => el.textContent.trim())
+        .filter(Boolean);
+
+      list = SAMPLE_USERS.map((person, idx) => ({
+        name: person.name,
+        avatar: person.avatar,
+        emoji: badgeEmojis[idx % badgeEmojis.length] || person.emoji
+      }));
+    }
+
+    postReactorsMap.set(key, list);
+    return list;
+  }
+
+  function recordUserReaction(bar, emoji) {
+    if (!bar || !emoji) return;
+    const list = ensureReactorsForBar(bar);
+    const me = getCurrentUserInfo();
+    const existingIdx = list.findIndex((item) => item.name === me.name);
+
+    const entry = {
+      name: me.name,
+      avatar: me.avatar,
+      emoji: emoji
+    };
+
+    if (existingIdx >= 0) {
+      list.splice(existingIdx, 1);
+    }
+    list.unshift(entry);
+  }
+
+  function createModalDOM() {
+    if (document.getElementById('gbReactorsModalBackdrop')) {
+      return document.getElementById('gbReactorsModalBackdrop');
+    }
+
+    const backdrop = document.createElement('div');
+    backdrop.id = 'gbReactorsModalBackdrop';
+    backdrop.className = 'gb-reactors-backdrop';
+    backdrop.innerHTML = `
+      <div class="gb-reactors-sheet" role="dialog" aria-modal="true">
+        <div class="gb-reactors-header">
+          <h3 class="gb-reactors-title">People who reacted</h3>
+          <button type="button" id="gbReactorsCloseBtn" class="gb-reactors-close-btn" aria-label="Close">✕</button>
+        </div>
+        <div id="gbReactorsTabs" class="gb-reactors-tabs"></div>
+        <div id="gbReactorsList" class="gb-reactors-list"></div>
+      </div>
+    `;
+
+    document.body.appendChild(backdrop);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop || e.target.id === 'gbReactorsCloseBtn') {
+        backdrop.classList.remove('open');
+      }
+    });
+
+    return backdrop;
+  }
+
+  function renderAvatarHTML(person) {
+    if (person.avatar) {
+      return `<img class="gb-reactor-avatar" src="${person.avatar}" alt="${person.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+              <span class="gb-reactor-avatar" style="display:none;">${(person.name || 'U').charAt(0).toUpperCase()}</span>`;
+    }
+    const initial = (person.name || 'U').trim().charAt(0).toUpperCase() || 'U';
+    return `<span class="gb-reactor-avatar">${initial}</span>`;
+  }
+
+  function openReactorsModal(bar, initialFilter = 'ALL') {
+    const backdrop = createModalDOM();
+    const tabsEl = document.getElementById('gbReactorsTabs');
+    const listEl = document.getElementById('gbReactorsList');
+    const list = ensureReactorsForBar(bar);
+
+    const uniqueEmojis = Array.from(new Set(list.map((x) => x.emoji).filter(Boolean)));
+    let activeFilter = initialFilter;
+
+    function drawRows() {
+      tabsEl.innerHTML = '';
+
+      const allTab = document.createElement('button');
+      allTab.type = 'button';
+      allTab.className = 'gb-reactors-tab' + (activeFilter === 'ALL' ? ' active' : '');
+      allTab.textContent = `All (${list.length})`;
+      allTab.addEventListener('click', () => {
+        activeFilter = 'ALL';
+        drawRows();
+      });
+      tabsEl.appendChild(allTab);
+
+      uniqueEmojis.forEach((em) => {
+        const countForEmoji = list.filter((x) => x.emoji === em).length;
+        const tabBtn = document.createElement('button');
+        tabBtn.type = 'button';
+        tabBtn.className = 'gb-reactors-tab' + (activeFilter === em ? ' active' : '');
+        tabBtn.textContent = `${em} ${countForEmoji}`;
+        tabBtn.addEventListener('click', () => {
+          activeFilter = em;
+          drawRows();
+        });
+        tabsEl.appendChild(tabBtn);
+      });
+
+      const filtered = activeFilter === 'ALL'
+        ? list
+        : list.filter((item) => item.emoji === activeFilter);
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:16px;text-align:center;color:#64748b;font-size:14px;">No reactions yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((person) => `
+        <div class="gb-reactor-row">
+          <div class="gb-reactor-left">
+            ${renderAvatarHTML(person)}
+            <span class="gb-reactor-name">${person.name}</span>
+          </div>
+          <span class="gb-reactor-emoji">${person.emoji}</span>
+        </div>
+      `).join('');
+    }
+
+    drawRows();
+    backdrop.classList.add('open');
+  }
+
+  // Record when user picks an emoji or clicks Like
+  document.addEventListener('click', (e) => {
+    const pickBtn = e.target.closest('.gb-reaction-pick-btn');
+    if (pickBtn) {
+      const bar = pickBtn.closest('.gb-post-footer-bar');
+      const emoji = pickBtn.dataset.pickEmoji || pickBtn.textContent.trim();
+      recordUserReaction(bar, emoji);
+      return;
+    }
+
+    const likeBtn = e.target.closest('.gb-like-action');
+    if (likeBtn) {
+      const bar = likeBtn.closest('.gb-post-footer-bar');
+      recordUserReaction(bar, '👍');
+      return;
+    }
+
+    // Open modal when clicking the combined emoji badges (👍❤️) or like count
+    const badgesEl = e.target.closest('.gb-reaction-badges');
+    if (badgesEl) {
+      const bar = badgesEl.closest('.gb-post-footer-bar');
+      if (bar) {
+        e.stopPropagation();
+        document.querySelectorAll('.gb-reaction-picker-popup.open').forEach((p) => p.classList.remove('open'));
+        openReactorsModal(bar, 'ALL');
+      }
+    }
+  });
+})();
+    /* GREAT BOOK CLICKABLE REACTOR NAME -> PRIVACY-AWARE PROFILE */
+(function initGreatBookPrivacyProfileNavigation() {
+  const USER_PRIVACY_PROFILES = {
+    'Bilal Ahmed': {
+      id: 'user_bilal',
+      name: 'Bilal Ahmed',
+      avatar: '',
+      isFriend: true,
+      bio: { text: 'Sharing tech & everyday moments from GREAT BOOK.', privacy: 'public' },
+      about: [
+        { label: 'City', value: 'Lahore', privacy: 'public' },
+        { label: 'Work', value: 'Web Developer', privacy: 'friends' },
+        { label: 'Phone', value: '+92 300 0000000', privacy: 'only_me' }
+      ],
+      posts: [
+        { text: 'Welcome to GREAT BOOK — deep turquoise vibes!', privacy: 'public' },
+        { text: 'Weekend hangout plan with close friends only.', privacy: 'friends' },
+        { text: 'Draft note only for me.', privacy: 'only_me' }
+      ]
+    },
+    'Ayesha Khan': {
+      id: 'user_ayesha',
+      name: 'Ayesha Khan',
+      avatar: '',
+      isFriend: false,
+      bio: { text: 'Art, books, and positive vibes.', privacy: 'public' },
+      about: [
+        { label: 'City', value: 'Islamabad', privacy: 'public' },
+        { label: 'Birthday', value: '14 August', privacy: 'friends' }
+      ],
+      posts: [
+        { text: 'New sketch completed today!', privacy: 'public' },
+        { text: 'Private family photo album.', privacy: 'friends' }
+      ]
+    }
+  };
+
+  function canViewerSeeItem(privacyLevel, isFriend, isSelf) {
+    if (isSelf) return true;
+    const level = String(privacyLevel || 'public').toLowerCase().trim();
+    if (level === 'public' || level === 'everyone') return true;
+    if (level === 'friends' || level === 'friend') return Boolean(isFriend);
+    return false;
+  }
+
+  function getViewerName() {
+    const u = window.currentUser || window.activeUser || window.gbCurrentUser || null;
+    if (u && (u.name || u.fullName || u.displayName)) {
+      return String(u.name || u.fullName || u.displayName).trim();
+    }
+    return 'You';
+  }
+
+  function resolveProfileData(personName, personAvatar, personEmoji) {
+    const cleanName = (personName || 'User').trim();
+    const viewerName = getViewerName();
+    const isSelf = cleanName.toLowerCase() === viewerName.toLowerCase();
+
+    let externalUser = null;
+    if (window.gbUsers && typeof window.gbUsers === 'object') {
+      if (Array.isArray(window.gbUsers)) {
+        externalUser = window.gbUsers.find(
+          (x) => (x.name || x.fullName || '').toLowerCase() === cleanName.toLowerCase()
+        );
+      } else {
+        externalUser = window.gbUsers[cleanName] || null;
+      }
+    }
+
+    const preset = USER_PRIVACY_PROFILES[cleanName] || externalUser || null;
+
+    if (preset) {
+      return {
+        id: preset.id || ('user_' + encodeURIComponent(cleanName)),
+        name: preset.name || cleanName,
+        avatar: preset.avatar || personAvatar || '',
+        isFriend: Boolean(preset.isFriend),
+        isSelf,
+        bio: preset.bio || { text: 'GREAT BOOK Member', privacy: 'public' },
+        about: Array.isArray(preset.about) ? preset.about : [],
+        posts: Array.isArray(preset.posts)
+          ? preset.posts
+          : [{ text: `Reacted with ${personEmoji || '👍'}`, privacy: 'public' }]
+      };
+    }
+
+    return {
+      id: 'user_' + encodeURIComponent(cleanName),
+      name: cleanName,
+      avatar: personAvatar || '',
+      isFriend: false,
+      isSelf,
+      bio: { text: 'GREAT BOOK Member', privacy: 'public' },
+      about: [{ label: 'Status', value: 'Active on GREAT BOOK', privacy: 'public' }],
+      posts: [
+        {
+          text: `Shared a ${personEmoji || '👍'} reaction on GREAT BOOK.`,
+          privacy: 'public'
+        }
+      ]
+    };
+  }
+
+  function ensureProfileModal() {
+    let backdrop = document.getElementById('gbUserProfileModal');
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement('div');
+    backdrop.id = 'gbUserProfileModal';
+    backdrop.className = 'gb-profile-backdrop';
+    backdrop.innerHTML = `
+      <div class="gb-profile-card" role="dialog" aria-modal="true">
+        <div class="gb-profile-banner">
+          <span style="font-weight:800;font-size:15px;">GREAT BOOK Profile</span>
+          <button type="button" id="gbProfileCloseBtn" class="gb-profile-close-btn" aria-label="Close">✕</button>
+        </div>
+        <div id="gbProfileBody" class="gb-profile-body"></div>
+      </div>
+    `;
+
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop || e.target.id === 'gbProfileCloseBtn') {
+        backdrop.classList.remove('open');
+      }
+    });
+
+    return backdrop;
+  }
+
+  function renderProfileAvatar(profile) {
+    const initial = (profile.name || 'U').trim().charAt(0).toUpperCase() || 'U';
+    if (profile.avatar) {
+      return `<img class="gb-profile-big-avatar" src="${profile.avatar}" alt="${profile.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+              <span class="gb-profile-big-avatar" style="display:none;">${initial}</span>`;
+    }
+    return `<span class="gb-profile-big-avatar">${initial}</span>`;
+  }
+
+  function openPrivacyFilteredProfile(personName, personAvatar, personEmoji) {
+    const profile = resolveProfileData(personName, personAvatar, personEmoji);
+
+    const customOpeners = [
+      window.openUserProfile,
+      window.viewUserProfile,
+      window.showUserProfileByName,
+      window.openProfilePage
+    ];
+    for (const fn of customOpeners) {
+      if (typeof fn === 'function') {
+        try {
+          fn(profile.id, profile.name, {
+            isFriend: profile.isFriend,
+            isSelf: profile.isSelf
+          });
+          return;
+        } catch (err) {
+          console.log('Custom profile opener fallback:', err);
+        }
+      }
+    }
+
+    const backdrop = ensureProfileModal();
+    const bodyEl = document.getElementById('gbProfileBody');
+
+    const visibleBio = canViewerSeeItem(
+      profile.bio && profile.bio.privacy,
+      profile.isFriend,
+      profile.isSelf
+    )
+      ? (profile.bio && profile.bio.text) || ''
+      : '';
+
+    const visibleAbout = (profile.about || []).filter((item) =>
+      canViewerSeeItem(item.privacy, profile.isFriend, profile.isSelf)
+    );
+
+    const visiblePosts = (profile.posts || []).filter((post) =>
+      canViewerSeeItem(post.privacy, profile.isFriend, profile.isSelf)
+    );
+
+    const relLabel = profile.isSelf
+      ? 'Your Profile (Full Privacy Access)'
+      : profile.isFriend
+        ? 'Friends • Showing Public & Friends Shared Items'
+        : 'Public View • Showing Only Publicly Shared Items';
+
+    const aboutHTML = visibleAbout.length
+      ? visibleAbout
+          .map(
+            (item) =>
+              `<div><strong>${item.label}:</strong> ${item.value} <span class="gb-privacy-tag">${item.privacy || 'public'}</span></div>`
+          )
+          .join('')
+      : `<div style="color:#64748b;">No additional profile details shared for this privacy level.</div>`;
+
+    const postsHTML = visiblePosts.length
+      ? visiblePosts
+          .map(
+            (post) =>
+              `<div class="gb-profile-post-item">${post.text} <span class="gb-privacy-tag">${post.privacy || 'public'}</span></div>`
+          )
+          .join('')
+      : `<div class="gb-profile-post-item" style="color:#64748b;">No posts available under current privacy settings.</div>`;
+
+    bodyEl.innerHTML = `
+      <div class="gb-profile-top-row">
+        ${renderProfileAvatar(profile)}
+        <div>
+          <h4 class="gb-profile-name">${profile.name}</h4>
+          <span class="gb-profile-rel-badge">${relLabel}</span>
+        </div>
+      </div>
+
+      ${
+        visibleBio
+          ? `<div>
+               <h5 class="gb-profile-section-title">Bio</h5>
+               <div class="gb-profile-info-box">${visibleBio}</div>
+             </div>`
+          : ''
+      }
+
+      <div>
+        <h5 class="gb-profile-section-title">Shared Info</h5>
+        <div class="gb-profile-info-box">${aboutHTML}</div>
+      </div>
+
+      <div>
+        <h5 class="gb-profile-section-title">Shared Posts</h5>
+        <div style="display:flex;flex-direction:column;gap:8px;">${postsHTML}</div>
+      </div>
+    `;
+
+    backdrop.classList.add('open');
+  }
+
+  document.addEventListener('click', (e) => {
+    const reactorRow = e.target.closest('.gb-reactor-row');
+    if (!reactorRow) return;
+
+    const nameEl = reactorRow.querySelector('.gb-reactor-name');
+    const avatarImg = reactorRow.querySelector('img.gb-reactor-avatar');
+    const emojiEl = reactorRow.querySelector('.gb-reactor-emoji');
+
+    const personName = nameEl ? nameEl.textContent.trim() : 'User';
+    const personAvatar = avatarImg ? avatarImg.getAttribute('src') || '' : '';
+    const personEmoji = emojiEl ? emojiEl.textContent.trim() : '👍';
+
+    const reactorsModal = document.getElementById('gbReactorsModalBackdrop');
+    if (reactorsModal) {
+      reactorsModal.classList.remove('open');
+    }
+
+    openPrivacyFilteredProfile(personName, personAvatar, personEmoji);
+  });
+})();
+
   </script>
+  
 </body>
+  
 </html>
