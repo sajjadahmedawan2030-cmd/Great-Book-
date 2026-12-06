@@ -7361,13 +7361,6 @@ body::before {
   </script>
 
   <script>
-    (function () {
-      function isVisible(el) {
-        if (!el || el.classList.contains('hidden')) return false;
-        const s = window.getComputedStyle(el);
-        return s.display !== 'none' && s.visibility !== 'hidden';
-      }
-
       function syncHero() {
         const hero = document.querySelector('.gb-join-hero');
         if (!hero) return;
