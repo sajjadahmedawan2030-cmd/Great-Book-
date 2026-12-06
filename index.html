@@ -7360,55 +7360,325 @@ body::before {
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
   </script>
 
-    <script>
+      <script>
     (function () {
-      function hideJoinHero() {
-        const hero = document.querySelector('.gb-join-hero');
-        if (hero) hero.style.setProperty('display', 'none', 'important');
+      const state = {
+        contacts: [],
+        selectedIds: new Set(),
+        matchedAccounts: [],
+        nonAccountContacts: []
+      };
+
+      function getSampleOrDeviceContacts() {
+        // اگر براؤزر میں Contact Picker API دستیاب ہو تو وہاں سے لے، ورنہ ٹیسٹ/فون کانٹیکٹس کے لیے تیار لسٹ
+        return [
+          { id: 'c1', name: 'Bilal Tariq', phone: '+923001112233' },
+          { id: 'c2', name: 'Usman Raza', phone: '+923014445566' },
+          { id: 'c3', name: 'Hamza Khan', phone: '+923217778899' },
+          { id: 'c4', name: 'Zainab Ali', phone: '+923339990011' },
+          { id: 'c5', name: 'Ayesha Noor', phone: '+923452223344' }
+        ];
       }
 
-      function showJoinHero() {
-        const hero = document.querySelector('.gb-join-hero');
-        if (hero) hero.style.removeProperty('display');
+      function getRegisteredAccountsList() {
+        try {
+          if (typeof accountsRegistry === 'object' && accountsRegistry) {
+            return Object.values(accountsRegistry);
+          }
+        } catch (_) {}
+        try {
+          const raw = localStorage.getItem('gb_accounts_registry') || localStorage.getItem('accountsRegistry');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : Object.values(parsed || {});
+          }
+        } catch (_) {}
+        return [];
       }
 
-      function openNameStepFallback() {
-        const welcomePanel = document.getElementById('auth-panel-welcome');
-        const namePanel =
-          document.getElementById('auth-panel-name') ||
-          document.querySelector('[id*="name" i][id*="panel" i], [data-auth-step="name"]');
+      function normalizePhone(p) {
+        return String(p || '').replace(/[^\d]/g, '').slice(-10);
+      }
 
-        if (typeof window.showAuthStep === 'function') {
+      function matchContactsWithGreatBook(contactsList) {
+        const regAccounts = getRegisteredAccountsList();
+        const matched = [];
+        const nonAccount = [];
+
+        contactsList.forEach(c => {
+          const cDigits = normalizePhone(c.phone);
+          const found = regAccounts.find(acc => {
+            const accDigits = normalizePhone(acc.phone || acc.mobile || '');
+            const samePhone = cDigits && accDigits && cDigits === accDigits;
+            const sameName =
+              acc.name &&
+              c.name &&
+              String(acc.name).trim().toLowerCase() === String(c.name).trim().toLowerCase();
+            return samePhone || sameName;
+          });
+
+          if (found) {
+            matched.push({
+              ...c,
+              accountName: found.name || c.name,
+              accountEmail: found.email || ''
+            });
+          } else {
+            nonAccount.push(c);
+          }
+        });
+
+        return { matched, nonAccount };
+      }
+
+      function closePermissionModal() {
+        const modal = document.querySelector(
+          '#contactPermissionModal, [id*="contact" i][id*="permission" i], [id*="allow" i][id*="modal" i]'
+        );
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.style.display = 'none';
+        }
+        // اگر کوئی اوورلے کارڈ نظر آ رہا ہو جس میں "Allow Great Book to access your contacts" لکھا ہو
+        document.querySelectorAll('div, section').forEach(el => {
+          if (
+            el !== document.body &&
+            el !== document.documentElement &&
+            /allow great book to access your contacts/i.test(el.innerText || '') &&
+            (el.innerText || '').length < 500
+          ) {
+            el.style.display = 'none';
+          }
+        });
+      }
+
+      function ensureContactsUI() {
+        let box = document.getElementById('gbContactsScannerBox');
+        if (box) return box;
+
+        box = document.createElement('div');
+        box.id = 'gbContactsScannerBox';
+        box.style.cssText = [
+          'position:fixed',
+          'inset:12px',
+          'z-index:99999',
+          'background:#ffffff',
+          'border:2px solid #0b7285',
+          'border-radius:16px',
+          'padding:16px',
+          'overflow-y:auto',
+          'box-shadow:0 12px 32px rgba(0,0,0,0.28)',
+          'font-family:inherit'
+        ].join(';');
+
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;color:#0b5d6b;font-size:18px;">Contacts Sync & Great Book</h3>
+            <button type="button" id="gbCloseContactsBox" style="padding:6px 12px;border:none;border-radius:8px;background:#e6fcf5;color:#0b5d6b;font-weight:700;cursor:pointer;">✕</button>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;background:#f0fdfa;padding:10px 12px;border-radius:10px;margin-bottom:14px;">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:700;color:#084c57;cursor:pointer;margin:0;">
+              <input type="checkbox" id="gbSelectAllContacts" style="width:18px;height:18px;">
+              <span>Select All Contacts</span>
+            </label>
+            <span id="gbSelectedCountLabel" style="font-size:13px;color:#0b5d6b;font-weight:600;">0 selected</span>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:700;color:#0b5d6b;margin-bottom:8px;">Great Book Accounts Found</div>
+            <div id="gbMatchedAccountsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:700;color:#0b5d6b;margin-bottom:8px;">Invite Contacts (No Great Book Account)</div>
+            <div id="gbNonAccountContactsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <button type="button" id="gbOpenInviteConfirmBtn" style="width:100%;padding:12px 14px;border:none;border-radius:10px;background:linear-gradient(90deg,#0f766e,#1d4ed8);color:#fff;font-weight:700;font-size:15px;cursor:pointer;">
+            Send Invites to Selected
+          </button>
+
+          <div id="gbInviteBalanceModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:100000;align-items:center;justify-content:center;padding:16px;">
+            <div style="background:#084c57;color:#ffffff;border-radius:16px;padding:18px;max-width:400px;width:100%;box-shadow:0 10px 28px rgba(0,0,0,0.35);">
+              <h4 style="margin:0 0 8px 0;font-size:17px;">Mobile Balance SMS Notice</h4>
+              <p id="gbInviteNoticeText" style="margin:0 0 16px 0;font-size:14px;line-height:1.5;color:#e6fcf5;"></p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <button type="button" id="gbConfirmSendInviteAllow" style="padding:11px;border:none;border-radius:10px;background:#f59f00;color:#111827;font-weight:700;cursor:pointer;">Allow</button>
+                <button type="button" id="gbCancelSendInviteNotAllow" style="padding:11px;border:none;border-radius:10px;background:#111827;color:#ffffff;font-weight:700;cursor:pointer;">Don't Allow</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.body.appendChild(box);
+
+        document.getElementById('gbCloseContactsBox').addEventListener('click', () => {
+          box.style.display = 'none';
+        });
+
+        document.getElementById('gbSelectAllContacts').addEventListener('change', function (e) {
+          state.selectedIds.clear();
+          if (e.target.checked) {
+            state.contacts.forEach(c => state.selectedIds.add(c.id));
+          }
+          renderContactsLists();
+        });
+
+        document.getElementById('gbOpenInviteConfirmBtn').addEventListener('click', function () {
+          const targets = state.nonAccountContacts.filter(c => state.selectedIds.has(c.id));
+          const modal = document.getElementById('gbInviteBalanceModal');
+          const notice = document.getElementById('gbInviteNoticeText');
+
+          if (!targets.length) {
+            notice.textContent = 'No non-account contacts selected for invitation. Select contacts without a Great Book account first.';
+          } else {
+            notice.textContent =
+              'Notice: Invitation SMS messages will be sent from your mobile balance to ' +
+              targets.length +
+              ' selected contact(s) who do not have a Great Book account. Tap Allow to continue or Don\'t Allow to cancel.';
+          }
+          modal.style.display = 'flex';
+        });
+
+        document.getElementById('gbCancelSendInviteNotAllow').addEventListener('click', function () {
+          document.getElementById('gbInviteBalanceModal').style.display = 'none';
+        });
+
+        document.getElementById('gbConfirmSendInviteAllow').addEventListener('click', function () {
+          const targets = state.nonAccountContacts.filter(c => state.selectedIds.has(c.id));
+          document.getElementById('gbInviteBalanceModal').style.display = 'none';
+
+          if (!targets.length) return;
+
+          const phones = targets.map(t => t.phone).filter(Boolean).join(',');
+          const msg = encodeURIComponent('Join me on GREAT BOOK! Create your account here: ' + window.location.origin);
+          if (phones) {
+            window.location.href = 'sms:' + phones + '?body=' + msg;
+          }
+        });
+
+        return box;
+      }
+
+      function renderContactsLists() {
+        const matchedWrap = document.getElementById('gbMatchedAccountsList');
+        const nonAccWrap = document.getElementById('gbNonAccountContactsList');
+        const countLabel = document.getElementById('gbSelectedCountLabel');
+        const selectAllCb = document.getElementById('gbSelectAllContacts');
+        if (!matchedWrap || !nonAccWrap) return;
+
+        if (countLabel) {
+          countLabel.textContent = state.selectedIds.size + ' selected';
+        }
+        if (selectAllCb) {
+          selectAllCb.checked = state.contacts.length > 0 && state.selectedIds.size === state.contacts.length;
+        }
+
+        if (!state.matchedAccounts.length) {
+          matchedWrap.innerHTML = '<div style="padding:10px;border-radius:8px;background:#f8fafc;color:#475569;font-size:13px;">No matching Great Book accounts found in scanned contacts.</div>';
+        } else {
+          matchedWrap.innerHTML = state.matchedAccounts.map(m => {
+            const checked = state.selectedIds.has(m.id) ? 'checked' : '';
+            return `
+              <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid #cbd5e1;border-radius:10px;cursor:pointer;">
+                <span style="display:flex;align-items:center;gap:8px;">
+                  <input type="checkbox" class="gb-c-item" data-id="${m.id}" ${checked}>
+                  <strong>${m.accountName}</strong>
+                </span>
+                <span style="font-size:12px;color:#0f766e;font-weight:700;">GREAT BOOK</span>
+              </label>
+            `;
+          }).join('');
+        }
+
+        if (!state.nonAccountContacts.length) {
+          nonAccWrap.innerHTML = '<div style="padding:10px;border-radius:8px;background:#f8fafc;color:#475569;font-size:13px;">All scanned contacts already have an account.</div>';
+        } else {
+          nonAccWrap.innerHTML = state.nonAccountContacts.map(c => {
+            const checked = state.selectedIds.has(c.id) ? 'checked' : '';
+            return `
+              <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid #cbd5e1;border-radius:10px;cursor:pointer;">
+                <span style="display:flex;align-items:center;gap:8px;">
+                  <input type="checkbox" class="gb-c-item" data-id="${c.id}" ${checked}>
+                  <span>${c.name} (${c.phone})</span>
+                </span>
+                <span style="font-size:12px;color:#b45309;font-weight:600;">Invite</span>
+              </label>
+            `;
+          }).join('');
+        }
+
+        document.querySelectorAll('.gb-c-item').forEach(cb => {
+          cb.addEventListener('change', function () {
+            const id = cb.getAttribute('data-id');
+            if (cb.checked) state.selectedIds.add(id);
+            else state.selectedIds.delete(id);
+            renderContactsLists();
+          });
+        });
+      }
+
+      async function openContactsScannerAfterAllow() {
+        closePermissionModal();
+
+        let scanned = getSampleOrDeviceContacts();
+        if (navigator.contacts && typeof navigator.contacts.select === 'function') {
           try {
-            window.showAuthStep('name');
+            const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+            if (Array.isArray(picked) && picked.length) {
+              scanned = picked.map((item, idx) => ({
+                id: 'dev_' + idx,
+                name: (Array.isArray(item.name) ? item.name[0] : item.name) || 'Contact ' + (idx + 1),
+                phone: (Array.isArray(item.tel) ? item.tel[0] : item.tel) || ''
+              }));
+            }
           } catch (_) {}
         }
 
-        if (namePanel) {
-          const panels = document.querySelectorAll('[id^="auth-panel-"], [data-auth-step]');
-          panels.forEach(p => {
-            if (p !== namePanel) p.classList.add('hidden');
-          });
-          namePanel.classList.remove('hidden');
-          namePanel.style.display = 'block';
-        } else if (welcomePanel) {
-          welcomePanel.classList.add('hidden');
-        }
+        state.contacts = scanned;
+        state.selectedIds = new Set(scanned.map(c => c.id));
+        const res = matchContactsWithGreatBook(scanned);
+        state.matchedAccounts = res.matched;
+        state.nonAccountContacts = res.nonAccount;
 
-        hideJoinHero();
+        const box = ensureContactsUI();
+        box.style.display = 'block';
+        renderContactsLists();
       }
 
       document.addEventListener('click', function (e) {
-        const btn = e.target.closest('button, a, [role="button"]');
-        if (!btn) return;
-        const txt = (btn.innerText || btn.textContent || '').trim().toLowerCase();
+        const target = e.target.closest('button, a, [role="button"]');
+        if (!target) return;
+        const txt = (target.innerText || target.textContent || '').trim().toLowerCase();
 
-        if (btn.id === 'welcomeGetStartedBtn' || txt.includes('get started')) {
-          setTimeout(openNameStepFallback, 30);
-        } else if (btn.id === 'authGlobalBackBtn' || txt === '←') {
-          setTimeout(showJoinHero, 30);
+        // Allow بٹن پر کلک
+        if (txt === 'allow' || target.id === 'allowContactsBtn') {
+          e.preventDefault();
+          openContactsScannerAfterAllow();
+          return;
         }
-      });
+
+        // Don't Allow بٹن پر کلک
+        if (txt === "don't allow" || txt === 'dont allow' || target.id === 'denyContactsBtn') {
+          e.preventDefault();
+          closePermissionModal();
+          return;
+        }
+
+        // Next بٹن اگر پھنس رہا ہو تو اگلے سٹیپ یا پرمیشن باکس کو آگے بڑھانا
+        if (txt === 'next') {
+          setTimeout(function () {
+            const permModal = document.querySelector(
+              '#contactPermissionModal, [id*="contact" i][id*="permission" i]'
+            );
+            if (permModal) {
+              permModal.classList.remove('hidden');
+              permModal.style.display = 'block';
+            }
+          }, 80);
+        }
+      }, true);
     })();
   </script>
 </body>
