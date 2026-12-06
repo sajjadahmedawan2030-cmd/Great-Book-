@@ -7360,24 +7360,42 @@ body::before {
       window.addEventListener('beforeunload', () => { persistAllPermanentData(); });
   </script>
 
-  <script>
-      function syncHero() {
+    <script>
+    (function () {
+      function hideJoinHero() {
         const hero = document.querySelector('.gb-join-hero');
-        if (!hero) return;
+        if (hero) hero.style.setProperty('display', 'none', 'important');
+      }
 
-        const mainApp = document.getElementById('mainApp');
-        const authScreen = document.getElementById('authScreen');
-        const firstNameInput = document.querySelector('input[placeholder*="First name" i], #firstName, [name*="first" i]');
-        const isNameStepVisible = Boolean(firstNameInput && isVisible(firstNameInput));
-        const isLoggedIn = Boolean(isVisible(mainApp) && (!authScreen || !isVisible(authScreen)));
+      function showJoinHero() {
+        const hero = document.querySelector('.gb-join-hero');
+        if (hero) hero.style.removeProperty('display');
+      }
 
-        document.body.classList.toggle('gb-logged-in', isLoggedIn);
+      function openNameStepFallback() {
+        const welcomePanel = document.getElementById('auth-panel-welcome');
+        const namePanel =
+          document.getElementById('auth-panel-name') ||
+          document.querySelector('[id*="name" i][id*="panel" i], [data-auth-step="name"]');
 
-        if (isLoggedIn || isNameStepVisible) {
-          hero.style.setProperty('display', 'none', 'important');
-        } else {
-          hero.style.removeProperty('display');
+        if (typeof window.showAuthStep === 'function') {
+          try {
+            window.showAuthStep('name');
+          } catch (_) {}
         }
+
+        if (namePanel) {
+          const panels = document.querySelectorAll('[id^="auth-panel-"], [data-auth-step]');
+          panels.forEach(p => {
+            if (p !== namePanel) p.classList.add('hidden');
+          });
+          namePanel.classList.remove('hidden');
+          namePanel.style.display = 'block';
+        } else if (welcomePanel) {
+          welcomePanel.classList.add('hidden');
+        }
+
+        hideJoinHero();
       }
 
       document.addEventListener('click', function (e) {
@@ -7385,30 +7403,12 @@ body::before {
         if (!btn) return;
         const txt = (btn.innerText || btn.textContent || '').trim().toLowerCase();
 
-        if (txt.includes('get started') || txt.includes('already have a profile')) {
-          const hero = document.querySelector('.gb-join-hero');
-          if (hero) hero.style.setProperty('display', 'none', 'important');
-          setTimeout(syncHero, 50);
-          setTimeout(syncHero, 200);
-        } else if (txt === '←' || btn.matches('#authGlobalBackBtn, [data-auth-back]')) {
-          const hero = document.querySelector('.gb-join-hero');
-          if (hero) hero.style.removeProperty('display');
-          setTimeout(syncHero, 50);
-          setTimeout(syncHero, 200);
+        if (btn.id === 'welcomeGetStartedBtn' || txt.includes('get started')) {
+          setTimeout(openNameStepFallback, 30);
+        } else if (btn.id === 'authGlobalBackBtn' || txt === '←') {
+          setTimeout(showJoinHero, 30);
         }
-      }, true);
-
-      const observer = new MutationObserver(syncHero);
-      document.addEventListener('DOMContentLoaded', function () {
-        syncHero();
-        observer.observe(document.body, {
-          attributes: true,
-          childList: true,
-          subtree: true,
-          attributeFilter: ['class', 'style']
-        });
       });
-      window.addEventListener('load', syncHero);
     })();
   </script>
 </body>
