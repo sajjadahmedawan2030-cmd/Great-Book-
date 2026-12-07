@@ -3906,6 +3906,7 @@
       let pendingReportPostId = null;
 
       /* POLICY MODAL HANDLERS */
+      
       function openPolicyModal(tabKey = 'terms') {
         const validKey = GREAT_BOOK_POLICIES[tabKey] ? tabKey : 'terms';
         document.querySelectorAll('.policy-tab-btn').forEach(btn => {
@@ -3939,6 +3940,7 @@
       });
 
       /* REPORT POST MODAL HANDLERS */
+      
       function openReportModalForPost(postId) {
         pendingReportPostId = String(postId || '');
         document.getElementById('reportPostModal').classList.remove('hidden');
@@ -4111,6 +4113,7 @@
       }
 
       /* PASSWORD EYE TOGGLES (SIGNUP & LOGIN) */
+      
       const signupPassInput = document.getElementById('signupPass');
       const toggleSignupPassEye = document.getElementById('toggleSignupPassEye');
       if (signupPassInput && toggleSignupPassEye) {
@@ -4132,6 +4135,7 @@
       }
 
       /* MULTI-STEP SIGNUP WIZARD NAVIGATION */
+      
       const STEP_BACK_MAP = {
         'name': 'welcome',
         'gender': 'name',
@@ -4695,6 +4699,7 @@
       });
 
       /* STORIES */
+      
       document.getElementById('storyMediaUploadInput').addEventListener('change', async e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -4775,6 +4780,7 @@
       });
 
       /* DELETE CONFIRMATION MODAL */
+      
       function openDeleteConfirmModal(kind, id, titleText, descText) {
         pendingDeleteTarget = { kind, id: String(id || '') };
         document.getElementById('deleteConfirmTitle').textContent = titleText || 'Delete Item?';
@@ -4869,6 +4875,7 @@
       });
 
       /* PUBLISH POST TO HOME FEED & PROFILE */
+      
       function publishToHomeFeedAndProfile({
         authorName,
         authorEmail,
@@ -4942,6 +4949,7 @@
       }
 
       /* SHARED "CREATE YOUR POST" COMPOSER & SETTINGS */
+      
       const studioTextarea = document.getElementById('studioPostTextarea');
       const studioCanvasBox = document.getElementById('studioCanvasBox');
       const postStudioWindow = document.getElementById('postStudioWindow');
@@ -5254,6 +5262,7 @@
       });
 
       /* HOME SETTINGS & PRIVACY CONTROLS */
+      
       document.getElementById('homeTopSettingsToggleBtn').addEventListener('click', () => {
         document.getElementById('homeTopSettingsDrawer').classList.toggle('hidden');
       });
@@ -5311,21 +5320,19 @@
         showNotice('Hidden Posts Restored', 'All hidden posts are visible again.', 3500, 'success');
       });
 
-      /* PROFILE PHOTO, COVER PHOTO & PAGE/GROUP PHOTO PICKER */
-      
+      PROFILE PHOTO, COVER PHOTO & PAGE/GROUP PHOTO PICKER */
+        
       function openAvatarPicker(target = 'user') {
         avatarPickerTarget = target;
         const titleEl = document.getElementById('avatarModalTitle');
         if (titleEl) {
           titleEl.textContent = target === 'page'
-             'Update Page Photo'
+            ? 'Update Page Photo'
             : target === 'group'
-               'Update Group Photo'
+              ? 'Update Group Photo'
               : 'Update Profile Photo';
         }
-        document.getElementById('headerAvatarModal').classList.remove('hidden');
-      }
-
+        
       document.getElementById('homeCoverAvatarCamBtn').addEventListener('click', () => openAvatarPicker('user'));
       document.getElementById('bigProfileCameraBtn').addEventListener('click', () => openAvatarPicker('user'));
       document.getElementById('headerAvatar').addEventListener('click', () => openAvatarPicker('user'));
