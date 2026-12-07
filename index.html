@@ -1260,7 +1260,7 @@
       color: #084c46;
     }
 
-    /* PROFILE HERO */
+    /* PROFILE HERO & PROFILE TABS (Posts / About / Friends) */
     .fb-profile-hero {
       padding: 0;
       overflow: hidden;
@@ -1293,6 +1293,67 @@
       height: 84px;
       font-size: 26px;
       border: 3px solid #ffffff;
+    }
+    .gb-ptabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px solid #e4e6eb;
+      padding: 8px 12px 0;
+      overflow-x: auto;
+    }
+    .gb-ptab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gb-text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gb-ptab-btn.is-active {
+      color: #0b5d56;
+      border-bottom-color: #0b5d56;
+    }
+    .gb-about-card {
+      background: #ffffff;
+      border: 1px solid var(--gb-border-light);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gb-fb-friends-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .gb-fb-friend-tile {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .gb-fb-friend-tile img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .gb-fb-friend-tile-name {
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #050505;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* POST CARDS, REACTIONS & COMMENTS */
@@ -2117,180 +2178,333 @@
       font-weight: 700;
       margin-left: 4px;
     }
-<!-- HOME PAGE FACEBOOK-STYLE SUGGESTED FRIENDS CAROUSEL ("People you may know") -->
-<section id="gbHomeSuggestedFriendsSection" class="gb-home-pymk-card">
-  <div class="gb-home-pymk-header">
-    <h3 class="gb-home-pymk-title">People you may know</h3>
-    <button type="button" id="gbHomePymkSeeAllBtn" class="gb-home-pymk-see-all">See all</button>
-  </div>
 
-  <div id="gbHomePymkTrack" class="gb-home-pymk-track no-scrollbar"></div>
-</section>
+    /* =====================================================================
+       FACEBOOK-STYLE FRIENDS TAB & "PEOPLE YOU MAY KNOW" (IMAGES 2 & 3)
+       ===================================================================== */
+    .gb-fbf-shell {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid var(--gb-border-light);
+      box-shadow: var(--gb-shadow-sm);
+      padding: 12px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    @media (max-width: 639px) {
+      .gb-fbf-shell {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+    }
 
-<style>
-  /* Deep Turquoise Primary & Gold Remove Buttons for Friends UI */
-  .gb-fbf-btn-primary,
-  .gb-pymk-add-btn {
-    border: none;
-    background: #0b5d56;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    text-align: center;
-    transition: background 0.15s ease, opacity 0.15s ease;
-  }
+    .gb-fbf-top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gb-fbf-main-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #050505;
+    }
+    .gb-fbf-search-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f0f2f5;
+      color: #050505;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gb-fbf-search-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f2f5;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .gb-fbf-search-bar-wrap input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: #050505;
+      outline: none;
+    }
 
-  .gb-fbf-btn-primary:hover,
-  .gb-pymk-add-btn:hover {
-    background: #084c46;
-  }
+    /* Top Pill Tabs: "Friend requests" & "Your friends" */
+    .gb-fbf-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gb-fbf-pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #e4e6eb;
+      color: #050505;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gb-fbf-pill-btn.is-active {
+      background: #ccfbf1;
+      color: #084c46;
+      border: 1px solid #14b8a6;
+    }
+    .gb-fbf-pill-badge {
+      background: #dc2626;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
 
-  .gb-fbf-btn-primary.is-sent,
-  .gb-pymk-add-btn.is-sent,
-  .gb-fbf-btn-primary:disabled,
-  .gb-pymk-add-btn:disabled {
-    background: #94a3b8;
-    color: #ffffff;
-    cursor: default;
-  }
+    .gb-fbf-section-heading {
+      margin: 4px 0 2px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  /* Gold Remove Button */
-  .gb-fbf-btn-secondary,
-  .gb-pymk-remove-btn {
-    border: 1px solid #b8860b;
-    background: linear-gradient(135deg, #eab308, #d4af37);
-    color: #050505;
-    font-size: 13px;
-    font-weight: 800;
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    text-align: center;
-    transition: filter 0.15s ease;
-  }
+    /* Vertical List Rows (Image 2 Style: Large Round Avatar + Name + 2 Side-by-Side Buttons) */
+    .gb-fbf-vertical-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gb-fbf-list-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .gb-fbf-avatar-round {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0b5d56, #14b8a6);
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 2px solid #e2e8f0;
+    }
+    .gb-fbf-avatar-round img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gb-fbf-row-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gb-fbf-row-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #050505;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gb-fbf-row-sub {
+      font-size: 12px;
+      color: var(--gb-text-muted);
+      margin-top: -4px;
+    }
+    .gb-fbf-row-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
 
-  .gb-fbf-btn-secondary:hover,
-  .gb-pymk-remove-btn:hover {
-    filter: brightness(0.95);
-  }
+    /* Deep Turquoise Primary & Gold Remove Buttons for Friends UI */
+    .gb-fbf-btn-primary,
+    .gb-pymk-add-btn {
+      border: none;
+      background: #0b5d56;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .gb-fbf-btn-primary:hover,
+    .gb-pymk-add-btn:hover {
+      background: #084c46;
+    }
+    .gb-fbf-btn-primary.is-sent,
+    .gb-pymk-add-btn.is-sent,
+    .gb-fbf-btn-primary:disabled,
+    .gb-pymk-add-btn:disabled {
+      background: #94a3b8;
+      color: #ffffff;
+      cursor: default;
+    }
 
-  /* Home Page Horizontal "People you may know" Card */
-  .gb-home-pymk-card {
-    background: #ffffff;
-    border: 1px solid rgba(11, 93, 86, 0.16);
-    border-radius: 12px;
-    padding: 12px 0 14px;
-    margin: 10px 0;
-    width: 100%;
-    box-shadow: 0 2px 8px rgba(8, 76, 70, 0.05);
-  }
+    /* Gold Remove / Secondary Button */
+    .gb-fbf-btn-secondary,
+    .gb-pymk-remove-btn {
+      border: 1px solid #b8860b;
+      background: linear-gradient(135deg, #eab308, #d4af37);
+      color: #050505;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: filter 0.15s ease;
+    }
+    .gb-fbf-btn-secondary:hover,
+    .gb-pymk-remove-btn:hover {
+      filter: brightness(0.95);
+    }
 
-  .gb-home-pymk-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 14px 10px;
-  }
-
-  .gb-home-pymk-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    color: #050505;
-  }
-
-  .gb-home-pymk-see-all {
-    border: none;
-    background: transparent;
-    color: #0b5d56;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    padding: 4px 6px;
-    border-radius: 6px;
-  }
-
-  .gb-home-pymk-see-all:hover {
-    background: #f0fdfa;
-  }
-
-  .gb-home-pymk-track {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 0 14px;
-    scroll-snap-type: x mandatory;
-  }
-
-  .gb-pymk-card-item {
-    flex: 0 0 220px;
-    max-width: 220px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    scroll-snap-align: start;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  }
-
-  .gb-pymk-photo-wrap {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: linear-gradient(135deg, #0b5d56, #14b8a6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-size: 36px;
-    font-weight: 800;
-    overflow: hidden;
-    cursor: pointer;
-  }
-
-  .gb-pymk-photo-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .gb-pymk-body {
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-    justify-content: space-between;
-  }
-
-  .gb-pymk-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: #050505;
-    line-height: 1.25;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .gb-pymk-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-
-  .gb-pymk-add-btn,
-  .gb-pymk-remove-btn {
-    padding: 7px 8px;
-    font-size: 12px;
-  }
+    /* Home Page Horizontal "People you may know" Card (Image 3 Style) */
+    .gb-home-pymk-card {
+      background: #ffffff;
+      border: 1px solid rgba(11, 93, 86, 0.16);
+      border-radius: 12px;
+      padding: 12px 0 14px;
+      margin: 4px 0;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(8, 76, 70, 0.05);
+    }
+    @media (max-width: 639px) {
+      .gb-home-pymk-card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+    }
+    .gb-home-pymk-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 10px;
+    }
+    .gb-home-pymk-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #050505;
+    }
+    .gb-home-pymk-see-all {
+      border: none;
+      background: transparent;
+      color: #0b5d56;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .gb-home-pymk-see-all:hover {
+      background: #f0fdfa;
+    }
+    .gb-home-pymk-track {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 0 14px;
+      scroll-snap-type: x mandatory;
+    }
+    .gb-pymk-card-item {
+      flex: 0 0 220px;
+      max-width: 220px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+    .gb-pymk-photo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #0b5d56, #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 36px;
+      font-weight: 800;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gb-pymk-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gb-pymk-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .gb-pymk-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #050505;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gb-pymk-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .gb-pymk-add-btn,
+    .gb-pymk-remove-btn {
+      padding: 7px 8px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -3383,8 +3597,7 @@
       </div>
     </footer>
   </div>
-
-  <script>
+ <script>
     document.addEventListener('DOMContentLoaded', function () {
       const EMAILJS_CONFIG = {
         serviceId: 'service_s6h1x4j',
@@ -3700,7 +3913,8 @@
           SUPABASE_CONFIG.url &&
           SUPABASE_CONFIG.anonKey &&
           SUPABASE_CONFIG.url.startsWith('https://') &&
-          !SUPABASE_CONFIG.anonKey.startsWith('Sb_publishable_')
+          !SUPABASE_CONFIG.anonKey.startsWith('Sb_publishable_') &&
+          SUPABASE_CONFIG.anonKey.length > 20
         );
       }
 
@@ -3946,56 +4160,6 @@
           .replace(/'/g, '&#39;');
       }
 
-      function makeUserRecord(override = {}) {
-        const base = (override && typeof override === 'object') ? override : {};
-        const soc = (base.social && typeof base.social === 'object') ? base.social : {};
-        const em = normalizeEmail(base.email || '');
-        const cachedMedia = (em && mediaAssetsCache[em]) ? mediaAssetsCache[em] : {};
-        return Object.assign({
-          id: '',
-          name: 'GREAT BOOK Member',
-          email: '',
-          mobile: '',
-          password: '',
-          dob: '',
-          gender: '',
-          policyAcceptedAt: '',
-          contactsAllowed: false,
-          rememberLogin: true,
-          avatarPhoto: '',
-          avatarPrivacy: soc.avatarPrivacy || 'public',
-          friendsListPrivacy: soc.friendsListPrivacy || 'public',
-          profileLocked: Boolean(soc.profileLocked),
-          coverPhoto: '',
-          social: {
-            friends: [],
-            sentRequests: [],
-            incomingRequests: [],
-            dismissedSuggestions: [],
-            followedPages: [],
-            joinedGroups: [],
-            savedPosts: [],
-            hiddenPosts: []
-          }
-        }, base, {
-          avatarPhoto: (base.avatarPhoto && String(base.avatarPhoto).trim()) ? base.avatarPhoto : (cachedMedia.avatarPhoto || ''),
-          coverPhoto: (base.coverPhoto && String(base.coverPhoto).trim()) ? base.coverPhoto : (cachedMedia.coverPhoto || ''),
-          avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
-          friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
-          profileLocked: Boolean(base.profileLocked || soc.profileLocked),
-          social: {
-            friends: Array.isArray(soc.friends) ? soc.friends.map(normalizeEmail).filter(Boolean) : [],
-            sentRequests: Array.isArray(soc.sentRequests) ? soc.sentRequests.map(normalizeEmail).filter(Boolean) : [],
-            incomingRequests: Array.isArray(soc.incomingRequests) ? soc.incomingRequests.map(normalizeEmail).filter(Boolean) : [],
-            dismissedSuggestions: Array.isArray(soc.dismissedSuggestions) ? soc.dismissedSuggestions.map(normalizeEmail).filter(Boolean) : [],
-            followedPages: Array.isArray(soc.followedPages) ? soc.followedPages.slice() : [],
-            joinedGroups: Array.isArray(soc.joinedGroups) ? soc.joinedGroups.slice() : [],
-            savedPosts: Array.isArray(soc.savedPosts) ? soc.savedPosts.slice() : [],
-            hiddenPosts: Array.isArray(soc.hiddenPosts) ? soc.hiddenPosts.slice() : []
-          }
-        });
-      }
-
       function writeStorageSafe(key, serializedVal) {
         try {
           localStorage.setItem(key, serializedVal);
@@ -4066,8 +4230,76 @@
         writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
       }
 
+      let accountsRegistry = {};
       let mediaAssetsCache = loadJsonObject(STORAGE_MEDIA_ASSETS_KEY);
       let entityMediaCache = loadJsonObject(STORAGE_ENTITY_MEDIA_KEY);
+
+      function makeUserRecord(override = {}) {
+        const base = (override && typeof override === 'object') ? override : {};
+        const soc = (base.social && typeof base.social === 'object') ? base.social : {};
+        const em = normalizeEmail(base.email || '');
+        const cachedMedia = (em && mediaAssetsCache[em]) ? mediaAssetsCache[em] : {};
+        return Object.assign({
+          id: '',
+          name: 'GREAT BOOK Member',
+          email: '',
+          mobile: '',
+          password: '',
+          dob: '',
+          gender: '',
+          bio: '',
+          work: '',
+          education: '',
+          location: '',
+          relationship: '',
+          about: {},
+          policyAcceptedAt: '',
+          contactsAllowed: false,
+          rememberLogin: true,
+          avatarPhoto: '',
+          avatarPrivacy: soc.avatarPrivacy || 'public',
+          friendsListPrivacy: soc.friendsListPrivacy || 'public',
+          profileLocked: Boolean(soc.profileLocked),
+          coverPhoto: '',
+          social: {
+            friends: [],
+            sentRequests: [],
+            incomingRequests: [],
+            dismissedSuggestions: [],
+            followedPages: [],
+            joinedGroups: [],
+            savedPosts: [],
+            hiddenPosts: []
+          }
+        }, base, {
+          avatarPhoto: (base.avatarPhoto && String(base.avatarPhoto).trim()) ? base.avatarPhoto : (cachedMedia.avatarPhoto || ''),
+          coverPhoto: (base.coverPhoto && String(base.coverPhoto).trim()) ? base.coverPhoto : (cachedMedia.coverPhoto || ''),
+          avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
+          friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
+          profileLocked: Boolean(base.profileLocked || soc.profileLocked),
+          social: {
+            friends: Array.isArray(soc.friends) ? soc.friends.map(normalizeEmail).filter(Boolean) : [],
+            sentRequests: Array.isArray(soc.sentRequests) ? soc.sentRequests.map(normalizeEmail).filter(Boolean) : [],
+            incomingRequests: Array.isArray(soc.incomingRequests) ? soc.incomingRequests.map(normalizeEmail).filter(Boolean) : [],
+            dismissedSuggestions: Array.isArray(soc.dismissedSuggestions) ? soc.dismissedSuggestions.map(normalizeEmail).filter(Boolean) : [],
+            followedPages: Array.isArray(soc.followedPages) ? soc.followedPages.slice() : [],
+            joinedGroups: Array.isArray(soc.joinedGroups) ? soc.joinedGroups.slice() : [],
+            savedPosts: Array.isArray(soc.savedPosts) ? soc.savedPosts.slice() : [],
+            hiddenPosts: Array.isArray(soc.hiddenPosts) ? soc.hiddenPosts.slice() : []
+          }
+        });
+      }
+
+      let currentUser = makeUserRecord();
+      let viewedProfileEmail = '';
+      let posts = loadJsonArray(STORAGE_POSTS_KEY);
+      let pages = [];
+      let groups = [];
+      let greatReels = loadJsonArray(STORAGE_REELS_KEY);
+      let topStories = loadJsonArray(STORAGE_STORIES_KEY);
+      let messengerThreads = loadJsonObject(STORAGE_MESSAGES_KEY);
+      let scannedContacts = loadJsonArray(STORAGE_SCANNED_CONTACTS_KEY);
+      let policyReports = loadJsonArray(STORAGE_POLICY_REPORTS_KEY);
 
       function saveEntityMediaCacheFromLists() {
         (Array.isArray(pages) ? pages : []).forEach(pg => {
@@ -4104,6 +4336,9 @@
           });
         });
       }
+
+      pages = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_PAGES_KEY), 'page');
+      groups = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_GROUPS_KEY), 'group');
 
       async function saveUserMediaAssets(email, avatarUrl, coverUrl) {
         const em = normalizeEmail(email);
@@ -4143,6 +4378,8 @@
         const merged = Object.assign({}, (typeof accountsRegistry === 'object' ? accountsRegistry : {}), fromLs);
         return normalizeAccountsMap(merged);
       }
+
+      accountsRegistry = loadAccountsRegistry();
 
       function saveAccountsRegistry(reg) {
         const cleanReg = normalizeAccountsMap(reg);
@@ -4203,25 +4440,11 @@
         try {
           localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY);
           localStorage.removeItem(STORAGE_SESSION_ACTIVE_KEY);
-          localStorage.removeItem('gb_login_remember_data');
         } catch (e) {}
         gbIdbSet(STORAGE_SESSION_EMAIL_KEY, '');
         gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '');
         setSessionUrlMarker('');
       }
-
-      let accountsRegistry = {};
-      accountsRegistry = loadAccountsRegistry();
-      let currentUser = makeUserRecord();
-      let viewedProfileEmail = '';
-      let posts = loadJsonArray(STORAGE_POSTS_KEY);
-      let pages = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_PAGES_KEY), 'page');
-      let groups = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_GROUPS_KEY), 'group');
-      let greatReels = loadJsonArray(STORAGE_REELS_KEY);
-      let topStories = loadJsonArray(STORAGE_STORIES_KEY);
-      let messengerThreads = loadJsonObject(STORAGE_MESSAGES_KEY);
-      let scannedContacts = loadJsonArray(STORAGE_SCANNED_CONTACTS_KEY);
-      let policyReports = loadJsonArray(STORAGE_POLICY_REPORTS_KEY);
 
       let pendingReportPostId = null;
 
@@ -4352,7 +4575,6 @@
       let openCommentBoxPostKey = '';
       let activeReplyTargetCommentId = null;
       let pendingSharePostId = null;
-      let shareModalMode = 'share';
       let pendingDeleteTarget = null;
       let editingPostId = null;
       let editingPostBg = '#ffffff';
@@ -4428,6 +4650,13 @@
         saveJsonArray(STORAGE_REELS_KEY, greatReels);
         saveJsonArray(STORAGE_STORIES_KEY, topStories);
         saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
+      }
+
+      function openDeleteConfirmModal(kind, id, titleText, descText) {
+        pendingDeleteTarget = { kind, id: String(id || '') };
+        document.getElementById('deleteConfirmTitle').textContent = titleText || 'Delete Item?';
+        document.getElementById('deleteConfirmDesc').textContent = descText || 'This item is permanently saved unless you confirm delete here.';
+        document.getElementById('profileDeleteConfirmModal').classList.remove('hidden');
       }
 
       /* PASSWORD EYE TOGGLES (SIGNUP & LOGIN) */
@@ -5106,13 +5335,6 @@
       });
 
       /* DELETE CONFIRMATION MODAL */
-      function openDeleteConfirmModal(kind, id, titleText, descText) {
-        pendingDeleteTarget = { kind, id: String(id || '') };
-        document.getElementById('deleteConfirmTitle').textContent = titleText || 'Delete Item?';
-        document.getElementById('deleteConfirmDesc').textContent = descText || 'This item is permanently saved unless you confirm delete here.';
-        document.getElementById('profileDeleteConfirmModal').classList.remove('hidden');
-      }
-
       document.getElementById('cancelProfileDeleteBtn').addEventListener('click', () => {
         pendingDeleteTarget = null;
         document.getElementById('profileDeleteConfirmModal').classList.add('hidden');
@@ -5761,7 +5983,6 @@
       }
 
       function renderAllFriendsViews() {
-        const me = ensureActiveAccountEmail();
         const allOthers = getRegisteredRealUsers();
         const myFriendsSet = new Set(currentUser.social.friends || []);
         const sentSet = new Set(currentUser.social.sentRequests || []);
@@ -7075,6 +7296,7 @@
         document.getElementById('fbProfileName').textContent = targetAcc.name || 'GREAT BOOK Member';
         document.getElementById('profileLockPillBadge').classList.toggle('hidden', !targetAcc.profileLocked);
         document.getElementById('fbProfileBio').textContent = [
+          targetAcc.bio || '',
           targetAcc.gender ? `Gender: ${targetAcc.gender}` : '',
           targetAcc.dob ? `Born: ${targetAcc.dob}` : ''
         ].filter(Boolean).join(' • ');
@@ -7118,27 +7340,28 @@
 
       /* TAB SWITCHING */
       function switchMainTab(tabName) {
+        const normalizedTab = tabName === 'home' ? 'feed' : tabName;
         document.querySelectorAll('.tab-trigger').forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === tabName);
+          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === normalizedTab);
         });
         document.querySelectorAll('.view-section').forEach(sec => {
-          sec.classList.toggle('hidden', sec.id !== `view-${tabName}`);
+          sec.classList.toggle('hidden', sec.id !== `view-${normalizedTab}`);
         });
 
         const hero = document.getElementById('homeTopHeroSection');
-        if (hero) hero.classList.toggle('hidden', tabName !== 'feed');
+        if (hero) hero.classList.toggle('hidden', normalizedTab !== 'feed');
 
-        if (tabName === 'profile') updateHeaderAndProfileUI();
-        if (tabName === 'friends') renderAllFriendsViews();
-        if (tabName === 'pages') {
+        if (normalizedTab === 'profile') updateHeaderAndProfileUI();
+        if (normalizedTab === 'friends') renderAllFriendsViews();
+        if (normalizedTab === 'pages') {
           if (activePageId) renderActivePageWorkspace();
           else renderPages();
         }
-        if (tabName === 'groups') {
+        if (normalizedTab === 'groups') {
           if (activeGroupId) renderActiveGroupWorkspace();
           else renderGroups();
         }
-        if (tabName === 'messenger') renderMessengerView();
+        if (normalizedTab === 'messenger') renderMessengerView();
       }
 
       document.addEventListener('click', e => {
@@ -7161,8 +7384,446 @@
         switchMainTab('feed');
       }
 
-      /* RESTORE PERSISTENT SESSION ON PAGE LOAD */
+      /* PROFILE TABS (POSTS / ABOUT / FRIENDS) + ABOUT SECTION + FRIENDS GRID */
+      (function initProfileTabsAboutAndFriends() {
+        let activeProfileTab = 'posts';
+        let currentModalFriendsList = [];
+        let isViewingOwnProfileInModal = true;
 
+        function getTargetProfileContext() {
+          accountsRegistry = loadAccountsRegistry();
+          const me = ensureActiveAccountEmail();
+          const isViewingOther = Boolean(viewedProfileEmail && viewedProfileEmail !== me && accountsRegistry[viewedProfileEmail]);
+          const targetAcc = isViewingOther ? makeUserRecord(accountsRegistry[viewedProfileEmail]) : currentUser;
+          return { me, isViewingOther, targetAcc };
+        }
+
+        function canViewTargetFriendsList(targetAcc, me, isViewingOther) {
+          if (!isViewingOther) return true;
+          const targetEm = normalizeEmail(targetAcc.email);
+          const myFriends = Array.isArray(currentUser.social && currentUser.social.friends)
+            ? currentUser.social.friends.map(normalizeEmail)
+            : [];
+          const isFriend = myFriends.includes(targetEm);
+          if (targetAcc.profileLocked && !isFriend) return false;
+          const priv = String(targetAcc.friendsListPrivacy || 'public').toLowerCase();
+          if (priv === 'onlyme' || priv === 'only_me' || priv === 'private') return false;
+          if (priv === 'friends') return isFriend;
+          return true;
+        }
+
+        function buildFriendRecordItem(friendEmail) {
+          const fEm = normalizeEmail(friendEmail);
+          const info = resolveUserPhotoAndName(fEm, fEm);
+          return {
+            email: fEm,
+            name: info.name || fEm,
+            photo: info.photo || ''
+          };
+        }
+
+        function setActiveProfileTab(tabName) {
+          activeProfileTab = ['posts', 'about', 'friends'].includes(tabName) ? tabName : 'posts';
+
+          document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
+            const isMatch = btn.getAttribute('data-ptab') === activeProfileTab;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          });
+
+          const postsPanel = document.getElementById('gbProfilePanelPosts');
+          const aboutPanel = document.getElementById('gbProfilePanelAbout');
+          const friendsPanel = document.getElementById('gbProfilePanelFriends');
+
+          if (postsPanel) postsPanel.classList.toggle('hidden', activeProfileTab !== 'posts');
+          if (aboutPanel) aboutPanel.classList.toggle('hidden', activeProfileTab !== 'about');
+          if (friendsPanel) friendsPanel.classList.toggle('hidden', activeProfileTab !== 'friends');
+
+          if (activeProfileTab === 'about') renderProfileAboutSection();
+          if (activeProfileTab === 'friends') renderFbStyleProfileFriendsGrid();
+        }
+
+        function getAboutMetaFromAccount(acc) {
+          const aboutObj = (acc && typeof acc.about === 'object' && acc.about) ? acc.about : {};
+          return {
+            bio: acc.bio || aboutObj.bio || '',
+            work: acc.work || aboutObj.work || '',
+            education: acc.education || aboutObj.education || '',
+            location: acc.location || aboutObj.location || '',
+            relationship: acc.relationship || aboutObj.relationship || ''
+          };
+        }
+
+        function renderProfileAboutSection() {
+          const readBox = document.getElementById('gbAboutReadView');
+          const editBtn = document.getElementById('gbAboutEditToggleBtn');
+          const editForm = document.getElementById('gbAboutEditForm');
+          if (!readBox) return;
+
+          const { isViewingOther, targetAcc } = getTargetProfileContext();
+          const meta = getAboutMetaFromAccount(targetAcc);
+
+          if (editBtn) editBtn.classList.toggle('hidden', isViewingOther);
+          if (editForm && isViewingOther) {
+            editForm.classList.add('hidden');
+            readBox.classList.remove('hidden');
+          }
+
+          const entries = [
+            { label: 'Bio', value: meta.bio },
+            { label: 'Work', value: meta.work },
+            { label: 'Education', value: meta.education },
+            { label: 'Location', value: meta.location },
+            { label: 'Relationship', value: meta.relationship },
+            { label: 'Profile Lock', value: targetAcc.profileLocked ? 'Locked' : 'Unlocked' }
+          ].filter(item => item.value);
+
+          if (!entries.length) {
+            readBox.innerHTML = `<div style="font-size:13px;color:#64748b;">No details added to About yet.</div>`;
+            return;
+          }
+
+          readBox.innerHTML = entries.map(item => `
+            <div class="gb-about-row">
+              <span class="gb-about-label">${escapeHtml(item.label)}</span>
+              <span class="gb-about-val">${escapeHtml(String(item.value))}</span>
+            </div>
+          `).join('');
+        }
+
+        function renderFbStyleProfileFriendsGrid() {
+          const gridEl = document.getElementById('profileFriendsListRow');
+          const countEl = document.getElementById('profileFriendsCountSpan');
+          const badgeEl = document.getElementById('gbTabFriendsBadge');
+          const privBadgeEl = document.getElementById('profileFriendsPrivacyTag');
+          const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
+          if (!gridEl) return;
+
+          const { me, isViewingOther, targetAcc } = getTargetProfileContext();
+          const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
+            ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
+            : [];
+
+          if (countEl) countEl.textContent = String(rawFriends.length);
+          if (badgeEl) badgeEl.textContent = String(rawFriends.length);
+          if (privBadgeEl) privBadgeEl.textContent = targetAcc.friendsListPrivacy || 'public';
+
+          const allowed = canViewTargetFriendsList(targetAcc, me, isViewingOther);
+          if (!allowed) {
+            if (seeAllBtn) seeAllBtn.classList.add('hidden');
+            gridEl.innerHTML = `<div class="gb-fb-friends-empty">🔒 Friends list is private or locked.</div>`;
+            return;
+          }
+
+          if (seeAllBtn) seeAllBtn.classList.toggle('hidden', rawFriends.length === 0);
+
+          if (!rawFriends.length) {
+            gridEl.innerHTML = `<div class="gb-fb-friends-empty">No friends added yet.</div>`;
+            return;
+          }
+
+          const previewFriends = rawFriends.slice(0, 9).map(buildFriendRecordItem);
+          gridEl.innerHTML = previewFriends.map(f => {
+            const initials = makeFirstLastInitials(f.name);
+            return `
+              <div class="gb-fb-friend-tile open-user-profile-link" data-user-email="${escapeHtml(f.email)}" title="${escapeHtml(f.name)}">
+                <div class="gb-fb-friend-photo-box">
+                  ${f.photo
+                    ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
+                    : escapeHtml(initials)
+                  }
+                </div>
+                <span class="gb-fb-friend-name">${escapeHtml(f.name)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function renderAllFriendsModalList(filterQuery = '') {
+          const listBox = document.getElementById('gbAllFriendsModalList');
+          const subCountEl = document.getElementById('gbAllFriendsSubCount');
+          if (!listBox) return;
+
+          const q = String(filterQuery || '').trim().toLowerCase();
+          const filtered = currentModalFriendsList.filter(f =>
+            !q || f.name.toLowerCase().includes(q) || f.email.toLowerCase().includes(q)
+          );
+
+          if (subCountEl) {
+            subCountEl.textContent = `${currentModalFriendsList.length} friend${currentModalFriendsList.length === 1 ? '' : 's'}`;
+          }
+
+          if (!filtered.length) {
+            listBox.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13px;padding:18px 0;">No matching friends found.</div>`;
+            return;
+          }
+
+          const me = ensureActiveAccountEmail();
+          listBox.innerHTML = filtered.map(f => {
+            const initials = makeFirstLastInitials(f.name);
+            const isSelf = f.email === me;
+            return `
+              <div class="gb-all-friends-row">
+                <div class="gb-all-friends-row-left open-user-profile-link" data-user-email="${escapeHtml(f.email)}">
+                  <div class="gb-all-friends-row-avatar">
+                    ${f.photo
+                      ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
+                      : escapeHtml(initials)
+                    }
+                  </div>
+                  <div style="min-width:0;">
+                    <strong style="font-size:14px;color:#050505;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.name)}</strong>
+                    <span style="font-size:11px;color:#084c46;">Friend</span>
+                  </div>
+                </div>
+                <div class="gb-all-friends-row-actions">
+                  ${!isSelf ? `
+                    <button type="button" data-user-email="${escapeHtml(f.email)}" class="open-chat-with-user-btn gb-btn gb-btn-soft" style="padding:6px 10px;font-size:12px;">Message</button>
+                    ${isViewingOwnProfileInModal ? `
+                      <button type="button" data-friend-action="unfriend" data-user-email="${escapeHtml(f.email)}" class="friend-action-btn gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:12px;color:#dc2626;">Unfriend</button>
+                    ` : ''}
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function openSeeAllFriendsModal() {
+          const { me, isViewingOther, targetAcc } = getTargetProfileContext();
+          if (!canViewTargetFriendsList(targetAcc, me, isViewingOther)) return;
+
+          const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
+            ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
+            : [];
+
+          currentModalFriendsList = rawFriends.map(buildFriendRecordItem);
+          isViewingOwnProfileInModal = !isViewingOther;
+
+          const titleEl = document.getElementById('gbAllFriendsModalTitle');
+          if (titleEl) {
+            titleEl.textContent = isViewingOther ? `${targetAcc.name}'s Friends` : 'Your Friends';
+          }
+
+          const searchInp = document.getElementById('gbAllFriendsSearchInput');
+          if (searchInp) searchInp.value = '';
+
+          renderAllFriendsModalList('');
+          document.getElementById('gbAllFriendsModal').classList.remove('hidden');
+        }
+
+        document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setActiveProfileTab(btn.getAttribute('data-ptab'));
+          });
+        });
+
+        const editAboutBtn = document.getElementById('gbAboutEditToggleBtn');
+        const cancelAboutBtn = document.getElementById('gbAboutCancelBtn');
+        const aboutForm = document.getElementById('gbAboutEditForm');
+        const aboutReadView = document.getElementById('gbAboutReadView');
+
+        if (editAboutBtn && aboutForm && aboutReadView) {
+          editAboutBtn.addEventListener('click', () => {
+            const meta = getAboutMetaFromAccount(currentUser);
+            document.getElementById('gbAboutInputBio').value = meta.bio;
+            document.getElementById('gbAboutInputWork').value = meta.work;
+            document.getElementById('gbAboutInputEducation').value = meta.education;
+            document.getElementById('gbAboutInputLocation').value = meta.location;
+            document.getElementById('gbAboutInputRelationship').value = meta.relationship;
+
+            aboutReadView.classList.add('hidden');
+            aboutForm.classList.remove('hidden');
+          });
+        }
+
+        if (cancelAboutBtn && aboutForm && aboutReadView) {
+          cancelAboutBtn.addEventListener('click', () => {
+            aboutForm.classList.add('hidden');
+            aboutReadView.classList.remove('hidden');
+          });
+        }
+
+        if (aboutForm && aboutReadView) {
+          aboutForm.addEventListener('submit', e => {
+            e.preventDefault();
+            currentUser.bio = document.getElementById('gbAboutInputBio').value.trim();
+            currentUser.work = document.getElementById('gbAboutInputWork').value.trim();
+            currentUser.education = document.getElementById('gbAboutInputEducation').value.trim();
+            currentUser.location = document.getElementById('gbAboutInputLocation').value.trim();
+            currentUser.relationship = document.getElementById('gbAboutInputRelationship').value.trim();
+            currentUser.about = {
+              bio: currentUser.bio,
+              work: currentUser.work,
+              education: currentUser.education,
+              location: currentUser.location,
+              relationship: currentUser.relationship
+            };
+
+            persistAccount();
+            updateHeaderAndProfileUI();
+
+            aboutForm.classList.add('hidden');
+            aboutReadView.classList.remove('hidden');
+            renderProfileAboutSection();
+            showNotice('About Saved', 'Your profile About details have been saved.', 3000, 'success');
+          });
+        }
+
+        const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
+        if (seeAllBtn) seeAllBtn.addEventListener('click', openSeeAllFriendsModal);
+
+        const closeAllBtn = document.getElementById('gbCloseAllFriendsBtn');
+        if (closeAllBtn) {
+          closeAllBtn.addEventListener('click', () => {
+            document.getElementById('gbAllFriendsModal').classList.add('hidden');
+          });
+        }
+
+        const allFriendsBackdrop = document.getElementById('gbAllFriendsModal');
+        if (allFriendsBackdrop) {
+          allFriendsBackdrop.addEventListener('click', e => {
+            if (e.target === allFriendsBackdrop) allFriendsBackdrop.classList.add('hidden');
+          });
+        }
+
+        const searchFriendsInp = document.getElementById('gbAllFriendsSearchInput');
+        if (searchFriendsInp) {
+          searchFriendsInp.addEventListener('input', e => {
+            renderAllFriendsModalList(e.target.value);
+          });
+        }
+
+        document.addEventListener('click', e => {
+          const modal = document.getElementById('gbAllFriendsModal');
+          if (!modal || modal.classList.contains('hidden')) return;
+          if (e.target.closest('.open-user-profile-link') || e.target.closest('.open-chat-with-user-btn')) {
+            modal.classList.add('hidden');
+          }
+        });
+
+        window.gbSyncProfileSections = function () {
+          renderFbStyleProfileFriendsGrid();
+          renderProfileAboutSection();
+          setActiveProfileTab(activeProfileTab);
+          const modal = document.getElementById('gbAllFriendsModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            openSeeAllFriendsModal();
+          }
+        };
+      })();
+
+      /* HOME PAGE FACEBOOK-STYLE SUGGESTED FRIENDS CAROUSEL */
+      (function initHomeSuggestedFriendsCarousel() {
+        const hiddenHomePymkEmails = new Set();
+
+        function getPersonCardInfo(email) {
+          const em = normalizeEmail(email);
+          accountsRegistry = loadAccountsRegistry();
+          const acc = accountsRegistry[em] || {};
+          const resolved = resolveUserPhotoAndName(em, em);
+          return {
+            email: em,
+            name: acc.name || resolved.name || em,
+            photo: acc.avatarPhoto || resolved.photo || ''
+          };
+        }
+
+        function getSuggestedCandidates() {
+          const me = ensureActiveAccountEmail();
+          accountsRegistry = loadAccountsRegistry();
+          const myAcc = accountsRegistry[me] || currentUser || {};
+          const mySocial = (myAcc && myAcc.social) || {};
+
+          const friends = new Set(Array.isArray(mySocial.friends) ? mySocial.friends.map(normalizeEmail).filter(Boolean) : []);
+          const outgoing = new Set(Array.isArray(mySocial.sentRequests) ? mySocial.sentRequests.map(normalizeEmail).filter(Boolean) : []);
+          const incoming = new Set(Array.isArray(mySocial.incomingRequests) ? mySocial.incomingRequests.map(normalizeEmail).filter(Boolean) : []);
+
+          Object.keys(accountsRegistry).forEach(otherEm => {
+            const nEm = normalizeEmail(otherEm);
+            if (!nEm || nEm === me) return;
+            const otherSocial = (accountsRegistry[otherEm] && accountsRegistry[otherEm].social) || {};
+            const otherSent = Array.isArray(otherSocial.sentRequests) ? otherSocial.sentRequests.map(normalizeEmail) : [];
+            const otherFriends = Array.isArray(otherSocial.friends) ? otherSocial.friends.map(normalizeEmail) : [];
+            if (otherSent.includes(me)) incoming.add(nEm);
+            if (otherFriends.includes(me)) friends.add(nEm);
+          });
+
+          const list = Object.keys(accountsRegistry)
+            .map(normalizeEmail)
+            .filter(em => em && em !== me && !friends.has(em) && !incoming.has(em) && !hiddenHomePymkEmails.has(em))
+            .map(getPersonCardInfo);
+
+          return { list, outgoing };
+        }
+
+        function renderHomeSuggestedFriends() {
+          const sectionEl = document.getElementById('gbHomeSuggestedFriendsSection');
+          const trackEl = document.getElementById('gbHomePymkTrack');
+          if (!sectionEl || !trackEl) return;
+
+          const { list, outgoing } = getSuggestedCandidates();
+          if (!list.length) {
+            sectionEl.classList.add('hidden');
+            trackEl.innerHTML = '';
+            return;
+          }
+
+          sectionEl.classList.remove('hidden');
+          trackEl.innerHTML = list.slice(0, 12).map(u => {
+            const initials = makeFirstLastInitials(u.name);
+            const isSent = outgoing.has(u.email);
+
+            return `
+              <div class="gb-pymk-card-item">
+                <div class="gb-pymk-photo-wrap open-user-profile-link" data-user-email="${escapeHtml(u.email)}" title="${escapeHtml(u.name)}">
+                  ${u.photo
+                    ? `<img src="${escapeHtml(u.photo)}" alt="${escapeHtml(u.name)}" />`
+                    : escapeHtml(initials)
+                  }
+                </div>
+                <div class="gb-pymk-body">
+                  <div class="gb-pymk-name open-user-profile-link" data-user-email="${escapeHtml(u.email)}">${escapeHtml(u.name)}</div>
+                  <div class="gb-pymk-actions">
+                    ${isSent
+                      ? `<button type="button" class="gb-pymk-add-btn is-sent friend-action-btn" data-friend-action="cancel" data-user-email="${escapeHtml(u.email)}">Requested</button>`
+                      : `<button type="button" class="gb-pymk-add-btn friend-action-btn" data-friend-action="add" data-user-email="${escapeHtml(u.email)}">Add friend</button>`
+                    }
+                    <button type="button" class="gb-pymk-remove-btn gb-home-pymk-remove-btn" data-pymk-remove="${escapeHtml(u.email)}">Remove</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const seeAllBtn = document.getElementById('gbHomePymkSeeAllBtn');
+        if (seeAllBtn) {
+          seeAllBtn.addEventListener('click', () => {
+            switchMainTab('friends');
+          });
+        }
+
+        document.addEventListener('click', e => {
+          const remBtn = e.target.closest('.gb-home-pymk-remove-btn');
+          if (remBtn) {
+            const em = normalizeEmail(remBtn.getAttribute('data-pymk-remove'));
+            if (em) {
+              hiddenHomePymkEmails.add(em);
+              renderHomeSuggestedFriends();
+            }
+            return;
+          }
+
+          if (e.target.closest('.friend-action-btn')) {
+            setTimeout(renderHomeSuggestedFriends, 90);
+          }
+        });
+
+        window.gbRenderHomeSuggestedFriends = renderHomeSuggestedFriends;
+      })();
+
+      /* RESTORE PERSISTENT SESSION ON PAGE LOAD */
       (async function hydrateFromStorage() {
         const idbMedia = await gbIdbGet(STORAGE_MEDIA_ASSETS_KEY);
         if (idbMedia && typeof idbMedia === 'object') {
@@ -7194,7 +7855,6 @@
           pages = hydratePagesAndGroupsMedia(pages, 'page');
         }
 
-        // Ensure every page post is also synced in main posts feed & profile
         let postsSyncedFromPages = false;
         pages.forEach(pg => {
           if (pg && Array.isArray(pg.posts)) {
@@ -7256,12 +7916,14 @@
         } else {
           showAuthStep('welcome');
         }
+
+        if (typeof window.gbSyncProfileSections === 'function') window.gbSyncProfileSections();
+        if (typeof window.gbRenderHomeSuggestedFriends === 'function') window.gbRenderHomeSuggestedFriends();
       })();
     });
   </script>
 
   <!-- WHO REACTED MODAL -->
-
   <div id="gbReactorsModal" class="gb-reactors-backdrop" role="dialog" aria-modal="true" aria-labelledby="gbReactorsModalTitle">
     <div class="gb-reactors-sheet">
       <div class="gb-reactors-header">
@@ -7274,7 +7936,6 @@
   </div>
 
   <!-- PRIVACY-FILTERED USER PROFILE MODAL -->
-
   <div id="gbUserProfileModal" class="gb-profile-backdrop" role="dialog" aria-modal="true">
     <div class="gb-profile-card">
       <div class="gb-profile-banner">
@@ -7286,7 +7947,6 @@
   </div>
 
   <script>
-
     (function () {
       const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v50';
       const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v50';
@@ -7563,7 +8223,7 @@
         if (e.target === profileModal) profileModal.classList.remove('open');
       });
 
-/* REMEMBER ME CREDENTIALS PREFILL */
+      /* REMEMBER ME CREDENTIALS PREFILL */
       const loginEmailInput = document.getElementById('loginEmail');
       const loginPassInput = document.getElementById('loginPass');
       const rememberLoginCheckbox = document.getElementById('rememberLoginCheckbox');
@@ -7599,503 +8259,8 @@
         });
       }
     })();
-
-/* PROFILE TABS (POSTS / ABOUT / FRIENDS) + ABOUT SECTION + FRIENDS GRID */
-(function initProfileTabsAboutAndFriends() {
-  let activeProfileTab = 'posts';
-  let currentModalFriendsList = [];
-  let isViewingOwnProfileInModal = true;
-
-  function getTargetProfileContext() {
-    accountsRegistry = typeof loadAccountsRegistry === 'function' ? loadAccountsRegistry() : (accountsRegistry || {});
-    const me = typeof ensureActiveAccountEmail === 'function' ? ensureActiveAccountEmail() : '';
-    const isViewingOther = Boolean(viewedProfileEmail && viewedProfileEmail !== me && accountsRegistry[viewedProfileEmail]);
-    const targetAcc = isViewingOther ? makeUserRecord(accountsRegistry[viewedProfileEmail]) : currentUser;
-    return { me, isViewingOther, targetAcc };
-  }
-
-  function canViewTargetFriendsList(targetAcc, me, isViewingOther) {
-    if (!isViewingOther) return true;
-    const targetEm = normalizeEmail(targetAcc.email);
-    const myFriends = Array.isArray(currentUser.social && currentUser.social.friends)
-      ? currentUser.social.friends.map(normalizeEmail)
-      : [];
-    const isFriend = myFriends.includes(targetEm);
-    if (targetAcc.profileLocked && !isFriend) return false;
-    const priv = String(targetAcc.friendsListPrivacy || 'public').toLowerCase();
-    if (priv === 'onlyme' || priv === 'only_me' || priv === 'private') return false;
-    if (priv === 'friends') return isFriend;
-    return true;
-  }
-
-  function buildFriendRecordItem(friendEmail) {
-    const fEm = normalizeEmail(friendEmail);
-    const info = typeof resolveUserPhotoAndName === 'function'
-      ? resolveUserPhotoAndName(fEm, fEm)
-      : { name: fEm, photo: '', email: fEm };
-    return {
-      email: fEm,
-      name: info.name || fEm,
-      photo: info.photo || ''
-    };
-  }
-
-  function setActiveProfileTab(tabName) {
-    activeProfileTab = ['posts', 'about', 'friends'].includes(tabName) ? tabName : 'posts';
-
-    document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
-      const isMatch = btn.getAttribute('data-ptab') === activeProfileTab;
-      btn.classList.toggle('is-active', isMatch);
-      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-    });
-
-    const postsPanel = document.getElementById('gbProfilePanelPosts');
-    const aboutPanel = document.getElementById('gbProfilePanelAbout');
-    const friendsPanel = document.getElementById('gbProfilePanelFriends');
-
-    if (postsPanel) postsPanel.classList.toggle('hidden', activeProfileTab !== 'posts');
-    if (aboutPanel) aboutPanel.classList.toggle('hidden', activeProfileTab !== 'about');
-    if (friendsPanel) friendsPanel.classList.toggle('hidden', activeProfileTab !== 'friends');
-
-    if (activeProfileTab === 'about') renderProfileAboutSection();
-    if (activeProfileTab === 'friends') renderFbStyleProfileFriendsGrid();
-  }
-
-  function getAboutMetaFromAccount(acc) {
-    const aboutObj = (acc && typeof acc.about === 'object' && acc.about) ? acc.about : {};
-    return {
-      bio: acc.bio || aboutObj.bio || '',
-      work: acc.work || aboutObj.work || '',
-      education: acc.education || aboutObj.education || '',
-      location: acc.location || aboutObj.location || '',
-      relationship: acc.relationship || aboutObj.relationship || ''
-    };
-  }
-
-  function renderProfileAboutSection() {
-    const readBox = document.getElementById('gbAboutReadView');
-    const editBtn = document.getElementById('gbAboutEditToggleBtn');
-    const editForm = document.getElementById('gbAboutEditForm');
-    if (!readBox) return;
-
-    const { isViewingOther, targetAcc } = getTargetProfileContext();
-    const meta = getAboutMetaFromAccount(targetAcc);
-
-    if (editBtn) {
-      editBtn.classList.toggle('hidden', isViewingOther);
-    }
-    if (editForm && isViewingOther) {
-      editForm.classList.add('hidden');
-      readBox.classList.remove('hidden');
-    }
-
-    const entries = [
-      { label: 'Bio', value: meta.bio },
-      { label: 'Work', value: meta.work },
-      { label: 'Education', value: meta.education },
-      { label: 'Location', value: meta.location },
-      { label: 'Relationship', value: meta.relationship },
-      { label: 'Profile Lock', value: targetAcc.profileLocked ? 'Locked' : 'Unlocked' }
-    ].filter(item => item.value);
-
-    if (!entries.length) {
-      readBox.innerHTML = `<div style="font-size:13px;color:#64748b;">No details added to About yet.</div>`;
-      return;
-    }
-
-    readBox.innerHTML = entries.map(item => `
-      <div class="gb-about-row">
-        <span class="gb-about-label">${escapeHtml(item.label)}</span>
-        <span class="gb-about-val">${escapeHtml(String(item.value))}</span>
-      </div>
-    `).join('');
-  }
-
-  function renderFbStyleProfileFriendsGrid() {
-    const gridEl = document.getElementById('profileFriendsListRow');
-    const countEl = document.getElementById('profileFriendsCountSpan');
-    const badgeEl = document.getElementById('gbTabFriendsBadge');
-    const privBadgeEl = document.getElementById('profileFriendsPrivacyTag');
-    const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
-    if (!gridEl) return;
-
-    const { me, isViewingOther, targetAcc } = getTargetProfileContext();
-    const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
-      ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
-      : [];
-
-    if (countEl) countEl.textContent = String(rawFriends.length);
-    if (badgeEl) badgeEl.textContent = String(rawFriends.length);
-    if (privBadgeEl) privBadgeEl.textContent = targetAcc.friendsListPrivacy || 'public';
-
-    const allowed = canViewTargetFriendsList(targetAcc, me, isViewingOther);
-    if (!allowed) {
-      if (seeAllBtn) seeAllBtn.classList.add('hidden');
-      gridEl.innerHTML = `<div class="gb-fb-friends-empty">🔒 Friends list is private or locked.</div>`;
-      return;
-    }
-
-    if (seeAllBtn) {
-      seeAllBtn.classList.toggle('hidden', rawFriends.length === 0);
-    }
-
-    if (!rawFriends.length) {
-      gridEl.innerHTML = `<div class="gb-fb-friends-empty">No friends added yet.</div>`;
-      return;
-    }
-
-    const previewFriends = rawFriends.slice(0, 9).map(buildFriendRecordItem);
-    gridEl.innerHTML = previewFriends.map(f => {
-      const initials = makeFirstLastInitials(f.name);
-      return `
-        <div class="gb-fb-friend-tile open-user-profile-link" data-user-email="${escapeHtml(f.email)}" title="${escapeHtml(f.name)}">
-          <div class="gb-fb-friend-photo-box">
-            ${f.photo
-              ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
-              : escapeHtml(initials)
-            }
-          </div>
-          <span class="gb-fb-friend-name">${escapeHtml(f.name)}</span>
-        </div>
-      `;
-    }).join('');
-  }
-
-  function renderAllFriendsModalList(filterQuery = '') {
-    const listBox = document.getElementById('gbAllFriendsModalList');
-    const subCountEl = document.getElementById('gbAllFriendsSubCount');
-    if (!listBox) return;
-
-    const q = String(filterQuery || '').trim().toLowerCase();
-    const filtered = currentModalFriendsList.filter(f =>
-      !q || f.name.toLowerCase().includes(q) || f.email.toLowerCase().includes(q)
-    );
-
-    if (subCountEl) {
-      subCountEl.textContent = `${currentModalFriendsList.length} friend${currentModalFriendsList.length === 1 ? '' : 's'}`;
-    }
-
-    if (!filtered.length) {
-      listBox.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13px;padding:18px 0;">No matching friends found.</div>`;
-      return;
-    }
-
-    const me = typeof ensureActiveAccountEmail === 'function' ? ensureActiveAccountEmail() : '';
-    listBox.innerHTML = filtered.map(f => {
-      const initials = makeFirstLastInitials(f.name);
-      const isSelf = f.email === me;
-      return `
-        <div class="gb-all-friends-row">
-          <div class="gb-all-friends-row-left open-user-profile-link" data-user-email="${escapeHtml(f.email)}">
-            <div class="gb-all-friends-row-avatar">
-              ${f.photo
-                ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
-                : escapeHtml(initials)
-              }
-            </div>
-            <div style="min-width:0;">
-              <strong style="font-size:14px;color:#050505;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.name)}</strong>
-              <span style="font-size:11px;color:#084c46;">Friend</span>
-            </div>
-          </div>
-          <div class="gb-all-friends-row-actions">
-            ${!isSelf ? `
-              <button type="button" data-user-email="${escapeHtml(f.email)}" class="open-chat-with-user-btn gb-btn gb-btn-soft" style="padding:6px 10px;font-size:12px;">Message</button>
-              ${isViewingOwnProfileInModal ? `
-                <button type="button" data-friend-action="unfriend" data-user-email="${escapeHtml(f.email)}" class="friend-action-btn gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:12px;color:#dc2626;">Unfriend</button>
-              ` : ''}
-            ` : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  function openSeeAllFriendsModal() {
-    const { me, isViewingOther, targetAcc } = getTargetProfileContext();
-    if (!canViewTargetFriendsList(targetAcc, me, isViewingOther)) return;
-
-    const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
-      ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
-      : [];
-
-    currentModalFriendsList = rawFriends.map(buildFriendRecordItem);
-    isViewingOwnProfileInModal = !isViewingOther;
-
-    const titleEl = document.getElementById('gbAllFriendsModalTitle');
-    if (titleEl) {
-      titleEl.textContent = isViewingOther ? `${targetAcc.name}'s Friends` : 'Your Friends';
-    }
-
-    const searchInp = document.getElementById('gbAllFriendsSearchInput');
-    if (searchInp) searchInp.value = '';
-
-    renderAllFriendsModalList('');
-    document.getElementById('gbAllFriendsModal').classList.remove('hidden');
-  }
-
-  document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      setActiveProfileTab(btn.getAttribute('data-ptab'));
-    });
-  });
-
-  const editAboutBtn = document.getElementById('gbAboutEditToggleBtn');
-  const cancelAboutBtn = document.getElementById('gbAboutCancelBtn');
-  const aboutForm = document.getElementById('gbAboutEditForm');
-  const aboutReadView = document.getElementById('gbAboutReadView');
-
-  if (editAboutBtn && aboutForm && aboutReadView) {
-    editAboutBtn.addEventListener('click', () => {
-      const meta = getAboutMetaFromAccount(currentUser);
-      document.getElementById('gbAboutInputBio').value = meta.bio;
-      document.getElementById('gbAboutInputWork').value = meta.work;
-      document.getElementById('gbAboutInputEducation').value = meta.education;
-      document.getElementById('gbAboutInputLocation').value = meta.location;
-      document.getElementById('gbAboutInputRelationship').value = meta.relationship;
-
-      aboutReadView.classList.add('hidden');
-      aboutForm.classList.remove('hidden');
-    });
-  }
-
-  if (cancelAboutBtn && aboutForm && aboutReadView) {
-    cancelAboutBtn.addEventListener('click', () => {
-      aboutForm.classList.add('hidden');
-      aboutReadView.classList.remove('hidden');
-    });
-  }
-
-  if (aboutForm && aboutReadView) {
-    aboutForm.addEventListener('submit', e => {
-      e.preventDefault();
-      currentUser.bio = document.getElementById('gbAboutInputBio').value.trim();
-      currentUser.work = document.getElementById('gbAboutInputWork').value.trim();
-      currentUser.education = document.getElementById('gbAboutInputEducation').value.trim();
-      currentUser.location = document.getElementById('gbAboutInputLocation').value.trim();
-      currentUser.relationship = document.getElementById('gbAboutInputRelationship').value.trim();
-      currentUser.about = {
-        bio: currentUser.bio,
-        work: currentUser.work,
-        education: currentUser.education,
-        location: currentUser.location,
-        relationship: currentUser.relationship
-      };
-
-      if (typeof saveCurrentUser === 'function') saveCurrentUser();
-      if (typeof updateHeaderAndProfileUI === 'function') updateHeaderAndProfileUI();
-
-      aboutForm.classList.add('hidden');
-      aboutReadView.classList.remove('hidden');
-      renderProfileAboutSection();
-    });
-  }
-
-  const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
-  if (seeAllBtn) seeAllBtn.addEventListener('click', openSeeAllFriendsModal);
-
-  const closeAllBtn = document.getElementById('gbCloseAllFriendsBtn');
-  if (closeAllBtn) {
-    closeAllBtn.addEventListener('click', () => {
-      document.getElementById('gbAllFriendsModal').classList.add('hidden');
-    });
-  }
-
-  const allFriendsBackdrop = document.getElementById('gbAllFriendsModal');
-  if (allFriendsBackdrop) {
-    allFriendsBackdrop.addEventListener('click', e => {
-      if (e.target === allFriendsBackdrop) allFriendsBackdrop.classList.add('hidden');
-    });
-  }
-
-  const searchFriendsInp = document.getElementById('gbAllFriendsSearchInput');
-  if (searchFriendsInp) {
-    searchFriendsInp.addEventListener('input', e => {
-      renderAllFriendsModalList(e.target.value);
-    });
-  }
-
-  document.addEventListener('click', e => {
-    const modal = document.getElementById('gbAllFriendsModal');
-    if (!modal || modal.classList.contains('hidden')) return;
-    if (e.target.closest('.open-user-profile-link') || e.target.closest('.open-chat-with-user-btn')) {
-      modal.classList.add('hidden');
-    }
-  });
-
-  if (typeof updateHeaderAndProfileUI === 'function') {
-    const prevUpdateHeaderAndProfileUI = updateHeaderAndProfileUI;
-    updateHeaderAndProfileUI = function () {
-      prevUpdateHeaderAndProfileUI.apply(this, arguments);
-      renderFbStyleProfileFriendsGrid();
-      renderProfileAboutSection();
-      setActiveProfileTab(activeProfileTab);
-      const modal = document.getElementById('gbAllFriendsModal');
-      if (modal && !modal.classList.contains('hidden')) {
-        openSeeAllFriendsModal();
-      }
-    };
-  }
-
-  document.addEventListener('click', e => {
-    if (
-      e.target.closest('[data-view="profile"], #navProfileBtn, #openProfileBtn, #backToMyProfileBtn, .open-user-profile-link')
-    ) {
-      setTimeout(() => {
-        renderFbStyleProfileFriendsGrid();
-        renderProfileAboutSection();
-        setActiveProfileTab(activeProfileTab);
-      }, 60);
-    }
-  });
-
-  setTimeout(() => {
-    renderFbStyleProfileFriendsGrid();
-    renderProfileAboutSection();
-  }, 120);
-})();
-/* HOME PAGE FACEBOOK-STYLE SUGGESTED FRIENDS CAROUSEL */
-(function initHomeSuggestedFriendsCarousel() {
-  const hiddenHomePymkEmails = new Set();
-
-  function getRegistrySafe() {
-    if (typeof loadAccountsRegistry === 'function') {
-      accountsRegistry = loadAccountsRegistry();
-    }
-    return accountsRegistry && typeof accountsRegistry === 'object' ? accountsRegistry : {};
-  }
-
-  function getCurrentEmailSafe() {
-    if (typeof ensureActiveAccountEmail === 'function') return normalizeEmail(ensureActiveAccountEmail());
-    return normalizeEmail(currentUser && currentUser.email ? currentUser.email : '');
-  }
-
-  function getPersonCardInfo(email) {
-    const em = normalizeEmail(email);
-    const reg = getRegistrySafe();
-    const acc = reg[em] || {};
-    const resolved = typeof resolveUserPhotoAndName === 'function'
-      ? resolveUserPhotoAndName(em, em)
-      : { name: acc.name || em, photo: acc.avatar || acc.photo || '', email: em };
-    return {
-      email: em,
-      name: acc.name || resolved.name || em,
-      photo: acc.avatar || acc.photo || resolved.photo || ''
-    };
-  }
-
-  function getSuggestedCandidates() {
-    const me = getCurrentEmailSafe();
-    const reg = getRegistrySafe();
-    const myAcc = reg[me] || currentUser || {};
-    const mySocial = (myAcc && myAcc.social) || {};
-
-    const friends = new Set(Array.isArray(mySocial.friends) ? mySocial.friends.map(normalizeEmail).filter(Boolean) : []);
-    const outgoing = new Set(Array.isArray(mySocial.sentRequests) ? mySocial.sentRequests.map(normalizeEmail).filter(Boolean) : []);
-    const incoming = new Set(Array.isArray(mySocial.incomingRequests) ? mySocial.incomingRequests.map(normalizeEmail).filter(Boolean) : []);
-
-    Object.keys(reg).forEach(otherEm => {
-      const nEm = normalizeEmail(otherEm);
-      if (!nEm || nEm === me) return;
-      const otherSocial = (reg[otherEm] && reg[otherEm].social) || {};
-      const otherSent = Array.isArray(otherSocial.sentRequests) ? otherSocial.sentRequests.map(normalizeEmail) : [];
-      const otherFriends = Array.isArray(otherSocial.friends) ? otherSocial.friends.map(normalizeEmail) : [];
-      if (otherSent.includes(me)) incoming.add(nEm);
-      if (otherFriends.includes(me)) friends.add(nEm);
-    });
-
-    const list = Object.keys(reg)
-      .map(normalizeEmail)
-      .filter(em => em && em !== me && !friends.has(em) && !incoming.has(em) && !hiddenHomePymkEmails.has(em))
-      .map(getPersonCardInfo);
-
-    return { list, outgoing };
-  }
-
-  function renderHomeSuggestedFriends() {
-    const sectionEl = document.getElementById('gbHomeSuggestedFriendsSection');
-    const trackEl = document.getElementById('gbHomePymkTrack');
-    if (!sectionEl || !trackEl) return;
-
-    const { list, outgoing } = getSuggestedCandidates();
-    if (!list.length) {
-      sectionEl.classList.add('hidden');
-      trackEl.innerHTML = '';
-      return;
-    }
-
-    sectionEl.classList.remove('hidden');
-    trackEl.innerHTML = list.slice(0, 12).map(u => {
-      const initials = typeof makeFirstLastInitials === 'function'
-        ? makeFirstLastInitials(u.name)
-        : String(u.name || 'GB').slice(0, 2).toUpperCase();
-      const isSent = outgoing.has(u.email);
-
-      return `
-        <div class="gb-pymk-card-item">
-          <div class="gb-pymk-photo-wrap open-user-profile-link" data-user-email="${escapeHtml(u.email)}" title="${escapeHtml(u.name)}">
-            ${u.photo
-              ? `<img src="${escapeHtml(u.photo)}" alt="${escapeHtml(u.name)}" />`
-              : escapeHtml(initials)
-            }
-          </div>
-          <div class="gb-pymk-body">
-            <div class="gb-pymk-name open-user-profile-link" data-user-email="${escapeHtml(u.email)}">${escapeHtml(u.name)}</div>
-            <div class="gb-pymk-actions">
-              ${isSent
-                ? `<button type="button" class="gb-pymk-add-btn is-sent friend-action-btn" data-friend-action="cancel" data-user-email="${escapeHtml(u.email)}">Requested</button>`
-                : `<button type="button" class="gb-pymk-add-btn friend-action-btn" data-friend-action="add" data-user-email="${escapeHtml(u.email)}">Add friend</button>`
-              }
-              <button type="button" class="gb-pymk-remove-btn gb-home-pymk-remove-btn" data-pymk-remove="${escapeHtml(u.email)}">Remove</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  // "See all" opens Friends view
-  const seeAllBtn = document.getElementById('gbHomePymkSeeAllBtn');
-  if (seeAllBtn) {
-    seeAllBtn.addEventListener('click', () => {
-      const friendsNav = document.querySelector('[data-view="friends"], #navFriendsBtn');
-      if (friendsNav) {
-        friendsNav.click();
-      } else {
-        document.querySelectorAll('.view-section').forEach(v => v.classList.add('hidden'));
-        const fView = document.getElementById('view-friends');
-        if (fView) fView.classList.remove('hidden');
-      }
-    });
-  }
-
-  // Remove button on Home card
-  document.addEventListener('click', e => {
-    const remBtn = e.target.closest('.gb-home-pymk-remove-btn');
-    if (remBtn) {
-      const em = normalizeEmail(remBtn.getAttribute('data-pymk-remove'));
-      if (em) {
-        hiddenHomePymkEmails.add(em);
-        renderHomeSuggestedFriends();
-      }
-      return;
-    }
-
-    if (e.target.closest('.friend-action-btn, [data-view="home"], #navHomeBtn')) {
-      setTimeout(renderHomeSuggestedFriends, 90);
-    }
-  });
-
-  if (typeof updateHeaderAndProfileUI === 'function') {
-    const prevUpdate = updateHeaderAndProfileUI;
-    updateHeaderAndProfileUI = function () {
-      prevUpdate.apply(this, arguments);
-      renderHomeSuggestedFriends();
-    };
-  }
-
-  setTimeout(renderHomeSuggestedFriends, 160);
-})();
   </script>
 </body>
-</html>      
+</html>
+
+
