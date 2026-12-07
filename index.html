@@ -2670,7 +2670,9 @@
       </aside>
 
       <section id="appCenterCol" class="gb-center-feed-col">
+
         <!-- HOME FEED VIEW -->
+
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:12px;width:100%;">
           <section class="gb-top-stories-strip">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -2773,48 +2775,123 @@
           <div id="homeFeedStream" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
         </div>
 
-        <!-- PROFILE VIEW -->
-        <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;width:100%;">
-          <div id="viewingOtherProfileBanner" class="hidden gb-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f0fdfa;border-color:#14b8a6;">
-            <strong id="viewingOtherProfileLabel" style="font-size:13px;font-weight:800;color:#084c46;"></strong>
-            <button type="button" id="backToMyProfileBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">My Profile</button>
-          </div>
+<!-- PROFILE VIEW -->
+<div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;width:100%;">
+  <div id="viewingOtherProfileBanner" class="hidden gb-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f0fdfa;border-color:#14b8a6;">
+    <strong id="viewingOtherProfileLabel" style="font-size:13px;font-weight:800;color:#084c46;"></strong>
+    <button type="button" id="backToMyProfileBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">My Profile</button>
+  </div>
 
-          <section class="fb-profile-hero">
-            <div id="fbProfileCover" class="gb-profile-cover-box">
-              <button type="button" id="profileCoverUploadLabel" class="gb-btn gb-btn-soft" style="padding:6px 11px;font-size:11px;">
-                <span>📷 Edit Cover Photo</span>
-              </button>
-            </div>
+  <section class="fb-profile-hero">
+    <div id="fbProfileCover" class="gb-profile-cover-box">
+      <button type="button" id="profileCoverUploadLabel" class="gb-btn gb-btn-soft" style="padding:6px 11px;font-size:11px;">
+        <span>📷 Edit Cover Photo</span>
+      </button>
+    </div>
 
-            <div class="gb-profile-hero-body">
-              <div class="gb-profile-avatar-row">
-                <div style="position:relative;">
-                  <div id="fbProfileAvatar" class="gb-avatar-circle gb-profile-avatar-lg">GB</div>
-                  <button type="button" id="bigProfileCameraBtn" title="Change Profile Photo" class="gb-big-camera-badge">📷</button>
-                </div>
-                <div style="min-width:0;flex:1;padding-top:44px;">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong id="fbProfileName" style="font-size:20px;font-weight:900;">GREAT BOOK Member</strong>
-                    <span id="profileLockPillBadge" class="hidden" style="background:#ccfbf1;color:#084c46;border:1px solid #14b8a6;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;">🔒 Profile Locked</span>
-                  </div>
-                  <div id="fbProfileBio" style="font-size:12px;color:var(--gb-text-muted);margin-top:2px;"></div>
-                </div>
-              </div>
-
-              <div style="border-top:1px solid #e4e6eb;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                  <strong style="font-size:13px;font-weight:800;">Friends (<span id="profileFriendsCountSpan">0</span>)</strong>
-                  <span id="profileFriendsPrivacyTag" style="font-size:11px;font-weight:700;color:var(--gb-text-muted);">Public</span>
-                </div>
-                <div id="profileFriendsListRow" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-              </div>
-            </div>
-          </section>
-
-          <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
+    <div class="gb-profile-hero-body">
+      <div class="gb-profile-avatar-row">
+        <div style="position:relative;">
+          <div id="fbProfileAvatar" class="gb-avatar-circle gb-profile-avatar-lg">GB</div>
+          <button type="button" id="bigProfileCameraBtn" title="Change Profile Photo" class="gb-big-camera-badge">📷</button>
         </div>
+        <div style="min-width:0;flex:1;padding-top:44px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong id="fbProfileName" style="font-size:20px;font-weight:900;">GREAT BOOK Member</strong>
+            <span id="profileLockPillBadge" class="hidden" style="background:#ccfbf1;color:#084c46;border:1px solid #14b8a6;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;">🔒 Profile Locked</span>
+          </div>
+          <div id="fbProfileBio" style="font-size:12px;color:var(--gb-text-muted);margin-top:2px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- PROFILE TABS BAR (POSTS / ABOUT / FRIENDS) -->
+  <div id="gbProfileTabsBar" class="gb-ptabs-bar" role="tablist" aria-label="Profile sections">
+    <button type="button" class="gb-ptab-btn is-active" data-ptab="posts" role="tab" aria-selected="true">Posts</button>
+    <button type="button" class="gb-ptab-btn" data-ptab="about" role="tab" aria-selected="false">About</button>
+    <button type="button" class="gb-ptab-btn" data-ptab="friends" role="tab" aria-selected="false">
+      Friends <span id="gbTabFriendsBadge" class="gb-ptab-count">0</span>
+    </button>
+  </div>
+
+  <!-- TAB 1: POSTS -->
+  <div id="gbProfilePanelPosts" class="gb-ptab-panel">
+    <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
+  </div>
+
+  <!-- TAB 2: ABOUT -->
+  <div id="gbProfilePanelAbout" class="gb-ptab-panel hidden">
+    <div class="gb-about-card">
+      <div class="gb-about-head">
+        <h3 class="gb-about-title">About</h3>
+        <button type="button" id="gbAboutEditToggleBtn" class="gb-btn gb-btn-soft" style="padding:6px 12px;font-size:12px;">Edit About</button>
+      </div>
+
+      <div id="gbAboutReadView" class="gb-about-rows"></div>
+
+      <form id="gbAboutEditForm" class="gb-about-form hidden">
+        <label class="gb-about-field">
+          <span>Bio</span>
+          <textarea id="gbAboutInputBio" class="gb-input" rows="2" placeholder="Write a short bio..."></textarea>
+        </label>
+        <label class="gb-about-field">
+          <span>Work / Profession</span>
+          <input type="text" id="gbAboutInputWork" class="gb-input" placeholder="e.g. Web Developer, Designer..." />
+        </label>
+        <label class="gb-about-field">
+          <span>Education</span>
+          <input type="text" id="gbAboutInputEducation" class="gb-input" placeholder="e.g. University / School" />
+        </label>
+        <label class="gb-about-field">
+          <span>Current City / Location</span>
+          <input type="text" id="gbAboutInputLocation" class="gb-input" placeholder="e.g. Makkah, Lahore..." />
+        </label>
+        <label class="gb-about-field">
+          <span>Relationship / Status</span>
+          <input type="text" id="gbAboutInputRelationship" class="gb-input" placeholder="e.g. Single, Married, It's complicated..." />
+        </label>
+        <div class="gb-about-actions">
+          <button type="submit" class="gb-btn gb-btn-primary" style="padding:8px 14px;font-size:13px;">Save About</button>
+          <button type="button" id="gbAboutCancelBtn" class="gb-btn gb-btn-ghost" style="padding:8px 14px;font-size:13px;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TAB 3: FRIENDS (FACEBOOK-STYLE 3-COL GRID) -->
+  <div id="gbProfilePanelFriends" class="gb-ptab-panel hidden">
+    <div id="gbProfileFriendsCard" class="gb-fb-friends-card">
+      <div class="gb-fb-friends-header">
+        <div class="gb-fb-friends-title-wrap">
+          <h3 class="gb-fb-friends-title">Friends</h3>
+          <span id="profileFriendsCountSpan" class="gb-fb-friends-count">0</span>
+          <span id="profileFriendsPrivacyTag" class="gb-fb-friends-privacy-badge">public</span>
+        </div>
+        <button type="button" id="gbSeeAllFriendsBtn" class="gb-fb-see-all-btn">SEE ALL FRIENDS</button>
+      </div>
+      <div id="profileFriendsListRow" class="gb-fb-friends-grid-3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SEE ALL FRIENDS MODAL -->
+<div id="gbAllFriendsModal" class="gb-all-friends-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gbAllFriendsModalTitle">
+  <div class="gb-all-friends-sheet">
+    <div class="gb-all-friends-top">
+      <div>
+        <h3 id="gbAllFriendsModalTitle" class="gb-all-friends-heading">All Friends</h3>
+        <span id="gbAllFriendsSubCount" class="gb-all-friends-sub">0 friends</span>
+      </div>
+      <button type="button" id="gbCloseAllFriendsBtn" class="gb-all-friends-close-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="gb-all-friends-search-wrap">
+      <input type="text" id="gbAllFriendsSearchInput" class="gb-input" placeholder="Search friends by name..." />
+    </div>
+    <div id="gbAllFriendsModalList" class="gb-all-friends-list"></div>
+  </div>
+</div>
+        
         <!-- FRIENDS VIEW -->
         <div id="view-friends" class="view-section hidden" style="width:100%;">
           <div style="display:flex;flex-direction:column;gap:12px;">
@@ -7312,7 +7389,7 @@
         if (e.target === profileModal) profileModal.classList.remove('open');
       });
 
-      /* REMEMBER ME CREDENTIALS PREFILL */
+/* REMEMBER ME CREDENTIALS PREFILL */
       const loginEmailInput = document.getElementById('loginEmail');
       const loginPassInput = document.getElementById('loginPass');
       const rememberLoginCheckbox = document.getElementById('rememberLoginCheckbox');
@@ -7348,10 +7425,361 @@
         });
       }
     })();
+
+/* PROFILE TABS (POSTS / ABOUT / FRIENDS) + ABOUT SECTION + FRIENDS GRID */
+(function initProfileTabsAboutAndFriends() {
+  let activeProfileTab = 'posts';
+  let currentModalFriendsList = [];
+  let isViewingOwnProfileInModal = true;
+
+  function getTargetProfileContext() {
+    accountsRegistry = typeof loadAccountsRegistry === 'function' ? loadAccountsRegistry() : (accountsRegistry || {});
+    const me = typeof ensureActiveAccountEmail === 'function' ? ensureActiveAccountEmail() : '';
+    const isViewingOther = Boolean(viewedProfileEmail && viewedProfileEmail !== me && accountsRegistry[viewedProfileEmail]);
+    const targetAcc = isViewingOther ? makeUserRecord(accountsRegistry[viewedProfileEmail]) : currentUser;
+    return { me, isViewingOther, targetAcc };
+  }
+
+  function canViewTargetFriendsList(targetAcc, me, isViewingOther) {
+    if (!isViewingOther) return true;
+    const targetEm = normalizeEmail(targetAcc.email);
+    const myFriends = Array.isArray(currentUser.social && currentUser.social.friends)
+      ? currentUser.social.friends.map(normalizeEmail)
+      : [];
+    const isFriend = myFriends.includes(targetEm);
+    if (targetAcc.profileLocked && !isFriend) return false;
+    const priv = String(targetAcc.friendsListPrivacy || 'public').toLowerCase();
+    if (priv === 'onlyme' || priv === 'only_me' || priv === 'private') return false;
+    if (priv === 'friends') return isFriend;
+    return true;
+  }
+
+  function buildFriendRecordItem(friendEmail) {
+    const fEm = normalizeEmail(friendEmail);
+    const info = typeof resolveUserPhotoAndName === 'function'
+      ? resolveUserPhotoAndName(fEm, fEm)
+      : { name: fEm, photo: '', email: fEm };
+    return {
+      email: fEm,
+      name: info.name || fEm,
+      photo: info.photo || ''
+    };
+  }
+
+  function setActiveProfileTab(tabName) {
+    activeProfileTab = ['posts', 'about', 'friends'].includes(tabName) ? tabName : 'posts';
+
+    document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
+      const isMatch = btn.getAttribute('data-ptab') === activeProfileTab;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const postsPanel = document.getElementById('gbProfilePanelPosts');
+    const aboutPanel = document.getElementById('gbProfilePanelAbout');
+    const friendsPanel = document.getElementById('gbProfilePanelFriends');
+
+    if (postsPanel) postsPanel.classList.toggle('hidden', activeProfileTab !== 'posts');
+    if (aboutPanel) aboutPanel.classList.toggle('hidden', activeProfileTab !== 'about');
+    if (friendsPanel) friendsPanel.classList.toggle('hidden', activeProfileTab !== 'friends');
+
+    if (activeProfileTab === 'about') renderProfileAboutSection();
+    if (activeProfileTab === 'friends') renderFbStyleProfileFriendsGrid();
+  }
+
+  function getAboutMetaFromAccount(acc) {
+    const aboutObj = (acc && typeof acc.about === 'object' && acc.about) ? acc.about : {};
+    return {
+      bio: acc.bio || aboutObj.bio || '',
+      work: acc.work || aboutObj.work || '',
+      education: acc.education || aboutObj.education || '',
+      location: acc.location || aboutObj.location || '',
+      relationship: acc.relationship || aboutObj.relationship || ''
+    };
+  }
+
+  function renderProfileAboutSection() {
+    const readBox = document.getElementById('gbAboutReadView');
+    const editBtn = document.getElementById('gbAboutEditToggleBtn');
+    const editForm = document.getElementById('gbAboutEditForm');
+    if (!readBox) return;
+
+    const { isViewingOther, targetAcc } = getTargetProfileContext();
+    const meta = getAboutMetaFromAccount(targetAcc);
+
+    if (editBtn) {
+      editBtn.classList.toggle('hidden', isViewingOther);
+    }
+    if (editForm && isViewingOther) {
+      editForm.classList.add('hidden');
+      readBox.classList.remove('hidden');
+    }
+
+    const entries = [
+      { label: 'Bio', value: meta.bio },
+      { label: 'Work', value: meta.work },
+      { label: 'Education', value: meta.education },
+      { label: 'Location', value: meta.location },
+      { label: 'Relationship', value: meta.relationship },
+      { label: 'Profile Lock', value: targetAcc.profileLocked ? 'Locked' : 'Unlocked' }
+    ].filter(item => item.value);
+
+    if (!entries.length) {
+      readBox.innerHTML = `<div style="font-size:13px;color:#64748b;">No details added to About yet.</div>`;
+      return;
+    }
+
+    readBox.innerHTML = entries.map(item => `
+      <div class="gb-about-row">
+        <span class="gb-about-label">${escapeHtml(item.label)}</span>
+        <span class="gb-about-val">${escapeHtml(String(item.value))}</span>
+      </div>
+    `).join('');
+  }
+
+  function renderFbStyleProfileFriendsGrid() {
+    const gridEl = document.getElementById('profileFriendsListRow');
+    const countEl = document.getElementById('profileFriendsCountSpan');
+    const badgeEl = document.getElementById('gbTabFriendsBadge');
+    const privBadgeEl = document.getElementById('profileFriendsPrivacyTag');
+    const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
+    if (!gridEl) return;
+
+    const { me, isViewingOther, targetAcc } = getTargetProfileContext();
+    const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
+      ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
+      : [];
+
+    if (countEl) countEl.textContent = String(rawFriends.length);
+    if (badgeEl) badgeEl.textContent = String(rawFriends.length);
+    if (privBadgeEl) privBadgeEl.textContent = targetAcc.friendsListPrivacy || 'public';
+
+    const allowed = canViewTargetFriendsList(targetAcc, me, isViewingOther);
+    if (!allowed) {
+      if (seeAllBtn) seeAllBtn.classList.add('hidden');
+      gridEl.innerHTML = `<div class="gb-fb-friends-empty">🔒 Friends list is private or locked.</div>`;
+      return;
+    }
+
+    if (seeAllBtn) {
+      seeAllBtn.classList.toggle('hidden', rawFriends.length === 0);
+    }
+
+    if (!rawFriends.length) {
+      gridEl.innerHTML = `<div class="gb-fb-friends-empty">No friends added yet.</div>`;
+      return;
+    }
+
+    const previewFriends = rawFriends.slice(0, 9).map(buildFriendRecordItem);
+    gridEl.innerHTML = previewFriends.map(f => {
+      const initials = makeFirstLastInitials(f.name);
+      return `
+        <div class="gb-fb-friend-tile open-user-profile-link" data-user-email="${escapeHtml(f.email)}" title="${escapeHtml(f.name)}">
+          <div class="gb-fb-friend-photo-box">
+            ${f.photo
+              ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
+              : escapeHtml(initials)
+            }
+          </div>
+          <span class="gb-fb-friend-name">${escapeHtml(f.name)}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderAllFriendsModalList(filterQuery = '') {
+    const listBox = document.getElementById('gbAllFriendsModalList');
+    const subCountEl = document.getElementById('gbAllFriendsSubCount');
+    if (!listBox) return;
+
+    const q = String(filterQuery || '').trim().toLowerCase();
+    const filtered = currentModalFriendsList.filter(f =>
+      !q || f.name.toLowerCase().includes(q) || f.email.toLowerCase().includes(q)
+    );
+
+    if (subCountEl) {
+      subCountEl.textContent = `${currentModalFriendsList.length} friend${currentModalFriendsList.length === 1 ? '' : 's'}`;
+    }
+
+    if (!filtered.length) {
+      listBox.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13px;padding:18px 0;">No matching friends found.</div>`;
+      return;
+    }
+
+    const me = typeof ensureActiveAccountEmail === 'function' ? ensureActiveAccountEmail() : '';
+    listBox.innerHTML = filtered.map(f => {
+      const initials = makeFirstLastInitials(f.name);
+      const isSelf = f.email === me;
+      return `
+        <div class="gb-all-friends-row">
+          <div class="gb-all-friends-row-left open-user-profile-link" data-user-email="${escapeHtml(f.email)}">
+            <div class="gb-all-friends-row-avatar">
+              ${f.photo
+                ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
+                : escapeHtml(initials)
+              }
+            </div>
+            <div style="min-width:0;">
+              <strong style="font-size:14px;color:#050505;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.name)}</strong>
+              <span style="font-size:11px;color:#084c46;">Friend</span>
+            </div>
+          </div>
+          <div class="gb-all-friends-row-actions">
+            ${!isSelf ? `
+              <button type="button" data-user-email="${escapeHtml(f.email)}" class="open-chat-with-user-btn gb-btn gb-btn-soft" style="padding:6px 10px;font-size:12px;">Message</button>
+              ${isViewingOwnProfileInModal ? `
+                <button type="button" data-friend-action="unfriend" data-user-email="${escapeHtml(f.email)}" class="friend-action-btn gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:12px;color:#dc2626;">Unfriend</button>
+              ` : ''}
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openSeeAllFriendsModal() {
+    const { me, isViewingOther, targetAcc } = getTargetProfileContext();
+    if (!canViewTargetFriendsList(targetAcc, me, isViewingOther)) return;
+
+    const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
+      ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
+      : [];
+
+    currentModalFriendsList = rawFriends.map(buildFriendRecordItem);
+    isViewingOwnProfileInModal = !isViewingOther;
+
+    const titleEl = document.getElementById('gbAllFriendsModalTitle');
+    if (titleEl) {
+      titleEl.textContent = isViewingOther ? `${targetAcc.name}'s Friends` : 'Your Friends';
+    }
+
+    const searchInp = document.getElementById('gbAllFriendsSearchInput');
+    if (searchInp) searchInp.value = '';
+
+    renderAllFriendsModalList('');
+    document.getElementById('gbAllFriendsModal').classList.remove('hidden');
+  }
+
+  document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setActiveProfileTab(btn.getAttribute('data-ptab'));
+    });
+  });
+
+  const editAboutBtn = document.getElementById('gbAboutEditToggleBtn');
+  const cancelAboutBtn = document.getElementById('gbAboutCancelBtn');
+  const aboutForm = document.getElementById('gbAboutEditForm');
+  const aboutReadView = document.getElementById('gbAboutReadView');
+
+  if (editAboutBtn && aboutForm && aboutReadView) {
+    editAboutBtn.addEventListener('click', () => {
+      const meta = getAboutMetaFromAccount(currentUser);
+      document.getElementById('gbAboutInputBio').value = meta.bio;
+      document.getElementById('gbAboutInputWork').value = meta.work;
+      document.getElementById('gbAboutInputEducation').value = meta.education;
+      document.getElementById('gbAboutInputLocation').value = meta.location;
+      document.getElementById('gbAboutInputRelationship').value = meta.relationship;
+
+      aboutReadView.classList.add('hidden');
+      aboutForm.classList.remove('hidden');
+    });
+  }
+
+  if (cancelAboutBtn && aboutForm && aboutReadView) {
+    cancelAboutBtn.addEventListener('click', () => {
+      aboutForm.classList.add('hidden');
+      aboutReadView.classList.remove('hidden');
+    });
+  }
+
+  if (aboutForm && aboutReadView) {
+    aboutForm.addEventListener('submit', e => {
+      e.preventDefault();
+      currentUser.bio = document.getElementById('gbAboutInputBio').value.trim();
+      currentUser.work = document.getElementById('gbAboutInputWork').value.trim();
+      currentUser.education = document.getElementById('gbAboutInputEducation').value.trim();
+      currentUser.location = document.getElementById('gbAboutInputLocation').value.trim();
+      currentUser.relationship = document.getElementById('gbAboutInputRelationship').value.trim();
+      currentUser.about = {
+        bio: currentUser.bio,
+        work: currentUser.work,
+        education: currentUser.education,
+        location: currentUser.location,
+        relationship: currentUser.relationship
+      };
+
+      if (typeof saveCurrentUser === 'function') saveCurrentUser();
+      if (typeof updateHeaderAndProfileUI === 'function') updateHeaderAndProfileUI();
+
+      aboutForm.classList.add('hidden');
+      aboutReadView.classList.remove('hidden');
+      renderProfileAboutSection();
+    });
+  }
+
+  const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
+  if (seeAllBtn) seeAllBtn.addEventListener('click', openSeeAllFriendsModal);
+
+  const closeAllBtn = document.getElementById('gbCloseAllFriendsBtn');
+  if (closeAllBtn) {
+    closeAllBtn.addEventListener('click', () => {
+      document.getElementById('gbAllFriendsModal').classList.add('hidden');
+    });
+  }
+
+  const allFriendsBackdrop = document.getElementById('gbAllFriendsModal');
+  if (allFriendsBackdrop) {
+    allFriendsBackdrop.addEventListener('click', e => {
+      if (e.target === allFriendsBackdrop) allFriendsBackdrop.classList.add('hidden');
+    });
+  }
+
+  const searchFriendsInp = document.getElementById('gbAllFriendsSearchInput');
+  if (searchFriendsInp) {
+    searchFriendsInp.addEventListener('input', e => {
+      renderAllFriendsModalList(e.target.value);
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const modal = document.getElementById('gbAllFriendsModal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    if (e.target.closest('.open-user-profile-link') || e.target.closest('.open-chat-with-user-btn')) {
+      modal.classList.add('hidden');
+    }
+  });
+
+  if (typeof updateHeaderAndProfileUI === 'function') {
+    const prevUpdateHeaderAndProfileUI = updateHeaderAndProfileUI;
+    updateHeaderAndProfileUI = function () {
+      prevUpdateHeaderAndProfileUI.apply(this, arguments);
+      renderFbStyleProfileFriendsGrid();
+      renderProfileAboutSection();
+      setActiveProfileTab(activeProfileTab);
+      const modal = document.getElementById('gbAllFriendsModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        openSeeAllFriendsModal();
+      }
+    };
+  }
+
+  document.addEventListener('click', e => {
+    if (
+      e.target.closest('[data-view="profile"], #navProfileBtn, #openProfileBtn, #backToMyProfileBtn, .open-user-profile-link')
+    ) {
+      setTimeout(() => {
+        renderFbStyleProfileFriendsGrid();
+        renderProfileAboutSection();
+        setActiveProfileTab(activeProfileTab);
+      }, 60);
+    }
+  });
+
+  setTimeout(() => {
+    renderFbStyleProfileFriendsGrid();
+    renderProfileAboutSection();
+  }, 120);
+})();
   </script>
 </body>
-</html>
-    
-                                            
-                
-                                                                        
+</html>      
