@@ -3229,6 +3229,7 @@
       const STORAGE_SCANNED_CONTACTS_KEY = 'gb_scanned_contacts_v50';
       const STORAGE_POLICY_REPORTS_KEY = 'gb_policy_reports_v1';
       const STORAGE_MEDIA_ASSETS_KEY = 'gb_media_assets_v50';
+      const STORAGE_ENTITY_MEDIA_KEY = 'gb_entity_media_v50';
 
       const IDB_NAME = 'GREATBOOK_DB_v10';
       const IDB_STORE = 'kv_store';
@@ -3697,6 +3698,8 @@
       function makeUserRecord(override = {}) {
         const base = (override && typeof override === 'object') ? override : {};
         const soc = (base.social && typeof base.social === 'object') ? base.social : {};
+        const em = normalizeEmail(base.email || '');
+        const cachedMedia = (em && mediaAssetsCache[em]) ? mediaAssetsCache[em] : {};
         return Object.assign({
           id: '',
           name: 'GREAT BOOK Member',
@@ -3724,8 +3727,8 @@
             hiddenPosts: []
           }
         }, base, {
-          avatarPhoto: base.avatarPhoto !== undefined ? base.avatarPhoto : '',
-          coverPhoto: base.coverPhoto !== undefined ? base.coverPhoto : '',
+          avatarPhoto: (base.avatarPhoto && String(base.avatarPhoto).trim()) ? base.avatarPhoto : (cachedMedia.avatarPhoto || ''),
+          coverPhoto: (base.coverPhoto && String(base.coverPhoto).trim()) ? base.coverPhoto : (cachedMedia.coverPhoto || ''),
           avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
           friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
           profileLocked: Boolean(base.profileLocked || soc.profileLocked),
@@ -3751,6 +3754,25 @@
         }
       }
 
+      function stripHeavyMediaForLocalStorage(items) {
+        if (!Array.isArray(items)) return [];
+        return items.map(item => {
+          if (!item || typeof item !== 'object') return item;
+          const copy = Object.assign({}, item);
+          if (copy.avatarPhoto && copy.avatarPhoto.length > 60000) copy.avatarPhoto = '';
+          if (copy.coverPhoto && copy.coverPhoto.length > 60000) copy.coverPhoto = '';
+          if (copy.author_avatar && copy.author_avatar.length > 60000) copy.author_avatar = '';
+          if (copy.url && copy.url.length > 60000) copy.url = '';
+          if (Array.isArray(copy.media)) {
+            copy.media = copy.media.map(m => (m && m.url && m.url.length > 60000) ? Object.assign({}, m, { url: '' }) : m);
+          }
+          if (Array.isArray(copy.posts)) {
+            copy.posts = stripHeavyMediaForLocalStorage(copy.posts);
+          }
+          return copy;
+        });
+      }
+
       function loadJsonArray(key) {
         try {
           const raw = JSON.parse(localStorage.getItem(key) || '[]');
@@ -3760,7 +3782,13 @@
       function saveJsonArray(key, arr) {
         const safeArr = Array.isArray(arr) ? arr : [];
         gbIdbSet(key, safeArr);
-        writeStorageSafe(key, JSON.stringify(safeArr));
+        if (key === STORAGE_PAGES_KEY || key === STORAGE_GROUPS_KEY) {
+          saveEntityMediaCacheFromLists();
+        }
+        const ok = writeStorageSafe(key, JSON.stringify(safeArr));
+        if (!ok) {
+          writeStorageSafe(key, JSON.stringify(stripHeavyMediaForLocalStorage(safeArr)));
+        }
       }
 
       function loadJsonObject(key) {
@@ -3787,7 +3815,44 @@
         writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
       }
 
-      let mediaAssetsCache = {};
+      let mediaAssetsCache = loadJsonObject(STORAGE_MEDIA_ASSETS_KEY);
+      let entityMediaCache = loadJsonObject(STORAGE_ENTITY_MEDIA_KEY);
+
+      function saveEntityMediaCacheFromLists() {
+        (Array.isArray(pages) ? pages : []).forEach(pg => {
+          if (pg && pg.id) {
+            const k = 'page:' + String(pg.id);
+            const prev = entityMediaCache[k] || {};
+            entityMediaCache[k] = {
+              avatarPhoto: pg.avatarPhoto || prev.avatarPhoto || '',
+              coverPhoto: pg.coverPhoto || prev.coverPhoto || ''
+            };
+          }
+        });
+        (Array.isArray(groups) ? groups : []).forEach(gp => {
+          if (gp && gp.id) {
+            const k = 'group:' + String(gp.id);
+            const prev = entityMediaCache[k] || {};
+            entityMediaCache[k] = {
+              avatarPhoto: gp.avatarPhoto || prev.avatarPhoto || '',
+              coverPhoto: gp.coverPhoto || prev.coverPhoto || ''
+            };
+          }
+        });
+        gbIdbSet(STORAGE_ENTITY_MEDIA_KEY, entityMediaCache);
+      }
+
+      function hydratePagesAndGroupsMedia(list, prefix) {
+        if (!Array.isArray(list)) return [];
+        return list.map(item => {
+          if (!item || !item.id) return item;
+          const cached = entityMediaCache[prefix + ':' + String(item.id)] || {};
+          return Object.assign({}, item, {
+            avatarPhoto: item.avatarPhoto || cached.avatarPhoto || '',
+            coverPhoto: item.coverPhoto || cached.coverPhoto || ''
+          });
+        });
+      }
 
       async function saveUserMediaAssets(email, avatarUrl, coverUrl) {
         const em = normalizeEmail(email);
@@ -3810,10 +3875,11 @@
             const em = normalizeEmail(rec.email || k);
             if (em) {
               const cachedMedia = mediaAssetsCache[em] || {};
-              normalized[em] = makeUserRecord(Object.assign({}, rec, {
+              const existingInMem = (typeof accountsRegistry === 'object' && accountsRegistry[em]) ? accountsRegistry[em] : {};
+              normalized[em] = makeUserRecord(Object.assign({}, existingInMem, rec, {
                 email: em,
-                avatarPhoto: rec.avatarPhoto || cachedMedia.avatarPhoto || '',
-                coverPhoto: rec.coverPhoto || cachedMedia.coverPhoto || ''
+                avatarPhoto: rec.avatarPhoto || cachedMedia.avatarPhoto || existingInMem.avatarPhoto || '',
+                coverPhoto: rec.coverPhoto || cachedMedia.coverPhoto || existingInMem.coverPhoto || ''
               }));
             }
           }
@@ -3822,7 +3888,9 @@
       }
 
       function loadAccountsRegistry() {
-        return normalizeAccountsMap(loadJsonObject(STORAGE_ACCOUNTS_KEY));
+        const fromLs = loadJsonObject(STORAGE_ACCOUNTS_KEY);
+        const merged = Object.assign({}, (typeof accountsRegistry === 'object' ? accountsRegistry : {}), fromLs);
+        return normalizeAccountsMap(merged);
       }
 
       function saveAccountsRegistry(reg) {
@@ -3845,8 +3913,8 @@
           Object.keys(cleanReg).forEach(em => {
             const u = cleanReg[em];
             lightReg[em] = Object.assign({}, u, {
-              avatarPhoto: u.avatarPhoto && u.avatarPhoto.length > 220000 ? '' : u.avatarPhoto,
-              coverPhoto: u.coverPhoto && u.coverPhoto.length > 220000 ? '' : u.coverPhoto
+              avatarPhoto: u.avatarPhoto && u.avatarPhoto.length > 60000 ? '' : u.avatarPhoto,
+              coverPhoto: u.coverPhoto && u.coverPhoto.length > 60000 ? '' : u.coverPhoto
             });
           });
           writeStorageSafe(STORAGE_ACCOUNTS_KEY, JSON.stringify(lightReg));
@@ -3891,12 +3959,13 @@
         setSessionUrlMarker('');
       }
 
-      let accountsRegistry = loadAccountsRegistry();
+      let accountsRegistry = {};
+      accountsRegistry = loadAccountsRegistry();
       let currentUser = makeUserRecord();
       let viewedProfileEmail = '';
       let posts = loadJsonArray(STORAGE_POSTS_KEY);
-      let pages = loadJsonArray(STORAGE_PAGES_KEY);
-      let groups = loadJsonArray(STORAGE_GROUPS_KEY);
+      let pages = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_PAGES_KEY), 'page');
+      let groups = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_GROUPS_KEY), 'group');
       let greatReels = loadJsonArray(STORAGE_REELS_KEY);
       let topStories = loadJsonArray(STORAGE_STORIES_KEY);
       let messengerThreads = loadJsonObject(STORAGE_MESSAGES_KEY);
@@ -4532,8 +4601,18 @@
         finalizeNewAccountCreation(signupWizardState);
       });
 
-      document.getElementById('loginSubmitBtn').addEventListener('click', () => {
-        accountsRegistry = loadAccountsRegistry();
+      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+        const idbMedia = await gbIdbGet(STORAGE_MEDIA_ASSETS_KEY);
+        if (idbMedia && typeof idbMedia === 'object') {
+          mediaAssetsCache = Object.assign({}, mediaAssetsCache, idbMedia);
+        }
+        const idbAccounts = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
+        if (idbAccounts && typeof idbAccounts === 'object') {
+          accountsRegistry = normalizeAccountsMap(Object.assign({}, accountsRegistry, idbAccounts));
+        } else {
+          accountsRegistry = loadAccountsRegistry();
+        }
+
         const identifier = document.getElementById('loginEmail').value.trim();
         const pass = document.getElementById('loginPass').value.trim();
         if (!identifier || !pass) { showNotice('Sign In Failed', 'Enter your Gmail/Mobile and password.', 6000, 'error'); return; }
@@ -4550,7 +4629,8 @@
           showNotice('Sign In Failed', 'Account not found or wrong password.', 6000, 'error');
           return;
         }
-        const cached = mediaAssetsCache[normalizeEmail(acc.email)] || {};
+        const em = normalizeEmail(acc.email);
+        const cached = mediaAssetsCache[em] || {};
         currentUser = makeUserRecord(Object.assign({}, acc, {
           avatarPhoto: acc.avatarPhoto || cached.avatarPhoto || '',
           coverPhoto: acc.coverPhoto || cached.coverPhoto || ''
@@ -4820,6 +4900,8 @@
         } else if (kind === 'page') {
           pages = pages.filter(pg => String(pg.id) !== String(id));
           posts = posts.filter(p => String(p.pageId || '') !== String(id));
+          delete entityMediaCache['page:' + String(id)];
+          gbIdbSet(STORAGE_ENTITY_MEDIA_KEY, entityMediaCache);
           saveJsonArray(STORAGE_PAGES_KEY, pages);
           saveJsonArray(STORAGE_POSTS_KEY, posts);
           deletePageFromSupabase(id);
@@ -4833,6 +4915,8 @@
         } else if (kind === 'group') {
           groups = groups.filter(gp => String(gp.id) !== String(id));
           posts = posts.filter(p => String(p.groupId || '') !== String(id));
+          delete entityMediaCache['group:' + String(id)];
+          gbIdbSet(STORAGE_ENTITY_MEDIA_KEY, entityMediaCache);
           saveJsonArray(STORAGE_GROUPS_KEY, groups);
           saveJsonArray(STORAGE_POSTS_KEY, posts);
           deleteGroupFromSupabase(id);
@@ -4910,8 +4994,8 @@
           bold: Boolean(bold),
           frameClass: frameClass || 'gb-frame-none',
           isPageOrGroupPost: Boolean(isPageOrGroupPost),
-          pageId: pageId || '',
-          groupId: groupId || '',
+          pageId: pageId ? String(pageId) : '',
+          groupId: groupId ? String(groupId) : '',
           created_at: new Date().toISOString(),
           reactions: [],
           comments: [],
@@ -5204,11 +5288,13 @@
             media: studioDraftMedia,
             privacy: chosenPrivacy,
             isPageOrGroupPost: true,
-            pageId: pg.id
+            pageId: String(pg.id)
           }, stylePayload));
           if (!published) return;
           pg.posts = Array.isArray(pg.posts) ? pg.posts : [];
-          pg.posts.unshift(published);
+          if (!pg.posts.some(x => String(x.id) === String(published.id))) {
+            pg.posts.unshift(published);
+          }
           saveJsonArray(STORAGE_PAGES_KEY, pages);
           syncPageToSupabase(pg, pg.owner_email);
           renderActivePageWorkspace();
@@ -5224,11 +5310,13 @@
             media: studioDraftMedia,
             privacy: chosenPrivacy,
             isPageOrGroupPost: true,
-            groupId: gp.id
+            groupId: String(gp.id)
           }, stylePayload));
           if (!published) return;
           gp.posts = Array.isArray(gp.posts) ? gp.posts : [];
-          gp.posts.unshift(published);
+          if (!gp.posts.some(x => String(x.id) === String(published.id))) {
+            gp.posts.unshift(published);
+          }
           saveJsonArray(STORAGE_GROUPS_KEY, groups);
           syncGroupToSupabase(gp, gp.owner_email);
           renderActiveGroupWorkspace();
@@ -5352,10 +5440,17 @@
             const pg = pages.find(p => String(p.id) === String(activePageId));
             if (pg) {
               pg.avatarPhoto = compressed;
+              posts.forEach(p => {
+                if (String(p.pageId || '') === String(pg.id)) {
+                  p.author_avatar = compressed;
+                }
+              });
               saveJsonArray(STORAGE_PAGES_KEY, pages);
+              saveJsonArray(STORAGE_POSTS_KEY, posts);
               syncPageToSupabase(pg, pg.owner_email);
               renderPages();
               renderActivePageWorkspace();
+              refreshAllPostViews();
               showNotice('Page Photo Updated', 'Page profile photo saved.', 3500, 'success');
             }
           } else if (avatarPickerTarget === 'group' && activeGroupId) {
@@ -5763,7 +5858,21 @@
           ${pg.website ? `<div><strong>Website:</strong> ${escapeHtml(pg.website)}</div>` : ''}
         `;
 
-        const pgPosts = Array.isArray(pg.posts) ? pg.posts : [];
+        const pgIdStr = String(pg.id);
+        const mergedMap = new Map();
+        (Array.isArray(pg.posts) ? pg.posts : []).forEach(p => {
+          if (p && p.id) mergedMap.set(String(p.id), p);
+        });
+        posts.forEach(p => {
+          if (p && p.id && String(p.pageId || '') === pgIdStr) {
+            mergedMap.set(String(p.id), p);
+          }
+        });
+        const pgPosts = Array.from(mergedMap.values()).sort((a, b) =>
+          String(b.created_at || '').localeCompare(String(a.created_at || ''))
+        );
+        pg.posts = pgPosts;
+
         const postsBox = document.getElementById('activePagePostsList');
         postsBox.innerHTML = pgPosts.length
           ? pgPosts.map(p => renderSinglePostCard(p, 'page')).join('')
@@ -5792,7 +5901,9 @@
             pg.coverPhoto = await compressImageDataUrl(String(r.result || ''), 850, 0.72);
             saveJsonArray(STORAGE_PAGES_KEY, pages);
             syncPageToSupabase(pg, pg.owner_email);
+            renderPages();
             renderActivePageWorkspace();
+            showNotice('Page Cover Updated', 'Page cover photo permanently saved.', 3500, 'success');
           }
         };
         r.readAsDataURL(f);
@@ -5945,7 +6056,21 @@
           <div><strong>Post Approval:</strong> ${gp.postApproval ? 'Admin approval required' : 'Instant posting'}</div>
         `;
 
-        const gpPosts = Array.isArray(gp.posts) ? gp.posts : [];
+        const gpIdStr = String(gp.id);
+        const mergedMap = new Map();
+        (Array.isArray(gp.posts) ? gp.posts : []).forEach(p => {
+          if (p && p.id) mergedMap.set(String(p.id), p);
+        });
+        posts.forEach(p => {
+          if (p && p.id && String(p.groupId || '') === gpIdStr) {
+            mergedMap.set(String(p.id), p);
+          }
+        });
+        const gpPosts = Array.from(mergedMap.values()).sort((a, b) =>
+          String(b.created_at || '').localeCompare(String(a.created_at || ''))
+        );
+        gp.posts = gpPosts;
+
         const postsBox = document.getElementById('activeGroupPostsList');
         postsBox.innerHTML = gpPosts.length
           ? gpPosts.map(p => renderSinglePostCard(p, 'group')).join('')
@@ -5974,6 +6099,7 @@
             gp.coverPhoto = await compressImageDataUrl(String(r.result || ''), 850, 0.72);
             saveJsonArray(STORAGE_GROUPS_KEY, groups);
             syncGroupToSupabase(gp, gp.owner_email);
+            renderGroups();
             renderActiveGroupWorkspace();
           }
         };
@@ -6248,8 +6374,11 @@
         const postKey = `${contextPrefix}-${post.id}`;
         const me = ensureActiveAccountEmail();
         const authorInfo = resolveUserPhotoAndName(post.author_email, post.author);
-        const displayAuthorName = post.isPageOrGroupPost && post.pageId ? post.author : authorInfo.name;
-        const displayAvatar = post.author_avatar || authorInfo.photo || '';
+        const linkedPage = post.pageId ? pages.find(pg => String(pg.id) === String(post.pageId)) : null;
+        const displayAuthorName = linkedPage ? linkedPage.name : (post.isPageOrGroupPost && post.pageId ? post.author : authorInfo.name);
+        const displayAvatar = linkedPage
+          ? (linkedPage.avatarPhoto || post.author_avatar || '')
+          : (post.author_avatar || authorInfo.photo || '');
         const isOwner = normalizeEmail(post.author_email) === me;
 
         const reactions = Array.isArray(post.reactions) ? post.reactions : [];
@@ -6782,51 +6911,84 @@
       }
 
       /* RESTORE PERSISTENT SESSION ON PAGE LOAD */
+
       (async function hydrateFromStorage() {
         const idbMedia = await gbIdbGet(STORAGE_MEDIA_ASSETS_KEY);
         if (idbMedia && typeof idbMedia === 'object') {
           mediaAssetsCache = Object.assign({}, mediaAssetsCache, idbMedia);
         }
 
+        const idbEntityMedia = await gbIdbGet(STORAGE_ENTITY_MEDIA_KEY);
+        if (idbEntityMedia && typeof idbEntityMedia === 'object') {
+          entityMediaCache = Object.assign({}, entityMediaCache, idbEntityMedia);
+        }
+
         const idbAccounts = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
         if (idbAccounts && typeof idbAccounts === 'object') {
-          accountsRegistry = normalizeAccountsMap(Object.assign({}, idbAccounts, accountsRegistry));
+          accountsRegistry = normalizeAccountsMap(Object.assign({}, accountsRegistry, idbAccounts));
           saveAccountsRegistry(accountsRegistry);
         }
 
         const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
-        if (Array.isArray(idbPosts) && idbPosts.length > posts.length) {
+        if (Array.isArray(idbPosts) && idbPosts.length > 0) {
           posts = idbPosts;
           saveJsonArray(STORAGE_POSTS_KEY, posts);
         }
 
         const idbPages = await gbIdbGet(STORAGE_PAGES_KEY);
-        if (Array.isArray(idbPages) && idbPages.length > pages.length) {
-          pages = idbPages;
+        if (Array.isArray(idbPages) && idbPages.length > 0) {
+          pages = hydratePagesAndGroupsMedia(idbPages, 'page');
           saveJsonArray(STORAGE_PAGES_KEY, pages);
+        } else {
+          pages = hydratePagesAndGroupsMedia(pages, 'page');
+        }
+
+        // Ensure every page post is also synced in main posts feed & profile
+        let postsSyncedFromPages = false;
+        pages.forEach(pg => {
+          if (pg && Array.isArray(pg.posts)) {
+            pg.posts.forEach(pp => {
+              if (pp && pp.id && !posts.some(x => String(x.id) === String(pp.id))) {
+                posts.unshift(Object.assign({}, pp, {
+                  pageId: String(pg.id),
+                  isPageOrGroupPost: true,
+                  author: pp.author || pg.name,
+                  author_email: pp.author_email || pg.owner_email || '',
+                  author_avatar: pg.avatarPhoto || pp.author_avatar || '',
+                  sourceLabel: pp.sourceLabel || `Page: ${pg.name}`
+                }));
+                postsSyncedFromPages = true;
+              }
+            });
+          }
+        });
+        if (postsSyncedFromPages) {
+          saveJsonArray(STORAGE_POSTS_KEY, posts);
         }
 
         const idbGroups = await gbIdbGet(STORAGE_GROUPS_KEY);
-        if (Array.isArray(idbGroups) && idbGroups.length > groups.length) {
-          groups = idbGroups;
+        if (Array.isArray(idbGroups) && idbGroups.length > 0) {
+          groups = hydratePagesAndGroupsMedia(idbGroups, 'group');
           saveJsonArray(STORAGE_GROUPS_KEY, groups);
+        } else {
+          groups = hydratePagesAndGroupsMedia(groups, 'group');
         }
 
         const idbReels = await gbIdbGet(STORAGE_REELS_KEY);
-        if (Array.isArray(idbReels) && idbReels.length > greatReels.length) {
+        if (Array.isArray(idbReels) && idbReels.length > 0) {
           greatReels = idbReels;
           saveJsonArray(STORAGE_REELS_KEY, greatReels);
         }
 
         const idbStories = await gbIdbGet(STORAGE_STORIES_KEY);
-        if (Array.isArray(idbStories) && idbStories.length > topStories.length) {
+        if (Array.isArray(idbStories) && idbStories.length > 0) {
           topStories = idbStories;
           saveJsonArray(STORAGE_STORIES_KEY, topStories);
         }
 
         const idbMsgs = await gbIdbGet(STORAGE_MESSAGES_KEY);
-        if (idbMsgs && typeof idbMsgs === 'object' && Object.keys(idbMsgs).length > Object.keys(messengerThreads).length) {
-          messengerThreads = idbMsgs;
+        if (idbMsgs && typeof idbMsgs === 'object' && Object.keys(idbMsgs).length > 0) {
+          messengerThreads = Object.assign({}, messengerThreads, idbMsgs);
           saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
         }
 
@@ -6848,6 +7010,7 @@
   </script>
 
   <!-- WHO REACTED MODAL -->
+
   <div id="gbReactorsModal" class="gb-reactors-backdrop" role="dialog" aria-modal="true" aria-labelledby="gbReactorsModalTitle">
     <div class="gb-reactors-sheet">
       <div class="gb-reactors-header">
@@ -6860,6 +7023,7 @@
   </div>
 
   <!-- PRIVACY-FILTERED USER PROFILE MODAL -->
+
   <div id="gbUserProfileModal" class="gb-profile-backdrop" role="dialog" aria-modal="true">
     <div class="gb-profile-card">
       <div class="gb-profile-banner">
@@ -6871,12 +7035,14 @@
   </div>
 
   <script>
+
     (function () {
       const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v50';
       const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v50';
       const STORAGE_POSTS_KEY = 'gb_live_posts_v50';
       const STORAGE_PAGES_KEY = 'gb_live_pages_v50';
       const STORAGE_GROUPS_KEY = 'gb_live_groups_v50';
+      const STORAGE_MEDIA_ASSETS_KEY = 'gb_media_assets_v50';
       const REMEMBER_LOGIN_KEY = 'gb_login_remember_data';
 
       function normalizeEmail(val) {
@@ -6904,9 +7070,24 @@
         }
       }
 
+      function getMediaAssetsMap() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_MEDIA_ASSETS_KEY) || '{}') || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
       function getUserAccount(email) {
+        const em = normalizeEmail(email);
         const reg = getAccountsRegistry();
-        return reg[normalizeEmail(email)] || null;
+        const acc = reg[em] || null;
+        if (!acc) return null;
+        const media = getMediaAssetsMap()[em] || {};
+        return Object.assign({}, acc, {
+          avatarPhoto: acc.avatarPhoto || media.avatarPhoto || '',
+          coverPhoto: acc.coverPhoto || media.coverPhoto || ''
+        });
       }
 
       function isFriendWith(viewerEmail, targetEmail) {
@@ -7170,4 +7351,7 @@
   </script>
 </body>
 </html>
-
+    
+                                            
+                
+                                                                        
