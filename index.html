@@ -8700,6 +8700,239 @@
         window.gbOpenWhoReactedModal(postId);
       }, true);
     })();
-  </script>
+    </script>
+    <script>
+(function () {
+  const POSTS_STORAGE_KEY = typeof STORAGE_POSTS_KEY !== 'undefined' ? STORAGE_POSTS_KEY : 'gb_posts_v1';
+  const PAGES_STORAGE_KEY = typeof STORAGE_PAGES_KEY !== 'undefined' ? STORAGE_PAGES_KEY : 'gb_pages_v1';
+  const GROUPS_STORAGE_KEY = typeof STORAGE_GROUPS_KEY !== 'undefined' ? STORAGE_GROUPS_KEY : 'gb_groups_v1';
+
+  function readArraySafe(key) {
+    try {
+      if (typeof loadJsonArray === 'function') {
+        const arr = loadJsonArray(key);
+        if (Array.isArray(arr)) return arr;
+      }
+      const raw = localStorage.getItem(key);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeArraySafe(key, arr) {
+    const clean = Array.isArray(arr) ? arr : [];
+    try {
+      if (typeof saveJsonArray === 'function') {
+        saveJsonArray(key, clean);
+        return;
+      }
+      localStorage.setItem(key, JSON.stringify(clean));
+      if (typeof gbIdbSet === 'function') {
+        gbIdbSet(key, clean);
+      }
+    } catch (e) {
+      try {
+        localStorage.setItem(key, JSON.stringify(clean));
+      } catch (err) {}
+    }
+  }
+
+  function normalizePostRecord(post, defaults = {}) {
+    const nowIso = new Date().toISOString();
+    const authorEmail = (
+      post.author_email ||
+      defaults.author_email ||
+      (typeof ensureActiveAccountEmail === 'function' ? ensureActiveAccountEmail() : '') ||
+      (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ||
+      ''
+    ).toString().trim().toLowerCase();
+
+    const authorName = (
+      post.author ||
+      defaults.author ||
+      (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ||
+      authorEmail ||
+      'Great Book Member'
+    ).toString().trim();
+
+    const scope = post.scope || defaults.scope || (post.groupId ? 'group' : post.pageId ? 'page' : 'feed');
+    const groupId = post.groupId || defaults.groupId || null;
+    const pageId = post.pageId || defaults.pageId || null;
+
+    return Object.assign({}, post, {
+      id: post.id || ('post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)),
+      scope,
+      groupId,
+      pageId,
+      author: authorName,
+      author_email: authorEmail,
+      author_avatar: post.author_avatar || defaults.author_avatar || (typeof currentUser !== 'undefined' && currentUser ? currentUser.avatarPhoto || '' : ''),
+      body: typeof post.body === 'string' ? post.body : '',
+      privacy: post.privacy || defaults.privacy || (typeof activePrivacy !== 'undefined' ? activePrivacy : 'public'),
+      time: post.time || new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      createdAt: post.createdAt || nowIso,
+      updatedAt: nowIso,
+      persistent: true,
+      reactions: Array.isArray(post.reactions) ? post.reactions : [],
+      comments: Array.isArray(post.comments) ? post.comments : []
+    });
+  }
+
+  async function syncPostToBackend(post) {
+    try {
+      if (typeof isSupabaseReady === 'function' && typeof sbRequest === 'function' && isSupabaseReady()) {
+        await sbRequest('gb_posts', 'POST', '', {
+          id: String(post.id),
+          author_email: post.author_email || '',
+          author_name: post.author || '',
+          body: post.body || '',
+          media_url: post.image || post.video || post.audio || '',
+          privacy: post.privacy || 'public',
+          scope: post.scope || 'feed',
+          page_id: post.pageId ? String(post.pageId) : null,
+          group_id: post.groupId ? String(post.groupId) : null,
+          payload_json: post,
+          updated_at: post.updatedAt || new Date().toISOString()
+        });
+      }
+    } catch (e) {}
+  }
+
+  function persistPostEverywhere(rawPost, options = {}) {
+    const post = normalizePostRecord(rawPost, options);
+
+    // 1. Save in master posts list (powers Home Feed & Profile)
+    const allPosts = readArraySafe(POSTS_STORAGE_KEY);
+    const existingIdx = allPosts.findIndex(p => String(p.id) === String(post.id));
+    if (existingIdx >= 0) {
+      allPosts[existingIdx] = Object.assign({}, allPosts[existingIdx], post);
+    } else {
+      allPosts.unshift(post);
+    }
+    writeArraySafe(POSTS_STORAGE_KEY, allPosts);
+    if (typeof posts !== 'undefined' && Array.isArray(posts)) {
+      posts.length = 0;
+      allPosts.forEach(item => posts.push(item));
+    }
+
+    // 2. If uploaded inside a Group, save in that Group's posts too
+    if (post.groupId && typeof groups !== 'undefined' && Array.isArray(groups)) {
+      const gp = groups.find(g => String(g.id) === String(post.groupId));
+      if (gp) {
+        gp.posts = Array.isArray(gp.posts) ? gp.posts : [];
+        const gIdx = gp.posts.findIndex(p => String(p.id) === String(post.id));
+        if (gIdx >= 0) {
+          gp.posts[gIdx] = Object.assign({}, gp.posts[gIdx], post);
+        } else {
+          gp.posts.unshift(post);
+        }
+        writeArraySafe(GROUPS_STORAGE_KEY, groups);
+        if (typeof syncGroupToSupabase === 'function') {
+          syncGroupToSupabase(gp, gp.owner_email || post.author_email);
+        }
+      }
+    }
+
+    // 3. If uploaded inside a Page, save in that Page's posts too
+    if (post.pageId && typeof pages !== 'undefined' && Array.isArray(pages)) {
+      const pg = pages.find(p => String(p.id) === String(post.pageId));
+      if (pg) {
+        pg.posts = Array.isArray(pg.posts) ? pg.posts : [];
+        const pIdx = pg.posts.findIndex(p => String(p.id) === String(post.id));
+        if (pIdx >= 0) {
+          pg.posts[pIdx] = Object.assign({}, pg.posts[pIdx], post);
+        } else {
+          pg.posts.unshift(post);
+        }
+        writeArraySafe(PAGES_STORAGE_KEY, pages);
+        if (typeof syncPageToSupabase === 'function') {
+          syncPageToSupabase(pg, pg.owner_email || post.author_email);
+        }
+      }
+    }
+
+    syncPostToBackend(post);
+    refreshAllFeedsNow();
+    return post;
+  }
+
+  function mergeAllPostsFromSources() {
+    const mergedMap = new Map();
+
+    const masterPosts = readArraySafe(POSTS_STORAGE_KEY);
+    masterPosts.forEach(p => {
+      const norm = normalizePostRecord(p);
+      mergedMap.set(String(norm.id), norm);
+    });
+
+    if (typeof pages !== 'undefined' && Array.isArray(pages)) {
+      pages.forEach(pg => {
+        (pg.posts || []).forEach(p => {
+          const norm = normalizePostRecord(p, { scope: 'page', pageId: pg.id, author: pg.name });
+          const prev = mergedMap.get(String(norm.id));
+          mergedMap.set(String(norm.id), Object.assign({}, prev || {}, norm));
+        });
+      });
+    }
+
+    if (typeof groups !== 'undefined' && Array.isArray(groups)) {
+      groups.forEach(gp => {
+        (gp.posts || []).forEach(p => {
+          const norm = normalizePostRecord(p, { scope: 'group', groupId: gp.id });
+          const prev = mergedMap.get(String(norm.id));
+          mergedMap.set(String(norm.id), Object.assign({}, prev || {}, norm));
+        });
+      });
+    }
+
+    const sorted = Array.from(mergedMap.values()).sort((a, b) => {
+      const tA = new Date(a.createdAt || 0).getTime() || 0;
+      const tB = new Date(b.createdAt || 0).getTime() || 0;
+      return tB - tA;
+    });
+
+    writeArraySafe(POSTS_STORAGE_KEY, sorted);
+    if (typeof posts !== 'undefined' && Array.isArray(posts)) {
+      posts.length = 0;
+      sorted.forEach(item => posts.push(item));
+    }
+    return sorted;
+  }
+
+  function refreshAllFeedsNow() {
+    mergeAllPostsFromSources();
+    if (typeof refreshAllPostViews === 'function') {
+      try { refreshAllPostViews(); } catch (e) {}
+    }
+    if (typeof renderProfilePosts === 'function') {
+      try { renderProfilePosts(); } catch (e) {}
+    }
+    if (typeof activePageId !== 'undefined' && activePageId && typeof openPageWorkspace === 'function') {
+      try { openPageWorkspace(activePageId); } catch (e) {}
+    }
+    if (typeof activeGroupId !== 'undefined' && activeGroupId && typeof openGroupWorkspace === 'function') {
+      try { openGroupWorkspace(activeGroupId); } catch (e) {}
+    }
+  }
+
+  // Ensure logout never deletes posts, pages, groups, or accounts
+  window.addEventListener('click', function (e) {
+    const logoutBtn = e.target.closest('#logoutBtn, [data-action="logout"], .gb-logout-btn');
+    if (logoutBtn) {
+      mergeAllPostsFromSources();
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function () {
+    setTimeout(refreshAllFeedsNow, 250);
+  });
+
+  window.gbPersistPostEverywhere = persistPostEverywhere;
+  window.gbRefreshAllFeedsNow = refreshAllFeedsNow;
+})();
+</script>
 </body>
 </html>
