@@ -2507,6 +2507,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- FLOATING STATUS / NOTICE BANNER -->
@@ -2606,6 +2607,29 @@
         <button type="button" id="closeReactionsListBtn" class="gb-btn gb-btn-ghost" style="padding:2px 8px;font-size:11px;">✕</button>
       </div>
       <div id="reactionsListBody" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- WHO REACTED MODAL -->
+  <div id="gbReactorsModal" class="gb-reactors-backdrop" role="dialog" aria-modal="true" aria-labelledby="gbReactorsModalTitle">
+    <div class="gb-reactors-sheet">
+      <div class="gb-reactors-header">
+        <h3 id="gbReactorsModalTitle" class="gb-reactors-title">People who reacted</h3>
+        <button type="button" id="gbReactorsCloseBtn" class="gb-reactors-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="gbReactorsTabs" class="gb-reactors-tabs"></div>
+      <div id="gbReactorsList" class="gb-reactors-list"></div>
+    </div>
+  </div>
+
+  <!-- PRIVACY-FILTERED USER PROFILE MODAL -->
+  <div id="gbUserProfileModal" class="gb-profile-backdrop" role="dialog" aria-modal="true">
+    <div class="gb-profile-card">
+      <div class="gb-profile-banner">
+        <strong>GREAT BOOK Profile</strong>
+        <button type="button" id="gbUserProfileCloseBtn" class="gb-profile-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="gbUserProfileBody" class="gb-profile-body"></div>
     </div>
   </div>
 
@@ -3060,7 +3084,6 @@
       <section id="appCenterCol" class="gb-center-feed-col">
 
         <!-- HOME FEED VIEW -->
-
         <div id="view-feed" class="view-section" style="display:flex;flex-direction:column;gap:12px;width:100%;">
           <section class="gb-top-stories-strip">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -3163,123 +3186,123 @@
           <div id="homeFeedStream" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
         </div>
 
-<!-- PROFILE VIEW -->
-<div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;width:100%;">
-  <div id="viewingOtherProfileBanner" class="hidden gb-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f0fdfa;border-color:#14b8a6;">
-    <strong id="viewingOtherProfileLabel" style="font-size:13px;font-weight:800;color:#084c46;"></strong>
-    <button type="button" id="backToMyProfileBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">My Profile</button>
-  </div>
-
-  <section class="fb-profile-hero">
-    <div id="fbProfileCover" class="gb-profile-cover-box">
-      <button type="button" id="profileCoverUploadLabel" class="gb-btn gb-btn-soft" style="padding:6px 11px;font-size:11px;">
-        <span>📷 Edit Cover Photo</span>
-      </button>
-    </div>
-
-    <div class="gb-profile-hero-body">
-      <div class="gb-profile-avatar-row">
-        <div style="position:relative;">
-          <div id="fbProfileAvatar" class="gb-avatar-circle gb-profile-avatar-lg">GB</div>
-          <button type="button" id="bigProfileCameraBtn" title="Change Profile Photo" class="gb-big-camera-badge">📷</button>
-        </div>
-        <div style="min-width:0;flex:1;padding-top:44px;">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong id="fbProfileName" style="font-size:20px;font-weight:900;">GREAT BOOK Member</strong>
-            <span id="profileLockPillBadge" class="hidden" style="background:#ccfbf1;color:#084c46;border:1px solid #14b8a6;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;">🔒 Profile Locked</span>
+        <!-- PROFILE VIEW -->
+        <div id="view-profile" class="view-section hidden" style="display:flex;flex-direction:column;gap:12px;width:100%;">
+          <div id="viewingOtherProfileBanner" class="hidden gb-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f0fdfa;border-color:#14b8a6;">
+            <strong id="viewingOtherProfileLabel" style="font-size:13px;font-weight:800;color:#084c46;"></strong>
+            <button type="button" id="backToMyProfileBtn" class="gb-btn gb-btn-primary" style="padding:5px 12px;font-size:11px;">My Profile</button>
           </div>
-          <div id="fbProfileBio" style="font-size:12px;color:var(--gb-text-muted);margin-top:2px;"></div>
+
+          <section class="fb-profile-hero">
+            <div id="fbProfileCover" class="gb-profile-cover-box">
+              <button type="button" id="profileCoverUploadLabel" class="gb-btn gb-btn-soft" style="padding:6px 11px;font-size:11px;">
+                <span>📷 Edit Cover Photo</span>
+              </button>
+            </div>
+
+            <div class="gb-profile-hero-body">
+              <div class="gb-profile-avatar-row">
+                <div style="position:relative;">
+                  <div id="fbProfileAvatar" class="gb-avatar-circle gb-profile-avatar-lg">GB</div>
+                  <button type="button" id="bigProfileCameraBtn" title="Change Profile Photo" class="gb-big-camera-badge">📷</button>
+                </div>
+                <div style="min-width:0;flex:1;padding-top:44px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong id="fbProfileName" style="font-size:20px;font-weight:900;">GREAT BOOK Member</strong>
+                    <span id="profileLockPillBadge" class="hidden" style="background:#ccfbf1;color:#084c46;border:1px solid #14b8a6;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;">🔒 Profile Locked</span>
+                  </div>
+                  <div id="fbProfileBio" style="font-size:12px;color:var(--gb-text-muted);margin-top:2px;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROFILE TABS BAR (POSTS / ABOUT / FRIENDS) -->
+          <div id="gbProfileTabsBar" class="gb-ptabs-bar" role="tablist" aria-label="Profile sections">
+            <button type="button" class="gb-ptab-btn is-active" data-ptab="posts" role="tab" aria-selected="true">Posts</button>
+            <button type="button" class="gb-ptab-btn" data-ptab="about" role="tab" aria-selected="false">About</button>
+            <button type="button" class="gb-ptab-btn" data-ptab="friends" role="tab" aria-selected="false">
+              Friends <span id="gbTabFriendsBadge" class="gb-ptab-count">0</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: POSTS -->
+          <div id="gbProfilePanelPosts" class="gb-ptab-panel">
+            <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
+          </div>
+
+          <!-- TAB 2: ABOUT -->
+          <div id="gbProfilePanelAbout" class="gb-ptab-panel hidden">
+            <div class="gb-about-card">
+              <div class="gb-about-head">
+                <h3 class="gb-about-title">About</h3>
+                <button type="button" id="gbAboutEditToggleBtn" class="gb-btn gb-btn-soft" style="padding:6px 12px;font-size:12px;">Edit About</button>
+              </div>
+
+              <div id="gbAboutReadView" class="gb-about-rows"></div>
+
+              <form id="gbAboutEditForm" class="gb-about-form hidden">
+                <label class="gb-about-field">
+                  <span>Bio</span>
+                  <textarea id="gbAboutInputBio" class="gb-input" rows="2" placeholder="Write a short bio..."></textarea>
+                </label>
+                <label class="gb-about-field">
+                  <span>Work / Profession</span>
+                  <input type="text" id="gbAboutInputWork" class="gb-input" placeholder="e.g. Web Developer, Designer..." />
+                </label>
+                <label class="gb-about-field">
+                  <span>Education</span>
+                  <input type="text" id="gbAboutInputEducation" class="gb-input" placeholder="e.g. University / School" />
+                </label>
+                <label class="gb-about-field">
+                  <span>Current City / Location</span>
+                  <input type="text" id="gbAboutInputLocation" class="gb-input" placeholder="e.g. Makkah, Lahore..." />
+                </label>
+                <label class="gb-about-field">
+                  <span>Relationship / Status</span>
+                  <input type="text" id="gbAboutInputRelationship" class="gb-input" placeholder="e.g. Single, Married, It's complicated..." />
+                </label>
+                <div class="gb-about-actions">
+                  <button type="submit" class="gb-btn gb-btn-primary" style="padding:8px 14px;font-size:13px;">Save About</button>
+                  <button type="button" id="gbAboutCancelBtn" class="gb-btn gb-btn-ghost" style="padding:8px 14px;font-size:13px;">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB 3: FRIENDS (FACEBOOK-STYLE 3-COL GRID) -->
+          <div id="gbProfilePanelFriends" class="gb-ptab-panel hidden">
+            <div id="gbProfileFriendsCard" class="gb-fb-friends-card">
+              <div class="gb-fb-friends-header">
+                <div class="gb-fb-friends-title-wrap">
+                  <h3 class="gb-fb-friends-title">Friends</h3>
+                  <span id="profileFriendsCountSpan" class="gb-fb-friends-count">0</span>
+                  <span id="profileFriendsPrivacyTag" class="gb-fb-friends-privacy-badge">public</span>
+                </div>
+                <button type="button" id="gbSeeAllFriendsBtn" class="gb-fb-see-all-btn">SEE ALL FRIENDS</button>
+              </div>
+              <div id="profileFriendsListRow" class="gb-fb-friends-grid-3"></div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- PROFILE TABS BAR (POSTS / ABOUT / FRIENDS) -->
-  <div id="gbProfileTabsBar" class="gb-ptabs-bar" role="tablist" aria-label="Profile sections">
-    <button type="button" class="gb-ptab-btn is-active" data-ptab="posts" role="tab" aria-selected="true">Posts</button>
-    <button type="button" class="gb-ptab-btn" data-ptab="about" role="tab" aria-selected="false">About</button>
-    <button type="button" class="gb-ptab-btn" data-ptab="friends" role="tab" aria-selected="false">
-      Friends <span id="gbTabFriendsBadge" class="gb-ptab-count">0</span>
-    </button>
-  </div>
-
-  <!-- TAB 1: POSTS -->
-  <div id="gbProfilePanelPosts" class="gb-ptab-panel">
-    <div id="profilePostsList" style="display:flex;flex-direction:column;gap:12px;width:100%;"></div>
-  </div>
-
-  <!-- TAB 2: ABOUT -->
-  <div id="gbProfilePanelAbout" class="gb-ptab-panel hidden">
-    <div class="gb-about-card">
-      <div class="gb-about-head">
-        <h3 class="gb-about-title">About</h3>
-        <button type="button" id="gbAboutEditToggleBtn" class="gb-btn gb-btn-soft" style="padding:6px 12px;font-size:12px;">Edit About</button>
-      </div>
-
-      <div id="gbAboutReadView" class="gb-about-rows"></div>
-
-      <form id="gbAboutEditForm" class="gb-about-form hidden">
-        <label class="gb-about-field">
-          <span>Bio</span>
-          <textarea id="gbAboutInputBio" class="gb-input" rows="2" placeholder="Write a short bio..."></textarea>
-        </label>
-        <label class="gb-about-field">
-          <span>Work / Profession</span>
-          <input type="text" id="gbAboutInputWork" class="gb-input" placeholder="e.g. Web Developer, Designer..." />
-        </label>
-        <label class="gb-about-field">
-          <span>Education</span>
-          <input type="text" id="gbAboutInputEducation" class="gb-input" placeholder="e.g. University / School" />
-        </label>
-        <label class="gb-about-field">
-          <span>Current City / Location</span>
-          <input type="text" id="gbAboutInputLocation" class="gb-input" placeholder="e.g. Makkah, Lahore..." />
-        </label>
-        <label class="gb-about-field">
-          <span>Relationship / Status</span>
-          <input type="text" id="gbAboutInputRelationship" class="gb-input" placeholder="e.g. Single, Married, It's complicated..." />
-        </label>
-        <div class="gb-about-actions">
-          <button type="submit" class="gb-btn gb-btn-primary" style="padding:8px 14px;font-size:13px;">Save About</button>
-          <button type="button" id="gbAboutCancelBtn" class="gb-btn gb-btn-ghost" style="padding:8px 14px;font-size:13px;">Cancel</button>
+        <!-- SEE ALL FRIENDS MODAL -->
+        <div id="gbAllFriendsModal" class="gb-all-friends-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gbAllFriendsModalTitle">
+          <div class="gb-all-friends-sheet">
+            <div class="gb-all-friends-top">
+              <div>
+                <h3 id="gbAllFriendsModalTitle" class="gb-all-friends-heading">All Friends</h3>
+                <span id="gbAllFriendsSubCount" class="gb-all-friends-sub">0 friends</span>
+              </div>
+              <button type="button" id="gbCloseAllFriendsBtn" class="gb-all-friends-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="gb-all-friends-search-wrap">
+              <input type="text" id="gbAllFriendsSearchInput" class="gb-input" placeholder="Search friends by name..." />
+            </div>
+            <div id="gbAllFriendsModalList" class="gb-all-friends-list"></div>
+          </div>
         </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- TAB 3: FRIENDS (FACEBOOK-STYLE 3-COL GRID) -->
-  <div id="gbProfilePanelFriends" class="gb-ptab-panel hidden">
-    <div id="gbProfileFriendsCard" class="gb-fb-friends-card">
-      <div class="gb-fb-friends-header">
-        <div class="gb-fb-friends-title-wrap">
-          <h3 class="gb-fb-friends-title">Friends</h3>
-          <span id="profileFriendsCountSpan" class="gb-fb-friends-count">0</span>
-          <span id="profileFriendsPrivacyTag" class="gb-fb-friends-privacy-badge">public</span>
-        </div>
-        <button type="button" id="gbSeeAllFriendsBtn" class="gb-fb-see-all-btn">SEE ALL FRIENDS</button>
-      </div>
-      <div id="profileFriendsListRow" class="gb-fb-friends-grid-3"></div>
-    </div>
-  </div>
-</div>
-
-<!-- SEE ALL FRIENDS MODAL -->
-<div id="gbAllFriendsModal" class="gb-all-friends-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gbAllFriendsModalTitle">
-  <div class="gb-all-friends-sheet">
-    <div class="gb-all-friends-top">
-      <div>
-        <h3 id="gbAllFriendsModalTitle" class="gb-all-friends-heading">All Friends</h3>
-        <span id="gbAllFriendsSubCount" class="gb-all-friends-sub">0 friends</span>
-      </div>
-      <button type="button" id="gbCloseAllFriendsBtn" class="gb-all-friends-close-btn" aria-label="Close">✕</button>
-    </div>
-    <div class="gb-all-friends-search-wrap">
-      <input type="text" id="gbAllFriendsSearchInput" class="gb-input" placeholder="Search friends by name..." />
-    </div>
-    <div id="gbAllFriendsModalList" class="gb-all-friends-list"></div>
-  </div>
-</div>
-        
         <!-- FRIENDS VIEW -->
         <div id="view-friends" class="view-section hidden" style="width:100%;">
           <div style="display:flex;flex-direction:column;gap:12px;">
@@ -3597,7 +3620,8 @@
       </div>
     </footer>
   </div>
- <script>
+
+  <script>
     document.addEventListener('DOMContentLoaded', function () {
       const EMAILJS_CONFIG = {
         serviceId: 'service_s6h1x4j',
@@ -3609,6 +3633,8 @@
         url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
         anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
       };
+
+      const REMEMBER_LOGIN_KEY = 'gb_login_remember_data';
 
       if (window.emailjs && EMAILJS_CONFIG.publicKey) {
         try {
@@ -4246,6 +4272,7 @@
           mobile: '',
           password: '',
           dob: '',
+          dobPrivacy: 'friends',
           gender: '',
           bio: '',
           work: '',
@@ -4574,6 +4601,7 @@
       let poppedReactionPostId = '';
       let openCommentBoxPostKey = '';
       let activeReplyTargetCommentId = null;
+      let activeReplyTargetName = '';
       let pendingSharePostId = null;
       let pendingDeleteTarget = null;
       let editingPostId = null;
@@ -4670,8 +4698,11 @@
         });
       }
 
+      const loginEmailInput = document.getElementById('loginEmail');
       const loginPassInput = document.getElementById('loginPass');
       const toggleLoginPassEye = document.getElementById('toggleLoginPassEye');
+      const rememberLoginCheckbox = document.getElementById('rememberLoginCheckbox');
+
       if (loginPassInput && toggleLoginPassEye) {
         toggleLoginPassEye.addEventListener('click', () => {
           const isHidden = loginPassInput.type === 'password';
@@ -4679,6 +4710,18 @@
           toggleLoginPassEye.textContent = isHidden ? '🙈' : '👁️';
         });
       }
+
+      try {
+        const savedRememberRaw = localStorage.getItem(REMEMBER_LOGIN_KEY);
+        if (savedRememberRaw) {
+          const savedRemember = JSON.parse(savedRememberRaw);
+          if (savedRemember && savedRemember.remember) {
+            if (loginEmailInput && savedRemember.identifier) loginEmailInput.value = savedRemember.identifier;
+            if (loginPassInput && savedRemember.password) loginPassInput.value = savedRemember.password;
+            if (rememberLoginCheckbox) rememberLoginCheckbox.checked = true;
+          }
+        }
+      } catch (e) {}
 
       /* MULTI-STEP SIGNUP WIZARD NAVIGATION */
       const STEP_BACK_MAP = {
@@ -4903,7 +4946,7 @@
         const btn = e.target.closest('.recover-found-acc-btn');
         if (!btn) return;
         const em = btn.getAttribute('data-recover-email') || '';
-        document.getElementById('loginEmail').value = em;
+        if (loginEmailInput) loginEmailInput.value = em;
         showAuthStep('login');
         showNotice('Account Found', 'Enter your password to sign in to your profile.', 5000, 'success');
       });
@@ -5081,6 +5124,7 @@
         finalizeNewAccountCreation(signupWizardState);
       });
 
+      /* UNIFIED LOGIN & REMEMBER ME HANDLER */
       document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
         const idbMedia = await gbIdbGet(STORAGE_MEDIA_ASSETS_KEY);
         if (idbMedia && typeof idbMedia === 'object') {
@@ -5093,9 +5137,14 @@
           accountsRegistry = loadAccountsRegistry();
         }
 
-        const identifier = document.getElementById('loginEmail').value.trim();
-        const pass = document.getElementById('loginPass').value.trim();
-        if (!identifier || !pass) { showNotice('Sign In Failed', 'Enter your Gmail/Mobile and password.', 6000, 'error'); return; }
+        const identifier = loginEmailInput ? loginEmailInput.value.trim() : '';
+        const pass = loginPassInput ? loginPassInput.value.trim() : '';
+        const shouldRemember = Boolean(rememberLoginCheckbox && rememberLoginCheckbox.checked);
+
+        if (!identifier || !pass) {
+          showNotice('Sign In Failed', 'Enter your Gmail/Mobile and password.', 6000, 'error');
+          return;
+        }
 
         const normId = normalizeEmail(identifier);
         let acc = accountsRegistry[normId];
@@ -5109,9 +5158,21 @@
           showNotice('Sign In Failed', 'Account not found or wrong password.', 6000, 'error');
           return;
         }
+
+        if (shouldRemember) {
+          writeStorageSafe(REMEMBER_LOGIN_KEY, JSON.stringify({
+            remember: true,
+            identifier,
+            password: pass
+          }));
+        } else {
+          try { localStorage.removeItem(REMEMBER_LOGIN_KEY); } catch (e) {}
+        }
+
         const em = normalizeEmail(acc.email);
         const cached = mediaAssetsCache[em] || {};
         currentUser = makeUserRecord(Object.assign({}, acc, {
+          rememberLogin: shouldRemember,
           avatarPhoto: acc.avatarPhoto || cached.avatarPhoto || '',
           coverPhoto: acc.coverPhoto || cached.coverPhoto || ''
         }));
@@ -5359,6 +5420,13 @@
             }
           });
           greatReels = greatReels.filter(r => String(r.id) !== String(id) && String(r.postId) !== String(id));
+          if (openCommentBoxPostKey && openCommentBoxPostKey.endsWith('-' + String(id))) {
+            openCommentBoxPostKey = '';
+            activeReplyTargetCommentId = null;
+            activeReplyTargetName = '';
+          }
+          if (openTrayPostKey && openTrayPostKey.endsWith('-' + String(id))) openTrayPostKey = '';
+          if (openAllEmojisPostKey && openAllEmojisPostKey.endsWith('-' + String(id))) openAllEmojisPostKey = '';
           saveJsonArray(STORAGE_POSTS_KEY, posts);
           saveJsonArray(STORAGE_PAGES_KEY, pages);
           saveJsonArray(STORAGE_GROUPS_KEY, groups);
@@ -5431,6 +5499,7 @@
         authorEmail,
         authorAvatar = '',
         sourceLabel = 'Home Feed',
+        sharedFrom = '',
         body = '',
         media = [],
         privacy = 'public',
@@ -5457,6 +5526,7 @@
           author_email: cleanEmail,
           author_avatar: authorAvatar || currentUser.avatarPhoto || '',
           sourceLabel,
+          sharedFrom: sharedFrom || '',
           body,
           media: Array.isArray(media) ? media.slice() : [],
           privacy,
@@ -6835,329 +6905,664 @@
               poppedReactionPostId = '';
               refreshAllPostViews();
             }
-          }, 360);
+          }, 650);
         }
+
         openTrayPostKey = '';
         openAllEmojisPostKey = '';
         refreshAllPostViews();
       }
 
-      function renderSinglePostCard(post, contextPrefix = 'home') {
-        const postKey = `${contextPrefix}-${post.id}`;
+      /* PEOPLE WHO REACTED MODAL (TABS + LIST + CLICKABLE PROFILES) */
+      let reactorsModalState = {
+        postId: '',
+        activeFilter: 'all'
+      };
+
+      const gbReactorsModalEl = document.getElementById('gbReactorsModal');
+      const gbReactorsTitleEl = document.getElementById('gbReactorsModalTitle');
+      const gbReactorsTabsEl = document.getElementById('gbReactorsTabs');
+      const gbReactorsListEl = document.getElementById('gbReactorsList');
+      const gbReactorsCloseBtn = document.getElementById('gbReactorsCloseBtn');
+
+      function closeGbReactorsModal() {
+        if (gbReactorsModalEl) {
+          gbReactorsModalEl.classList.remove('is-open');
+        }
+        reactorsModalState.postId = '';
+        reactorsModalState.activeFilter = 'all';
+      }
+
+      if (gbReactorsCloseBtn) {
+        gbReactorsCloseBtn.addEventListener('click', closeGbReactorsModal);
+      }
+
+      if (gbReactorsModalEl) {
+        gbReactorsModalEl.addEventListener('click', e => {
+          if (e.target === gbReactorsModalEl) {
+            closeGbReactorsModal();
+          }
+        });
+      }
+
+      function openPeopleWhoReactedModal(postId, initialEmoji = 'all') {
+        const post = findPostLikeEntryById(postId);
+        if (!post || !gbReactorsModalEl) return;
+
+        const reactions = Array.isArray(post.reactions) ? post.reactions : [];
+        if (!reactions.length) return;
+
+        reactorsModalState.postId = String(postId);
+        reactorsModalState.activeFilter = initialEmoji || 'all';
+
+        const countsByEmoji = new Map();
+        reactions.forEach(r => {
+          const em = r.emoji || '👍';
+          countsByEmoji.set(em, (countsByEmoji.get(em) || 0) + 1);
+        });
+
+        let tabsHtml = `<button type="button" class="gb-reactors-tab ${reactorsModalState.activeFilter === 'all' ? 'is-active' : ''}" data-filter-emoji="all">All (${reactions.length})</button>`;
+        countsByEmoji.forEach((cnt, em) => {
+          const isActive = reactorsModalState.activeFilter === em;
+          tabsHtml += `<button type="button" class="gb-reactors-tab ${isActive ? 'is-active' : ''}" data-filter-emoji="${escapeHtml(em)}">${escapeHtml(em)} ${cnt}</button>`;
+        });
+        gbReactorsTabsEl.innerHTML = tabsHtml;
+
+        const filtered = reactorsModalState.activeFilter === 'all'
+          ? reactions
+          : reactions.filter(r => (r.emoji || '👍') === reactorsModalState.activeFilter);
+
+        if (gbReactorsTitleEl) {
+          gbReactorsTitleEl.textContent = `People who reacted (${filtered.length})`;
+        }
+
+        gbReactorsListEl.innerHTML = filtered.map(r => {
+          const resolved = resolveUserPhotoAndName(r.userEmail, r.userName || 'GREAT BOOK Member');
+          const displayName = resolved.name || r.userName || r.userEmail || 'GREAT BOOK Member';
+          const userEmail = normalizeEmail(resolved.email || r.userEmail || '');
+          const avatarHtml = getEntityCircleHtml(displayName, resolved.photo, 40, 13);
+
+          return `
+            <div class="gb-reactor-row gb-reactor-profile-trigger" data-reactor-email="${escapeHtml(userEmail)}" data-reactor-name="${escapeHtml(displayName)}" role="button" tabindex="0">
+              <div class="gb-reactor-left">
+                ${avatarHtml}
+                <div>
+                  <div class="gb-reactor-name">${escapeHtml(displayName)}</div>
+                  ${userEmail ? `<div class="gb-reactor-sub">${escapeHtml(userEmail)}</div>` : ''}
+                </div>
+              </div>
+              <div class="gb-reactor-badge" aria-label="Reaction ${escapeHtml(r.emoji || '👍')}">${escapeHtml(r.emoji || '👍')}</div>
+            </div>
+          `;
+        }).join('');
+
+        gbReactorsModalEl.classList.add('is-open');
+      }
+
+      if (gbReactorsTabsEl) {
+        gbReactorsTabsEl.addEventListener('click', e => {
+          const tab = e.target.closest('.gb-reactors-tab');
+          if (!tab || !reactorsModalState.postId) return;
+          const nextFilter = tab.getAttribute('data-filter-emoji') || 'all';
+          openPeopleWhoReactedModal(reactorsModalState.postId, nextFilter);
+        });
+      }
+
+      /* PRIVACY-FILTERED USER PROFILE MODAL */
+      const gbUserProfileModalEl = document.getElementById('gbUserProfileModal');
+      const gbUserProfileBodyEl = document.getElementById('gbUserProfileBody');
+      const gbUserProfileCloseBtn = document.getElementById('gbUserProfileCloseBtn');
+
+      function closeUserProfileModal() {
+        if (gbUserProfileModalEl) {
+          gbUserProfileModalEl.classList.remove('is-open');
+        }
+      }
+
+      if (gbUserProfileCloseBtn) {
+        gbUserProfileCloseBtn.addEventListener('click', closeUserProfileModal);
+      }
+      if (gbUserProfileModalEl) {
+        gbUserProfileModalEl.addEventListener('click', e => {
+          if (e.target === gbUserProfileModalEl) closeUserProfileModal();
+        });
+      }
+
+      function getTargetUserProfileRecord(email, fallbackName = '') {
+        accountsRegistry = loadAccountsRegistry();
+        const em = normalizeEmail(email);
+        if (em && accountsRegistry[em]) {
+          return makeUserRecord(accountsRegistry[em]);
+        }
+        return makeUserRecord({
+          email: em,
+          name: fallbackName || em || 'GREAT BOOK Member'
+        });
+      }
+
+      function evaluateAudienceAccess(targetUser, viewerEmail, settingValue = 'public') {
+        const targetEmail = normalizeEmail(targetUser.email);
+        const viewer = normalizeEmail(viewerEmail);
+        if (viewer && targetEmail && viewer === targetEmail) return true;
+
+        const mode = String(settingValue || 'public').toLowerCase();
+        if (mode === 'onlyme' || mode === 'only_me' || mode === 'private') {
+          return false;
+        }
+        if (mode === 'friends') {
+          const targetFriends = Array.isArray(targetUser.social?.friends) ? targetUser.social.friends.map(normalizeEmail) : [];
+          const viewerFriends = Array.isArray(currentUser.social?.friends) ? currentUser.social.friends.map(normalizeEmail) : [];
+          return Boolean(viewer && (targetFriends.includes(viewer) || viewerFriends.includes(targetEmail)));
+        }
+        return true;
+      }
+
+      function openPrivacyFilteredProfileModal(targetEmail, fallbackName = '') {
+        if (!gbUserProfileModalEl || !gbUserProfileBodyEl) return;
+
+        const viewerEm = ensureActiveAccountEmail();
+        const target = getTargetUserProfileRecord(targetEmail, fallbackName);
+        const targetEm = normalizeEmail(target.email);
+        const isSelf = Boolean(viewerEm && targetEm && viewerEm === targetEm);
+
+        const isLocked = Boolean(target.profileLocked);
+        const canSeeProfile = isSelf || !isLocked || evaluateAudienceAccess(target, viewerEm, 'friends');
+
+        if (!canSeeProfile) {
+          gbUserProfileBodyEl.innerHTML = `
+            <div class="gb-profile-hero-row">
+              ${getEntityCircleHtml(target.name, '', 64, 20)}
+              <div>
+                <h4 class="gb-profile-name">${escapeHtml(target.name)}</h4>
+                <div class="gb-profile-meta">🔒 This profile is locked</div>
+              </div>
+            </div>
+            <div class="gb-profile-locked-box">
+              <strong>Profile Locked</strong><br/>
+              ${escapeHtml(target.name)} has locked their profile. Only their friends can view their photos, friends list, and posts.
+            </div>
+          `;
+          gbUserProfileModalEl.classList.add('is-open');
+          return;
+        }
+
+        const photoPrivacy = target.avatarPrivacy || target.social?.avatarPrivacy || 'public';
+        const canSeeAvatar = evaluateAudienceAccess(target, viewerEm, photoPrivacy);
+        const visibleAvatarUrl = canSeeAvatar ? target.avatarPhoto : '';
+
+        const friendsListPrivacy = target.friendsListPrivacy || target.social?.friendsListPrivacy || 'public';
+        const canSeeFriends = evaluateAudienceAccess(target, viewerEm, friendsListPrivacy);
+        const friendEmails = Array.isArray(target.social?.friends) ? target.social.friends : [];
+
+        const userPosts = posts.filter(p => {
+          if (!p || normalizeEmail(p.author_email) !== targetEm) return false;
+          if (isSelf) return true;
+          const pPriv = String(p.privacy || 'public').toLowerCase();
+          return evaluateAudienceAccess(target, viewerEm, pPriv);
+        });
+
+        const aboutBio = target.about?.bio || target.bio || '';
+        const aboutWork = target.about?.work || target.work || '';
+        const aboutEdu = target.about?.education || target.education || '';
+        const aboutLoc = target.about?.location || target.location || '';
+
+        let friendsSectionHtml = '';
+        if (!canSeeFriends) {
+          friendsSectionHtml = `<div class="gb-profile-meta">Friends list is private (${escapeHtml(friendsListPrivacy)}).</div>`;
+        } else if (!friendEmails.length) {
+          friendsSectionHtml = `<div class="gb-profile-meta">No friends listed yet (${friendEmails.length}).</div>`;
+        } else {
+          const chips = friendEmails.slice(0, 12).map(fem => {
+            const fInfo = resolveUserPhotoAndName(fem, fem);
+            return `
+              <button type="button" class="gb-profile-friend-chip gb-open-another-profile-btn" data-next-email="${escapeHtml(fInfo.email)}" data-next-name="${escapeHtml(fInfo.name)}">
+                ${getEntityCircleHtml(fInfo.name, fInfo.photo, 22, 9)}
+                <span>${escapeHtml(fInfo.name)}</span>
+              </button>
+            `;
+          }).join('');
+          friendsSectionHtml = `<div class="gb-profile-friends-grid">${chips}</div>`;
+        }
+
+        const postsSectionHtml = userPosts.length
+          ? userPosts.slice(0, 8).map(p => `
+              <div class="gb-profile-post-mini">
+                <div class="gb-profile-post-mini-time">${escapeHtml(p.created_at ? new Date(p.created_at).toLocaleDateString() : '')} • ${escapeHtml(p.privacy || 'public')}</div>
+                <div>${escapeHtml(p.body || (p.media?.length ? '[Media Post]' : ''))}</div>
+              </div>
+            `).join('')
+          : `<div class="gb-profile-meta">No visible posts.</div>`;
+
+        gbUserProfileBodyEl.innerHTML = `
+          <div class="gb-profile-hero-row">
+            ${getEntityCircleHtml(target.name, visibleAvatarUrl, 66, 22)}
+            <div>
+              <h4 class="gb-profile-name">${escapeHtml(target.name)}</h4>
+              ${targetEm ? `<div class="gb-profile-meta">${escapeHtml(targetEm)}</div>` : ''}
+              ${!canSeeAvatar ? `<div class="gb-profile-meta">Profile photo restricted (${escapeHtml(photoPrivacy)})</div>` : ''}
+            </div>
+          </div>
+
+          <div class="gb-profile-section">
+            <div class="gb-profile-section-title">About</div>
+            ${aboutBio ? `<div class="gb-profile-about-item"><strong>Bio:</strong> ${escapeHtml(aboutBio)}</div>` : ''}
+            ${aboutWork ? `<div class="gb-profile-about-item"><strong>Work:</strong> ${escapeHtml(aboutWork)}</div>` : ''}
+            ${aboutEdu ? `<div class="gb-profile-about-item"><strong>Education:</strong> ${escapeHtml(aboutEdu)}</div>` : ''}
+            ${aboutLoc ? `<div class="gb-profile-about-item"><strong>Location:</strong> ${escapeHtml(aboutLoc)}</div>` : ''}
+            ${(!aboutBio && !aboutWork && !aboutEdu && !aboutLoc) ? `<div class="gb-profile-meta">No extra about info shared.</div>` : ''}
+          </div>
+
+          <div class="gb-profile-section">
+            <div class="gb-profile-section-title">Friends (${friendEmails.length})</div>
+            ${friendsSectionHtml}
+          </div>
+
+          <div class="gb-profile-section">
+            <div class="gb-profile-section-title">Posts (${userPosts.length})</div>
+            ${postsSectionHtml}
+          </div>
+        `;
+
+        gbUserProfileModalEl.classList.add('is-open');
+      }
+
+      if (gbReactorsListEl) {
+        gbReactorsListEl.addEventListener('click', e => {
+          const row = e.target.closest('.gb-reactor-profile-trigger');
+          if (!row) return;
+          const rEmail = row.getAttribute('data-reactor-email') || '';
+          const rName = row.getAttribute('data-reactor-name') || '';
+          closeGbReactorsModal();
+          openPrivacyFilteredProfileModal(rEmail, rName);
+        });
+      }
+
+      if (gbUserProfileBodyEl) {
+        gbUserProfileBodyEl.addEventListener('click', e => {
+          const btn = e.target.closest('.gb-open-another-profile-btn');
+          if (!btn) return;
+          const nextEmail = btn.getAttribute('data-next-email') || '';
+          const nextName = btn.getAttribute('data-next-name') || '';
+          openPrivacyFilteredProfileModal(nextEmail, nextName);
+        });
+      }
+
+      function renderCommentNodes(commentsList, scopedKey, postId, depth = 0) {
+        if (!Array.isArray(commentsList) || !commentsList.length) return '';
+        return commentsList.map(c => {
+          const cInfo = resolveUserPhotoAndName(c.authorEmail, c.author);
+          const repliesHtml = renderCommentNodes(c.replies || [], scopedKey, postId, depth + 1);
+          return `
+            <div class="gb-comment-item ${depth > 0 ? 'gb-comment-reply-indent' : ''}">
+              <div style="display:flex;align-items:flex-start;gap:7px;">
+                ${getEntityCircleHtml(cInfo.name, cInfo.photo, 26, 9)}
+                <div style="flex:1;min-width:0;">
+                  <strong style="font-size:12px;display:block;">${escapeHtml(cInfo.name)}</strong>
+                  <div style="font-size:12px;margin-top:2px;word-break:break-word;">${escapeHtml(c.text || '')}</div>
+                  <div class="gb-comment-actions-row">
+                    <button type="button" data-post-id="${escapeHtml(postId)}" data-scoped-key="${escapeHtml(scopedKey)}" data-comment-id="${escapeHtml(c.id)}" data-comment-author="${escapeHtml(cInfo.name)}" class="reply-comment-trigger-btn gb-comment-reply-btn">Reply</button>
+                  </div>
+                </div>
+              </div>
+              ${repliesHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSinglePostCard(post, viewPrefix = 'feed') {
+        const postIdStr = String(post.id);
+        const scopedKey = `${viewPrefix}-${postIdStr}`;
         const me = ensureActiveAccountEmail();
-        const authorInfo = resolveUserPhotoAndName(post.author_email, post.author);
-        const linkedPage = post.pageId ? pages.find(pg => String(pg.id) === String(post.pageId)) : null;
-        const displayAuthorName = linkedPage ? linkedPage.name : (post.isPageOrGroupPost && post.pageId ? post.author : authorInfo.name);
-        const displayAvatar = linkedPage
-          ? (linkedPage.avatarPhoto || post.author_avatar || '')
-          : (post.author_avatar || authorInfo.photo || '');
-        const isOwner = normalizeEmail(post.author_email) === me;
+
+        const isPagePost = Boolean(post.pageId);
+        const isGroupPost = Boolean(post.groupId);
+        const linkedPage = isPagePost ? pages.find(p => String(p.id) === String(post.pageId)) : null;
+        const linkedGroup = isGroupPost ? groups.find(g => String(g.id) === String(post.groupId)) : null;
+
+        const resolvedAuthor = resolveUserPhotoAndName(post.author_email, post.author || 'GREAT BOOK Member');
+        const displayName = isPagePost
+          ? (linkedPage ? linkedPage.name : (post.author || 'Page'))
+          : (post.author || resolvedAuthor.name || 'GREAT BOOK Member');
+        const displayAvatar = isPagePost
+          ? ((linkedPage && linkedPage.avatarPhoto) || post.author_avatar || '')
+          : (resolvedAuthor.photo || post.author_avatar || '');
+
+        const subBadgeText = isGroupPost && linkedGroup
+          ? `${resolvedAuthor.name} → ${linkedGroup.name}`
+          : isPagePost && linkedPage
+            ? `${linkedPage.category} • Page`
+            : (post.sourceLabel && post.sourceLabel !== 'Home Feed' ? post.sourceLabel : '');
 
         const reactions = Array.isArray(post.reactions) ? post.reactions : [];
         const myReactionObj = reactions.find(r => normalizeEmail(r.userEmail) === me);
         const myEmoji = myReactionObj ? myReactionObj.emoji : '';
-        const isPopped = poppedReactionPostId === String(post.id);
 
-        const uniqueEmojis = Array.from(new Set(reactions.map(r => r.emoji))).slice(0, 3);
-        const comments = Array.isArray(post.comments) ? post.comments : [];
-        const savedSet = new Set(currentUser.social.savedPosts || []);
-        const isSaved = savedSet.has(String(post.id));
+        const uniqueEmojis = Array.from(new Set(reactions.map(r => r.emoji).filter(Boolean)));
+        const summaryEmojis = uniqueEmojis.slice(0, 3);
+        const popClass = poppedReactionPostId === postIdStr ? 'is-popping' : '';
 
-        const hasMedia = Array.isArray(post.media) && post.media.length > 0;
-        const useStyledBanner = !hasMedia && (post.bgColor && post.bgColor !== '#ffffff' || Number(post.fontSizePx) > 18);
+        const commentsList = Array.isArray(post.comments) ? post.comments : [];
+        const totalCommentsCount = (function countAll(list) {
+          return list.reduce((acc, item) => acc + 1 + countAll(item.replies || []), 0);
+        })(commentsList);
+
+        const mediaHtml = Array.isArray(post.media) && post.media.length
+          ? `<div class="gb-post-media-grid">${post.media.map(m => {
+            if (!m || !m.url) return '';
+            if (m.type === 'video') {
+              return `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-post-media-video lightbox-trigger-media" data-media-type="video" data-media-url="${escapeHtml(m.url)}"></video>`;
+            }
+            return `<img src="${escapeHtml(m.url)}" alt="Post photo" class="gb-post-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" />`;
+          }).join('')}</div>`
+          : '';
+
+        const isThreeDotsOpen = openThreeDotsPostKey === scopedKey;
+        const isTrayOpen = openTrayPostKey === scopedKey;
+        const isAllEmojisOpen = openAllEmojisPostKey === scopedKey;
+        const isCommentsOpen = openCommentBoxPostKey === scopedKey;
 
         return `
-          <article class="gb-sketch-post-card ${escapeHtml(post.frameClass || 'gb-frame-none')}" data-post-id="${escapeHtml(post.id)}" data-post-key="${escapeHtml(postKey)}">
-            <div class="gb-sketch-post-top">
-              <div class="${post.pageId ? '' : 'open-user-profile-link'}" data-user-email="${escapeHtml(post.author_email)}" style="display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer;">
-                ${getEntityCircleHtml(displayAuthorName, displayAvatar, 38, 13)}
-                <div style="min-width:0;">
-                  <strong style="font-size:14px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(displayAuthorName)}</strong>
-                  <span style="font-size:11px;color:var(--gb-text-muted);">${escapeHtml(post.sourceLabel || 'Home Feed')} • ${escapeHtml(post.privacy || 'public')}</span>
-                </div>
-              </div>
-
-              <div class="gb-post-more-wrap">
-                <button type="button" data-post-key="${escapeHtml(postKey)}" class="toggle-three-dots-btn gb-three-dots-btn" title="More options">•••</button>
-                ${openThreeDotsPostKey === postKey ? `
-                  <div class="gb-three-dots-menu">
-                    <button type="button" data-menu-action="save" data-post-id="${escapeHtml(post.id)}" class="post-menu-action-btn gb-three-dots-item"><span>${isSaved ? 'Unsave Post' : 'Save Post'}</span><span>🔖</span></button>
-                    ${isOwner ? `<button type="button" data-menu-action="edit" data-post-id="${escapeHtml(post.id)}" class="post-menu-action-btn gb-three-dots-item"><span>Edit Post</span><span>✏️</span></button>` : ''}
-                    <button type="button" data-menu-action="hide" data-post-id="${escapeHtml(post.id)}" class="post-menu-action-btn gb-three-dots-item"><span>Hide Post</span><span>🙈</span></button>
-                    <button type="button" data-menu-action="report" data-post-id="${escapeHtml(post.id)}" class="post-menu-action-btn gb-three-dots-item is-danger"><span>Report Post</span><span>🚩</span></button>
-                    ${isOwner ? `<button type="button" data-menu-action="delete" data-post-id="${escapeHtml(post.id)}" class="post-menu-action-btn gb-three-dots-item is-danger"><span>Delete Post</span><span>🗑️</span></button>` : ''}
+          <article class="gb-post-card ${escapeHtml(post.frameClass || 'gb-frame-none')}" data-post-id="${escapeHtml(postIdStr)}" data-scoped-key="${escapeHtml(scopedKey)}">
+            <div class="gb-post-header">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+                ${getEntityCircleHtml(displayName, displayAvatar, 40, 13)}
+                <div style="min-width:0;flex:1;">
+                  <strong style="font-size:14px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(displayName)}</strong>
+                  <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gb-text-muted);flex-wrap:wrap;">
+                    ${subBadgeText ? `<span>${escapeHtml(subBadgeText)}</span>` : ''}
+                    <span>${escapeHtml(post.privacy || 'public')}</span>
+                    ${post.sharedFrom ? `<span>• Shared from ${escapeHtml(post.sharedFrom)}</span>` : ''}
                   </div>
-                ` : ''}
+                </div>
+              </div>
+
+              <div style="position:relative;">
+                <button type="button" data-scoped-key="${escapeHtml(scopedKey)}" class="post-three-dots-btn gb-three-dots-btn" title="Post options">•••</button>
+                <div class="${isThreeDotsOpen ? '' : 'hidden'} gb-three-dots-menu">
+                  <button type="button" data-post-id="${escapeHtml(postIdStr)}" class="menu-edit-post-btn gb-three-dots-item">✏️ Edit Post</button>
+                  <button type="button" data-post-id="${escapeHtml(postIdStr)}" class="menu-delete-post-btn gb-three-dots-item is-danger">🗑️ Delete Post</button>
+                  <button type="button" data-post-id="${escapeHtml(postIdStr)}" class="menu-report-post-btn gb-three-dots-item">🚩 Report Post</button>
+                </div>
               </div>
             </div>
 
-            ${post.sharedFrom ? `
-              <div style="font-size:11px;color:var(--gb-primary-dark);font-weight:700;background:#f0fdfa;padding:5px 8px;border-radius:7px;">
-                Shared from ${escapeHtml(post.sharedFrom)}
+            ${post.body ? `
+              <div class="gb-post-body-styled" style="background-color:${escapeHtml(post.bgColor || '#ffffff')};color:${escapeHtml(post.textColor || '#050505')};font-size:${Number(post.fontSizePx) || 18}px;font-weight:${post.bold ? '800' : '500'};">
+                ${escapeHtml(post.body)}
               </div>
             ` : ''}
 
-            ${post.body ? (
-              useStyledBanner
-                ? `<div class="gb-full-styled-post-banner" style="background-color:${escapeHtml(post.bgColor || '#ffffff')};color:${escapeHtml(post.textColor || '#050505')};font-size:${Number(post.fontSizePx) || 18}px;font-weight:${post.bold ? '800' : '600'};">${escapeHtml(post.body)}</div>`
-                : `<div style="font-size:${Number(post.fontSizePx) || 15}px;color:${escapeHtml(post.textColor || '#050505')};font-weight:${post.bold ? '800' : '400'};line-height:1.48;white-space:pre-line;word-break:break-word;">${escapeHtml(post.body)}</div>`
-            ) : ''}
+            ${mediaHtml}
 
-            ${hasMedia ? `
-              <div class="gb-media-stack">
-                ${post.media.map(m => m.type === 'video'
-                  ? `<video src="${escapeHtml(m.url)}" controls playsinline class="gb-full-media-video"></video>`
-                  : `<img src="${escapeHtml(m.url)}" alt="Post media" class="gb-full-media-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.url)}" />`
-                ).join('')}
-              </div>
-            ` : ''}
-
-            <div class="gb-post-like-share-row">
-              ${openTrayPostKey === postKey ? `
-                <div class="gb-reaction-tray">
-                  ${LIKE_TRAY_EMOJIS.map(em => `<button type="button" data-post-id="${escapeHtml(post.id)}" data-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-tray-emoji-btn">${escapeHtml(em)}</button>`).join('')}
-                  <button type="button" data-post-key="${escapeHtml(postKey)}" class="open-all-emojis-btn gb-tray-emoji-btn" style="font-size:15px;font-weight:900;">+</button>
-                </div>
-              ` : ''}
-
-              ${openAllEmojisPostKey === postKey ? `
-                <div class="gb-all-emojis-picker">
-                  ${ALL_REACTION_EMOJIS.map(em => `<button type="button" data-post-id="${escapeHtml(post.id)}" data-emoji="${escapeHtml(em)}" class="tray-pick-emoji-btn gb-all-emoji-choice-btn">${escapeHtml(em)}</button>`).join('')}
-                </div>
-              ` : ''}
-
-              <div class="gb-white-strip-right-group">
-                <div class="gb-like-wrap">
-                  <button type="button" data-post-id="${escapeHtml(post.id)}" data-post-key="${escapeHtml(postKey)}" class="post-like-btn gb-white-strip-item-btn ${myEmoji ? 'is-active-reaction' : ''}">
-                    <span class="gb-white-strip-icon ${isPopped ? 'gb-emoji-big-pop' : ''}">${escapeHtml(myEmoji || '👍')}</span>
-                    <span>${myEmoji ? 'Reacted' : 'Like'}</span>
-                  </button>
-                  ${reactions.length ? `
-                    <button type="button" data-post-id="${escapeHtml(post.id)}" class="open-reactors-list-btn gb-white-strip-corner-thumb" title="See who reacted">
-                      <span>${uniqueEmojis.join('')}</span>
-                      <span class="gb-vivid-teal-badge">${reactions.length}</span>
-                    </button>
-                  ` : ''}
-                </div>
-
-                <button type="button" data-post-key="${escapeHtml(postKey)}" class="toggle-comment-box-btn gb-white-strip-item-btn">
-                  <span>💬</span>
-                  <span>Comment${comments.length ? ` (${comments.length})` : ''}</span>
+            <div class="gb-post-stats-row">
+              <button type="button" data-post-id="${escapeHtml(postIdStr)}" class="open-reactors-list-btn gb-reaction-summary-btn">
+                <span>${summaryEmojis.map(em => `<span class="gb-reaction-summary-pill">${escapeHtml(em)}</span>`).join('')}</span>
+                <span>${reactions.length ? reactions.length : ''}</span>
+              </button>
+              <div style="display:flex;gap:10px;">
+                <button type="button" data-post-id="${escapeHtml(postIdStr)}" data-scoped-key="${escapeHtml(scopedKey)}" class="toggle-comment-box-btn" style="background:none;border:none;color:inherit;font-size:12px;font-weight:700;cursor:pointer;">
+                  ${totalCommentsCount} comment${totalCommentsCount === 1 ? '' : 's'}
                 </button>
-
-                <button type="button" data-post-id="${escapeHtml(post.id)}" class="open-share-modal-btn gb-white-strip-item-btn">
-                  <span>↗️</span>
-                  <span>Share${post.sharesCount ? ` (${post.sharesCount})` : ''}</span>
-                </button>
+                <span>${Number(post.sharesCount || 0)} share${Number(post.sharesCount || 0) === 1 ? '' : 's'}</span>
               </div>
             </div>
 
-            ${openCommentBoxPostKey === postKey ? `
-              <div class="gb-comment-thread-box">
-                ${comments.map(c => {
-                  const cInfo = resolveUserPhotoAndName(c.author_email, c.author);
-                  const replies = Array.isArray(c.replies) ? c.replies : [];
-                  return `
-                    <div class="gb-comment-item">
-                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
-                        ${getEntityCircleHtml(cInfo.name, c.author_avatar || cInfo.photo, 24, 9)}
-                        <strong style="font-size:12px;">${escapeHtml(cInfo.name)}</strong>
-                        <span style="font-size:10px;color:var(--gb-text-muted);">${escapeHtml(c.time || '')}</span>
-                      </div>
-                      <div style="font-size:13px;word-break:break-word;">${escapeHtml(c.text)}</div>
-                      <div class="gb-comment-actions-row">
-                        <button type="button" data-comment-id="${escapeHtml(c.id)}" class="reply-to-comment-btn gb-small-reply-link-btn">Reply</button>
-                      </div>
-                      ${replies.map(rp => `
-                        <div class="gb-reply-item">
-                          <strong>${escapeHtml(rp.author)}</strong>: ${escapeHtml(rp.text)}
-                        </div>
-                      `).join('')}
-                    </div>
-                  `;
-                }).join('')}
-
-                <div style="display:flex;gap:6px;align-items:center;">
-                  <input type="text" data-post-id="${escapeHtml(post.id)}" placeholder="${activeReplyTargetCommentId ? 'Write a reply...' : 'Write a comment...'}" class="post-comment-input gb-input" style="padding:7px 10px;font-size:13px;" />
-                  <button type="button" data-post-id="${escapeHtml(post.id)}" class="submit-post-comment-btn gb-btn gb-btn-primary" style="padding:7px 12px;font-size:12px;">Post</button>
+            <div class="gb-post-actions-bar">
+              <div class="gb-like-action-wrap">
+                <div class="${isTrayOpen ? '' : 'hidden'} gb-emoji-quick-tray">
+                  ${LIKE_TRAY_EMOJIS.map(em => `
+                    <button type="button" data-post-id="${escapeHtml(postIdStr)}" data-emoji="${escapeHtml(em)}" class="pick-tray-emoji-btn gb-emoji-tray-btn">${escapeHtml(em)}</button>
+                  `).join('')}
+                  <button type="button" data-post-id="${escapeHtml(postIdStr)}" data-scoped-key="${escapeHtml(scopedKey)}" class="open-more-emojis-btn gb-emoji-more-btn" title="More emojis">+</button>
                 </div>
+
+                <div class="${isAllEmojisOpen ? '' : 'hidden'} gb-all-emojis-popover">
+                  ${ALL_REACTION_EMOJIS.map(em => `
+                    <button type="button" data-post-id="${escapeHtml(postIdStr)}" data-emoji="${escapeHtml(em)}" class="pick-all-emoji-btn gb-all-emoji-chip">${escapeHtml(em)}</button>
+                  `).join('')}
+                </div>
+
+                <button
+                  type="button"
+                  data-post-id="${escapeHtml(postIdStr)}"
+                  data-scoped-key="${escapeHtml(scopedKey)}"
+                  class="like-main-btn gb-post-action-btn ${myEmoji ? 'is-reacted ' + popClass : ''}"
+                >
+                  <span class="gb-like-btn-icon">${myEmoji ? escapeHtml(myEmoji) : '👍'}</span>
+                  <span>${myEmoji ? escapeHtml(myEmoji) : 'Like'}</span>
+                </button>
               </div>
-            ` : ''}
+
+              <button type="button" data-post-id="${escapeHtml(postIdStr)}" data-scoped-key="${escapeHtml(scopedKey)}" class="toggle-comment-box-btn gb-post-action-btn">
+                <span>💬</span>
+                <span>Comment</span>
+              </button>
+
+              <button type="button" data-post-id="${escapeHtml(postIdStr)}" class="share-post-trigger-btn gb-post-action-btn">
+                <span>↗</span>
+                <span>Share</span>
+              </button>
+            </div>
+
+            <div class="${isCommentsOpen ? '' : 'hidden'} gb-comments-drawer">
+              ${activeReplyTargetCommentId ? `
+                <div class="gb-reply-banner">
+                  <span>Replying to <strong>${escapeHtml(activeReplyTargetName || 'comment')}</strong></span>
+                  <button type="button" id="cancelReplyTargetBtn" class="gb-reply-cancel-btn" title="Cancel reply">✕</button>
+                </div>
+              ` : ''}
+              <div class="gb-comment-input-row">
+                <input type="text" placeholder="${activeReplyTargetCommentId ? `Write a reply to ${escapeHtml(activeReplyTargetName || 'comment')}...` : 'Write a comment...'}" class="gb-comment-input-field" />
+                <button type="button" data-post-id="${escapeHtml(postIdStr)}" data-scoped-key="${escapeHtml(scopedKey)}" class="submit-comment-btn gb-btn gb-btn-primary" style="padding:7px 12px;font-size:12px;">Send</button>
+              </div>
+              <div class="gb-comments-list">${renderCommentNodes(commentsList, scopedKey, postIdStr, 0)}</div>
+            </div>
           </article>
         `;
       }
 
-      document.addEventListener('pointerdown', e => {
-        const likeBtn = e.target.closest('.post-like-btn');
-        if (!likeBtn) return;
-        const pKey = likeBtn.getAttribute('data-post-key');
-        longPressFiredForKey = '';
-        if (longPressTimer) clearTimeout(longPressTimer);
-        longPressTimer = setTimeout(() => {
-          longPressFiredForKey = pKey;
-          openTrayPostKey = openTrayPostKey === pKey ? '' : pKey;
+      /* DELEGATED EVENT LISTENERS FOR POSTS, COMMENTS, EMOJIS, SHARE & LIGHTBOX */
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.gb-like-action-wrap') && !e.target.closest('.post-three-dots-btn') && !e.target.closest('.gb-three-dots-menu')) {
+          if (openThreeDotsPostKey || openTrayPostKey || openAllEmojisPostKey) {
+            openThreeDotsPostKey = '';
+            openTrayPostKey = '';
+            openAllEmojisPostKey = '';
+            refreshAllPostViews();
+          }
+        }
+
+        const dotsBtn = e.target.closest('.post-three-dots-btn');
+        if (dotsBtn) {
+          const sk = dotsBtn.getAttribute('data-scoped-key') || '';
+          openThreeDotsPostKey = openThreeDotsPostKey === sk ? '' : sk;
+          openTrayPostKey = '';
           openAllEmojisPostKey = '';
           refreshAllPostViews();
-        }, 420);
-      });
-
-      document.addEventListener('pointerup', () => {
-        if (longPressTimer) clearTimeout(longPressTimer);
-      });
-
-      document.addEventListener('click', e => {
-        const mediaEl = e.target.closest('.lightbox-trigger-media');
-        if (mediaEl && mediaEl.tagName === 'IMG') {
-          openMediaLightbox(mediaEl.getAttribute('data-media-type') || 'image', mediaEl.getAttribute('data-media-url') || '');
           return;
         }
 
-        const dotsBtn = e.target.closest('.toggle-three-dots-btn');
-        if (dotsBtn) {
-          const pKey = dotsBtn.getAttribute('data-post-key');
-          openThreeDotsPostKey = openThreeDotsPostKey === pKey ? '' : pKey;
+        const editBtn = e.target.closest('.menu-edit-post-btn');
+        if (editBtn) {
+          openThreeDotsPostKey = '';
+          openEditPostModalForId(editBtn.getAttribute('data-post-id'));
+          return;
+        }
+
+        const delBtn = e.target.closest('.menu-delete-post-btn');
+        if (delBtn) {
+          openThreeDotsPostKey = '';
+          openDeleteConfirmModal('post', delBtn.getAttribute('data-post-id'), 'Delete Post?', 'This post is permanently saved unless you confirm delete here.');
+          return;
+        }
+
+        const repBtn = e.target.closest('.menu-report-post-btn');
+        if (repBtn) {
+          openThreeDotsPostKey = '';
+          openReportModalForPost(repBtn.getAttribute('data-post-id'));
+          return;
+        }
+
+        const trayEmojiBtn = e.target.closest('.pick-tray-emoji-btn');
+        if (trayEmojiBtn) {
+          applyPostReaction(trayEmojiBtn.getAttribute('data-post-id'), trayEmojiBtn.getAttribute('data-emoji'));
+          return;
+        }
+
+        const moreEmojisBtn = e.target.closest('.open-more-emojis-btn');
+        if (moreEmojisBtn) {
+          const sk = moreEmojisBtn.getAttribute('data-scoped-key') || '';
+          openTrayPostKey = '';
+          openAllEmojisPostKey = openAllEmojisPostKey === sk ? '' : sk;
           refreshAllPostViews();
           return;
         }
 
-        const menuBtn = e.target.closest('.post-menu-action-btn');
-        if (menuBtn) {
-          const action = menuBtn.getAttribute('data-menu-action');
-          const pId = menuBtn.getAttribute('data-post-id');
-          openThreeDotsPostKey = '';
-
-          if (action === 'save') {
-            const set = new Set(currentUser.social.savedPosts || []);
-            if (set.has(String(pId))) set.delete(String(pId));
-            else set.add(String(pId));
-            currentUser.social.savedPosts = Array.from(set);
-            persistAccount();
-            refreshAllPostViews();
-            showNotice('Saved Posts Updated', set.has(String(pId)) ? 'Post saved.' : 'Post removed from saved.', 3000, 'success');
-          } else if (action === 'edit') {
-            openEditPostModalForId(pId);
-          } else if (action === 'hide') {
-            const h = new Set(currentUser.social.hiddenPosts || []);
-            h.add(String(pId));
-            currentUser.social.hiddenPosts = Array.from(h);
-            persistAccount();
-            refreshAllPostViews();
-          } else if (action === 'report') {
-            openReportModalForPost(pId);
-          } else if (action === 'delete') {
-            openDeleteConfirmModal('post', pId, 'Delete Post?', 'This post will be permanently deleted.');
-          }
+        const allEmojiBtn = e.target.closest('.pick-all-emoji-btn');
+        if (allEmojiBtn) {
+          applyPostReaction(allEmojiBtn.getAttribute('data-post-id'), allEmojiBtn.getAttribute('data-emoji'));
           return;
         }
 
-        const likeBtn = e.target.closest('.post-like-btn');
+        const likeBtn = e.target.closest('.like-main-btn');
         if (likeBtn) {
-          const pKey = likeBtn.getAttribute('data-post-key');
-          if (longPressFiredForKey === pKey) {
+          const postId = likeBtn.getAttribute('data-post-id');
+          const sk = likeBtn.getAttribute('data-scoped-key') || '';
+          if (longPressFiredForKey === sk) {
             longPressFiredForKey = '';
             return;
           }
-          const pId = likeBtn.getAttribute('data-post-id');
-          applyPostReaction(pId, '👍');
-          return;
-        }
-
-        const trayEmojiBtn = e.target.closest('.tray-pick-emoji-btn');
-        if (trayEmojiBtn) {
-          applyPostReaction(trayEmojiBtn.getAttribute('data-post-id'), trayEmojiBtn.getAttribute('data-emoji') || '👍');
-          return;
-        }
-
-        const allEmojisBtn = e.target.closest('.open-all-emojis-btn');
-        if (allEmojisBtn) {
-          const pKey = allEmojisBtn.getAttribute('data-post-key');
-          openTrayPostKey = '';
-          openAllEmojisPostKey = openAllEmojisPostKey === pKey ? '' : pKey;
-          refreshAllPostViews();
+          const post = findPostLikeEntryById(postId);
+          const me = ensureActiveAccountEmail();
+          const currentReact = post && Array.isArray(post.reactions)
+            ? post.reactions.find(r => normalizeEmail(r.userEmail) === me)
+            : null;
+          applyPostReaction(postId, currentReact ? currentReact.emoji : '👍');
           return;
         }
 
         const reactorsBtn = e.target.closest('.open-reactors-list-btn');
         if (reactorsBtn) {
-          const pId = reactorsBtn.getAttribute('data-post-id');
-          if (typeof window.openReactorsModal === 'function') {
-            window.openReactorsModal(pId);
-          }
+          const postId = reactorsBtn.getAttribute('data-post-id');
+          openPeopleWhoReactedModal(postId, 'all');
           return;
         }
 
-        const commentToggleBtn = e.target.closest('.toggle-comment-box-btn');
-        if (commentToggleBtn) {
-          const pKey = commentToggleBtn.getAttribute('data-post-key');
-          openCommentBoxPostKey = openCommentBoxPostKey === pKey ? '' : pKey;
+        const cmtToggle = e.target.closest('.toggle-comment-box-btn');
+        if (cmtToggle) {
+          const sk = cmtToggle.getAttribute('data-scoped-key') || '';
+          openCommentBoxPostKey = openCommentBoxPostKey === sk ? '' : sk;
           activeReplyTargetCommentId = null;
+          activeReplyTargetName = '';
           refreshAllPostViews();
           return;
         }
 
-        const replyBtn = e.target.closest('.reply-to-comment-btn');
+        const cancelReplyBtn = e.target.closest('#cancelReplyTargetBtn');
+        if (cancelReplyBtn) {
+          activeReplyTargetCommentId = null;
+          activeReplyTargetName = '';
+          refreshAllPostViews();
+          return;
+        }
+
+        const replyBtn = e.target.closest('.reply-comment-trigger-btn');
         if (replyBtn) {
+          const sk = replyBtn.getAttribute('data-scoped-key') || '';
+          openCommentBoxPostKey = sk;
           activeReplyTargetCommentId = replyBtn.getAttribute('data-comment-id');
+          activeReplyTargetName = replyBtn.getAttribute('data-comment-author') || 'comment';
           refreshAllPostViews();
+          const drawer = document.querySelector(`[data-scoped-key="${CSS.escape(sk)}"] .gb-comment-input-field`);
+          if (drawer) drawer.focus();
           return;
         }
 
-        const submitCommentBtn = e.target.closest('.submit-post-comment-btn');
-        if (submitCommentBtn) {
-          const pId = submitCommentBtn.getAttribute('data-post-id');
-          const card = submitCommentBtn.closest('.gb-sketch-post-card');
-          const inp = card ? card.querySelector('.post-comment-input') : null;
+        const sendCmtBtn = e.target.closest('.submit-comment-btn');
+        if (sendCmtBtn) {
+          const postId = sendCmtBtn.getAttribute('data-post-id');
+          const sk = sendCmtBtn.getAttribute('data-scoped-key') || '';
+          const card = sendCmtBtn.closest('.gb-post-card');
+          const inp = card ? card.querySelector('.gb-comment-input-field') : null;
           const text = inp ? inp.value.trim() : '';
           if (!text) return;
 
           const policyCheck = checkContentPolicyCompliance(text);
           if (!policyCheck.allowed) {
-            showNotice('Policy Restriction', policyCheck.reason, 5500, 'error');
+            showNotice('Policy Restriction', policyCheck.reason, 5000, 'error');
             return;
           }
 
-          mutatePostEverywhere(pId, post => {
+          const me = ensureActiveAccountEmail();
+          const newComment = {
+            id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            author: currentUser.name || me || 'Member',
+            authorEmail: me,
+            text,
+            replies: []
+          };
+
+          const replyTargetId = activeReplyTargetCommentId;
+          mutatePostEverywhere(postId, post => {
             const list = Array.isArray(post.comments) ? post.comments.slice() : [];
-            if (activeReplyTargetCommentId) {
-              const target = list.find(c => String(c.id) === String(activeReplyTargetCommentId));
-              if (target) {
-                target.replies = Array.isArray(target.replies) ? target.replies : [];
-                target.replies.push({
-                  id: 'rep-' + Date.now(),
-                  author: currentUser.name || 'Member',
-                  text
-                });
-              }
-            } else {
-              list.push({
-                id: 'cmt-' + Date.now(),
-                author: currentUser.name || 'Member',
-                author_email: ensureActiveAccountEmail(),
-                author_avatar: currentUser.avatarPhoto || '',
-                text,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                replies: []
+            if (replyTargetId) {
+              const attachReply = arr => arr.map(item => {
+                if (String(item.id) === String(replyTargetId)) {
+                  return { ...item, replies: [...(item.replies || []), newComment] };
+                }
+                if (Array.isArray(item.replies) && item.replies.length) {
+                  return { ...item, replies: attachReply(item.replies) };
+                }
+                return item;
               });
+              return { ...post, comments: attachReply(list) };
             }
+            list.push(newComment);
             return { ...post, comments: list };
           });
+
+          openCommentBoxPostKey = sk;
           activeReplyTargetCommentId = null;
+          activeReplyTargetName = '';
           refreshAllPostViews();
           return;
         }
 
-        const shareBtn = e.target.closest('.open-share-modal-btn');
+        const shareBtn = e.target.closest('.share-post-trigger-btn');
         if (shareBtn) {
           pendingSharePostId = shareBtn.getAttribute('data-post-id');
-          document.querySelectorAll('.existing-share-radio').forEach(r => { r.checked = false; });
           document.getElementById('shareAudienceModal').classList.remove('hidden');
           return;
         }
 
-        if (!e.target.closest('.gb-post-more-wrap') && openThreeDotsPostKey) {
-          openThreeDotsPostKey = '';
-          refreshAllPostViews();
+        const mediaLight = e.target.closest('.lightbox-trigger-media');
+        if (mediaLight && mediaLight.tagName === 'IMG') {
+          openMediaLightbox(mediaLight.getAttribute('data-media-type') || 'image', mediaLight.getAttribute('data-media-url') || '');
         }
+      });
+
+      document.addEventListener('pointerdown', e => {
+        const likeBtn = e.target.closest('.like-main-btn');
+        if (!likeBtn) return;
+        const sk = likeBtn.getAttribute('data-scoped-key') || '';
+        longPressFiredForKey = '';
+        if (longPressTimer) clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          longPressFiredForKey = sk;
+          openTrayPostKey = openTrayPostKey === sk ? '' : sk;
+          openAllEmojisPostKey = '';
+          refreshAllPostViews();
+        }, 420);
+      });
+
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(evName => {
+        document.addEventListener(evName, () => {
+          if (longPressTimer) {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+          }
+        });
       });
 
       document.getElementById('cancelShareAudienceBtn').addEventListener('click', () => {
@@ -7167,99 +7572,398 @@
 
       document.querySelectorAll('.existing-share-radio').forEach(radio => {
         radio.addEventListener('change', () => {
-          if (!pendingSharePostId) return;
-          const audience = radio.value || 'public';
-          const orig = findPostLikeEntryById(pendingSharePostId);
-          if (orig) {
-            mutatePostEverywhere(pendingSharePostId, p => ({ ...p, sharesCount: (Number(p.sharesCount) || 0) + 1 }));
+          if (!pendingSharePostId || !radio.checked) return;
+          const chosenAudience = radio.value || 'public';
+          const sourcePost = findPostLikeEntryById(pendingSharePostId);
+          if (sourcePost) {
+            mutatePostEverywhere(pendingSharePostId, p => ({ ...p, sharesCount: Number(p.sharesCount || 0) + 1 }));
             publishToHomeFeedAndProfile({
               authorName: currentUser.name,
               authorEmail: ensureActiveAccountEmail(),
               authorAvatar: currentUser.avatarPhoto || '',
-              sourceLabel: 'Shared Post',
-              sharedFrom: orig.author || 'GREAT BOOK Member',
-              body: orig.body || '',
-              media: orig.media || [],
-              privacy: audience,
-              bgColor: orig.bgColor || '#ffffff',
-              textColor: orig.textColor || '#050505',
-              fontSizePx: orig.fontSizePx || 18,
-              bold: orig.bold || false,
-              frameClass: orig.frameClass || 'gb-frame-none'
+              sourceLabel: 'Home Feed',
+              sharedFrom: sourcePost.author || 'GREAT BOOK',
+              body: sourcePost.body || '',
+              media: Array.isArray(sourcePost.media) ? sourcePost.media.slice() : [],
+              privacy: chosenAudience,
+              bgColor: sourcePost.bgColor || '#ffffff',
+              textColor: sourcePost.textColor || '#050505',
+              fontSizePx: sourcePost.fontSizePx || 18,
+              bold: Boolean(sourcePost.bold),
+              frameClass: sourcePost.frameClass || 'gb-frame-none'
             });
-            showNotice('Post Shared', `Shared to your feed (${audience}).`, 3500, 'success');
+            showNotice('Post Shared', `Shared to ${chosenAudience} audience.`, 3500, 'success');
           }
+          radio.checked = false;
           pendingSharePostId = null;
           document.getElementById('shareAudienceModal').classList.add('hidden');
         });
       });
 
-      /* RENDER HOME FEED, REELS & PROFILE */
+      /* RENDER FEEDS, REELS & PROFILE */
       function renderGreatReels() {
         const sec = document.getElementById('greatReelsFeedSection');
         const row = document.getElementById('greatReelsRow');
         if (!sec || !row) return;
         if (!greatReels.length) {
           sec.classList.add('hidden');
+          row.innerHTML = '';
           return;
         }
         sec.classList.remove('hidden');
-        row.innerHTML = greatReels.slice(0, 12).map(r => `
-          <div class="gb-reel-card">
-            <video src="${escapeHtml(r.url)}" controls playsinline class="gb-reel-video"></video>
-            <div class="gb-reel-meta">
-              <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.author || 'Member')}</strong>
-              <span style="color:var(--gb-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.caption || 'Great Reel')}</span>
+        row.innerHTML = greatReels.map(r => {
+          const rInfo = resolveUserPhotoAndName(r.author_email, r.author || currentUser.name);
+          return `
+            <div class="gb-reel-card">
+              <video src="${escapeHtml(r.url)}" controls playsinline class="gb-reel-video"></video>
+              <div style="display:flex;align-items:center;gap:6px;">
+                ${getEntityCircleHtml(rInfo.name, r.author_avatar || rInfo.photo, 24, 9)}
+                <strong style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(rInfo.name)}</strong>
+              </div>
+              ${r.caption ? `<div style="font-size:11px;color:var(--gb-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.caption)}</div>` : ''}
             </div>
+          `;
+        }).join('');
+      }
+
+      function renderHomeFeedStream() {
+        const stream = document.getElementById('homeFeedStream');
+        if (!stream) return;
+        const hiddenSet = new Set(currentUser.social.hiddenPosts || []);
+        const visiblePosts = posts.filter(p => p && !hiddenSet.has(String(p.id)));
+        if (!visiblePosts.length) {
+          stream.innerHTML = `<div class="gb-card" style="text-align:center;color:var(--gb-text-muted);font-size:13px;">No posts yet. Tap "Create your post" above to publish your first post!</div>`;
+          return;
+        }
+        stream.innerHTML = visiblePosts.map(p => renderSinglePostCard(p, 'feed')).join('');
+      }
+
+      /* PROFILE TABS (POSTS / ABOUT / FRIENDS) + ABOUT EDIT + SEE ALL FRIENDS MODAL */
+      let activeProfileSubtab = 'posts';
+      let isEditingProfileAbout = false;
+
+      function switchProfileSubtab(tabName) {
+        activeProfileSubtab = (tabName === 'about' || tabName === 'friends') ? tabName : 'posts';
+
+        document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-ptab') === activeProfileSubtab;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        const postsPanel = document.getElementById('gbProfilePanelPosts');
+        const aboutPanel = document.getElementById('gbProfilePanelAbout');
+        const friendsPanel = document.getElementById('gbProfilePanelFriends');
+
+        if (postsPanel) postsPanel.classList.toggle('hidden', activeProfileSubtab !== 'posts');
+        if (aboutPanel) aboutPanel.classList.toggle('hidden', activeProfileSubtab !== 'about');
+        if (friendsPanel) friendsPanel.classList.toggle('hidden', activeProfileSubtab !== 'friends');
+
+        if (activeProfileSubtab === 'about') renderProfileAboutTab();
+        if (activeProfileSubtab === 'friends') renderProfileFriendsGrid();
+      }
+
+      document.getElementById('gbProfileTabsBar')?.addEventListener('click', e => {
+        const btn = e.target.closest('.gb-ptab-btn');
+        if (!btn) return;
+        switchProfileSubtab(btn.getAttribute('data-ptab'));
+      });
+
+      function getDisplayedProfileUser() {
+        const me = ensureActiveAccountEmail();
+        accountsRegistry = loadAccountsRegistry();
+        if (viewedProfileEmail && normalizeEmail(viewedProfileEmail) !== me) {
+          const vEm = normalizeEmail(viewedProfileEmail);
+          return accountsRegistry[vEm] ? makeUserRecord(accountsRegistry[vEm]) : makeUserRecord({ email: vEm, name: vEm });
+        }
+        return makeUserRecord(currentUser);
+      }
+
+      function renderProfileAboutTab() {
+        const targetUser = getDisplayedProfileUser();
+        const me = ensureActiveAccountEmail();
+        const isOwnProfile = normalizeEmail(targetUser.email) === me;
+
+        const readView = document.getElementById('gbAboutReadView');
+        const editForm = document.getElementById('gbAboutEditForm');
+        const editBtn = document.getElementById('gbAboutEditToggleBtn');
+
+        if (editBtn) {
+          editBtn.classList.toggle('hidden', !isOwnProfile || isEditingProfileAbout);
+        }
+
+        if (editForm) {
+          editForm.classList.toggle('hidden', !isOwnProfile || !isEditingProfileAbout);
+        }
+
+        if (readView) {
+          readView.classList.toggle('hidden', isOwnProfile && isEditingProfileAbout);
+          const rows = [
+            { label: 'Bio', val: targetUser.bio },
+            { label: 'Work', val: targetUser.work },
+            { label: 'Education', val: targetUser.education },
+            { label: 'Location', val: targetUser.location },
+            { label: 'Relationship', val: targetUser.relationship },
+            { label: 'Gender', val: targetUser.gender },
+            { label: 'Email', val: targetUser.email }
+          ].filter(r => r.val && String(r.val).trim());
+
+          readView.innerHTML = rows.length
+            ? rows.map(r => `
+                <div class="gb-about-row">
+                  <span class="gb-about-row-label">${escapeHtml(r.label)}</span>
+                  <span class="gb-about-row-value">${escapeHtml(r.val)}</span>
+                </div>
+              `).join('')
+            : `<div class="gb-about-empty">No about details added yet.${isOwnProfile ? ' Tap "Edit About" to add your bio, work, education, or location.' : ''}</div>`;
+        }
+
+        if (isOwnProfile && isEditingProfileAbout && editForm) {
+          document.getElementById('gbAboutInputBio').value = targetUser.bio || '';
+          document.getElementById('gbAboutInputWork').value = targetUser.work || '';
+          document.getElementById('gbAboutInputEducation').value = targetUser.education || '';
+          document.getElementById('gbAboutInputLocation').value = targetUser.location || '';
+          document.getElementById('gbAboutInputRelationship').value = targetUser.relationship || '';
+        }
+      }
+
+      document.getElementById('gbAboutEditToggleBtn')?.addEventListener('click', () => {
+        isEditingProfileAbout = true;
+        renderProfileAboutTab();
+      });
+
+      document.getElementById('gbAboutCancelBtn')?.addEventListener('click', () => {
+        isEditingProfileAbout = false;
+        renderProfileAboutTab();
+      });
+
+      document.getElementById('gbAboutEditForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        currentUser.bio = document.getElementById('gbAboutInputBio').value.trim();
+        currentUser.work = document.getElementById('gbAboutInputWork').value.trim();
+        currentUser.education = document.getElementById('gbAboutInputEducation').value.trim();
+        currentUser.location = document.getElementById('gbAboutInputLocation').value.trim();
+        currentUser.relationship = document.getElementById('gbAboutInputRelationship').value.trim();
+        persistAccount();
+        isEditingProfileAbout = false;
+        updateHeaderAndProfileUI();
+        renderProfileAboutTab();
+        showNotice('About Saved', 'Your profile About details have been saved.', 3000, 'success');
+      });
+
+      function getFriendsForUser(userObj) {
+        const list = Array.isArray(userObj?.social?.friends) ? userObj.social.friends : [];
+        return list.map(em => resolveUserPhotoAndName(em, em));
+      }
+
+      function renderProfileFriendsGrid() {
+        const targetUser = getDisplayedProfileUser();
+        const viewerEm = ensureActiveAccountEmail();
+        const isOwn = normalizeEmail(targetUser.email) === viewerEm;
+        const privacyMode = targetUser.friendsListPrivacy || 'public';
+
+        const countSpan = document.getElementById('profileFriendsCountSpan');
+        const badgeSpan = document.getElementById('gbTabFriendsBadge');
+        const privTag = document.getElementById('profileFriendsPrivacyTag');
+        const gridEl = document.getElementById('profileFriendsListRow');
+        const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
+
+        const friends = getFriendsForUser(targetUser);
+        if (countSpan) countSpan.textContent = String(friends.length);
+        if (badgeSpan) badgeSpan.textContent = String(friends.length);
+        if (privTag) privTag.textContent = privacyMode;
+
+        const canView = isOwn || evaluateAudienceAccess(targetUser, viewerEm, privacyMode);
+        if (!gridEl) return;
+
+        if (!canView) {
+          if (seeAllBtn) seeAllBtn.classList.add('hidden');
+          gridEl.innerHTML = `<div class="gb-fb-friends-locked">🔒 Friends list is set to ${escapeHtml(privacyMode)}.</div>`;
+          return;
+        }
+
+        if (seeAllBtn) {
+          seeAllBtn.classList.toggle('hidden', friends.length === 0);
+        }
+
+        if (!friends.length) {
+          gridEl.innerHTML = `<div class="gb-fb-friends-empty">No friends yet. Connect with members in the Friends tab!</div>`;
+          return;
+        }
+
+        const previewFriends = friends.slice(0, 6);
+        gridEl.innerHTML = previewFriends.map(f => {
+          const hasPhoto = Boolean(f.photo && String(f.photo).trim());
+          const initials = makeFirstLastInitials(f.name || 'GB');
+          return `
+            <div class="gb-fb-friend-tile open-user-profile-link" data-user-email="${escapeHtml(f.email)}" title="${escapeHtml(f.name)}">
+              <div class="gb-fb-friend-tile-img">
+                ${hasPhoto
+                  ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
+                  : `<div class="gb-fb-friend-tile-initials">${escapeHtml(initials)}</div>`
+                }
+              </div>
+              <div class="gb-fb-friend-tile-name">${escapeHtml(f.name)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const allFriendsModalEl = document.getElementById('gbAllFriendsModal');
+      const allFriendsListEl = document.getElementById('gbAllFriendsModalList');
+      const allFriendsSearchEl = document.getElementById('gbAllFriendsSearchInput');
+
+      function renderAllFriendsModalRows(filterText = '') {
+        if (!allFriendsListEl) return;
+        const targetUser = getDisplayedProfileUser();
+        const q = String(filterText || '').trim().toLowerCase();
+        const allF = getFriendsForUser(targetUser);
+        const filtered = q ? allF.filter(f => f.name.toLowerCase().includes(q) || f.email.toLowerCase().includes(q)) : allF;
+
+        const titleEl = document.getElementById('gbAllFriendsModalTitle');
+        const subEl = document.getElementById('gbAllFriendsSubCount');
+        if (titleEl) titleEl.textContent = `${targetUser.name || 'Profile'}'s Friends`;
+        if (subEl) subEl.textContent = `${filtered.length} of ${allF.length} friend${allF.length === 1 ? '' : 's'}`;
+
+        if (!filtered.length) {
+          allFriendsListEl.innerHTML = `<div class="gb-fb-friends-empty">No matching friends found.</div>`;
+          return;
+        }
+
+        allFriendsListEl.innerHTML = filtered.map(f => `
+          <div class="gb-all-friends-row">
+            <div class="gb-all-friends-row-left open-user-profile-link" data-user-email="${escapeHtml(f.email)}">
+              ${getEntityCircleHtml(f.name, f.photo, 44, 14)}
+              <div>
+                <div class="gb-all-friends-row-name">${escapeHtml(f.name)}</div>
+                <div class="gb-all-friends-row-sub">GREAT BOOK Friend</div>
+              </div>
+            </div>
+            <button type="button" class="gb-btn gb-btn-soft open-chat-with-user-btn" data-user-email="${escapeHtml(f.email)}" style="padding:6px 12px;font-size:12px;">Message</button>
           </div>
         `).join('');
       }
 
-      function renderHomeFeed() {
-        const stream = document.getElementById('homeFeedStream');
-        if (!stream) return;
+      document.getElementById('gbSeeAllFriendsBtn')?.addEventListener('click', () => {
+        if (!allFriendsModalEl) return;
+        if (allFriendsSearchEl) allFriendsSearchEl.value = '';
+        renderAllFriendsModalRows('');
+        allFriendsModalEl.classList.remove('hidden');
+      });
+
+      document.getElementById('gbCloseAllFriendsBtn')?.addEventListener('click', () => {
+        allFriendsModalEl?.classList.add('hidden');
+      });
+
+      allFriendsModalEl?.addEventListener('click', e => {
+        if (e.target === allFriendsModalEl) allFriendsModalEl.classList.add('hidden');
+      });
+
+      allFriendsSearchEl?.addEventListener('input', e => {
+        renderAllFriendsModalRows(e.target.value);
+      });
+
+      function renderProfileView() {
         const me = ensureActiveAccountEmail();
+        accountsRegistry = loadAccountsRegistry();
+        const isViewingOther = Boolean(viewedProfileEmail && normalizeEmail(viewedProfileEmail) !== me);
+        const targetUser = isViewingOther
+          ? (accountsRegistry[normalizeEmail(viewedProfileEmail)] ? makeUserRecord(accountsRegistry[normalizeEmail(viewedProfileEmail)]) : makeUserRecord({ email: viewedProfileEmail, name: viewedProfileEmail }))
+          : currentUser;
+
+        const otherBanner = document.getElementById('viewingOtherProfileBanner');
+        if (otherBanner) {
+          otherBanner.classList.toggle('hidden', !isViewingOther);
+          if (isViewingOther) {
+            document.getElementById('viewingOtherProfileLabel').textContent = `Viewing ${targetUser.name}'s Profile`;
+          }
+        }
+
+        const coverBox = document.getElementById('fbProfileCover');
+        if (coverBox) {
+          coverBox.style.backgroundImage = targetUser.coverPhoto ? `url('${targetUser.coverPhoto}')` : '';
+        }
+
+        const avBox = document.getElementById('fbProfileAvatar');
+        if (avBox) {
+          avBox.innerHTML = targetUser.avatarPhoto
+            ? `<img src="${escapeHtml(targetUser.avatarPhoto)}" alt="${escapeHtml(targetUser.name)}" />`
+            : escapeHtml(makeFirstLastInitials(targetUser.name));
+        }
+
+        document.getElementById('fbProfileName').textContent = targetUser.name || 'GREAT BOOK Member';
+        const bioParts = [targetUser.bio, targetUser.work, targetUser.location].filter(Boolean);
+        document.getElementById('fbProfileBio').textContent = bioParts.join(' • ') || (targetUser.dob ? `Born ${targetUser.dob}` : '');
+
+        const lockBadge = document.getElementById('profileLockPillBadge');
+        if (lockBadge) lockBadge.classList.toggle('hidden', !targetUser.profileLocked);
+
+        const targetEm = normalizeEmail(targetUser.email);
         const hiddenSet = new Set(currentUser.social.hiddenPosts || []);
-        const friendsSet = new Set(currentUser.social.friends || []);
+        const userPosts = posts.filter(p =>
+          p &&
+          !hiddenSet.has(String(p.id)) &&
+          normalizeEmail(p.author_email) === targetEm
+        );
 
-        const visiblePosts = posts.filter(p => {
-          if (hiddenSet.has(String(p.id))) return false;
-          const authorEm = normalizeEmail(p.author_email);
-          if (authorEm === me) return true;
-          if (p.privacy === 'onlyme') return false;
-          if (p.privacy === 'friends' && !friendsSet.has(authorEm)) return false;
-          return true;
-        });
+        const postsList = document.getElementById('profilePostsList');
+        if (postsList) {
+          postsList.innerHTML = userPosts.length
+            ? userPosts.map(p => renderSinglePostCard(p, 'profile')).join('')
+            : `<div class="gb-card" style="text-align:center;color:var(--gb-text-muted);font-size:13px;">No posts on this profile yet.</div>`;
+        }
 
-        stream.innerHTML = visiblePosts.length
-          ? visiblePosts.map(p => renderSinglePostCard(p, 'home')).join('')
-          : `<div class="gb-card" style="text-align:center;color:var(--gb-text-muted);font-size:13px;padding:22px 14px;">Welcome to GREAT BOOK! Tap <strong>Create your post</strong> above to share your first post, photo, or video.</div>`;
+        renderProfileFriendsGrid();
+        renderProfileAboutTab();
       }
 
+      document.getElementById('backToMyProfileBtn').addEventListener('click', () => {
+        viewedProfileEmail = '';
+        isEditingProfileAbout = false;
+        renderProfileView();
+      });
+
+      function refreshAllPostViews() {
+        renderHomeFeedStream();
+        renderGreatReels();
+        renderProfileView();
+        if (activePageId) renderActivePageWorkspace();
+        if (activeGroupId) renderActiveGroupWorkspace();
+      }
+
+      /* HEADER & PROFILE UI SYNC */
       function updateHeaderAndProfileUI() {
-        const me = ensureActiveAccountEmail();
-        const myName = currentUser.name || 'GREAT BOOK Member';
-        const myAvatar = currentUser.avatarPhoto || '';
-        const myCover = currentUser.coverPhoto || '';
+        const displayName = currentUser.name || 'GREAT BOOK Member';
+        const initials = makeFirstLastInitials(displayName);
+        const avPhoto = currentUser.avatarPhoto || '';
+        const cvPhoto = currentUser.coverPhoto || '';
 
-        document.getElementById('headerUserName').textContent = myName;
-        document.getElementById('homeHeroUsernameLabel').textContent = `• ${myName}`;
-        document.getElementById('mindFakePillText').textContent = `What's on your mind, ${myName.split(' ')[0]}?`;
+        document.getElementById('headerUserName').textContent = displayName;
+        const heroLabel = document.getElementById('homeHeroUsernameLabel');
+        if (heroLabel) heroLabel.textContent = `• ${displayName}`;
 
-        const avatarHtml = myAvatar
-          ? `<img src="${escapeHtml(myAvatar)}" alt="${escapeHtml(myName)}" />`
-          : escapeHtml(makeFirstLastInitials(myName));
+        const headerAv = document.getElementById('headerAvatar');
+        headerAv.innerHTML = avPhoto ? `<img src="${escapeHtml(avPhoto)}" alt="${escapeHtml(displayName)}" />` : escapeHtml(initials);
 
-        ['headerAvatar', 'homeCoverLargeCircle', 'mindSmallCircleAvatar', 'composerUserAvatar'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.innerHTML = avatarHtml;
-        });
+        const homeCircle = document.getElementById('homeCoverLargeCircle');
+        if (homeCircle) {
+          homeCircle.innerHTML = avPhoto ? `<img src="${escapeHtml(avPhoto)}" alt="${escapeHtml(displayName)}" />` : escapeHtml(initials);
+        }
 
-        const homeCover = document.getElementById('homeCoverBanner');
-        if (homeCover) homeCover.style.backgroundImage = myCover ? `url('${myCover}')` : '';
+        const homeBanner = document.getElementById('homeCoverBanner');
+        if (homeBanner) {
+          homeBanner.style.backgroundImage = cvPhoto ? `url('${cvPhoto}')` : '';
+        }
 
-        const lockBtn = document.getElementById('homeToggleProfileLockBtn');
-        if (lockBtn) lockBtn.textContent = currentUser.profileLocked ? '🔓 Unlock Profile' : '🔒 Lock Profile';
+        const mindAv = document.getElementById('mindSmallCircleAvatar');
+        if (mindAv) {
+          mindAv.innerHTML = avPhoto ? `<img src="${escapeHtml(avPhoto)}" alt="${escapeHtml(displayName)}" />` : escapeHtml(initials);
+        }
+
+        const compAv = document.getElementById('composerUserAvatar');
+        if (compAv) {
+          compAv.innerHTML = avPhoto ? `<img src="${escapeHtml(avPhoto)}" alt="${escapeHtml(displayName)}" />` : escapeHtml(initials);
+        }
 
         const defPrivSel = document.getElementById('homeSettingsDefaultPrivacySelect');
         if (defPrivSel) defPrivSel.value = activePrivacy || 'public';
@@ -7268,108 +7972,61 @@
         const frdPrivSel = document.getElementById('homeSettingsFriendsPrivacySelect');
         if (frdPrivSel) frdPrivSel.value = currentUser.friendsListPrivacy || 'public';
 
-        accountsRegistry = loadAccountsRegistry();
-        const isViewingOther = Boolean(viewedProfileEmail && viewedProfileEmail !== me && accountsRegistry[viewedProfileEmail]);
-        const targetAcc = isViewingOther ? makeUserRecord(accountsRegistry[viewedProfileEmail]) : currentUser;
-
-        const otherBanner = document.getElementById('viewingOtherProfileBanner');
-        if (otherBanner) {
-          otherBanner.classList.toggle('hidden', !isViewingOther);
-          if (isViewingOther) {
-            document.getElementById('viewingOtherProfileLabel').textContent = `Viewing ${targetAcc.name}'s Profile`;
-          }
-        }
-
-        document.getElementById('profileCoverUploadLabel').classList.toggle('hidden', isViewingOther);
-        document.getElementById('bigProfileCameraBtn').classList.toggle('hidden', isViewingOther);
-
-        const fbCover = document.getElementById('fbProfileCover');
-        if (fbCover) fbCover.style.backgroundImage = targetAcc.coverPhoto ? `url('${targetAcc.coverPhoto}')` : '';
-
-        const fbAv = document.getElementById('fbProfileAvatar');
-        if (fbAv) {
-          fbAv.innerHTML = targetAcc.avatarPhoto
-            ? `<img src="${escapeHtml(targetAcc.avatarPhoto)}" alt="${escapeHtml(targetAcc.name)}" />`
-            : escapeHtml(makeFirstLastInitials(targetAcc.name));
-        }
-
-        document.getElementById('fbProfileName').textContent = targetAcc.name || 'GREAT BOOK Member';
-        document.getElementById('profileLockPillBadge').classList.toggle('hidden', !targetAcc.profileLocked);
-        document.getElementById('fbProfileBio').textContent = [
-          targetAcc.bio || '',
-          targetAcc.gender ? `Gender: ${targetAcc.gender}` : '',
-          targetAcc.dob ? `Born: ${targetAcc.dob}` : ''
-        ].filter(Boolean).join(' • ');
-
-        const targetFriends = Array.isArray(targetAcc.social.friends) ? targetAcc.social.friends : [];
-        document.getElementById('profileFriendsCountSpan').textContent = String(targetFriends.length);
-        document.getElementById('profileFriendsPrivacyTag').textContent = targetAcc.friendsListPrivacy || 'public';
-
-        const friendsRow = document.getElementById('profileFriendsListRow');
-        if (friendsRow) {
-          friendsRow.innerHTML = targetFriends.length
-            ? targetFriends.map(fEm => {
-              const info = resolveUserPhotoAndName(fEm, fEm);
-              return `<span class="open-user-profile-link gb-entity-chip-btn" data-user-email="${escapeHtml(fEm)}">${escapeHtml(info.name)}</span>`;
-            }).join('')
-            : `<span style="font-size:12px;color:var(--gb-text-muted);">No friends added yet.</span>`;
-        }
-
-        const targetEm = normalizeEmail(targetAcc.email);
-        const profilePosts = posts.filter(p => normalizeEmail(p.author_email) === targetEm);
-        const profilePostsBox = document.getElementById('profilePostsList');
-        if (profilePostsBox) {
-          profilePostsBox.innerHTML = profilePosts.length
-            ? profilePosts.map(p => renderSinglePostCard(p, 'profile')).join('')
-            : `<div class="gb-card" style="font-size:12px;color:var(--gb-text-muted);">No posts to display on this profile yet.</div>`;
+        const lockBtn = document.getElementById('homeToggleProfileLockBtn');
+        if (lockBtn) {
+          lockBtn.textContent = currentUser.profileLocked ? '🔓 Unlock Profile' : '🔒 Lock Profile';
         }
       }
 
-      document.getElementById('backToMyProfileBtn').addEventListener('click', () => {
-        viewedProfileEmail = '';
-        updateHeaderAndProfileUI();
-      });
-
-      function refreshAllPostViews() {
-        renderGreatReels();
-        renderHomeFeed();
-        updateHeaderAndProfileUI();
-        if (activePageId) renderActivePageWorkspace();
-        if (activeGroupId) renderActiveGroupWorkspace();
-      }
-
-      /* TAB SWITCHING */
+      /* TAB SWITCHING & MAIN APP ENTRY */
       function switchMainTab(tabName) {
-        const normalizedTab = tabName === 'home' ? 'feed' : tabName;
+        const validTab = ['feed', 'profile', 'friends', 'pages', 'groups', 'messenger'].includes(tabName) ? tabName : 'feed';
+
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+        const activeView = document.getElementById('view-' + validTab);
+        if (activeView) activeView.classList.remove('hidden');
+
         document.querySelectorAll('.tab-trigger').forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === normalizedTab);
-        });
-        document.querySelectorAll('.view-section').forEach(sec => {
-          sec.classList.toggle('hidden', sec.id !== `view-${normalizedTab}`);
+          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === validTab);
         });
 
-        const hero = document.getElementById('homeTopHeroSection');
-        if (hero) hero.classList.toggle('hidden', normalizedTab !== 'feed');
+        const homeHero = document.getElementById('homeTopHeroSection');
+        if (homeHero) homeHero.classList.toggle('hidden', validTab !== 'feed');
 
-        if (normalizedTab === 'profile') updateHeaderAndProfileUI();
-        if (normalizedTab === 'friends') renderAllFriendsViews();
-        if (normalizedTab === 'pages') {
+        const mainGrid = document.getElementById('appMainGrid');
+        const leftCol = document.getElementById('appLeftCol');
+        const rightCol = document.getElementById('appRightCol');
+        if (mainGrid && leftCol && rightCol) {
+          const isMessenger = validTab === 'messenger';
+          mainGrid.classList.toggle('is-messenger-wide', isMessenger);
+          leftCol.classList.toggle('hidden', isMessenger);
+          rightCol.classList.toggle('hidden', isMessenger);
+        }
+
+        if (validTab === 'feed') {
+          renderTopStories();
+          renderGreatReels();
+          renderHomeFeedStream();
+        } else if (validTab === 'profile') {
+          renderProfileView();
+        } else if (validTab === 'friends') {
+          renderAllFriendsViews();
+        } else if (validTab === 'pages') {
+          renderPages();
           if (activePageId) renderActivePageWorkspace();
-          else renderPages();
-        }
-        if (normalizedTab === 'groups') {
+        } else if (validTab === 'groups') {
+          renderGroups();
           if (activeGroupId) renderActiveGroupWorkspace();
-          else renderGroups();
+        } else if (validTab === 'messenger') {
+          renderMessengerView();
         }
-        if (normalizedTab === 'messenger') renderMessengerView();
       }
 
       document.addEventListener('click', e => {
         const tabBtn = e.target.closest('.tab-trigger');
         if (!tabBtn) return;
-        const targetTab = tabBtn.getAttribute('data-tab') || 'feed';
-        if (targetTab === 'profile') viewedProfileEmail = '';
-        switchMainTab(targetTab);
+        const targetTab = tabBtn.getAttribute('data-tab');
+        if (targetTab) switchMainTab(targetTab);
       });
 
       function enterApp() {
@@ -7377,454 +8034,16 @@
         document.getElementById('mainApp').classList.remove('hidden');
         updateHeaderAndProfileUI();
         renderTopStories();
+        renderGreatReels();
+        renderHomeFeedStream();
         renderAllFriendsViews();
         renderPages();
         renderGroups();
-        refreshAllPostViews();
         switchMainTab('feed');
       }
 
-      /* PROFILE TABS (POSTS / ABOUT / FRIENDS) + ABOUT SECTION + FRIENDS GRID */
-      (function initProfileTabsAboutAndFriends() {
-        let activeProfileTab = 'posts';
-        let currentModalFriendsList = [];
-        let isViewingOwnProfileInModal = true;
-
-        function getTargetProfileContext() {
-          accountsRegistry = loadAccountsRegistry();
-          const me = ensureActiveAccountEmail();
-          const isViewingOther = Boolean(viewedProfileEmail && viewedProfileEmail !== me && accountsRegistry[viewedProfileEmail]);
-          const targetAcc = isViewingOther ? makeUserRecord(accountsRegistry[viewedProfileEmail]) : currentUser;
-          return { me, isViewingOther, targetAcc };
-        }
-
-        function canViewTargetFriendsList(targetAcc, me, isViewingOther) {
-          if (!isViewingOther) return true;
-          const targetEm = normalizeEmail(targetAcc.email);
-          const myFriends = Array.isArray(currentUser.social && currentUser.social.friends)
-            ? currentUser.social.friends.map(normalizeEmail)
-            : [];
-          const isFriend = myFriends.includes(targetEm);
-          if (targetAcc.profileLocked && !isFriend) return false;
-          const priv = String(targetAcc.friendsListPrivacy || 'public').toLowerCase();
-          if (priv === 'onlyme' || priv === 'only_me' || priv === 'private') return false;
-          if (priv === 'friends') return isFriend;
-          return true;
-        }
-
-        function buildFriendRecordItem(friendEmail) {
-          const fEm = normalizeEmail(friendEmail);
-          const info = resolveUserPhotoAndName(fEm, fEm);
-          return {
-            email: fEm,
-            name: info.name || fEm,
-            photo: info.photo || ''
-          };
-        }
-
-        function setActiveProfileTab(tabName) {
-          activeProfileTab = ['posts', 'about', 'friends'].includes(tabName) ? tabName : 'posts';
-
-          document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
-            const isMatch = btn.getAttribute('data-ptab') === activeProfileTab;
-            btn.classList.toggle('is-active', isMatch);
-            btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-          });
-
-          const postsPanel = document.getElementById('gbProfilePanelPosts');
-          const aboutPanel = document.getElementById('gbProfilePanelAbout');
-          const friendsPanel = document.getElementById('gbProfilePanelFriends');
-
-          if (postsPanel) postsPanel.classList.toggle('hidden', activeProfileTab !== 'posts');
-          if (aboutPanel) aboutPanel.classList.toggle('hidden', activeProfileTab !== 'about');
-          if (friendsPanel) friendsPanel.classList.toggle('hidden', activeProfileTab !== 'friends');
-
-          if (activeProfileTab === 'about') renderProfileAboutSection();
-          if (activeProfileTab === 'friends') renderFbStyleProfileFriendsGrid();
-        }
-
-        function getAboutMetaFromAccount(acc) {
-          const aboutObj = (acc && typeof acc.about === 'object' && acc.about) ? acc.about : {};
-          return {
-            bio: acc.bio || aboutObj.bio || '',
-            work: acc.work || aboutObj.work || '',
-            education: acc.education || aboutObj.education || '',
-            location: acc.location || aboutObj.location || '',
-            relationship: acc.relationship || aboutObj.relationship || ''
-          };
-        }
-
-        function renderProfileAboutSection() {
-          const readBox = document.getElementById('gbAboutReadView');
-          const editBtn = document.getElementById('gbAboutEditToggleBtn');
-          const editForm = document.getElementById('gbAboutEditForm');
-          if (!readBox) return;
-
-          const { isViewingOther, targetAcc } = getTargetProfileContext();
-          const meta = getAboutMetaFromAccount(targetAcc);
-
-          if (editBtn) editBtn.classList.toggle('hidden', isViewingOther);
-          if (editForm && isViewingOther) {
-            editForm.classList.add('hidden');
-            readBox.classList.remove('hidden');
-          }
-
-          const entries = [
-            { label: 'Bio', value: meta.bio },
-            { label: 'Work', value: meta.work },
-            { label: 'Education', value: meta.education },
-            { label: 'Location', value: meta.location },
-            { label: 'Relationship', value: meta.relationship },
-            { label: 'Profile Lock', value: targetAcc.profileLocked ? 'Locked' : 'Unlocked' }
-          ].filter(item => item.value);
-
-          if (!entries.length) {
-            readBox.innerHTML = `<div style="font-size:13px;color:#64748b;">No details added to About yet.</div>`;
-            return;
-          }
-
-          readBox.innerHTML = entries.map(item => `
-            <div class="gb-about-row">
-              <span class="gb-about-label">${escapeHtml(item.label)}</span>
-              <span class="gb-about-val">${escapeHtml(String(item.value))}</span>
-            </div>
-          `).join('');
-        }
-
-        function renderFbStyleProfileFriendsGrid() {
-          const gridEl = document.getElementById('profileFriendsListRow');
-          const countEl = document.getElementById('profileFriendsCountSpan');
-          const badgeEl = document.getElementById('gbTabFriendsBadge');
-          const privBadgeEl = document.getElementById('profileFriendsPrivacyTag');
-          const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
-          if (!gridEl) return;
-
-          const { me, isViewingOther, targetAcc } = getTargetProfileContext();
-          const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
-            ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
-            : [];
-
-          if (countEl) countEl.textContent = String(rawFriends.length);
-          if (badgeEl) badgeEl.textContent = String(rawFriends.length);
-          if (privBadgeEl) privBadgeEl.textContent = targetAcc.friendsListPrivacy || 'public';
-
-          const allowed = canViewTargetFriendsList(targetAcc, me, isViewingOther);
-          if (!allowed) {
-            if (seeAllBtn) seeAllBtn.classList.add('hidden');
-            gridEl.innerHTML = `<div class="gb-fb-friends-empty">🔒 Friends list is private or locked.</div>`;
-            return;
-          }
-
-          if (seeAllBtn) seeAllBtn.classList.toggle('hidden', rawFriends.length === 0);
-
-          if (!rawFriends.length) {
-            gridEl.innerHTML = `<div class="gb-fb-friends-empty">No friends added yet.</div>`;
-            return;
-          }
-
-          const previewFriends = rawFriends.slice(0, 9).map(buildFriendRecordItem);
-          gridEl.innerHTML = previewFriends.map(f => {
-            const initials = makeFirstLastInitials(f.name);
-            return `
-              <div class="gb-fb-friend-tile open-user-profile-link" data-user-email="${escapeHtml(f.email)}" title="${escapeHtml(f.name)}">
-                <div class="gb-fb-friend-photo-box">
-                  ${f.photo
-                    ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
-                    : escapeHtml(initials)
-                  }
-                </div>
-                <span class="gb-fb-friend-name">${escapeHtml(f.name)}</span>
-              </div>
-            `;
-          }).join('');
-        }
-
-        function renderAllFriendsModalList(filterQuery = '') {
-          const listBox = document.getElementById('gbAllFriendsModalList');
-          const subCountEl = document.getElementById('gbAllFriendsSubCount');
-          if (!listBox) return;
-
-          const q = String(filterQuery || '').trim().toLowerCase();
-          const filtered = currentModalFriendsList.filter(f =>
-            !q || f.name.toLowerCase().includes(q) || f.email.toLowerCase().includes(q)
-          );
-
-          if (subCountEl) {
-            subCountEl.textContent = `${currentModalFriendsList.length} friend${currentModalFriendsList.length === 1 ? '' : 's'}`;
-          }
-
-          if (!filtered.length) {
-            listBox.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13px;padding:18px 0;">No matching friends found.</div>`;
-            return;
-          }
-
-          const me = ensureActiveAccountEmail();
-          listBox.innerHTML = filtered.map(f => {
-            const initials = makeFirstLastInitials(f.name);
-            const isSelf = f.email === me;
-            return `
-              <div class="gb-all-friends-row">
-                <div class="gb-all-friends-row-left open-user-profile-link" data-user-email="${escapeHtml(f.email)}">
-                  <div class="gb-all-friends-row-avatar">
-                    ${f.photo
-                      ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" />`
-                      : escapeHtml(initials)
-                    }
-                  </div>
-                  <div style="min-width:0;">
-                    <strong style="font-size:14px;color:#050505;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.name)}</strong>
-                    <span style="font-size:11px;color:#084c46;">Friend</span>
-                  </div>
-                </div>
-                <div class="gb-all-friends-row-actions">
-                  ${!isSelf ? `
-                    <button type="button" data-user-email="${escapeHtml(f.email)}" class="open-chat-with-user-btn gb-btn gb-btn-soft" style="padding:6px 10px;font-size:12px;">Message</button>
-                    ${isViewingOwnProfileInModal ? `
-                      <button type="button" data-friend-action="unfriend" data-user-email="${escapeHtml(f.email)}" class="friend-action-btn gb-btn gb-btn-ghost" style="padding:6px 10px;font-size:12px;color:#dc2626;">Unfriend</button>
-                    ` : ''}
-                  ` : ''}
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-
-        function openSeeAllFriendsModal() {
-          const { me, isViewingOther, targetAcc } = getTargetProfileContext();
-          if (!canViewTargetFriendsList(targetAcc, me, isViewingOther)) return;
-
-          const rawFriends = (targetAcc && targetAcc.social && Array.isArray(targetAcc.social.friends))
-            ? Array.from(new Set(targetAcc.social.friends.map(normalizeEmail).filter(Boolean)))
-            : [];
-
-          currentModalFriendsList = rawFriends.map(buildFriendRecordItem);
-          isViewingOwnProfileInModal = !isViewingOther;
-
-          const titleEl = document.getElementById('gbAllFriendsModalTitle');
-          if (titleEl) {
-            titleEl.textContent = isViewingOther ? `${targetAcc.name}'s Friends` : 'Your Friends';
-          }
-
-          const searchInp = document.getElementById('gbAllFriendsSearchInput');
-          if (searchInp) searchInp.value = '';
-
-          renderAllFriendsModalList('');
-          document.getElementById('gbAllFriendsModal').classList.remove('hidden');
-        }
-
-        document.querySelectorAll('#gbProfileTabsBar .gb-ptab-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            setActiveProfileTab(btn.getAttribute('data-ptab'));
-          });
-        });
-
-        const editAboutBtn = document.getElementById('gbAboutEditToggleBtn');
-        const cancelAboutBtn = document.getElementById('gbAboutCancelBtn');
-        const aboutForm = document.getElementById('gbAboutEditForm');
-        const aboutReadView = document.getElementById('gbAboutReadView');
-
-        if (editAboutBtn && aboutForm && aboutReadView) {
-          editAboutBtn.addEventListener('click', () => {
-            const meta = getAboutMetaFromAccount(currentUser);
-            document.getElementById('gbAboutInputBio').value = meta.bio;
-            document.getElementById('gbAboutInputWork').value = meta.work;
-            document.getElementById('gbAboutInputEducation').value = meta.education;
-            document.getElementById('gbAboutInputLocation').value = meta.location;
-            document.getElementById('gbAboutInputRelationship').value = meta.relationship;
-
-            aboutReadView.classList.add('hidden');
-            aboutForm.classList.remove('hidden');
-          });
-        }
-
-        if (cancelAboutBtn && aboutForm && aboutReadView) {
-          cancelAboutBtn.addEventListener('click', () => {
-            aboutForm.classList.add('hidden');
-            aboutReadView.classList.remove('hidden');
-          });
-        }
-
-        if (aboutForm && aboutReadView) {
-          aboutForm.addEventListener('submit', e => {
-            e.preventDefault();
-            currentUser.bio = document.getElementById('gbAboutInputBio').value.trim();
-            currentUser.work = document.getElementById('gbAboutInputWork').value.trim();
-            currentUser.education = document.getElementById('gbAboutInputEducation').value.trim();
-            currentUser.location = document.getElementById('gbAboutInputLocation').value.trim();
-            currentUser.relationship = document.getElementById('gbAboutInputRelationship').value.trim();
-            currentUser.about = {
-              bio: currentUser.bio,
-              work: currentUser.work,
-              education: currentUser.education,
-              location: currentUser.location,
-              relationship: currentUser.relationship
-            };
-
-            persistAccount();
-            updateHeaderAndProfileUI();
-
-            aboutForm.classList.add('hidden');
-            aboutReadView.classList.remove('hidden');
-            renderProfileAboutSection();
-            showNotice('About Saved', 'Your profile About details have been saved.', 3000, 'success');
-          });
-        }
-
-        const seeAllBtn = document.getElementById('gbSeeAllFriendsBtn');
-        if (seeAllBtn) seeAllBtn.addEventListener('click', openSeeAllFriendsModal);
-
-        const closeAllBtn = document.getElementById('gbCloseAllFriendsBtn');
-        if (closeAllBtn) {
-          closeAllBtn.addEventListener('click', () => {
-            document.getElementById('gbAllFriendsModal').classList.add('hidden');
-          });
-        }
-
-        const allFriendsBackdrop = document.getElementById('gbAllFriendsModal');
-        if (allFriendsBackdrop) {
-          allFriendsBackdrop.addEventListener('click', e => {
-            if (e.target === allFriendsBackdrop) allFriendsBackdrop.classList.add('hidden');
-          });
-        }
-
-        const searchFriendsInp = document.getElementById('gbAllFriendsSearchInput');
-        if (searchFriendsInp) {
-          searchFriendsInp.addEventListener('input', e => {
-            renderAllFriendsModalList(e.target.value);
-          });
-        }
-
-        document.addEventListener('click', e => {
-          const modal = document.getElementById('gbAllFriendsModal');
-          if (!modal || modal.classList.contains('hidden')) return;
-          if (e.target.closest('.open-user-profile-link') || e.target.closest('.open-chat-with-user-btn')) {
-            modal.classList.add('hidden');
-          }
-        });
-
-        window.gbSyncProfileSections = function () {
-          renderFbStyleProfileFriendsGrid();
-          renderProfileAboutSection();
-          setActiveProfileTab(activeProfileTab);
-          const modal = document.getElementById('gbAllFriendsModal');
-          if (modal && !modal.classList.contains('hidden')) {
-            openSeeAllFriendsModal();
-          }
-        };
-      })();
-
-      /* HOME PAGE FACEBOOK-STYLE SUGGESTED FRIENDS CAROUSEL */
-      (function initHomeSuggestedFriendsCarousel() {
-        const hiddenHomePymkEmails = new Set();
-
-        function getPersonCardInfo(email) {
-          const em = normalizeEmail(email);
-          accountsRegistry = loadAccountsRegistry();
-          const acc = accountsRegistry[em] || {};
-          const resolved = resolveUserPhotoAndName(em, em);
-          return {
-            email: em,
-            name: acc.name || resolved.name || em,
-            photo: acc.avatarPhoto || resolved.photo || ''
-          };
-        }
-
-        function getSuggestedCandidates() {
-          const me = ensureActiveAccountEmail();
-          accountsRegistry = loadAccountsRegistry();
-          const myAcc = accountsRegistry[me] || currentUser || {};
-          const mySocial = (myAcc && myAcc.social) || {};
-
-          const friends = new Set(Array.isArray(mySocial.friends) ? mySocial.friends.map(normalizeEmail).filter(Boolean) : []);
-          const outgoing = new Set(Array.isArray(mySocial.sentRequests) ? mySocial.sentRequests.map(normalizeEmail).filter(Boolean) : []);
-          const incoming = new Set(Array.isArray(mySocial.incomingRequests) ? mySocial.incomingRequests.map(normalizeEmail).filter(Boolean) : []);
-
-          Object.keys(accountsRegistry).forEach(otherEm => {
-            const nEm = normalizeEmail(otherEm);
-            if (!nEm || nEm === me) return;
-            const otherSocial = (accountsRegistry[otherEm] && accountsRegistry[otherEm].social) || {};
-            const otherSent = Array.isArray(otherSocial.sentRequests) ? otherSocial.sentRequests.map(normalizeEmail) : [];
-            const otherFriends = Array.isArray(otherSocial.friends) ? otherSocial.friends.map(normalizeEmail) : [];
-            if (otherSent.includes(me)) incoming.add(nEm);
-            if (otherFriends.includes(me)) friends.add(nEm);
-          });
-
-          const list = Object.keys(accountsRegistry)
-            .map(normalizeEmail)
-            .filter(em => em && em !== me && !friends.has(em) && !incoming.has(em) && !hiddenHomePymkEmails.has(em))
-            .map(getPersonCardInfo);
-
-          return { list, outgoing };
-        }
-
-        function renderHomeSuggestedFriends() {
-          const sectionEl = document.getElementById('gbHomeSuggestedFriendsSection');
-          const trackEl = document.getElementById('gbHomePymkTrack');
-          if (!sectionEl || !trackEl) return;
-
-          const { list, outgoing } = getSuggestedCandidates();
-          if (!list.length) {
-            sectionEl.classList.add('hidden');
-            trackEl.innerHTML = '';
-            return;
-          }
-
-          sectionEl.classList.remove('hidden');
-          trackEl.innerHTML = list.slice(0, 12).map(u => {
-            const initials = makeFirstLastInitials(u.name);
-            const isSent = outgoing.has(u.email);
-
-            return `
-              <div class="gb-pymk-card-item">
-                <div class="gb-pymk-photo-wrap open-user-profile-link" data-user-email="${escapeHtml(u.email)}" title="${escapeHtml(u.name)}">
-                  ${u.photo
-                    ? `<img src="${escapeHtml(u.photo)}" alt="${escapeHtml(u.name)}" />`
-                    : escapeHtml(initials)
-                  }
-                </div>
-                <div class="gb-pymk-body">
-                  <div class="gb-pymk-name open-user-profile-link" data-user-email="${escapeHtml(u.email)}">${escapeHtml(u.name)}</div>
-                  <div class="gb-pymk-actions">
-                    ${isSent
-                      ? `<button type="button" class="gb-pymk-add-btn is-sent friend-action-btn" data-friend-action="cancel" data-user-email="${escapeHtml(u.email)}">Requested</button>`
-                      : `<button type="button" class="gb-pymk-add-btn friend-action-btn" data-friend-action="add" data-user-email="${escapeHtml(u.email)}">Add friend</button>`
-                    }
-                    <button type="button" class="gb-pymk-remove-btn gb-home-pymk-remove-btn" data-pymk-remove="${escapeHtml(u.email)}">Remove</button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-
-        const seeAllBtn = document.getElementById('gbHomePymkSeeAllBtn');
-        if (seeAllBtn) {
-          seeAllBtn.addEventListener('click', () => {
-            switchMainTab('friends');
-          });
-        }
-
-        document.addEventListener('click', e => {
-          const remBtn = e.target.closest('.gb-home-pymk-remove-btn');
-          if (remBtn) {
-            const em = normalizeEmail(remBtn.getAttribute('data-pymk-remove'));
-            if (em) {
-              hiddenHomePymkEmails.add(em);
-              renderHomeSuggestedFriends();
-            }
-            return;
-          }
-
-          if (e.target.closest('.friend-action-btn')) {
-            setTimeout(renderHomeSuggestedFriends, 90);
-          }
-        });
-
-        window.gbRenderHomeSuggestedFriends = renderHomeSuggestedFriends;
-      })();
-
       /* RESTORE PERSISTENT SESSION ON PAGE LOAD */
-      (async function hydrateFromStorage() {
+      (async function restorePersistentSession() {
         const idbMedia = await gbIdbGet(STORAGE_MEDIA_ASSETS_KEY);
         if (idbMedia && typeof idbMedia === 'object') {
           mediaAssetsCache = Object.assign({}, mediaAssetsCache, idbMedia);
@@ -7838,429 +8057,78 @@
         const idbAccounts = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
         if (idbAccounts && typeof idbAccounts === 'object') {
           accountsRegistry = normalizeAccountsMap(Object.assign({}, accountsRegistry, idbAccounts));
-          saveAccountsRegistry(accountsRegistry);
-        }
-
-        const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
-        if (Array.isArray(idbPosts) && idbPosts.length > 0) {
-          posts = idbPosts;
-          saveJsonArray(STORAGE_POSTS_KEY, posts);
+        } else {
+          accountsRegistry = loadAccountsRegistry();
         }
 
         const idbPages = await gbIdbGet(STORAGE_PAGES_KEY);
-        if (Array.isArray(idbPages) && idbPages.length > 0) {
+        if (Array.isArray(idbPages) && idbPages.length) {
           pages = hydratePagesAndGroupsMedia(idbPages, 'page');
-          saveJsonArray(STORAGE_PAGES_KEY, pages);
         } else {
-          pages = hydratePagesAndGroupsMedia(pages, 'page');
-        }
-
-        let postsSyncedFromPages = false;
-        pages.forEach(pg => {
-          if (pg && Array.isArray(pg.posts)) {
-            pg.posts.forEach(pp => {
-              if (pp && pp.id && !posts.some(x => String(x.id) === String(pp.id))) {
-                posts.unshift(Object.assign({}, pp, {
-                  pageId: String(pg.id),
-                  isPageOrGroupPost: true,
-                  author: pp.author || pg.name,
-                  author_email: pp.author_email || pg.owner_email || '',
-                  author_avatar: pg.avatarPhoto || pp.author_avatar || '',
-                  sourceLabel: pp.sourceLabel || `Page: ${pg.name}`
-                }));
-                postsSyncedFromPages = true;
-              }
-            });
-          }
-        });
-        if (postsSyncedFromPages) {
-          saveJsonArray(STORAGE_POSTS_KEY, posts);
+          pages = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_PAGES_KEY), 'page');
         }
 
         const idbGroups = await gbIdbGet(STORAGE_GROUPS_KEY);
-        if (Array.isArray(idbGroups) && idbGroups.length > 0) {
+        if (Array.isArray(idbGroups) && idbGroups.length) {
           groups = hydratePagesAndGroupsMedia(idbGroups, 'group');
-          saveJsonArray(STORAGE_GROUPS_KEY, groups);
         } else {
-          groups = hydratePagesAndGroupsMedia(groups, 'group');
+          groups = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_GROUPS_KEY), 'group');
         }
+
+        const idbPosts = await gbIdbGet(STORAGE_POSTS_KEY);
+        if (Array.isArray(idbPosts) && idbPosts.length) posts = idbPosts;
 
         const idbReels = await gbIdbGet(STORAGE_REELS_KEY);
-        if (Array.isArray(idbReels) && idbReels.length > 0) {
-          greatReels = idbReels;
-          saveJsonArray(STORAGE_REELS_KEY, greatReels);
-        }
+        if (Array.isArray(idbReels) && idbReels.length) greatReels = idbReels;
 
         const idbStories = await gbIdbGet(STORAGE_STORIES_KEY);
-        if (Array.isArray(idbStories) && idbStories.length > 0) {
-          topStories = idbStories;
-          saveJsonArray(STORAGE_STORIES_KEY, topStories);
+        if (Array.isArray(idbStories) && idbStories.length) topStories = idbStories;
+
+        const idbMessages = await gbIdbGet(STORAGE_MESSAGES_KEY);
+        if (idbMessages && typeof idbMessages === 'object') {
+          messengerThreads = Object.assign({}, messengerThreads, idbMessages);
         }
 
-        const idbMsgs = await gbIdbGet(STORAGE_MESSAGES_KEY);
-        if (idbMsgs && typeof idbMsgs === 'object' && Object.keys(idbMsgs).length > 0) {
-          messengerThreads = Object.assign({}, messengerThreads, idbMsgs);
-          saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
+        const idbPriv = await gbIdbGet(STORAGE_PERSISTENT_PRIVACY_KEY);
+        if (idbPriv === 'public' || idbPriv === 'friends' || idbPriv === 'onlyme') {
+          activePrivacy = idbPriv;
         }
 
-        const sessionFlag = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY) || (await gbIdbGet(STORAGE_SESSION_ACTIVE_KEY));
-        const savedEmail = normalizeEmail(
-          localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) ||
-          (await gbIdbGet(STORAGE_SESSION_EMAIL_KEY)) ||
-          getSessionUrlMarker()
-        );
+        let activeFlag = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY);
+        let savedEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '');
 
-        if (sessionFlag === '1' && savedEmail && accountsRegistry[savedEmail]) {
-          currentUser = makeUserRecord(accountsRegistry[savedEmail]);
+        if (!activeFlag) {
+          const idbActive = await gbIdbGet(STORAGE_SESSION_ACTIVE_KEY);
+          if (idbActive === '1') activeFlag = '1';
+        }
+        if (!savedEmail) {
+          const idbEmail = await gbIdbGet(STORAGE_SESSION_EMAIL_KEY);
+          if (idbEmail) savedEmail = normalizeEmail(idbEmail);
+        }
+        if (!savedEmail) {
+          savedEmail = getSessionUrlMarker();
+        }
+        if (!savedEmail && Object.keys(accountsRegistry).length === 1) {
+          savedEmail = Object.keys(accountsRegistry)[0];
+          activeFlag = '1';
+        }
+
+        if (savedEmail && (activeFlag === '1' || accountsRegistry[savedEmail])) {
+          const acc = accountsRegistry[savedEmail] || { email: savedEmail, name: savedEmail };
+          const cached = mediaAssetsCache[savedEmail] || {};
+          currentUser = makeUserRecord(Object.assign({}, acc, {
+            email: savedEmail,
+            avatarPhoto: acc.avatarPhoto || cached.avatarPhoto || '',
+            coverPhoto: acc.coverPhoto || cached.coverPhoto || ''
+          }));
+          persistAccount();
           enterApp();
-        } else {
-          showAuthStep('welcome');
+          return;
         }
 
-        if (typeof window.gbSyncProfileSections === 'function') window.gbSyncProfileSections();
-        if (typeof window.gbRenderHomeSuggestedFriends === 'function') window.gbRenderHomeSuggestedFriends();
+        showAuthStep('welcome');
       })();
     });
   </script>
-
-  <!-- WHO REACTED MODAL -->
-  <div id="gbReactorsModal" class="gb-reactors-backdrop" role="dialog" aria-modal="true" aria-labelledby="gbReactorsModalTitle">
-    <div class="gb-reactors-sheet">
-      <div class="gb-reactors-header">
-        <h3 id="gbReactorsModalTitle" class="gb-reactors-title">People who reacted</h3>
-        <button type="button" id="gbReactorsCloseBtn" class="gb-reactors-close-btn" aria-label="Close">✕</button>
-      </div>
-      <div id="gbReactorsTabs" class="gb-reactors-tabs"></div>
-      <div id="gbReactorsList" class="gb-reactors-list"></div>
-    </div>
-  </div>
-
-  <!-- PRIVACY-FILTERED USER PROFILE MODAL -->
-  <div id="gbUserProfileModal" class="gb-profile-backdrop" role="dialog" aria-modal="true">
-    <div class="gb-profile-card">
-      <div class="gb-profile-banner">
-        <strong>GREAT BOOK Profile</strong>
-        <button type="button" id="gbUserProfileCloseBtn" class="gb-profile-close-btn" aria-label="Close">✕</button>
-      </div>
-      <div id="gbUserProfileBody" class="gb-profile-body"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v50';
-      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v50';
-      const STORAGE_POSTS_KEY = 'gb_live_posts_v50';
-      const STORAGE_PAGES_KEY = 'gb_live_pages_v50';
-      const STORAGE_GROUPS_KEY = 'gb_live_groups_v50';
-      const STORAGE_MEDIA_ASSETS_KEY = 'gb_media_assets_v50';
-      const REMEMBER_LOGIN_KEY = 'gb_login_remember_data';
-
-      function normalizeEmail(val) {
-        return String(val || '').trim().toLowerCase();
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function getCurrentUserEmail() {
-        return normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY));
-      }
-
-      function getAccountsRegistry() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS_KEY) || '{}') || {};
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function getMediaAssetsMap() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_MEDIA_ASSETS_KEY) || '{}') || {};
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function getUserAccount(email) {
-        const em = normalizeEmail(email);
-        const reg = getAccountsRegistry();
-        const acc = reg[em] || null;
-        if (!acc) return null;
-        const media = getMediaAssetsMap()[em] || {};
-        return Object.assign({}, acc, {
-          avatarPhoto: acc.avatarPhoto || media.avatarPhoto || '',
-          coverPhoto: acc.coverPhoto || media.coverPhoto || ''
-        });
-      }
-
-      function isFriendWith(viewerEmail, targetEmail) {
-        const viewer = getUserAccount(viewerEmail);
-        const friends = (viewer && viewer.social && Array.isArray(viewer.social.friends))
-          ? viewer.social.friends.map(normalizeEmail)
-          : [];
-        return friends.includes(normalizeEmail(targetEmail));
-      }
-
-      function canSeeAudience(audience, viewerEmail, ownerEmail) {
-        const v = normalizeEmail(viewerEmail);
-        const o = normalizeEmail(ownerEmail);
-        if (v && v === o) return true;
-        const priv = String(audience || 'public').toLowerCase();
-        if (priv === 'onlyme' || priv === 'only_me' || priv === 'private') return false;
-        if (priv === 'friends') return isFriendWith(v, o);
-        return true;
-      }
-
-      function findPostById(postId) {
-        const idStr = String(postId || '');
-        const posts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
-        let found = posts.find(p => String(p.id) === idStr);
-        if (found) return found;
-
-        const pages = JSON.parse(localStorage.getItem(STORAGE_PAGES_KEY) || '[]');
-        for (const pg of pages) {
-          if (Array.isArray(pg.posts)) {
-            found = pg.posts.find(p => String(p.id) === idStr);
-            if (found) return found;
-          }
-        }
-
-        const groups = JSON.parse(localStorage.getItem(STORAGE_GROUPS_KEY) || '[]');
-        for (const gp of groups) {
-          if (Array.isArray(gp.posts)) {
-            found = gp.posts.find(p => String(p.id) === idStr);
-            if (found) return found;
-          }
-        }
-        return null;
-      }
-
-      /* WHO-REACTED MODAL */
-      const reactorsModal = document.getElementById('gbReactorsModal');
-      const reactorsTabsEl = document.getElementById('gbReactorsTabs');
-      const reactorsListEl = document.getElementById('gbReactorsList');
-      const reactorsCloseBtn = document.getElementById('gbReactorsCloseBtn');
-
-      let activeReactorsList = [];
-      let selectedEmojiFilter = 'ALL';
-
-      function getInitials(name) {
-        const parts = String(name || 'GB').trim().split(/\s+/);
-        return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase() || 'GB';
-      }
-
-      function renderReactorsList() {
-        const filtered = selectedEmojiFilter === 'ALL'
-          ? activeReactorsList
-          : activeReactorsList.filter(r => r.emoji === selectedEmojiFilter);
-
-        if (!filtered.length) {
-          reactorsListEl.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13px;padding:18px 0;">No reactions yet</div>`;
-          return;
-        }
-
-        reactorsListEl.innerHTML = filtered.map(r => {
-          const acc = getUserAccount(r.userEmail);
-          const viewerEmail = getCurrentUserEmail();
-          const displayName = (acc && acc.name) || r.userName || r.userEmail || 'GREAT BOOK Member';
-          const canShowPhoto = acc && acc.avatarPhoto && canSeeAudience(acc.avatarPrivacy || 'public', viewerEmail, r.userEmail);
-
-          const avatarHtml = canShowPhoto
-            ? `<img src="${escapeHtml(acc.avatarPhoto)}" alt="${escapeHtml(displayName)}" class="gb-reactor-avatar" />`
-            : `<span class="gb-reactor-avatar">${escapeHtml(getInitials(displayName))}</span>`;
-
-          return `
-            <div class="gb-reactor-row" data-reactor-email="${escapeHtml(r.userEmail)}">
-              <div class="gb-reactor-left">
-                ${avatarHtml}
-                <span class="gb-reactor-name">${escapeHtml(displayName)}</span>
-              </div>
-              <span class="gb-reactor-emoji">${escapeHtml(r.emoji || '👍')}</span>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function openReactorsModal(postId) {
-        const post = findPostById(postId);
-        activeReactorsList = (post && Array.isArray(post.reactions)) ? post.reactions : [];
-        selectedEmojiFilter = 'ALL';
-
-        const counts = {};
-        activeReactorsList.forEach(r => {
-          const em = r.emoji || '👍';
-          counts[em] = (counts[em] || 0) + 1;
-        });
-
-        let tabsHtml = `<button type="button" class="gb-reactors-tab active" data-filter="ALL">All (${activeReactorsList.length})</button>`;
-        Object.keys(counts).forEach(em => {
-          tabsHtml += `<button type="button" class="gb-reactors-tab" data-filter="${escapeHtml(em)}">${escapeHtml(em)} ${counts[em]}</button>`;
-        });
-        reactorsTabsEl.innerHTML = tabsHtml;
-
-        renderReactorsList();
-        reactorsModal.classList.add('open');
-      }
-      window.openReactorsModal = openReactorsModal;
-
-      reactorsTabsEl.addEventListener('click', e => {
-        const tab = e.target.closest('.gb-reactors-tab');
-        if (!tab) return;
-        selectedEmojiFilter = tab.getAttribute('data-filter') || 'ALL';
-        reactorsTabsEl.querySelectorAll('.gb-reactors-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        renderReactorsList();
-      });
-
-      reactorsListEl.addEventListener('click', e => {
-        const row = e.target.closest('.gb-reactor-row');
-        if (!row) return;
-        const targetEmail = row.getAttribute('data-reactor-email');
-        if (targetEmail) {
-          reactorsModal.classList.remove('open');
-          openPrivacyFilteredUserProfile(targetEmail);
-        }
-      });
-
-      reactorsCloseBtn.addEventListener('click', () => reactorsModal.classList.remove('open'));
-      reactorsModal.addEventListener('click', e => {
-        if (e.target === reactorsModal) reactorsModal.classList.remove('open');
-      });
-
-      /* PRIVACY-FILTERED USER PROFILE MODAL */
-      const profileModal = document.getElementById('gbUserProfileModal');
-      const profileBodyEl = document.getElementById('gbUserProfileBody');
-      const profileCloseBtn = document.getElementById('gbUserProfileCloseBtn');
-
-      function openPrivacyFilteredUserProfile(targetEmail) {
-        const viewerEmail = getCurrentUserEmail();
-        const normTarget = normalizeEmail(targetEmail);
-        const acc = getUserAccount(normTarget);
-
-        if (!acc) {
-          profileBodyEl.innerHTML = `<div style="text-align:center;padding:18px;color:#64748b;">Profile not available.</div>`;
-          profileModal.classList.add('open');
-          return;
-        }
-
-        const isSelf = viewerEmail && viewerEmail === normTarget;
-        const isFriend = isFriendWith(viewerEmail, normTarget);
-        const isLocked = Boolean(acc.profileLocked) && !isSelf && !isFriend;
-
-        const relationLabel = isSelf ? 'Your Profile' : (isFriend ? 'Friend' : 'Public Member');
-        const showAvatar = !isLocked && acc.avatarPhoto && canSeeAudience(acc.avatarPrivacy || 'public', viewerEmail, normTarget);
-
-        const avatarHtml = showAvatar
-          ? `<img src="${escapeHtml(acc.avatarPhoto)}" alt="${escapeHtml(acc.name)}" class="gb-profile-big-avatar" />`
-          : `<div class="gb-profile-big-avatar">${escapeHtml(getInitials(acc.name))}</div>`;
-
-        const allPosts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
-        const userPosts = isLocked
-          ? []
-          : allPosts.filter(p =>
-              normalizeEmail(p.author_email) === normTarget &&
-              canSeeAudience(p.privacy || 'public', viewerEmail, normTarget)
-            );
-
-        let infoHtml = `<div><strong>Name:</strong> ${escapeHtml(acc.name)}</div>`;
-        if (!isLocked) {
-          if (acc.gender) infoHtml += `<div><strong>Gender:</strong> ${escapeHtml(acc.gender)}</div>`;
-          if (acc.dob && canSeeAudience(acc.dobPrivacy || 'friends', viewerEmail, normTarget)) {
-            infoHtml += `<div><strong>Birthday:</strong> ${escapeHtml(acc.dob)}</div>`;
-          }
-          if (isSelf || isFriend) {
-            infoHtml += `<div><strong>Contact:</strong> ${escapeHtml(acc.email || acc.mobile || '')}</div>`;
-          }
-        } else {
-          infoHtml += `<div style="color:#084c46;font-weight:700;">🔒 ${escapeHtml(acc.name)} locked their profile. Only friends can see their full details and posts.</div>`;
-        }
-
-        const postsHtml = userPosts.length
-          ? userPosts.map(p => `
-              <div class="gb-profile-post-item">
-                <div style="font-size:11px;color:#64748b;margin-bottom:4px;">
-                  ${escapeHtml(p.sourceLabel || 'Post')}
-                  <span class="gb-privacy-tag">${escapeHtml(p.privacy || 'public')}</span>
-                </div>
-                <div style="color:#0f172a;white-space:pre-line;">${escapeHtml(p.body || '')}</div>
-              </div>
-            `).join('')
-          : `<div style="font-size:13px;color:#64748b;padding:8px 0;">No visible posts for your privacy level.</div>`;
-
-        profileBodyEl.innerHTML = `
-          <div class="gb-profile-top-row">
-            ${avatarHtml}
-            <div>
-              <h4 class="gb-profile-name">${escapeHtml(acc.name || 'GREAT BOOK Member')}</h4>
-              <span class="gb-profile-rel-badge">${escapeHtml(relationLabel)}</span>
-            </div>
-          </div>
-
-          <div>
-            <h5 class="gb-profile-section-title">About &amp; Details</h5>
-            <div class="gb-profile-info-box">${infoHtml}</div>
-          </div>
-
-          <div>
-            <h5 class="gb-profile-section-title">Visible Posts (${userPosts.length})</h5>
-            <div style="display:flex;flex-direction:column;gap:8px;">${postsHtml}</div>
-          </div>
-        `;
-
-        profileModal.classList.add('open');
-      }
-
-      profileCloseBtn.addEventListener('click', () => profileModal.classList.remove('open'));
-      profileModal.addEventListener('click', e => {
-        if (e.target === profileModal) profileModal.classList.remove('open');
-      });
-
-      /* REMEMBER ME CREDENTIALS PREFILL */
-      const loginEmailInput = document.getElementById('loginEmail');
-      const loginPassInput = document.getElementById('loginPass');
-      const rememberLoginCheckbox = document.getElementById('rememberLoginCheckbox');
-      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
-
-      try {
-        const savedRememberRaw = localStorage.getItem(REMEMBER_LOGIN_KEY);
-        if (savedRememberRaw) {
-          const savedRemember = JSON.parse(savedRememberRaw);
-          if (savedRemember && savedRemember.remember) {
-            if (loginEmailInput && savedRemember.identifier) loginEmailInput.value = savedRemember.identifier;
-            if (loginPassInput && savedRemember.password) loginPassInput.value = savedRemember.password;
-            if (rememberLoginCheckbox) rememberLoginCheckbox.checked = true;
-          }
-        }
-      } catch (e) {}
-
-      if (loginSubmitBtn) {
-        loginSubmitBtn.addEventListener('click', () => {
-          const identifier = loginEmailInput ? loginEmailInput.value.trim() : '';
-          const password = loginPassInput ? loginPassInput.value : '';
-          const shouldRemember = Boolean(rememberLoginCheckbox && rememberLoginCheckbox.checked);
-
-          if (shouldRemember && identifier && password) {
-            localStorage.setItem(REMEMBER_LOGIN_KEY, JSON.stringify({
-              remember: true,
-              identifier,
-              password
-            }));
-          } else {
-            localStorage.removeItem(REMEMBER_LOGIN_KEY);
-          }
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
-
-
