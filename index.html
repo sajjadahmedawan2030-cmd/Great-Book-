@@ -8129,6 +8129,594 @@
         showAuthStep('welcome');
       })();
     });
-  </script>
+    </script>
+    <script>
+(function () {
+  function normEmail(v) {
+    return String(v || '').trim().toLowerCase();
+  }
+
+  function getMeEmail() {
+    if (typeof ensureActiveAccountEmail === 'function') {
+      return normEmail(ensureActiveAccountEmail());
+    }
+    return normEmail(window.currentUser?.email || '');
+  }
+
+  function getRegistry() {
+    if (typeof loadAccountsRegistry === 'function') {
+      return loadAccountsRegistry();
+    }
+    try {
+      return JSON.parse(localStorage.getItem('gb_accounts_registry_v50') || '{}') || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveRegistry(reg) {
+    if (typeof saveAccountsRegistry === 'function') {
+      saveAccountsRegistry(reg);
+    } else {
+      try { localStorage.setItem('gb_accounts_registry_v50', JSON.stringify(reg)); } catch (e) {}
+    }
+  }
+
+  function ensureSocialShape(u) {
+    const rec = typeof makeUserRecord === 'function' ? makeUserRecord(u) : Object.assign({}, u);
+    rec.social = Object.assign({
+      friends: [],
+      sentRequests: [],
+      incomingRequests: [],
+      dismissedSuggestions: [],
+      followedPages: [],
+      joinedGroups: [],
+      savedPosts: [],
+      hiddenPosts: []
+    }, rec.social || {});
+    rec.social.friends = Array.from(new Set((rec.social.friends || []).map(normEmail).filter(Boolean)));
+    rec.social.sentRequests = Array.from(new Set((rec.social.sentRequests || []).map(normEmail).filter(Boolean)));
+    rec.social.incomingRequests = Array.from(new Set((rec.social.incomingRequests || []).map(normEmail).filter(Boolean)));
+    rec.social.dismissedSuggestions = Array.from(new Set((rec.social.dismissedSuggestions || []).map(normEmail).filter(Boolean)));
+    return rec;
+  }
+
+  // دو طرفہ ریکوئسٹ اسٹیٹ ہم آہنگ کریں تاکہ جسے ریکوئسٹ گئی اس کے پاس لازماً Accept Request آئے
+  function getRelationshipForUser(targetEmail) {
+    const me = getMeEmail();
+    const target = normEmail(targetEmail);
+    const reg = getRegistry();
+    const meRec = ensureSocialShape(window.currentUser || reg[me] || { email: me });
+    const targetRec = ensureSocialShape(reg[target] || { email: target });
+
+    const isFriend =
+      meRec.social.friends.includes(target) ||
+      targetRec.social.friends.includes(me);
+
+    if (isFriend) return 'friends';
+
+    // اگر ٹارگٹ کے incoming میں میں ہوں، یا میں نے ٹارگٹ کو sent میں ڈالا ہے
+    const iSentToTarget =
+      meRec.social.sentRequests.includes(target) ||
+      targetRec.social.incomingRequests.includes(me);
+
+    // اگر ٹارگٹ نے مجھے sent کیا ہے، یا میرے incoming میں ٹارگٹ ہے
+    const targetSentToMe =
+      meRec.social.incomingRequests.includes(target) ||
+      targetRec.social.sentRequests.includes(me);
+
+    if (targetSentToMe && !iSentToTarget) return 'incoming';
+    if (iSentToTarget) return 'sent';
+    return 'none';
+  }
+
+  function renderFbFriendsSystem() {
+    const me = getMeEmail();
+    if (!me) return;
+
+    const reg = getRegistry();
+    window.currentUser = ensureSocialShape(window.currentUser || reg[me] || { email: me });
+    reg[me] = window.currentUser;
+
+    const allOthers = Object.values(reg || {})
+      .filter(acc => acc && normEmail(acc.email) && normEmail(acc.email) !== me)
+      .map(ensureSocialShape);
+
+    const incomingUsers = [];
+    const friendUsers = [];
+    const suggestUsers = [];
+
+    allOthers.forEach(u => {
+      const em = normEmail(u.email);
+      const rel = getRelationshipForUser(em);
+      if (rel === 'friends') {
+        friendUsers.push(u);
+      } else if (rel === 'incoming') {
+        incomingUsers.push(u);
+      } else if (!window.currentUser.social.dismissedSuggestions.includes(em)) {
+        suggestUsers.push(u);
+      }
+    });
+
+    // 1. Friend Requests (Accept Request / Delete)
+    const incomingBox = document.getElementById('incomingFriendRequestsBox');
+    const incomingGrid = document.getElementById('incomingFriendRequestsGrid');
+    if (incomingBox && incomingGrid) {
+      if (incomingUsers.length) {
+        incomingBox.classList.remove('hidden');
+        incomingGrid.innerHTML = incomingUsers.map(u => {
+          const em = normEmail(u.email);
+          const avatarHtml = typeof getEntityCircleHtml === 'function'
+            ? getEntityCircleHtml(u.name, u.avatarPhoto, 44, 13)
+            : '';
+          return `
+            <div class="gb-fb-suggest-card">
+              <div class="gb-fb-suggest-header open-user-profile-link" data-user-email="${escapeHtml(em)}" style="cursor:pointer;">
+                ${avatarHtml}
+                <div style="min-width:0;">
+                  <strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name || em)}</strong>
+                  <span style="font-size:11px;color:#084c46;font-weight:700;">Sent you a friend request</span>
+                </div>
+              </div>
+              <div class="gb-fb-suggest-actions">
+                <button type="button" data-fb-friend-action="accept" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-primary" style="padding:7px 10px;font-size:12px;">Accept Request</button>
+                <button type="button" data-fb-friend-action="decline" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-ghost" style="padding:7px 10px;font-size:12px;">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        incomingBox.classList.add('hidden');
+        incomingGrid.innerHTML = '';
+      }
+    }
+
+    // 2. Your Friends
+    const myFriendsBox = document.getElementById('myFriendsSectionBox');
+    const myFriendsGrid = document.getElementById('myFriendsGrid');
+    if (myFriendsBox && myFriendsGrid) {
+      if (friendUsers.length) {
+        myFriendsBox.classList.remove('hidden');
+        myFriendsGrid.innerHTML = friendUsers.map(u => {
+          const em = normEmail(u.email);
+          const avatarHtml = typeof getEntityCircleHtml === 'function'
+            ? getEntityCircleHtml(u.name, u.avatarPhoto, 44, 13)
+            : '';
+          return `
+            <div class="gb-fb-suggest-card">
+              <div class="gb-fb-suggest-header open-user-profile-link" data-user-email="${escapeHtml(em)}" style="cursor:pointer;">
+                ${avatarHtml}
+                <div style="min-width:0;">
+                  <strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name || em)}</strong>
+                  <span style="font-size:11px;color:#084c46;font-weight:700;">Friends ✓</span>
+                </div>
+              </div>
+              <div class="gb-fb-suggest-actions">
+                <button type="button" data-user-email="${escapeHtml(em)}" class="open-chat-with-user-btn gb-btn gb-btn-soft" style="padding:7px 10px;font-size:12px;">Message</button>
+                <button type="button" data-fb-friend-action="unfriend" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-ghost" style="padding:7px 10px;font-size:12px;">Unfriend</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        myFriendsBox.classList.add('hidden');
+        myFriendsGrid.innerHTML = '';
+      }
+    }
+
+    // 3. People / Members Grid (اگر کسی نے ریکوئسٹ بھیجی ہے تو یہاں بھی Accept Request کا آپشن دکھے گا)
+    const allSuggestGrid = document.getElementById('allSuggestedFriendsGrid');
+    if (allSuggestGrid) {
+      const pool = [...incomingUsers, ...suggestUsers];
+      allSuggestGrid.innerHTML = pool.length
+        ? pool.map(u => {
+          const em = normEmail(u.email);
+          const rel = getRelationshipForUser(em);
+          const avatarHtml = typeof getEntityCircleHtml === 'function'
+            ? getEntityCircleHtml(u.name, u.avatarPhoto, 44, 13)
+            : '';
+
+          let primaryBtnHtml = '';
+          if (rel === 'incoming') {
+            primaryBtnHtml = `
+              <button type="button" data-fb-friend-action="accept" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-primary" style="padding:7px 10px;font-size:12px;">Accept Request</button>
+              <button type="button" data-fb-friend-action="decline" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-ghost" style="padding:7px 10px;font-size:12px;">Delete</button>
+            `;
+          } else if (rel === 'sent') {
+            primaryBtnHtml = `
+              <button type="button" data-fb-friend-action="cancel" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-soft" style="padding:7px 10px;font-size:12px;">Cancel Request</button>
+              <button type="button" data-fb-friend-action="remove" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-ghost" style="padding:7px 10px;font-size:12px;">Remove</button>
+            `;
+          } else {
+            primaryBtnHtml = `
+              <button type="button" data-fb-friend-action="send" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-primary" style="padding:7px 10px;font-size:12px;">Add Friend</button>
+              <button type="button" data-fb-friend-action="remove" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-ghost" style="padding:7px 10px;font-size:12px;">Remove</button>
+            `;
+          }
+
+          return `
+            <div class="gb-fb-suggest-card">
+              <div class="gb-fb-suggest-header open-user-profile-link" data-user-email="${escapeHtml(em)}" style="cursor:pointer;">
+                ${avatarHtml}
+                <div style="min-width:0;">
+                  <strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name || em)}</strong>
+                  <span style="font-size:11px;color:var(--gb-text-muted);">${rel === 'incoming' ? 'Wants to be friends' : (rel === 'sent' ? 'Friend request sent' : 'GREAT BOOK Member')}</span>
+                </div>
+              </div>
+              <div class="gb-fb-suggest-actions">${primaryBtnHtml}</div>
+            </div>
+          `;
+        }).join('')
+        : `<div style="font-size:12px;color:var(--gb-text-muted);">No other GREAT BOOK accounts found yet.</div>`;
+    }
+
+    // 4. Right Rail Suggestions
+    const rightList = document.getElementById('rightSuggestFriendsList');
+    if (rightList) {
+      const rightPool = [...incomingUsers, ...suggestUsers].slice(0, 5);
+      rightList.innerHTML = rightPool.length
+        ? rightPool.map(u => {
+          const em = normEmail(u.email);
+          const rel = getRelationshipForUser(em);
+          const avatarHtml = typeof getEntityCircleHtml === 'function'
+            ? getEntityCircleHtml(u.name, u.avatarPhoto, 36, 12)
+            : '';
+
+          if (rel === 'incoming') {
+            return `
+              <div class="gb-card" style="padding:9px;display:flex;flex-direction:column;gap:7px;">
+                <div class="open-user-profile-link" data-user-email="${escapeHtml(em)}" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  ${avatarHtml}
+                  <div style="min-width:0;flex:1;">
+                    <strong style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name || em)}</strong>
+                    <span style="font-size:10px;color:#084c46;font-weight:700;">Sent friend request</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" data-fb-friend-action="accept" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-primary" style="flex:1;padding:6px;font-size:11px;">Accept Request</button>
+                  <button type="button" data-fb-friend-action="decline" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-ghost" style="padding:6px 8px;font-size:11px;">✕</button>
+                </div>
+              </div>
+            `;
+          }
+
+          if (rel === 'sent') {
+            return `
+              <div class="gb-card" style="padding:9px;display:flex;flex-direction:column;gap:7px;">
+                <div class="open-user-profile-link" data-user-email="${escapeHtml(em)}" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  ${avatarHtml}
+                  <div style="min-width:0;flex:1;">
+                    <strong style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name || em)}</strong>
+                    <span style="font-size:10px;color:var(--gb-text-muted);">Request sent</span>
+                  </div>
+                </div>
+                <button type="button" data-fb-friend-action="cancel" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-soft" style="width:100%;padding:6px;font-size:11px;">Cancel Request</button>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="gb-card" style="padding:9px;display:flex;flex-direction:column;gap:7px;">
+              <div class="open-user-profile-link" data-user-email="${escapeHtml(em)}" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                ${avatarHtml}
+                <div style="min-width:0;flex:1;">
+                  <strong style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name || em)}</strong>
+                  <span style="font-size:10px;color:var(--gb-text-muted);">GREAT BOOK</span>
+                </div>
+              </div>
+              <button type="button" data-fb-friend-action="send" data-user-email="${escapeHtml(em)}" class="fb-friend-btn gb-btn gb-btn-primary" style="width:100%;padding:6px;font-size:11px;">+ Add Friend</button>
+            </div>
+          `;
+        }).join('')
+        : `<div class="gb-card" style="font-size:12px;color:var(--gb-text-muted);">Invite friends to join GREAT BOOK!</div>`;
+    }
+
+    if (typeof renderProfileFriendsGrid === 'function') {
+      renderProfileFriendsGrid();
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.fb-friend-btn');
+    if (!btn) return;
+    e.stopImmediatePropagation();
+
+    const action = btn.getAttribute('data-fb-friend-action');
+    const targetEm = normEmail(btn.getAttribute('data-user-email'));
+    const me = getMeEmail();
+    if (!me || !targetEm || me === targetEm) return;
+
+    const reg = getRegistry();
+    const meRec = ensureSocialShape(window.currentUser || reg[me] || { email: me });
+    const targetRec = ensureSocialShape(reg[targetEm] || { email: targetEm, name: targetEm });
+
+    if (action === 'send') {
+      if (!meRec.social.sentRequests.includes(targetEm)) meRec.social.sentRequests.push(targetEm);
+      meRec.social.incomingRequests = meRec.social.incomingRequests.filter(x => x !== targetEm);
+
+      if (!targetRec.social.incomingRequests.includes(me)) targetRec.social.incomingRequests.push(me);
+      targetRec.social.sentRequests = targetRec.social.sentRequests.filter(x => x !== me);
+
+      if (typeof showNotice === 'function') {
+        showNotice('Friend Request Sent', `Friend request sent to ${targetRec.name || targetEm}.`, 3000, 'success');
+      }
+    } else if (action === 'cancel') {
+      meRec.social.sentRequests = meRec.social.sentRequests.filter(x => x !== targetEm);
+      targetRec.social.incomingRequests = targetRec.social.incomingRequests.filter(x => x !== me);
+    } else if (action === 'accept') {
+      meRec.social.incomingRequests = meRec.social.incomingRequests.filter(x => x !== targetEm);
+      meRec.social.sentRequests = meRec.social.sentRequests.filter(x => x !== targetEm);
+      if (!meRec.social.friends.includes(targetEm)) meRec.social.friends.push(targetEm);
+
+      targetRec.social.sentRequests = targetRec.social.sentRequests.filter(x => x !== me);
+      targetRec.social.incomingRequests = targetRec.social.incomingRequests.filter(x => x !== me);
+      if (!targetRec.social.friends.includes(me)) targetRec.social.friends.push(me);
+
+      if (typeof showNotice === 'function') {
+        showNotice('Friend Request Accepted', `You and ${targetRec.name || targetEm} are now friends!`, 3500, 'success');
+      }
+    } else if (action === 'decline') {
+      meRec.social.incomingRequests = meRec.social.incomingRequests.filter(x => x !== targetEm);
+      targetRec.social.sentRequests = targetRec.social.sentRequests.filter(x => x !== me);
+    } else if (action === 'unfriend') {
+      meRec.social.friends = meRec.social.friends.filter(x => x !== targetEm);
+      targetRec.social.friends = targetRec.social.friends.filter(x => x !== me);
+    } else if (action === 'remove') {
+      if (!meRec.social.dismissedSuggestions.includes(targetEm)) {
+        meRec.social.dismissedSuggestions.push(targetEm);
+      }
+    }
+
+    window.currentUser = meRec;
+    reg[me] = meRec;
+    reg[targetEm] = targetRec;
+    saveRegistry(reg);
+
+    if (typeof syncUserToSupabase === 'function') {
+      syncUserToSupabase(meRec);
+      syncUserToSupabase(targetRec);
+    }
+
+    renderFbFriendsSystem();
+    if (typeof updateHeaderAndProfileUI === 'function') updateHeaderAndProfileUI();
+  }, true);
+
+  window.renderAllFriendsViews = renderFbFriendsSystem;
+  setTimeout(renderFbFriendsSystem, 150);
+})();
+</script>
+  <script>
+(function () {
+  function normEm(v) {
+    return String(v || '').trim().toLowerCase();
+  }
+
+  function activeEmail() {
+    if (typeof ensureActiveAccountEmail === 'function') {
+      return normEm(ensureActiveAccountEmail());
+    }
+    return normEm(window.currentUser?.email || '');
+  }
+
+  function readRegistry() {
+    if (typeof loadAccountsRegistry === 'function') {
+      return loadAccountsRegistry();
+    }
+    try {
+      return JSON.parse(localStorage.getItem('gb_accounts_registry_v50') || '{}') || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeRegistry(reg) {
+    if (typeof saveAccountsRegistry === 'function') {
+      saveAccountsRegistry(reg);
+    } else {
+      try { localStorage.setItem('gb_accounts_registry_v50', JSON.stringify(reg)); } catch (e) {}
+    }
+  }
+
+  function areMutualOrListedFriends(userAEmail, userBEmail) {
+    const a = normEm(userAEmail);
+    const b = normEm(userBEmail);
+    if (!a || !b || a === b) return false;
+
+    const reg = readRegistry();
+    const me = activeEmail();
+    const recA = (a === me && window.currentUser) ? window.currentUser : (reg[a] || {});
+    const recB = (b === me && window.currentUser) ? window.currentUser : (reg[b] || {});
+
+    const friendsOfA = Array.isArray(recA.social?.friends) ? recA.social.friends.map(normEm) : [];
+    const friendsOfB = Array.isArray(recB.social?.friends) ? recB.social.friends.map(normEm) : [];
+
+    return friendsOfA.includes(b) || friendsOfB.includes(a);
+  }
+
+  function isAudienceAllowed(ownerEmail, viewerEmail, privacyMode = 'public') {
+    const owner = normEm(ownerEmail);
+    const viewer = normEm(viewerEmail);
+    if (!owner) return true;
+    if (viewer && owner === viewer) return true;
+
+    const mode = String(privacyMode || 'public').trim().toLowerCase();
+    if (mode === 'onlyme' || mode === 'only_me' || mode === 'private') {
+      return false;
+    }
+    if (mode === 'friends') {
+      return Boolean(viewer && areMutualOrListedFriends(owner, viewer));
+    }
+    return true;
+  }
+
+  function getUserPrivacyState(email) {
+    const em = normEm(email);
+    const me = activeEmail();
+    const reg = readRegistry();
+    const base = (em === me && window.currentUser) ? window.currentUser : (reg[em] || {});
+    const soc = base.social || {};
+
+    return {
+      email: em,
+      name: base.name || em || 'GREAT BOOK Member',
+      avatarPhoto: base.avatarPhoto || '',
+      coverPhoto: base.coverPhoto || '',
+      bio: base.bio || '',
+      work: base.work || '',
+      education: base.education || '',
+      location: base.location || '',
+      relationship: base.relationship || '',
+      profileLocked: Boolean(base.profileLocked ?? soc.profileLocked),
+      avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
+      friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
+      friends: Array.isArray(soc.friends) ? soc.friends.map(normEm).filter(Boolean) : []
+    };
+  }
+
+  function canViewLockedOrRestrictedProfile(targetEmail, viewerEmail) {
+    const target = getUserPrivacyState(targetEmail);
+    const viewer = normEm(viewerEmail);
+    if (!target.email || (viewer && target.email === viewer)) return true;
+    if (!target.profileLocked) return true;
+    return areMutualOrListedFriends(target.email, viewer);
+  }
+
+  function canViewPostByPrivacy(post, viewerEmail) {
+    if (!post) return false;
+    const authorEm = normEm(post.author_email);
+    const viewer = normEm(viewerEmail);
+    if (!authorEm || (viewer && authorEm === viewer)) return true;
+
+    const target = getUserPrivacyState(authorEm);
+    if (target.profileLocked && !areMutualOrListedFriends(authorEm, viewer)) {
+      return false;
+    }
+
+    const mode = String(post.privacy || 'public').toLowerCase();
+    return isAudienceAllowed(authorEm, viewer, mode);
+  }
+
+  // ہوم فیڈ اور پروفائل پوسٹس کو پرائیویسی کے مطابق فلٹر کریں
+  const origRenderHomeFeed = window.renderHomeFeedStream;
+  if (typeof origRenderHomeFeed === 'function') {
+    window.renderHomeFeedStream = function () {
+      const stream = document.getElementById('homeFeedStream');
+      const allPosts = Array.isArray(window.posts) ? window.posts : [];
+      const hiddenSet = new Set(window.currentUser?.social?.hiddenPosts || []);
+      const viewer = activeEmail();
+
+      const allowedPosts = allPosts.filter(p =>
+        p &&
+        !hiddenSet.has(String(p.id)) &&
+        canViewPostByPrivacy(p, viewer)
+      );
+
+      if (stream && !allowedPosts.length) {
+        stream.innerHTML = `<div class="gb-card" style="text-align:center;color:var(--gb-text-muted);font-size:13px;">No visible posts for your current privacy &amp; friend settings.</div>`;
+        return;
+      }
+
+      const prevPosts = window.posts;
+      window.posts = allowedPosts;
+      try {
+        origRenderHomeFeed.apply(this, arguments);
+      } finally {
+        window.posts = prevPosts;
+      }
+    };
+  }
+
+  // پروفائل ویو میں لاکڈ پروفائل، فوٹو پرائیویسی اور فرینڈز لسٹ پرائیویسی لاگو کریں
+  const origRenderProfileView = window.renderProfileView;
+  if (typeof origRenderProfileView === 'function') {
+    window.renderProfileView = function () {
+      const viewer = activeEmail();
+      const viewed = normEm(window.viewedProfileEmail || '');
+      const targetEmail = viewed && viewed !== viewer ? viewed : viewer;
+      const target = getUserPrivacyState(targetEmail);
+      const isOwn = target.email === viewer;
+
+      origRenderProfileView.apply(this, arguments);
+
+      const lockBadge = document.getElementById('profileLockPillBadge');
+      if (lockBadge) {
+        lockBadge.classList.toggle('hidden', !target.profileLocked);
+      }
+
+      const avBox = document.getElementById('fbProfileAvatar');
+      const canSeePhoto = isOwn || (!target.profileLocked && isAudienceAllowed(target.email, viewer, target.avatarPrivacy)) || (target.profileLocked && areMutualOrListedFriends(target.email, viewer));
+      if (avBox && !canSeePhoto) {
+        const initials = typeof makeFirstLastInitials === 'function' ? makeFirstLastInitials(target.name) : 'GB';
+        avBox.innerHTML = escapeHtml(initials);
+      }
+
+      const postsList = document.getElementById('profilePostsList');
+      if (!isOwn && !canViewLockedOrRestrictedProfile(target.email, viewer)) {
+        if (postsList) {
+          postsList.innerHTML = `
+            <div class="gb-card" style="text-align:center;padding:18px;border:1.5px solid #14b8a6;background:#f0fdfa;">
+              <strong style="font-size:15px;color:#084c46;display:block;margin-bottom:6px;">🔒 ${escapeHtml(target.name)}'s Profile is Locked</strong>
+              <span style="font-size:12px;color:var(--gb-text-muted);">Only friends can view this user's posts, photos, and friends list.</span>
+            </div>
+          `;
+        }
+      } else if (postsList) {
+        const allPosts = Array.isArray(window.posts) ? window.posts : [];
+        const hiddenSet = new Set(window.currentUser?.social?.hiddenPosts || []);
+        const filteredUserPosts = allPosts.filter(p =>
+          p &&
+          !hiddenSet.has(String(p.id)) &&
+          normEm(p.author_email) === target.email &&
+          canViewPostByPrivacy(p, viewer)
+        );
+        if (typeof renderSinglePostCard === 'function') {
+          postsList.innerHTML = filteredUserPosts.length
+            ? filteredUserPosts.map(p => renderSinglePostCard(p, 'profile')).join('')
+            : `<div class="gb-card" style="text-align:center;color:var(--gb-text-muted);font-size:13px;">No visible posts on this profile.</div>`;
+        }
+      }
+    };
+  }
+
+  // سیٹنگز محفوظ کرنے پر فوری تمام ویوز اپ ڈیٹ کریں
+  const savePrivBtn = document.getElementById('saveHomeProfilePrivacyBtn');
+  if (savePrivBtn) {
+    savePrivBtn.addEventListener('click', function () {
+      const defPriv = document.getElementById('homeSettingsDefaultPrivacySelect')?.value || 'public';
+      const phoPriv = document.getElementById('homeSettingsPhotoPrivacySelect')?.value || 'public';
+      const frdPriv = document.getElementById('homeSettingsFriendsPrivacySelect')?.value || 'public';
+      const me = activeEmail();
+      const reg = readRegistry();
+
+      if (window.currentUser) {
+        window.currentUser.avatarPrivacy = phoPriv;
+        window.currentUser.friendsListPrivacy = frdPriv;
+        window.currentUser.social = Object.assign({}, window.currentUser.social || {}, {
+          avatarPrivacy: phoPriv,
+          friendsListPrivacy: frdPriv
+        });
+      }
+      if (me && reg[me]) {
+        reg[me] = Object.assign({}, reg[me], {
+          avatarPrivacy: phoPriv,
+          friendsListPrivacy: frdPriv,
+          social: Object.assign({}, reg[me].social || {}, {
+            avatarPrivacy: phoPriv,
+            friendsListPrivacy: frdPriv
+          })
+        });
+        writeRegistry(reg);
+      }
+
+      if (typeof savePersistentPrivacy === 'function') savePersistentPrivacy(defPriv);
+      if (typeof refreshAllPostViews === 'function') refreshAllPostViews();
+    });
+  }
+
+  setTimeout(function () {
+    if (typeof refreshAllPostViews === 'function') refreshAllPostViews();
+  }, 200);
+})();
+</script>
 </body>
 </html>
