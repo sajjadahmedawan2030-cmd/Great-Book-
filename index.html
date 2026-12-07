@@ -4171,7 +4171,713 @@
         document.getElementById('policyCenterModal').classList.add('hidden');
         showNotice('Policies Accepted', 'Thank you for reviewing GREAT BOOK Terms, Privacy Policy & Community Guidelines.', 3500, 'success');
       });
+function enterApp() {
+  if (currentUser && currentUser.email) {
+    const emailKey = normalizeEmail(currentUser.email);
+    const savedAcc = (accountsRegistry && accountsRegistry[emailKey]) || {};
+    const savedMedia = (mediaAssetsCache && mediaAssetsCache[emailKey]) || {};
 
+    currentUser.avatarPhoto = currentUser.avatarPhoto || savedAcc.avatarPhoto || savedMedia.avatarPhoto || '';
+    currentUser.coverPhoto = currentUser.coverPhoto || savedAcc.coverPhoto || savedMedia.coverPhoto || '';
+  }
+
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('mainApp').classList.remove('hidden');
+  renderHeaderUser();
+  renderHomeHeroBanner();
+  syncHomeSettingsControlsFromUser();
+  switchTab('feed');
+  persistAllGreatBookState();
+                              }
+      
+// ============================================================================
+// GREAT BOOK - PERSISTENT MEDIA & AUTO-FEED SYNC ENGINE
+// ============================================================================
+
+function gbNowIso() {
+  return new Date().toISOString();
+}
+
+function gbMakeId(prefix = 'post') {
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+// تمام ڈیٹا کو localStorage اور IndexedDB دونوں میں مستقل محفوظ رکھتا ہے
+async function persistAllGreatBookState() {
+  try {
+    if (typeof currentUser === 'object' && currentUser && currentUser.email) {
+      const emailKey = normalizeEmail(currentUser.email);
+      accountsRegistry[emailKey] = Object.assign({}, accountsRegistry[emailKey] || {}, currentUser, {
+        avatarPhoto: currentUser.avatarPhoto || '',
+        coverPhoto: currentUser.coverPhoto || '',
+        updatedAt: gbNowIso()
+      });
+
+      mediaAssetsCache[emailKey] = Object.assign({}, mediaAssetsCache[emailKey] || {}, {
+        avatarPhoto: currentUser.avatarPhoto || '',
+        coverPhoto: currentUser.coverPhoto || ''
+      });
+
+      localStorage.setItem(STORAGE_SESSION_EMAIL_KEY, emailKey);
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_SESSION_EMAIL_KEY, emailKey);
+      }
+    }
+
+    if (typeof accountsRegistry === 'object' && accountsRegistry) {
+      localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(accountsRegistry));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_ACCOUNTS_KEY, accountsRegistry);
+      }
+    }
+
+    if (typeof mediaAssetsCache === 'object' && mediaAssetsCache) {
+      localStorage.setItem(STORAGE_MEDIA_ASSETS_KEY, JSON.stringify(mediaAssetsCache));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_MEDIA_ASSETS_KEY, mediaAssetsCache);
+      }
+    }
+
+    if (Array.isArray(posts)) {
+      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_POSTS_KEY, posts);
+      }
+    }
+
+    if (Array.isArray(pages)) {
+      localStorage.setItem(STORAGE_PAGES_KEY, JSON.stringify(pages));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_PAGES_KEY, pages);
+      }
+    }
+
+    if (Array.isArray(groups)) {
+      localStorage.setItem(STORAGE_GROUPS_KEY, JSON.stringify(groups));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_GROUPS_KEY, groups);
+      }
+    }
+
+    if (Array.isArray(greatReels)) {
+      localStorage.setItem(STORAGE_REELS_KEY, JSON.stringify(greatReels));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_REELS_KEY, greatReels);
+      }
+    }
+
+    if (Array.isArray(topStories)) {
+      localStorage.setItem(STORAGE_STORIES_KEY, JSON.stringify(topStories));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_STORIES_KEY, topStories);
+      }
+    }
+
+    if (typeof messengerThreads === 'object' && messengerThreads) {
+      localStorage.setItem(STORAGE_MESSAGES_KEY, JSON.stringify(messengerThreads));
+      if (typeof gbIdbSet === 'function') {
+        await gbIdbSet(STORAGE_MESSAGES_KEY, messengerThreads);
+      }
+    }
+  } catch (err) {
+    console.warn('GB persist warning:', err);
+  }
+}
+        if (activeGroupId) openGroupWorkspace(activeGroupId, 'settings');
+      });
+
+      document.querySelectorAll('.group-subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (activeGroupId) openGroupWorkspace(activeGroupId, btn.getAttribute('data-group-subtab') || 'posts');
+        });
+      });
+
+      document.getElementById('activeGroupCoverUploadInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !activeGroupId) return;
+        const gp = groups.find(g => String(g.id) === String(activeGroupId));
+        if (!gp) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          gp.coverPhoto = await compressImageDataUrl(String(reader.result || ''), 860, 0.72);
+          saveJsonArray(STORAGE_GROUPS_KEY, groups);
+          syncGroupToSupabase(gp, gp.owner_email);
+          openGroupWorkspace(gp.id, activeGroupSubtab);
+          showNotice('Group Cover Updated', 'Group cover photo saved.', 3500, 'success');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      /* HEADER, HOME HERO & TAB NAVIGATION */
+      function renderHeaderUser() {
+        const nameEl = document.getElementById('headerUserName');
+        const avatarEl = document.getElementById('headerAvatar');
+        const homeUserLbl = document.getElementById('homeHeroUsernameLabel');
+        const mindAvatar = document.getElementById('mindSmallCircleAvatar');
+        const compAvatar = document.getElementById('composerUserAvatar');
+        const pageMindAvatar = document.getElementById('pageMindSmallAvatar');
+        const groupMindAvatar = document.getElementById('groupMindSmallAvatar');
+
+        const displayName = currentUser.name || 'GREAT BOOK Member';
+        const initials = makeFirstLastInitials(displayName);
+        const photo = currentUser.avatarPhoto || '';
+
+        if (nameEl) nameEl.textContent = displayName;
+        if (homeUserLbl) homeUserLbl.textContent = currentUser.email ? `• ${currentUser.email}` : '';
+
+        [avatarEl, mindAvatar, compAvatar, pageMindAvatar, groupMindAvatar].forEach(el => {
+          if (!el) return;
+          el.innerHTML = photo
+            ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(displayName)}" />`
+            : escapeHtml(initials);
+        });
+      }
+
+      function renderHomeHeroBanner() {
+        const banner = document.getElementById('homeCoverBanner');
+        const bigCircle = document.getElementById('homeCoverLargeCircle');
+        const displayName = currentUser.name || 'GREAT BOOK Member';
+        const photo = currentUser.avatarPhoto || '';
+
+        if (banner) {
+          banner.style.backgroundImage = currentUser.coverPhoto
+            ? `linear-gradient(rgba(0,0,0,0.12),rgba(0,0,0,0.35)),url("${currentUser.coverPhoto.replace(/"/g, '%22')}")`
+            : 'linear-gradient(135deg, #14b8a6, #0f766e)';
+        }
+        if (bigCircle) {
+          bigCircle.innerHTML = photo
+            ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(displayName)}" />`
+            : escapeHtml(makeFirstLastInitials(displayName));
+        }
+      }
+
+      function switchTab(tabName) {
+        const validTab = ['feed', 'profile', 'friends', 'pages', 'groups', 'messenger'].includes(tabName) ? tabName : 'feed';
+        document.querySelectorAll('.view-section').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== 'view-' + validTab);
+        });
+
+        document.querySelectorAll('.tab-trigger').forEach(btn => {
+          const isMatch = btn.getAttribute('data-tab') === validTab;
+          btn.classList.toggle('is-active', isMatch);
+        });
+
+        const homeHero = document.getElementById('homeTopHeroSection');
+        if (homeHero) homeHero.classList.toggle('hidden', validTab !== 'feed');
+
+        if (validTab === 'feed') {
+          renderTopStories();
+          renderGreatReels();
+          renderHomeFeed();
+          renderRightSuggestRail();
+        } else if (validTab === 'profile') {
+          renderProfileView();
+        } else if (validTab === 'friends') {
+          renderFriendsView();
+        } else if (validTab === 'pages') {
+          renderPagesDirectory();
+          if (activePageId) openPageWorkspace(activePageId, activePageSubtab);
+        } else if (validTab === 'groups') {
+          renderGroupsDirectory();
+          if (activeGroupId) openGroupWorkspace(activeGroupId, activeGroupSubtab);
+        } else if (validTab === 'messenger') {
+          renderMessengerContacts();
+          renderMessengerThread();
+        }
+      }
+
+      document.addEventListener('click', e => {
+        const tabBtn = e.target.closest('.tab-trigger');
+        if (tabBtn) {
+          const t = tabBtn.getAttribute('data-tab');
+          if (t) {
+            if (t === 'profile') viewedProfileEmail = '';
+            switchTab(t);
+          }
+        }
+      });
+
+      function refreshAllPostViews() {
+        renderGreatReels();
+        renderHomeFeed();
+        renderProfileView();
+        if (activePageId) renderActivePagePosts();
+        if (activeGroupId) renderActiveGroupPosts();
+      }
+
+      /* MESSENGER THREADS, PHOTO & VOICE NOTES */
+      function getMessengerThreadKey(peerEmail) {
+        const me = normalizeEmail(ensureActiveAccountEmail() || 'me');
+        const them = normalizeEmail(peerEmail || 'peer');
+        return [me, them].sort().join('__');
+      }
+
+      function renderMessengerContacts() {
+        const listEl = document.getElementById('messengerContactsList');
+        if (!listEl) return;
+        accountsRegistry = loadAccountsRegistry();
+        const me = ensureActiveAccountEmail();
+        const blocked = new Set((currentUser.social.blockedUsers || []).map(normalizeEmail));
+
+        const peers = Object.values(accountsRegistry || {})
+          .filter(acc => acc && normalizeEmail(acc.email) && normalizeEmail(acc.email) !== me && !blocked.has(normalizeEmail(acc.email)))
+          .map(acc => {
+            const em = normalizeEmail(acc.email);
+            return {
+              email: em,
+              name: acc.name || em,
+              photo: acc.avatarPhoto || (mediaAssetsCache[em] && mediaAssetsCache[em].avatarPhoto) || ''
+            };
+          });
+
+        if (!peers.length) {
+          listEl.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);padding:6px;">Create or sign into another GREAT BOOK account to start chatting.</div>`;
+          return;
+        }
+
+        if (!selectedMessengerPeerId || !peers.some(p => p.email === selectedMessengerPeerId)) {
+          selectedMessengerPeerId = peers[0].email;
+        }
+
+        listEl.innerHTML = peers.map(p => {
+          const isSel = p.email === selectedMessengerPeerId;
+          return `
+            <button type="button" data-peer-email="${escapeHtml(p.email)}" class="select-messenger-peer-btn gb-messenger-user-btn ${isSel ? 'is-selected' : ''}">
+              ${getEntityCircleHtml(p.name, p.photo, 30, 10)}
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</span>
+            </button>
+          `;
+        }).join('');
+
+        updateMessengerHeader(peers.find(p => p.email === selectedMessengerPeerId));
+      }
+
+      function updateMessengerHeader(peerObj) {
+        const avEl = document.getElementById('messengerActiveAvatar');
+        const nmEl = document.getElementById('messengerActiveName');
+        const subEl = document.getElementById('messengerActiveSub');
+        if (!peerObj) {
+          if (avEl) avEl.textContent = 'GB';
+          if (nmEl) nmEl.textContent = 'Select a user';
+          if (subEl) subEl.textContent = 'GREAT BOOK';
+          return;
+        }
+        if (avEl) {
+          avEl.innerHTML = peerObj.photo
+            ? `<img src="${escapeHtml(peerObj.photo)}" alt="${escapeHtml(peerObj.name)}" />`
+            : escapeHtml(makeFirstLastInitials(peerObj.name));
+        }
+        if (nmEl) nmEl.textContent = peerObj.name;
+        if (subEl) subEl.textContent = peerObj.email;
+      }
+
+      function selectMessengerPeer(peerEmail) {
+        selectedMessengerPeerId = normalizeEmail(peerEmail);
+        renderMessengerContacts();
+        renderMessengerThread();
+      }
+
+      document.getElementById('messengerContactsList').addEventListener('click', e => {
+        const btn = e.target.closest('.select-messenger-peer-btn');
+        if (btn) selectMessengerPeer(btn.getAttribute('data-peer-email'));
+      });
+
+      function renderMessengerThread() {
+        const box = document.getElementById('messengerMessagesBox');
+        if (!box) return;
+        if (!selectedMessengerPeerId) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);text-align:center;margin:auto;">Select a contact to view messages.</div>`;
+          return;
+        }
+        const key = getMessengerThreadKey(selectedMessengerPeerId);
+        const msgs = Array.isArray(messengerThreads[key]) ? messengerThreads[key] : [];
+        const me = ensureActiveAccountEmail();
+
+        if (!msgs.length) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);text-align:center;margin:auto;">No messages yet. Say hello!</div>`;
+          return;
+        }
+
+        box.innerHTML = msgs.map(m => {
+          const isMine = normalizeEmail(m.sender) === me;
+          return `
+            <div class="gb-msg-bubble ${isMine ? 'is-me' : 'is-them'}">
+              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
+              ${m.photo ? `<img src="${escapeHtml(m.photo)}" alt="Photo" class="gb-msg-photo-img lightbox-trigger-media" data-media-type="image" data-media-url="${escapeHtml(m.photo)}" />` : ''}
+              ${m.voice ? `<audio src="${escapeHtml(m.voice)}" controls class="gb-msg-voice-audio"></audio>` : ''}
+              <span style="font-size:10px;opacity:0.75;align-self:${isMine ? 'flex-end' : 'flex-start'};">${escapeHtml(m.time || '')}</span>
+            </div>
+          `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function updateMessengerAttachmentStrip() {
+        const strip = document.getElementById('messengerAttachmentStrip');
+        const lbl = document.getElementById('messengerAttachmentLabel');
+        if (!strip || !lbl) return;
+        if (draftMessengerPhotoUrl || draftMessengerVoiceUrl) {
+          strip.classList.remove('hidden');
+          lbl.textContent = draftMessengerPhotoUrl ? 'Photo attached' : 'Voice note attached';
+        } else {
+          strip.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('messengerClearAttachBtn').addEventListener('click', () => {
+        draftMessengerPhotoUrl = '';
+        draftMessengerVoiceUrl = '';
+        updateMessengerAttachmentStrip();
+      });
+
+      document.getElementById('messengerPhotoInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          draftMessengerPhotoUrl = await compressImageDataUrl(String(reader.result || ''), 760, 0.72);
+          draftMessengerVoiceUrl = '';
+          updateMessengerAttachmentStrip();
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('messengerVoiceBtn').addEventListener('click', async () => {
+        const labelEl = document.getElementById('messengerVoiceBtnLabel');
+        if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+          activeMediaRecorder.stop();
+          if (labelEl) labelEl.textContent = '🎤 Voice';
+          return;
+        }
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            recordedVoiceChunks = [];
+            activeMediaRecorder = new MediaRecorder(stream);
+            activeMediaRecorder.ondataavailable = ev => {
+              if (ev.data && ev.data.size > 0) recordedVoiceChunks.push(ev.data);
+            };
+            activeMediaRecorder.onstop = () => {
+              stream.getTracks().forEach(t => t.stop());
+              const blob = new Blob(recordedVoiceChunks, { type: 'audio/webm' });
+              const fr = new FileReader();
+              fr.onload = () => {
+                draftMessengerVoiceUrl = String(fr.result || '');
+                draftMessengerPhotoUrl = '';
+                updateMessengerAttachmentStrip();
+              };
+              fr.readAsDataURL(blob);
+            };
+            activeMediaRecorder.start();
+            if (labelEl) labelEl.textContent = '⏹ Stop';
+            return;
+          } catch (err) {}
+        }
+        document.getElementById('messengerAudioFileInput').click();
+      });
+
+      document.getElementById('messengerAudioFileInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          draftMessengerVoiceUrl = String(reader.result || '');
+          draftMessengerPhotoUrl = '';
+          updateMessengerAttachmentStrip();
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('messengerSendBtn').addEventListener('click', () => {
+        if (!selectedMessengerPeerId) return;
+        const inp = document.getElementById('messengerMessageInput');
+        const txt = inp ? inp.value.trim() : '';
+        if (!txt && !draftMessengerPhotoUrl && !draftMessengerVoiceUrl) return;
+
+        const key = getMessengerThreadKey(selectedMessengerPeerId);
+        const list = Array.isArray(messengerThreads[key]) ? messengerThreads[key].slice() : [];
+        list.push({
+          id: 'msg-' + Date.now(),
+          sender: ensureActiveAccountEmail(),
+          recipient: selectedMessengerPeerId,
+          text: txt,
+          photo: draftMessengerPhotoUrl || '',
+          voice: draftMessengerVoiceUrl || '',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        messengerThreads[key] = list;
+        saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
+
+        if (inp) inp.value = '';
+        draftMessengerPhotoUrl = '';
+        draftMessengerVoiceUrl = '';
+        updateMessengerAttachmentStrip();
+        renderMessengerThread();
+      });
+
+      /* OUTSIDE-CLICK POPOVER DISMISSAL & INITIAL BOOT */
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.gb-post-more-wrap')) {
+          if (openThreeDotsPostKey) {
+            openThreeDotsPostKey = '';
+            refreshAllPostViews();
+          }
+        }
+        if (!e.target.closest('.gb-post-like-share-row')) {
+          if (openTrayPostKey || openAllEmojisPostKey) {
+            openTrayPostKey = '';
+            openAllEmojisPostKey = '';
+            refreshAllPostViews();
+          }
+        }
+      });
+
+      (async function bootGreatBook() {
+        const idbMedia = await gbIdbGet(STORAGE_MEDIA_ASSETS_KEY);
+        if (idbMedia && typeof idbMedia === 'object') {
+          mediaAssetsCache = Object.assign({}, idbMedia, mediaAssetsCache);
+        }
+        accountsRegistry = loadAccountsRegistry();
+
+        const sessionActive = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY);
+        const savedEmail = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '') || getSessionUrlMarker();
+
+        if (sessionActive !== '0' && savedEmail && accountsRegistry[savedEmail]) {
+          currentUser = makeUserRecord(accountsRegistry[savedEmail]);
+          enterApp();
+        } else {
+          showAuthStep('welcome');
+        }
+      })();
+    });
+  </script>
+  
+  <script>
+// پوسٹ شامل کرنے کا مرکزی فنکشن (ہوم، پروفائل، گروپ یا پیج فیڈ)
+async function createAndSavePost({
+  text = '',
+  image = '',
+  video = '',
+  scope = 'home', // 'home' | 'profile' | 'group' | 'page'
+  targetId = '',
+  targetName = '',
+  targetAvatar = '',
+  targetCover = '',
+  autoChangeType = '' // 'avatar' | 'cover' | ''
+}) {
+  if (!Array.isArray(posts)) posts = [];
+
+  const authorName = (currentUser && currentUser.name) || 'GREAT BOOK Member';
+  const authorEmail = (currentUser && currentUser.email) || '';
+  const authorAvatar = (currentUser && currentUser.avatarPhoto) || '';
+
+  const newPost = {
+    id: gbMakeId('post'),
+    authorName,
+    authorEmail,
+    authorAvatar,
+    text,
+    image: image || '',
+    video: video || '',
+    scope,
+    targetId: targetId || '',
+    targetName: targetName || '',
+    targetAvatar: targetAvatar || '',
+    targetCover: targetCover || '',
+    autoChangeType,
+    reactions: {},
+    comments: [],
+    createdAt: gbNowIso()
+  };
+
+  // ڈپلیکیٹ فوراً ریکارڈ روکنے کے لیے اوپر شامل کریں
+  posts.unshift(newPost);
+
+  // اگر پوسٹ گروپ یا پیج کی ہے تو متعلقہ ریکارڈ میں بھی محفوظ کریں
+  if (scope === 'group' && targetId && Array.isArray(groups)) {
+    const grp = groups.find(g => String(g.id) === String(targetId));
+    if (grp) {
+      grp.posts = Array.isArray(grp.posts) ? grp.posts : [];
+      grp.posts.unshift(newPost);
+      if (image) {
+        grp.media = Array.isArray(grp.media) ? grp.media : [];
+        grp.media.unshift({ id: gbMakeId('gmedia'), url: image, createdAt: gbNowIso(), by: authorName });
+      }
+    }
+  }
+
+  if (scope === 'page' && targetId && Array.isArray(pages)) {
+    const pg = pages.find(p => String(p.id) === String(targetId));
+    if (pg) {
+      pg.posts = Array.isArray(pg.posts) ? pg.posts : [];
+      pg.posts.unshift(newPost);
+      if (image) {
+        pg.media = Array.isArray(pg.media) ? pg.media : [];
+        pg.media.unshift({ id: gbMakeId('pmedia'), url: image, createdAt: gbNowIso(), by: authorName });
+      }
+    }
+  }
+
+  await persistAllGreatBookState();
+
+  if (typeof refreshAllPostViews === 'function') {
+    refreshAllPostViews();
+  }
+  return newPost;
+}
+
+// ۱. یوزر پروفائل کی اوتار یا کور تصویر اپ ڈیٹ + ہوم اور پروفائل فیڈ میں پوسٹ
+async function updateUserProfileMedia(type, dataUrl) {
+  if (!dataUrl || !currentUser) return;
+  const isAvatar = type === 'avatar';
+  const isCover = type === 'cover';
+  if (!isAvatar && !isCover) return;
+
+  if (isAvatar) {
+    currentUser.avatarPhoto = dataUrl;
+  } else {
+    currentUser.coverPhoto = dataUrl;
+  }
+
+  if (typeof renderHeaderUser === 'function') renderHeaderUser();
+  if (typeof renderHomeHeroBanner === 'function') renderHomeHeroBanner();
+  if (typeof renderProfileView === 'function') renderProfileView();
+
+  const msg = isAvatar
+    ? `${currentUser.name || 'Member'} updated their profile photo.`
+    : `${currentUser.name || 'Member'} updated their cover photo.`;
+
+  // پروفائل اور ہوم فیڈ دونوں میں پوسٹ محفوظ کریں
+  await createAndSavePost({
+    text: msg,
+    image: dataUrl,
+    scope: 'profile',
+    autoChangeType: type
+  });
+
+  await createAndSavePost({
+    text: msg,
+    image: dataUrl,
+    scope: 'home',
+    autoChangeType: type
+  });
+}
+
+// ۲. گروپ کی اوتار، کور، یا عام تصویر اپ لوڈ + گروپ فیڈ میں پوسٹ
+async function updateGroupMediaAndFeed(groupId, type, dataUrl, captionText = '') {
+  if (!dataUrl || !Array.isArray(groups)) return;
+  const grp = groups.find(g => String(g.id) === String(groupId));
+  if (!grp) return;
+
+  grp.media = Array.isArray(grp.media) ? grp.media : [];
+  grp.media.unshift({
+    id: gbMakeId('grp_img'),
+    type,
+    url: dataUrl,
+    by: (currentUser && currentUser.name) || 'Member',
+    createdAt: gbNowIso()
+  });
+
+  let postText = captionText;
+  if (type === 'avatar') {
+    grp.avatarPhoto = dataUrl;
+    grp.avatar = dataUrl;
+    postText = captionText || `${grp.name || 'Group'} updated its group photo.`;
+  } else if (type === 'cover') {
+    grp.coverPhoto = dataUrl;
+    grp.cover = dataUrl;
+    postText = captionText || `${grp.name || 'Group'} updated its cover photo.`;
+  } else {
+    postText = captionText || `New photo uploaded in ${grp.name || 'Group'}.`;
+  }
+
+  await createAndSavePost({
+    text: postText,
+    image: dataUrl,
+    scope: 'group',
+    targetId: grp.id,
+    targetName: grp.name || '',
+    targetAvatar: grp.avatarPhoto || grp.avatar || '',
+    targetCover: grp.coverPhoto || grp.cover || '',
+    autoChangeType: type
+  });
+
+  if (typeof renderGroupsDirectory === 'function') renderGroupsDirectory();
+  if (typeof openGroupWorkspace === 'function' && String(activeGroupId) === String(grp.id)) {
+    openGroupWorkspace(grp.id, typeof activeGroupSubtab !== 'undefined' ? activeGroupSubtab : 'feed');
+  }
+}
+
+// ۳. پیج کی اوتار، کور، یا عام تصویر اپ لوڈ + پیج فیڈ میں پوسٹ
+async function updatePageMediaAndFeed(pageId, type, dataUrl, captionText = '') {
+  if (!dataUrl || !Array.isArray(pages)) return;
+  const pg = pages.find(p => String(p.id) === String(pageId));
+  if (!pg) return;
+
+  pg.media = Array.isArray(pg.media) ? pg.media : [];
+  pg.media.unshift({
+    id: gbMakeId('pg_img'),
+    type,
+    url: dataUrl,
+    by: (currentUser && currentUser.name) || 'Member',
+    createdAt: gbNowIso()
+  });
+
+  let postText = captionText;
+  if (type === 'avatar') {
+    pg.avatarPhoto = dataUrl;
+    pg.avatar = dataUrl;
+    postText = captionText || `${pg.name || 'Page'} updated its profile photo.`;
+  } else if (type === 'cover') {
+    pg.coverPhoto = dataUrl;
+    pg.cover = dataUrl;
+    postText = captionText || `${pg.name || 'Page'} updated its cover photo.`;
+  } else {
+    postText = captionText || `New photo uploaded on ${pg.name || 'Page'}.`;
+  }
+
+  await createAndSavePost({
+    text: postText,
+    image: dataUrl,
+    scope: 'page',
+    targetId: pg.id,
+    targetName: pg.name || '',
+    targetAvatar: pg.avatarPhoto || pg.avatar || '',
+    targetCover: pg.coverPhoto || pg.cover || '',
+    autoChangeType: type
+  });
+
+  if (typeof renderPagesDirectory === 'function') renderPagesDirectory();
+  if (typeof openPageWorkspace === 'function' && String(activePageId) === String(pg.id)) {
+    openPageWorkspace(pg.id, typeof activePageSubtab !== 'undefined' ? activePageSubtab : 'feed');
+  }
+}
+
+// لاگ آؤٹ کے وقت سیشن بند کرے لیکن اکاؤنٹ، پوسٹس، گروپس، پیجز اور تصاویر محفوظ رکھے
+async function safeLogoutPreserveData() {
+  try {
+    localStorage.setItem(STORAGE_SESSION_ACTIVE_KEY, '0');
+    if (typeof gbIdbSet === 'function') {
+      await gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '0');
+    }
+    await persistAllGreatBookState();
+  } catch (e) {
+    console.warn('Logout save warning:', e);
+  }
+
+  if (typeof currentUser !== 'undefined') {
+    currentUser = null;
+  }
+
+  const authEl = document.getElementById('authScreen');
+  const mainEl = document.getElementById('mainApp');
+  if (mainEl) mainEl.classList.add('hidden');
+  if (authEl) authEl.classList.remove('hidden');
+  if (typeof showAuthStep === 'function') showAuthStep('welcome');
+}
       /* REPORT POST MODAL HANDLERS */
       function openReportModalForPost(postId) {
         pendingReportPostId = String(postId || '');
