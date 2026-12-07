@@ -3545,7 +3545,7 @@
         '👍', '❤️', '😍', '😂', '😡', '🤗', '🔥', '👏', '😢', '🎉', '🤲', '😊',
         '🤩', '🥰', '😎', '🤔', '🙌', '💯', '✨', '🌹', '💐', '🎶', '💖', '🙏'
       ];
-      const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
+      const BG_COLOR_RANGE = ['#ffffff', '#see', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
       const TEXT_COLOR_RANGE = ['#050505', '#084c46', '#0f766e', '#1d4ed8', '#be123c', '#7e22ce', '#b45309', '#ffffff'];
 
       let sharedReactionAudioCtx = null;
@@ -3575,7 +3575,7 @@
             endFreq,
             startTime = 0,
             duration = 0.15,
-            peakGain = 0.25,
+            peakGain = 045,
             wave = 'sine'
           }) {
             const osc = ctx.createOscillator();
@@ -5312,14 +5312,15 @@
       });
 
       /* PROFILE PHOTO, COVER PHOTO & PAGE/GROUP PHOTO PICKER */
+      
       function openAvatarPicker(target = 'user') {
         avatarPickerTarget = target;
         const titleEl = document.getElementById('avatarModalTitle');
         if (titleEl) {
           titleEl.textContent = target === 'page'
-            ? 'Update Page Photo'
+             'Update Page Photo'
             : target === 'group'
-              ? 'Update Group Photo'
+               'Update Group Photo'
               : 'Update Profile Photo';
         }
         document.getElementById('headerAvatarModal').classList.remove('hidden');
@@ -5406,6 +5407,7 @@
       });
 
       /* FRIENDS, REQUESTS & SUGGESTIONS */
+      
       function getRegisteredRealUsers() {
         accountsRegistry = loadAccountsRegistry();
         const me = ensureActiveAccountEmail();
