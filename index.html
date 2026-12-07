@@ -2117,6 +2117,180 @@
       font-weight: 700;
       margin-left: 4px;
     }
+<!-- HOME PAGE FACEBOOK-STYLE SUGGESTED FRIENDS CAROUSEL ("People you may know") -->
+<section id="gbHomeSuggestedFriendsSection" class="gb-home-pymk-card">
+  <div class="gb-home-pymk-header">
+    <h3 class="gb-home-pymk-title">People you may know</h3>
+    <button type="button" id="gbHomePymkSeeAllBtn" class="gb-home-pymk-see-all">See all</button>
+  </div>
+
+  <div id="gbHomePymkTrack" class="gb-home-pymk-track no-scrollbar"></div>
+</section>
+
+<style>
+  /* Deep Turquoise Primary & Gold Remove Buttons for Friends UI */
+  .gb-fbf-btn-primary,
+  .gb-pymk-add-btn {
+    border: none;
+    background: #0b5d56;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .gb-fbf-btn-primary:hover,
+  .gb-pymk-add-btn:hover {
+    background: #084c46;
+  }
+
+  .gb-fbf-btn-primary.is-sent,
+  .gb-pymk-add-btn.is-sent,
+  .gb-fbf-btn-primary:disabled,
+  .gb-pymk-add-btn:disabled {
+    background: #94a3b8;
+    color: #ffffff;
+    cursor: default;
+  }
+
+  /* Gold Remove Button */
+  .gb-fbf-btn-secondary,
+  .gb-pymk-remove-btn {
+    border: 1px solid #b8860b;
+    background: linear-gradient(135deg, #eab308, #d4af37);
+    color: #050505;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: filter 0.15s ease;
+  }
+
+  .gb-fbf-btn-secondary:hover,
+  .gb-pymk-remove-btn:hover {
+    filter: brightness(0.95);
+  }
+
+  /* Home Page Horizontal "People you may know" Card */
+  .gb-home-pymk-card {
+    background: #ffffff;
+    border: 1px solid rgba(11, 93, 86, 0.16);
+    border-radius: 12px;
+    padding: 12px 0 14px;
+    margin: 10px 0;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(8, 76, 70, 0.05);
+  }
+
+  .gb-home-pymk-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px 10px;
+  }
+
+  .gb-home-pymk-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #050505;
+  }
+
+  .gb-home-pymk-see-all {
+    border: none;
+    background: transparent;
+    color: #0b5d56;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+
+  .gb-home-pymk-see-all:hover {
+    background: #f0fdfa;
+  }
+
+  .gb-home-pymk-track {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 14px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .gb-pymk-card-item {
+    flex: 0 0 220px;
+    max-width: 220px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .gb-pymk-photo-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #0b5d56, #14b8a6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 800;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gb-pymk-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gb-pymk-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .gb-pymk-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #050505;
+    line-height: 1.25;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gb-pymk-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .gb-pymk-add-btn,
+  .gb-pymk-remove-btn {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
   </style>
 </head>
 <body>
@@ -7779,6 +7953,148 @@
     renderFbStyleProfileFriendsGrid();
     renderProfileAboutSection();
   }, 120);
+})();
+/* HOME PAGE FACEBOOK-STYLE SUGGESTED FRIENDS CAROUSEL */
+(function initHomeSuggestedFriendsCarousel() {
+  const hiddenHomePymkEmails = new Set();
+
+  function getRegistrySafe() {
+    if (typeof loadAccountsRegistry === 'function') {
+      accountsRegistry = loadAccountsRegistry();
+    }
+    return accountsRegistry && typeof accountsRegistry === 'object' ? accountsRegistry : {};
+  }
+
+  function getCurrentEmailSafe() {
+    if (typeof ensureActiveAccountEmail === 'function') return normalizeEmail(ensureActiveAccountEmail());
+    return normalizeEmail(currentUser && currentUser.email ? currentUser.email : '');
+  }
+
+  function getPersonCardInfo(email) {
+    const em = normalizeEmail(email);
+    const reg = getRegistrySafe();
+    const acc = reg[em] || {};
+    const resolved = typeof resolveUserPhotoAndName === 'function'
+      ? resolveUserPhotoAndName(em, em)
+      : { name: acc.name || em, photo: acc.avatar || acc.photo || '', email: em };
+    return {
+      email: em,
+      name: acc.name || resolved.name || em,
+      photo: acc.avatar || acc.photo || resolved.photo || ''
+    };
+  }
+
+  function getSuggestedCandidates() {
+    const me = getCurrentEmailSafe();
+    const reg = getRegistrySafe();
+    const myAcc = reg[me] || currentUser || {};
+    const mySocial = (myAcc && myAcc.social) || {};
+
+    const friends = new Set(Array.isArray(mySocial.friends) ? mySocial.friends.map(normalizeEmail).filter(Boolean) : []);
+    const outgoing = new Set(Array.isArray(mySocial.sentRequests) ? mySocial.sentRequests.map(normalizeEmail).filter(Boolean) : []);
+    const incoming = new Set(Array.isArray(mySocial.incomingRequests) ? mySocial.incomingRequests.map(normalizeEmail).filter(Boolean) : []);
+
+    Object.keys(reg).forEach(otherEm => {
+      const nEm = normalizeEmail(otherEm);
+      if (!nEm || nEm === me) return;
+      const otherSocial = (reg[otherEm] && reg[otherEm].social) || {};
+      const otherSent = Array.isArray(otherSocial.sentRequests) ? otherSocial.sentRequests.map(normalizeEmail) : [];
+      const otherFriends = Array.isArray(otherSocial.friends) ? otherSocial.friends.map(normalizeEmail) : [];
+      if (otherSent.includes(me)) incoming.add(nEm);
+      if (otherFriends.includes(me)) friends.add(nEm);
+    });
+
+    const list = Object.keys(reg)
+      .map(normalizeEmail)
+      .filter(em => em && em !== me && !friends.has(em) && !incoming.has(em) && !hiddenHomePymkEmails.has(em))
+      .map(getPersonCardInfo);
+
+    return { list, outgoing };
+  }
+
+  function renderHomeSuggestedFriends() {
+    const sectionEl = document.getElementById('gbHomeSuggestedFriendsSection');
+    const trackEl = document.getElementById('gbHomePymkTrack');
+    if (!sectionEl || !trackEl) return;
+
+    const { list, outgoing } = getSuggestedCandidates();
+    if (!list.length) {
+      sectionEl.classList.add('hidden');
+      trackEl.innerHTML = '';
+      return;
+    }
+
+    sectionEl.classList.remove('hidden');
+    trackEl.innerHTML = list.slice(0, 12).map(u => {
+      const initials = typeof makeFirstLastInitials === 'function'
+        ? makeFirstLastInitials(u.name)
+        : String(u.name || 'GB').slice(0, 2).toUpperCase();
+      const isSent = outgoing.has(u.email);
+
+      return `
+        <div class="gb-pymk-card-item">
+          <div class="gb-pymk-photo-wrap open-user-profile-link" data-user-email="${escapeHtml(u.email)}" title="${escapeHtml(u.name)}">
+            ${u.photo
+              ? `<img src="${escapeHtml(u.photo)}" alt="${escapeHtml(u.name)}" />`
+              : escapeHtml(initials)
+            }
+          </div>
+          <div class="gb-pymk-body">
+            <div class="gb-pymk-name open-user-profile-link" data-user-email="${escapeHtml(u.email)}">${escapeHtml(u.name)}</div>
+            <div class="gb-pymk-actions">
+              ${isSent
+                ? `<button type="button" class="gb-pymk-add-btn is-sent friend-action-btn" data-friend-action="cancel" data-user-email="${escapeHtml(u.email)}">Requested</button>`
+                : `<button type="button" class="gb-pymk-add-btn friend-action-btn" data-friend-action="add" data-user-email="${escapeHtml(u.email)}">Add friend</button>`
+              }
+              <button type="button" class="gb-pymk-remove-btn gb-home-pymk-remove-btn" data-pymk-remove="${escapeHtml(u.email)}">Remove</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // "See all" opens Friends view
+  const seeAllBtn = document.getElementById('gbHomePymkSeeAllBtn');
+  if (seeAllBtn) {
+    seeAllBtn.addEventListener('click', () => {
+      const friendsNav = document.querySelector('[data-view="friends"], #navFriendsBtn');
+      if (friendsNav) {
+        friendsNav.click();
+      } else {
+        document.querySelectorAll('.view-section').forEach(v => v.classList.add('hidden'));
+        const fView = document.getElementById('view-friends');
+        if (fView) fView.classList.remove('hidden');
+      }
+    });
+  }
+
+  // Remove button on Home card
+  document.addEventListener('click', e => {
+    const remBtn = e.target.closest('.gb-home-pymk-remove-btn');
+    if (remBtn) {
+      const em = normalizeEmail(remBtn.getAttribute('data-pymk-remove'));
+      if (em) {
+        hiddenHomePymkEmails.add(em);
+        renderHomeSuggestedFriends();
+      }
+      return;
+    }
+
+    if (e.target.closest('.friend-action-btn, [data-view="home"], #navHomeBtn')) {
+      setTimeout(renderHomeSuggestedFriends, 90);
+    }
+  });
+
+  if (typeof updateHeaderAndProfileUI === 'function') {
+    const prevUpdate = updateHeaderAndProfileUI;
+    updateHeaderAndProfileUI = function () {
+      prevUpdate.apply(this, arguments);
+      renderHomeSuggestedFriends();
+    };
+  }
+
+  setTimeout(renderHomeSuggestedFriends, 160);
 })();
   </script>
 </body>
