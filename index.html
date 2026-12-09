@@ -318,6 +318,7 @@
       if (typeof showNotice === 'function') showNotice('Friends Added', 'Friend connection saved permanently.', 3000, 'success');
     }, true);
   </script>
+  
   <!-- =====================================================================
      GREAT BOOK COMPLETE CODE — PART 2 OF 6 (HTML + CSS + JS)
 ===================================================================== -->
@@ -415,15 +416,6 @@
     font-size: 11px;
     color: var(--gb-text-muted);
   }
-  .gb-post-media-box img,
-  .gb-post-media-box video {
-    width: 100%;
-    max-height: 380px;
-    border-radius: 12px;
-    object-fit: cover;
-    display: block;
-    margin-top: 8px;
-  }
 </style>
 
 <section id="view-profile" data-user-account-space>
@@ -445,7 +437,7 @@
         <button type="button" id="bigProfileCameraBtn" aria-label="Change avatar" style="position:absolute;right:0;bottom:0;background:#0f766e;color:#fff;border:2px solid #fff;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:13px;">📷</button>
       </div>
       <div style="min-width:0;flex:1;">
-        <h2 id="fbProfileName" style="margin:0;font-size:20px;font-weight:900;"></h2>
+        <h2 id="fbProfileName" style="margin:0;font-size:20px;font-weight:900;">Member</h2>
         <p id="fbProfileBio" style="margin:4px 0 0;font-size:13px;color:var(--gb-text-muted);"></p>
       </div>
     </div>
@@ -467,7 +459,7 @@
 <div id="gbAllFriendsModal" class="gb-all-friends-modal hidden">
   <div class="gb-all-friends-modal-card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-      <span id="gbAllFriendsSubCount" style="font-weight:900;font-size:14px;">0</span>
+      <span id="gbAllFriendsSubCount" style="font-weight:900;font-size:14px;">0 friends</span>
       <button type="button" id="gbCloseAllFriendsBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:12px;">✕</button>
     </div>
     <input type="text" id="gbAllFriendsSearchInput" placeholder="Search..." style="width:100%;padding:8px 10px;border:1px solid var(--gb-border);border-radius:10px;margin-bottom:10px;box-sizing:border-box;" />
@@ -508,29 +500,13 @@
     return `<span style="width:${size}px;height:${size}px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#e6f7f5;color:#084c46;font-weight:800;font-size:${fontSize}px;border:1px solid rgba(15,118,110,0.2);">${escapeHtml(initials)}</span>`;
   }
 
-  function gbResolveDisplayName(rawName, email) {
-    const em = normalizeEmail(email);
-    const candidates = [
-      rawName,
-      (typeof currentUser !== 'undefined' && currentUser && normalizeEmail(currentUser.email) === em ? currentUser.name : ''),
-      (typeof accountsRegistry === 'object' && accountsRegistry && accountsRegistry[em] ? accountsRegistry[em].name : '')
-    ];
-    for (const c of candidates) {
-      const s = String(c || '').trim();
-      if (s && s.toLowerCase() !== 'member') return s;
-    }
-    if (em && em.includes('@')) return em.split('@')[0];
-    return String(rawName || em || '').trim();
-  }
-
   function makeUserRecord(raw) {
     const src = (raw && typeof raw === 'object') ? raw : {};
     const em = normalizeEmail(src.email || '');
     const soc = (src.social && typeof src.social === 'object') ? src.social : {};
-    const resolvedName = gbResolveDisplayName(src.name, em);
     return {
       email: em,
-      name: resolvedName,
+      name: src.name || (em ? em.split('@')[0] : 'Member'),
       bio: src.bio || '',
       work: src.work || '',
       education: src.education || '',
@@ -612,48 +588,6 @@
     return true;
   }
 
-  function gbFallbackPostCardHtml(post, contextType = 'feed') {
-    if (!post || typeof post !== 'object') return '';
-    const authorEm = normalizeEmail(post.author_email || post.email || '');
-    const authorName = gbResolveDisplayName(post.authorName || post.author_name, authorEm);
-    const authorAv = post.authorAvatar || post.avatarPhoto || '';
-    const bodyText = post.text || post.content || post.body || '';
-    let mediaUrl = '';
-    let isVid = false;
-    if (post.media && typeof post.media === 'object' && post.media.url) {
-      mediaUrl = post.media.url;
-      isVid = post.media.type === 'video';
-    } else if (post.photoUrl || post.imageUrl || post.image) {
-      mediaUrl = post.photoUrl || post.imageUrl || post.image;
-    } else if (post.videoUrl) {
-      mediaUrl = post.videoUrl;
-      isVid = true;
-    }
-    const mediaHtml = mediaUrl
-      ? `<div class="gb-post-media-box">${isVid ? `<video src="${escapeHtml(mediaUrl)}" controls></video>` : `<img src="${escapeHtml(mediaUrl)}" alt="" />`}</div>`
-      : '';
-    return `
-      <div class="gb-card" data-post-id="${escapeHtml(post.id || '')}" data-post-context="${escapeHtml(contextType)}">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-          ${getEntityCircleHtml(authorName, authorAv, 36, 13)}
-          <div style="font-size:13px;font-weight:800;">${escapeHtml(authorName)}</div>
-        </div>
-        ${bodyText ? `<div style="font-size:14px;line-height:1.45;">${escapeHtml(bodyText)}</div>` : ''}
-        ${mediaHtml}
-      </div>
-    `;
-  }
-
-  function gbSafeRenderPost(post, contextType = 'feed') {
-    try {
-      if (typeof renderPostCardHtml === 'function') {
-        const out = renderPostCardHtml(post, contextType);
-        if (out && String(out).trim().length > 0) return out;
-      }
-    } catch (e) {}
-    return gbFallbackPostCardHtml(post, contextType);
-  }
-
   let currentProfileFriendRecords = [];
 
   function gbCleanProfilePageChrome() {
@@ -682,15 +616,15 @@
 
     (Array.isArray(posts) ? posts : []).forEach(p => {
       if (!p || hiddenSet.has(String(p.id))) return;
-      if (normalizeEmail(p.author_email || p.email) !== targetEm) return;
-      items.push({ sortTime: Number(p.createdAt || p.timestamp || p.id || 0), html: gbSafeRenderPost(p, 'profile') });
+      if (normalizeEmail(p.author_email) !== targetEm) return;
+      items.push({ sortTime: Number(p.createdAt || p.timestamp || p.id || 0), html: renderPostCardHtml(p, 'profile') });
     });
 
     (Array.isArray(pages) ? pages : []).forEach(pg => {
       if (!pg || normalizeEmail(pg.owner_email) !== targetEm) return;
       (Array.isArray(pg.posts) ? pg.posts : []).forEach(p => {
         if (!p || hiddenSet.has(String(p.id))) return;
-        items.push({ sortTime: Number(p.createdAt || p.timestamp || p.id || 0), html: gbSafeRenderPost(p, 'page') });
+        items.push({ sortTime: Number(p.createdAt || p.timestamp || p.id || 0), html: renderPostCardHtml(p, 'page') });
       });
     });
 
@@ -698,7 +632,7 @@
       if (!grp || normalizeEmail(grp.owner_email) !== targetEm) return;
       (Array.isArray(grp.posts) ? grp.posts : []).forEach(p => {
         if (!p || hiddenSet.has(String(p.id))) return;
-        items.push({ sortTime: Number(p.createdAt || p.timestamp || p.id || 0), html: gbSafeRenderPost(p, 'group') });
+        items.push({ sortTime: Number(p.createdAt || p.timestamp || p.id || 0), html: renderPostCardHtml(p, 'group') });
       });
     });
 
@@ -709,7 +643,7 @@
       const mediaHtml = rl.videoUrl
         ? `<video src="${escapeHtml(rl.videoUrl)}" controls style="width:100%;max-height:360px;border-radius:12px;background:#000;"></video>`
         : (rl.photoUrl || rl.thumbUrl
-            ? `<img src="${escapeHtml(rl.photoUrl || rl.thumbUrl)}" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;" />`
+            ? `<img src="${escapeHtml(rl.photoUrl || rl.thumbUrl)}" alt="Reel" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;" />`
             : '');
       items.push({
         sortTime: Number(rl.createdAt || rl.timestamp || 0),
@@ -724,7 +658,7 @@
       const storyMedia = st.mediaUrl || st.photoUrl || st.image || '';
       items.push({
         sortTime: Number(st.createdAt || st.timestamp || 0),
-        html: `<div class="gb-card">${st.text || st.caption ? `<div style="font-size:13px;margin-bottom:8px;">${escapeHtml(st.text || st.caption)}</div>` : ''}${storyMedia ? `<img src="${escapeHtml(storyMedia)}" alt="" style="width:100%;max-height:340px;object-fit:cover;border-radius:12px;" />` : ''}</div>`
+        html: `<div class="gb-card">${st.text || st.caption ? `<div style="font-size:13px;margin-bottom:8px;">${escapeHtml(st.text || st.caption)}</div>` : ''}${storyMedia ? `<img src="${escapeHtml(storyMedia)}" alt="Story" style="width:100%;max-height:340px;object-fit:cover;border-radius:12px;" />` : ''}</div>`
       });
     });
 
@@ -740,8 +674,11 @@
     const filtered = q
       ? currentProfileFriendRecords.filter(f => (f.name || '').toLowerCase().includes(q) || (f.email || '').toLowerCase().includes(q))
       : currentProfileFriendRecords;
-    if (subEl) subEl.textContent = String(currentProfileFriendRecords.length);
-    if (!filtered.length) { listEl.innerHTML = ''; return; }
+    if (subEl) subEl.textContent = `${currentProfileFriendRecords.length} friend${currentProfileFriendRecords.length === 1 ? '' : 's'}`;
+    if (!filtered.length) {
+      listEl.innerHTML = `<div style="font-size:13px;color:var(--gb-text-muted);padding:12px 4px;">No matching friends found.</div>`;
+      return;
+    }
     listEl.innerHTML = filtered.map(f => `
       <div class="gb-all-friends-row">
         <div class="gb-all-friends-row-left view-member-profile-btn" data-view-profile-email="${escapeHtml(f.email)}">
@@ -789,10 +726,9 @@
     const me = normalizeEmail(ensureActiveAccountEmail());
     const isOther = Boolean(viewedProfileEmail && normalizeEmail(viewedProfileEmail) !== me);
     const targetEm = isOther ? normalizeEmail(viewedProfileEmail) : me;
-    const rawTarget = isOther
-      ? (accountsRegistry[targetEm] || { email: targetEm })
-      : Object.assign({}, accountsRegistry[targetEm] || {}, currentUser || {}, { email: targetEm });
-    const targetUser = makeUserRecord(rawTarget);
+    const targetUser = isOther
+      ? makeUserRecord(accountsRegistry[targetEm] || { email: targetEm, name: targetEm })
+      : makeUserRecord(currentUser);
     gbEnsureFriendLists(targetUser);
 
     const banner = document.getElementById('viewingOtherProfileBanner');
@@ -807,12 +743,11 @@
     if (coverUploadLbl) coverUploadLbl.classList.toggle('hidden', isOther);
     if (bigCamBtn) bigCamBtn.classList.toggle('hidden', isOther);
 
-    const displayName = targetUser.name || targetEm || '';
     const pAvatar = document.getElementById('fbProfileAvatar');
     if (pAvatar) {
       pAvatar.innerHTML = targetUser.avatarPhoto
-        ? `<img src="${escapeHtml(targetUser.avatarPhoto)}" alt="${escapeHtml(displayName)}" />`
-        : escapeHtml(makeFirstLastInitials(displayName));
+        ? `<img src="${escapeHtml(targetUser.avatarPhoto)}" alt="${escapeHtml(targetUser.name)}" />`
+        : escapeHtml(makeFirstLastInitials(targetUser.name));
     }
 
     const pCover = document.getElementById('fbProfileCover');
@@ -823,7 +758,7 @@
     }
 
     const nameEl = document.getElementById('fbProfileName');
-    if (nameEl) nameEl.textContent = displayName;
+    if (nameEl) nameEl.textContent = targetUser.name || 'Member';
 
     const bioEl = document.getElementById('fbProfileBio');
     if (bioEl) bioEl.textContent = targetUser.bio || '';
@@ -835,10 +770,9 @@
     currentProfileFriendRecords = friendEmails.map(fEm => {
       const fAcc = accountsRegistry[fEm] ? makeUserRecord(accountsRegistry[fEm]) : null;
       const fResolved = typeof resolveUserPhotoAndName === 'function' ? resolveUserPhotoAndName(fEm, fEm) : { name: fEm, photo: '' };
-      const fName = gbResolveDisplayName((fAcc && fAcc.name) || fResolved.name, fEm);
       return {
         email: fEm,
-        name: fName,
+        name: (fAcc && fAcc.name) || fResolved.name || fEm,
         avatarPhoto: (fAcc && fAcc.avatarPhoto) || fResolved.photo || ''
       };
     });
@@ -871,7 +805,9 @@
     const combinedHtml = gbCollectAllProfileItems(targetUser, hiddenSet);
     const postsContainer = document.getElementById('profilePostsList');
     if (postsContainer) {
-      postsContainer.innerHTML = combinedHtml.join('');
+      postsContainer.innerHTML = combinedHtml.length
+        ? combinedHtml.join('')
+        : `<div class="gb-card" style="font-size:13px;color:var(--gb-text-muted);">No items yet.</div>`;
     }
 
     gbCleanProfilePageChrome();
@@ -897,14 +833,14 @@
     flex-wrap: wrap;
     margin: 10px auto;
     padding: 6px 10px;
-    max-width: 380px;
+    max-width: 390px;
     background: #f0fdfa;
     border: 1px solid #99f6e4;
     border-radius: 16px;
   }
   #gbUserLanguageSelect {
     flex: 1;
-    min-width: 140px;
+    min-width: 150px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #0f172a;
@@ -935,8 +871,8 @@
     const feedBox = document.getElementById('homeFeedStream');
     if (feedBox) {
       feedBox.innerHTML = visibleFeedPosts.length
-        ? visibleFeedPosts.map(p => gbSafeRenderPost(p, 'feed')).join('')
-        : '';
+        ? visibleFeedPosts.map(p => renderPostCardHtml(p, 'feed')).join('')
+        : `<div class="gb-card" style="font-size:13px;color:var(--gb-text-muted);">No posts yet.</div>`;
     }
 
     if (typeof renderHomeSuggestedFriendsCarousel === 'function') renderHomeSuggestedFriendsCarousel();
@@ -978,7 +914,7 @@
     }
   }
 
-  /* COMPLETE WORKING LANGUAGE SYSTEM (DEFAULT EN + RESET + AUTO-WATCHER) */
+  /* COMPLETE WORKING LANGUAGE SYSTEM (DEFAULT EN + FULL LIST ON DEFAULT BTN + AUTO-WATCHER) */
   (function () {
     const GB_DEFAULT_LANGUAGE = 'en';
     const GB_USER_LANG_STORAGE_KEY = 'gb_account_selected_language_v2';
@@ -990,22 +926,93 @@
       { code: 'ur', name: 'Urdu', native: 'اردو', dir: 'rtl' },
       { code: 'ar', name: 'Arabic', native: 'العربية', dir: 'rtl' },
       { code: 'hi', name: 'Hindi', native: 'हिन्दी', dir: 'ltr' },
+      { code: 'bn', name: 'Bengali', native: 'বাংলা', dir: 'ltr' },
+      { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', dir: 'ltr' },
+      { code: 'sd', name: 'Sindhi', native: 'سنڌي', dir: 'rtl' },
+      { code: 'ps', name: 'Pashto', native: 'پښتو', dir: 'rtl' },
+      { code: 'fa', name: 'Persian', native: 'فارسی', dir: 'rtl' },
+      { code: 'tr', name: 'Turkish', native: 'Türkçe', dir: 'ltr' },
+      { code: 'ku', name: 'Kurdish', native: 'Kurdî', dir: 'rtl' },
       { code: 'es', name: 'Spanish', native: 'Español', dir: 'ltr' },
       { code: 'fr', name: 'French', native: 'Français', dir: 'ltr' },
       { code: 'de', name: 'German', native: 'Deutsch', dir: 'ltr' },
-      { code: 'tr', name: 'Turkish', native: 'Türkçe', dir: 'ltr' },
+      { code: 'it', name: 'Italian', native: 'Italiano', dir: 'ltr' },
       { code: 'pt', name: 'Portuguese', native: 'Português', dir: 'ltr' },
       { code: 'ru', name: 'Russian', native: 'Русский', dir: 'ltr' },
+      { code: 'uk', name: 'Ukrainian', native: 'Українська', dir: 'ltr' },
+      { code: 'pl', name: 'Polish', native: 'Polski', dir: 'ltr' },
+      { code: 'nl', name: 'Dutch', native: 'Nederlands', dir: 'ltr' },
+      { code: 'sv', name: 'Swedish', native: 'Svenska', dir: 'ltr' },
+      { code: 'no', name: 'Norwegian', native: 'Norsk', dir: 'ltr' },
+      { code: 'da', name: 'Danish', native: 'Dansk', dir: 'ltr' },
+      { code: 'fi', name: 'Finnish', native: 'Suomi', dir: 'ltr' },
+      { code: 'el', name: 'Greek', native: 'Ελληνικά', dir: 'ltr' },
+      { code: 'ro', name: 'Romanian', native: 'Română', dir: 'ltr' },
+      { code: 'hu', name: 'Hungarian', native: 'Magyar', dir: 'ltr' },
+      { code: 'cs', name: 'Czech', native: 'Čeština', dir: 'ltr' },
+      { code: 'sk', name: 'Slovak', native: 'Slovenčina', dir: 'ltr' },
+      { code: 'bg', name: 'Bulgarian', native: 'Български', dir: 'ltr' },
+      { code: 'hr', name: 'Croatian', native: 'Hrvatski', dir: 'ltr' },
+      { code: 'sr', name: 'Serbian', native: 'Српски', dir: 'ltr' },
       { code: 'zh-CN', name: 'Chinese (Simplified)', native: '简体中文', dir: 'ltr' },
+      { code: 'zh-TW', name: 'Chinese (Traditional)', native: '繁體中文', dir: 'ltr' },
       { code: 'ja', name: 'Japanese', native: '日本語', dir: 'ltr' },
       { code: 'ko', name: 'Korean', native: '한국어', dir: 'ltr' },
-      { code: 'fa', name: 'Persian', native: 'فارسی', dir: 'rtl' },
-      { code: 'bn', name: 'Bengali', native: 'বাংলা', dir: 'ltr' },
+      { code: 'th', name: 'Thai', native: 'ไทย', dir: 'ltr' },
+      { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt', dir: 'ltr' },
       { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia', dir: 'ltr' },
       { code: 'ms', name: 'Malay', native: 'Bahasa Melayu', dir: 'ltr' },
-      { code: 'it', name: 'Italian', native: 'Italiano', dir: 'ltr' },
-      { code: 'nl', name: 'Dutch', native: 'Nederlands', dir: 'ltr' },
-      { code: 'sw', name: 'Swahili', native: 'Kiswahili', dir: 'ltr' }
+      { code: 'tl', name: 'Filipino / Tagalog', native: 'Tagalog', dir: 'ltr' },
+      { code: 'ta', name: 'Tamil', native: 'தமிழ்', dir: 'ltr' },
+      { code: 'te', name: 'Telugu', native: 'తెలుగు', dir: 'ltr' },
+      { code: 'mr', name: 'Marathi', native: 'मराठी', dir: 'ltr' },
+      { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', dir: 'ltr' },
+      { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', dir: 'ltr' },
+      { code: 'ml', name: 'Malayalam', native: 'മലയാളം', dir: 'ltr' },
+      { code: 'si', name: 'Sinhala', native: 'සිංහල', dir: 'ltr' },
+      { code: 'ne', name: 'Nepali', native: 'नेपाली', dir: 'ltr' },
+      { code: 'my', name: 'Burmese', native: 'မြန်မာ', dir: 'ltr' },
+      { code: 'km', name: 'Khmer', native: 'ខ្មែរ', dir: 'ltr' },
+      { code: 'lo', name: 'Lao', native: 'ລາວ', dir: 'ltr' },
+      { code: 'ka', name: 'Georgian', native: 'ქართული', dir: 'ltr' },
+      { code: 'hy', name: 'Armenian', native: 'Հայերեն', dir: 'ltr' },
+      { code: 'az', name: 'Azerbaijani', native: 'Azərbaycanca', dir: 'ltr' },
+      { code: 'uz', name: 'Uzbek', native: 'Oʻzbek', dir: 'ltr' },
+      { code: 'kk', name: 'Kazakh', native: 'Қазақша', dir: 'ltr' },
+      { code: 'am', name: 'Amharic', native: 'አማርኛ', dir: 'ltr' },
+      { code: 'sw', name: 'Swahili', native: 'Kiswahili', dir: 'ltr' },
+      { code: 'ha', name: 'Hausa', native: 'Hausa', dir: 'ltr' },
+      { code: 'yo', name: 'Yoruba', native: 'Yorùbá', dir: 'ltr' },
+      { code: 'ig', name: 'Igbo', native: 'Igbo', dir: 'ltr' },
+      { code: 'zu', name: 'Zulu', native: 'isiZulu', dir: 'ltr' },
+      { code: 'xh', name: 'Xhosa', native: 'isiXhosa', dir: 'ltr' },
+      { code: 'af', name: 'Afrikaans', native: 'Afrikaans', dir: 'ltr' },
+      { code: 'he', name: 'Hebrew', native: 'עברית', dir: 'rtl' },
+      { code: 'sq', name: 'Albanian', native: 'Shqip', dir: 'ltr' },
+      { code: 'mk', name: 'Macedonian', native: 'Македонски', dir: 'ltr' },
+      { code: 'et', name: 'Estonian', native: 'Eesti', dir: 'ltr' },
+      { code: 'lv', name: 'Latvian', native: 'Latviešu', dir: 'ltr' },
+      { code: 'lt', name: 'Lithuanian', native: 'Lietuvių', dir: 'ltr' },
+      { code: 'sl', name: 'Slovenian', native: 'Slovenščina', dir: 'ltr' },
+      { code: 'mt', name: 'Maltese', native: 'Malti', dir: 'ltr' },
+      { code: 'ga', name: 'Irish', native: 'Gaeilge', dir: 'ltr' },
+      { code: 'cy', name: 'Welsh', native: 'Cymraeg', dir: 'ltr' },
+      { code: 'eu', name: 'Basque', native: 'Euskara', dir: 'ltr' },
+      { code: 'ca', name: 'Catalan', native: 'Català', dir: 'ltr' },
+      { code: 'gl', name: 'Galician', native: 'Galego', dir: 'ltr' },
+      { code: 'is', name: 'Icelandic', native: 'Íslenska', dir: 'ltr' },
+      { code: 'mn', name: 'Mongolian', native: 'Монгол', dir: 'ltr' },
+      { code: 'bo', name: 'Tibetan', native: 'བོད་སྐད', dir: 'ltr' },
+      { code: 'ht', name: 'Haitian Creole', native: 'Kreyòl Ayisyen', dir: 'ltr' },
+      { code: 'mg', name: 'Malagasy', native: 'Malagasy', dir: 'ltr' },
+      { code: 'rw', name: 'Kinyarwanda', native: 'Ikinyarwanda', dir: 'ltr' },
+      { code: 'so', name: 'Somali', native: 'Soomaali', dir: 'ltr' },
+      { code: 'ny', name: 'Chichewa', native: 'Chichewa', dir: 'ltr' },
+      { code: 'sn', name: 'Shona', native: 'chiShona', dir: 'ltr' },
+      { code: 'st', name: 'Sesotho', native: 'Sesotho', dir: 'ltr' },
+      { code: 'tn', name: 'Setswana', native: 'Setswana', dir: 'ltr' },
+      { code: 'eo', name: 'Esperanto', native: 'Esperanto', dir: 'ltr' },
+      { code: 'la', name: 'Latin', native: 'Latina', dir: 'ltr' }
     ];
 
     const GB_CORE_TRANSLATIONS = {
@@ -1047,10 +1054,10 @@
         'Cover': 'الغلاف',
         'Search...': 'بحث...'
       },
-      hi: { 'Profile': 'प्रोफ़ाइल', 'Groups': 'ग्रुप्स', 'Pages': 'पेज', 'Messenger': 'मैसेंजर', 'Message': 'संदेश', 'See All': 'सभी देखें' },
-      es: { 'Profile': 'Perfil', 'Groups': 'Grupos', 'Pages': 'Páginas', 'Messenger': 'Mensajero', 'Message': 'Mensaje', 'See All': 'Ver todo' },
-      fr: { 'Profile': 'Profil', 'Groups': 'Groupes', 'Pages': 'Pages', 'Messenger': 'Messagerie', 'Message': 'Message', 'See All': 'Voir tout' },
-      tr: { 'Profile': 'Profil', 'Groups': 'Gruplar', 'Pages': 'Sayfalar', 'Messenger': 'Mesajlaşma', 'Message': 'Mesaj', 'See All': 'Tümünü Gör' }
+      hi: { 'Profile': 'प्रोफ़ाइल', 'Groups': 'ग्रुप्स', 'Pages': 'पेज', 'Messenger': 'मैसेंजर', 'Message': 'संदेश', 'See All': 'सभी देखें', 'Back': 'वापस', 'Cover': 'कवर', 'Search...': 'खोजें...' },
+      es: { 'Profile': 'Perfil', 'Groups': 'Grupos', 'Pages': 'Páginas', 'Messenger': 'Mensajero', 'Message': 'Mensaje', 'See All': 'Ver todo', 'Back': 'Atrás', 'Cover': 'Portada', 'Search...': 'Buscar...' },
+      fr: { 'Profile': 'Profil', 'Groups': 'Groupes', 'Pages': 'Pages', 'Messenger': 'Messagerie', 'Message': 'Message', 'See All': 'Voir tout', 'Back': 'Retour', 'Cover': 'Couverture', 'Search...': 'Rechercher...' },
+      tr: { 'Profile': 'Profil', 'Groups': 'Gruplar', 'Pages': 'Sayfalar', 'Messenger': 'Mesajlaşma', 'Message': 'Mesaj', 'See All': 'Tümünü Gör', 'Back': 'Geri', 'Cover': 'Kapak', 'Search...': 'Ara...' }
     };
 
     function gbGetCurrentUserKey() {
@@ -1113,7 +1120,7 @@
       if (GB_LANG_CACHE.has(cacheKey)) return GB_LANG_CACHE.get(cacheKey);
 
       try {
-        const apiLang = targetLang === 'zh-CN' ? 'zh' : targetLang;
+        const apiLang = targetLang === 'zh-CN' ? 'zh' : (targetLang === 'zh-TW' ? 'zh-TW' : targetLang);
         const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|${encodeURIComponent(apiLang)}`);
         if (!res.ok) return clean;
         const data = await res.json();
@@ -1179,11 +1186,17 @@
       }
     }
 
-    function gbResetToDefaultEnglish() {
+    function gbOpenFullLanguageListOnDefaultClick() {
       const select = document.getElementById('gbUserLanguageSelect');
-      if (select) select.value = GB_DEFAULT_LANGUAGE;
-      const meta = gbSaveSelectedLanguage(GB_DEFAULT_LANGUAGE);
-      gbApplyLanguageToUserAccountSpaces(meta.code);
+      if (!select) return;
+      gbSaveSelectedLanguage(GB_DEFAULT_LANGUAGE);
+      select.value = GB_DEFAULT_LANGUAGE;
+      gbApplyLanguageToUserAccountSpaces(GB_DEFAULT_LANGUAGE);
+      select.focus();
+      try {
+        select.size = Math.min(8, GB_LANGUAGES_LIST.length);
+        select.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      } catch (e) {}
     }
 
     function gbMountLanguageOption(targetContainerId = '') {
@@ -1217,7 +1230,7 @@
       defaultBtn.type = 'button';
       defaultBtn.id = 'gbDefaultLangBtn';
       defaultBtn.textContent = 'Default (EN)';
-      defaultBtn.title = 'Reset language to default English';
+      defaultBtn.title = 'Reset to English and show all languages';
 
       const currentLang = gbLoadSelectedLanguage() || GB_DEFAULT_LANGUAGE;
       select.value = currentLang;
@@ -1230,18 +1243,23 @@
       else host.appendChild(bar);
 
       select.addEventListener('change', function () {
+        select.size = 1;
         const chosen = gbSaveSelectedLanguage(select.value);
         gbApplyLanguageToUserAccountSpaces(chosen.code);
       });
 
-      defaultBtn.addEventListener('click', gbResetToDefaultEnglish);
+      select.addEventListener('blur', function () {
+        select.size = 1;
+      });
+
+      defaultBtn.addEventListener('click', gbOpenFullLanguageListOnDefaultClick);
       gbApplyLanguageToUserAccountSpaces(currentLang);
     }
 
     window.gbSaveSelectedLanguage = gbSaveSelectedLanguage;
     window.gbLoadSelectedLanguage = gbLoadSelectedLanguage;
     window.gbApplyLanguageToUserAccountSpaces = gbApplyLanguageToUserAccountSpaces;
-    window.gbResetToDefaultEnglish = gbResetToDefaultEnglish;
+    window.gbResetToDefaultEnglish = gbOpenFullLanguageListOnDefaultClick;
     window.gbMountLanguageOption = gbMountLanguageOption;
 
     if (document.readyState === 'loading') {
@@ -1285,7 +1303,7 @@
     }
   })();
 </script>
-  <!-- =====================================================================
+<!-- =====================================================================
      GREAT BOOK COMPLETE CODE — PART 4 OF 6 (HTML + CSS + JS)
 ===================================================================== -->
 <style>
@@ -1477,11 +1495,10 @@
       if (!text && !draftComposerMedia) return;
 
       const me = ensureActiveAccountEmail();
-      const authorDisplayName = gbResolveDisplayName((currentUser && currentUser.name), me);
       const newPost = {
         id: 'post-' + Date.now(),
         author_email: me,
-        authorName: authorDisplayName,
+        authorName: (currentUser && currentUser.name) || me || 'Member',
         authorAvatar: (currentUser && currentUser.avatarPhoto) || '',
         text,
         privacy,
@@ -1633,9 +1650,8 @@
     const { post, ownerObj } = locatePostRecord(pid, ctxType);
     if (!post) return;
     const me = ensureActiveAccountEmail();
-    const cmtName = gbResolveDisplayName((currentUser && currentUser.name), me);
     post.comments = Array.isArray(post.comments) ? post.comments : [];
-    post.comments.push({ id: 'cmt-' + Date.now(), author_email: me, authorName: cmtName, text, time: 'Just now' });
+    post.comments.push({ id: 'cmt-' + Date.now(), author_email: me, authorName: (currentUser && currentUser.name) || me || 'Member', text, time: 'Just now' });
     if (inp) inp.value = '';
     persistPostMutation(ctxType, ownerObj);
     refreshAllPostViews();
@@ -1718,12 +1734,11 @@
     box.innerHTML = members.map(m => {
       const em = normalizeEmail(m.email);
       const isFr = friendsSet.has(em);
-      const mName = gbResolveDisplayName(m.name, em);
       return `
         <div class="gb-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;">
           <div class="view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}" style="display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer;">
-            ${getEntityCircleHtml(mName, m.avatarPhoto || '', 40, 14)}
-            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(mName)}</div>
+            ${getEntityCircleHtml(m.name || em, m.avatarPhoto || '', 40, 14)}
+            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.name || em)}</div>
           </div>
           <button type="button" data-send-friend-email="${escapeHtml(em)}" class="send-friend-req-btn gb-btn ${isFr ? 'gb-btn-soft' : 'gb-btn-primary'}" style="padding:7px 12px;font-size:12px;">${isFr ? '✓' : '+'}</button>
         </div>
@@ -1741,12 +1756,11 @@
     row.innerHTML = members.slice(0, 10).map(m => {
       const em = normalizeEmail(m.email);
       const isFr = friendsSet.has(em);
-      const mName = gbResolveDisplayName(m.name, em);
       return `
         <div class="gb-card" style="min-width:130px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0;">
           <div class="view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;">
-            ${getEntityCircleHtml(mName, m.avatarPhoto || '', 48, 16)}
-            <div style="font-size:12px;font-weight:800;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(mName)}</div>
+            ${getEntityCircleHtml(m.name || em, m.avatarPhoto || '', 48, 16)}
+            <div style="font-size:12px;font-weight:800;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.name || em)}</div>
           </div>
           <button type="button" data-send-friend-email="${escapeHtml(em)}" class="send-friend-req-btn gb-btn ${isFr ? 'gb-btn-soft' : 'gb-btn-primary'}" style="width:100%;padding:6px 8px;font-size:11px;">${isFr ? '✓' : '+'}</button>
         </div>
@@ -1754,7 +1768,7 @@
     }).join('');
   }
 </script>
-  <!-- =====================================================================
+<!-- =====================================================================
      GREAT BOOK COMPLETE CODE — PART 5 OF 6 (HTML + CSS + JS)
 ===================================================================== -->
 <style>
@@ -2008,7 +2022,7 @@
 
     const pagePosts = Array.isArray(pg.posts) ? pg.posts : [];
     const postsListEl = document.getElementById('activePagePostsList');
-    if (postsListEl) postsListEl.innerHTML = pagePosts.map(p => gbSafeRenderPost(p, 'page')).join('');
+    if (postsListEl) postsListEl.innerHTML = pagePosts.map(p => renderPostCardHtml(p, 'page')).join('');
 
     setActivePageSubtab(activePageSubtab);
   }
@@ -2277,7 +2291,7 @@
 
     const grpPosts = Array.isArray(grp.posts) ? grp.posts : [];
     const postsListEl = document.getElementById('activeGroupPostsList');
-    if (postsListEl) postsListEl.innerHTML = grpPosts.map(p => gbSafeRenderPost(p, 'group')).join('');
+    if (postsListEl) postsListEl.innerHTML = grpPosts.map(p => renderPostCardHtml(p, 'group')).join('');
 
     setActiveGroupSubtab(activeGroupSubtab);
   }
@@ -2399,7 +2413,7 @@
     }
   });
 </script>
-  <!-- =====================================================================
+<!-- =====================================================================
      GREAT BOOK COMPLETE CODE — PART 6 OF 6 (HTML + CSS + JS)
 ===================================================================== -->
 <style>
@@ -2521,8 +2535,8 @@
     const me = ensureActiveAccountEmail();
 
     const peerList = members.length
-      ? members.map(acc => ({ email: normalizeEmail(acc.email), name: gbResolveDisplayName(acc.name, acc.email), avatarPhoto: acc.avatarPhoto || '' }))
-      : (me ? [{ email: me, name: gbResolveDisplayName((currentUser && currentUser.name), me), avatarPhoto: (currentUser && currentUser.avatarPhoto) || '' }] : []);
+      ? members.map(acc => ({ email: normalizeEmail(acc.email), name: acc.name || acc.email, avatarPhoto: acc.avatarPhoto || '' }))
+      : (me ? [{ email: me, name: (currentUser && currentUser.name) || me, avatarPhoto: (currentUser && currentUser.avatarPhoto) || '' }] : []);
 
     if (!peerList.length) { contactsEl.innerHTML = ''; return; }
 
@@ -2705,7 +2719,7 @@
     messengerThreads[threadKey].push({
       id: 'msg-' + Date.now(),
       sender: me,
-      senderName: gbResolveDisplayName((currentUser && currentUser.name), me),
+      senderName: (currentUser && currentUser.name) || me,
       text,
       photoUrl: draftMessengerPhotoUrl,
       voiceUrl: draftMessengerVoiceUrl,
@@ -2817,14 +2831,11 @@
     const lsSessionActive = localStorage.getItem(STORAGE_SESSION_ACTIVE_KEY);
     const isSessionActive = Boolean(urlEmail) || lsSessionActive === '1' || idbSessionActive === '1';
 
-    if (isSessionActive && savedEmail) {
+    if (isSessionActive && savedEmail && accountsRegistry[savedEmail]) {
       const cached = (typeof mediaAssetsCache === 'object' && mediaAssetsCache && mediaAssetsCache[savedEmail]) || {};
-      const existingReg = accountsRegistry[savedEmail] || {};
-      const existingCur = (typeof currentUser !== 'undefined' && currentUser && normalizeEmail(currentUser.email) === savedEmail) ? currentUser : {};
-      currentUser = makeUserRecord(Object.assign({}, existingReg, existingCur, {
-        email: savedEmail,
-        avatarPhoto: existingCur.avatarPhoto || existingReg.avatarPhoto || cached.avatarPhoto || '',
-        coverPhoto: existingCur.coverPhoto || existingReg.coverPhoto || cached.coverPhoto || ''
+      currentUser = makeUserRecord(Object.assign({}, accountsRegistry[savedEmail], {
+        avatarPhoto: accountsRegistry[savedEmail].avatarPhoto || cached.avatarPhoto || '',
+        coverPhoto: accountsRegistry[savedEmail].coverPhoto || cached.coverPhoto || ''
       }));
       gbEnsureFriendLists(currentUser);
       viewedProfileEmail = '';
@@ -2845,22 +2856,93 @@
       { code: 'ur', name: 'Urdu', native: 'اردو', dir: 'rtl' },
       { code: 'ar', name: 'Arabic', native: 'العربية', dir: 'rtl' },
       { code: 'hi', name: 'Hindi', native: 'हिन्दी', dir: 'ltr' },
+      { code: 'bn', name: 'Bengali', native: 'বাংলা', dir: 'ltr' },
+      { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', dir: 'ltr' },
+      { code: 'sd', name: 'Sindhi', native: 'سنڌي', dir: 'rtl' },
+      { code: 'ps', name: 'Pashto', native: 'پښتو', dir: 'rtl' },
+      { code: 'fa', name: 'Persian', native: 'فارسی', dir: 'rtl' },
+      { code: 'tr', name: 'Turkish', native: 'Türkçe', dir: 'ltr' },
+      { code: 'ku', name: 'Kurdish', native: 'Kurdî', dir: 'rtl' },
       { code: 'es', name: 'Spanish', native: 'Español', dir: 'ltr' },
       { code: 'fr', name: 'French', native: 'Français', dir: 'ltr' },
       { code: 'de', name: 'German', native: 'Deutsch', dir: 'ltr' },
-      { code: 'tr', name: 'Turkish', native: 'Türkçe', dir: 'ltr' },
+      { code: 'it', name: 'Italian', native: 'Italiano', dir: 'ltr' },
       { code: 'pt', name: 'Portuguese', native: 'Português', dir: 'ltr' },
       { code: 'ru', name: 'Russian', native: 'Русский', dir: 'ltr' },
+      { code: 'uk', name: 'Ukrainian', native: 'Українська', dir: 'ltr' },
+      { code: 'pl', name: 'Polish', native: 'Polski', dir: 'ltr' },
+      { code: 'nl', name: 'Dutch', native: 'Nederlands', dir: 'ltr' },
+      { code: 'sv', name: 'Swedish', native: 'Svenska', dir: 'ltr' },
+      { code: 'no', name: 'Norwegian', native: 'Norsk', dir: 'ltr' },
+      { code: 'da', name: 'Danish', native: 'Dansk', dir: 'ltr' },
+      { code: 'fi', name: 'Finnish', native: 'Suomi', dir: 'ltr' },
+      { code: 'el', name: 'Greek', native: 'Ελληνικά', dir: 'ltr' },
+      { code: 'ro', name: 'Romanian', native: 'Română', dir: 'ltr' },
+      { code: 'hu', name: 'Hungarian', native: 'Magyar', dir: 'ltr' },
+      { code: 'cs', name: 'Czech', native: 'Čeština', dir: 'ltr' },
+      { code: 'sk', name: 'Slovak', native: 'Slovenčina', dir: 'ltr' },
+      { code: 'bg', name: 'Bulgarian', native: 'Български', dir: 'ltr' },
+      { code: 'hr', name: 'Croatian', native: 'Hrvatski', dir: 'ltr' },
+      { code: 'sr', name: 'Serbian', native: 'Српски', dir: 'ltr' },
       { code: 'zh-CN', name: 'Chinese (Simplified)', native: '简体中文', dir: 'ltr' },
+      { code: 'zh-TW', name: 'Chinese (Traditional)', native: '繁體中文', dir: 'ltr' },
       { code: 'ja', name: 'Japanese', native: '日本語', dir: 'ltr' },
       { code: 'ko', name: 'Korean', native: '한국어', dir: 'ltr' },
-      { code: 'fa', name: 'Persian', native: 'فارسی', dir: 'rtl' },
-      { code: 'bn', name: 'Bengali', native: 'বাংলা', dir: 'ltr' },
+      { code: 'th', name: 'Thai', native: 'ไทย', dir: 'ltr' },
+      { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt', dir: 'ltr' },
       { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia', dir: 'ltr' },
       { code: 'ms', name: 'Malay', native: 'Bahasa Melayu', dir: 'ltr' },
-      { code: 'it', name: 'Italian', native: 'Italiano', dir: 'ltr' },
-      { code: 'nl', name: 'Dutch', native: 'Nederlands', dir: 'ltr' },
-      { code: 'sw', name: 'Swahili', native: 'Kiswahili', dir: 'ltr' }
+      { code: 'tl', name: 'Filipino / Tagalog', native: 'Tagalog', dir: 'ltr' },
+      { code: 'ta', name: 'Tamil', native: 'தமிழ்', dir: 'ltr' },
+      { code: 'te', name: 'Telugu', native: 'తెలుగు', dir: 'ltr' },
+      { code: 'mr', name: 'Marathi', native: 'मराठी', dir: 'ltr' },
+      { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', dir: 'ltr' },
+      { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', dir: 'ltr' },
+      { code: 'ml', name: 'Malayalam', native: 'മലയാളം', dir: 'ltr' },
+      { code: 'si', name: 'Sinhala', native: 'සිංහල', dir: 'ltr' },
+      { code: 'ne', name: 'Nepali', native: 'नेपाली', dir: 'ltr' },
+      { code: 'my', name: 'Burmese', native: 'မြန်မာ', dir: 'ltr' },
+      { code: 'km', name: 'Khmer', native: 'ខ្មែរ', dir: 'ltr' },
+      { code: 'lo', name: 'Lao', native: 'ລາວ', dir: 'ltr' },
+      { code: 'ka', name: 'Georgian', native: 'ქართული', dir: 'ltr' },
+      { code: 'hy', name: 'Armenian', native: 'Հայերեն', dir: 'ltr' },
+      { code: 'az', name: 'Azerbaijani', native: 'Azərbaycanca', dir: 'ltr' },
+      { code: 'uz', name: 'Uzbek', native: 'Oʻzbek', dir: 'ltr' },
+      { code: 'kk', name: 'Kazakh', native: 'Қазақша', dir: 'ltr' },
+      { code: 'am', name: 'Amharic', native: 'አማርኛ', dir: 'ltr' },
+      { code: 'sw', name: 'Swahili', native: 'Kiswahili', dir: 'ltr' },
+      { code: 'ha', name: 'Hausa', native: 'Hausa', dir: 'ltr' },
+      { code: 'yo', name: 'Yoruba', native: 'Yorùbá', dir: 'ltr' },
+      { code: 'ig', name: 'Igbo', native: 'Igbo', dir: 'ltr' },
+      { code: 'zu', name: 'Zulu', native: 'isiZulu', dir: 'ltr' },
+      { code: 'xh', name: 'Xhosa', native: 'isiXhosa', dir: 'ltr' },
+      { code: 'af', name: 'Afrikaans', native: 'Afrikaans', dir: 'ltr' },
+      { code: 'he', name: 'Hebrew', native: 'עברית', dir: 'rtl' },
+      { code: 'sq', name: 'Albanian', native: 'Shqip', dir: 'ltr' },
+      { code: 'mk', name: 'Macedonian', native: 'Македонски', dir: 'ltr' },
+      { code: 'et', name: 'Estonian', native: 'Eesti', dir: 'ltr' },
+      { code: 'lv', name: 'Latvian', native: 'Latviešu', dir: 'ltr' },
+      { code: 'lt', name: 'Lithuanian', native: 'Lietuvių', dir: 'ltr' },
+      { code: 'sl', name: 'Slovenian', native: 'Slovenščina', dir: 'ltr' },
+      { code: 'mt', name: 'Maltese', native: 'Malti', dir: 'ltr' },
+      { code: 'ga', name: 'Irish', native: 'Gaeilge', dir: 'ltr' },
+      { code: 'cy', name: 'Welsh', native: 'Cymraeg', dir: 'ltr' },
+      { code: 'eu', name: 'Basque', native: 'Euskara', dir: 'ltr' },
+      { code: 'ca', name: 'Catalan', native: 'Català', dir: 'ltr' },
+      { code: 'gl', name: 'Galician', native: 'Galego', dir: 'ltr' },
+      { code: 'is', name: 'Icelandic', native: 'Íslenska', dir: 'ltr' },
+      { code: 'mn', name: 'Mongolian', native: 'Монгол', dir: 'ltr' },
+      { code: 'bo', name: 'Tibetan', native: 'བོད་སྐད', dir: 'ltr' },
+      { code: 'ht', name: 'Haitian Creole', native: 'Kreyòl Ayisyen', dir: 'ltr' },
+      { code: 'mg', name: 'Malagasy', native: 'Malagasy', dir: 'ltr' },
+      { code: 'rw', name: 'Kinyarwanda', native: 'Ikinyarwanda', dir: 'ltr' },
+      { code: 'so', name: 'Somali', native: 'Soomaali', dir: 'ltr' },
+      { code: 'ny', name: 'Chichewa', native: 'Chichewa', dir: 'ltr' },
+      { code: 'sn', name: 'Shona', native: 'chiShona', dir: 'ltr' },
+      { code: 'st', name: 'Sesotho', native: 'Sesotho', dir: 'ltr' },
+      { code: 'tn', name: 'Setswana', native: 'Setswana', dir: 'ltr' },
+      { code: 'eo', name: 'Esperanto', native: 'Esperanto', dir: 'ltr' },
+      { code: 'la', name: 'Latin', native: 'Latina', dir: 'ltr' }
     ];
 
     const GB_CORE_TRANSLATIONS = {
@@ -2967,7 +3049,7 @@
       const cacheKey = `${targetLang}::${clean}`;
       if (GB_LANG_CACHE.has(cacheKey)) return GB_LANG_CACHE.get(cacheKey);
       try {
-        const apiLang = targetLang === 'zh-CN' ? 'zh' : targetLang;
+        const apiLang = targetLang === 'zh-CN' ? 'zh' : (targetLang === 'zh-TW' ? 'zh-TW' : targetLang);
         const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|${encodeURIComponent(apiLang)}`);
         if (!res.ok) return clean;
         const data = await res.json();
@@ -3033,11 +3115,17 @@
       }
     }
 
-    function gbResetToDefaultEnglish() {
+    function gbOpenFullLanguageListOnDefaultClick() {
       const select = document.getElementById('gbUserLanguageSelect');
-      if (select) select.value = GB_DEFAULT_LANGUAGE;
-      const meta = gbSaveSelectedLanguage(GB_DEFAULT_LANGUAGE);
-      gbApplyLanguageToUserAccountSpaces(meta.code);
+      if (!select) return;
+      gbSaveSelectedLanguage(GB_DEFAULT_LANGUAGE);
+      select.value = GB_DEFAULT_LANGUAGE;
+      gbApplyLanguageToUserAccountSpaces(GB_DEFAULT_LANGUAGE);
+      select.focus();
+      try {
+        select.size = Math.min(8, GB_LANGUAGES_LIST.length);
+        select.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      } catch (e) {}
     }
 
     function gbMountLanguageOption(targetContainerId = '') {
@@ -3071,7 +3159,7 @@
       defaultBtn.type = 'button';
       defaultBtn.id = 'gbDefaultLangBtn';
       defaultBtn.textContent = 'Default (EN)';
-      defaultBtn.title = 'Reset language to default English';
+      defaultBtn.title = 'Reset to English and show all languages';
 
       const currentLang = gbLoadSelectedLanguage() || GB_DEFAULT_LANGUAGE;
       select.value = currentLang;
@@ -3084,18 +3172,23 @@
       else host.appendChild(bar);
 
       select.addEventListener('change', function () {
+        select.size = 1;
         const chosen = gbSaveSelectedLanguage(select.value);
         gbApplyLanguageToUserAccountSpaces(chosen.code);
       });
 
-      defaultBtn.addEventListener('click', gbResetToDefaultEnglish);
+      select.addEventListener('blur', function () {
+        select.size = 1;
+      });
+
+      defaultBtn.addEventListener('click', gbOpenFullLanguageListOnDefaultClick);
       gbApplyLanguageToUserAccountSpaces(currentLang);
     }
 
     window.gbSaveSelectedLanguage = gbSaveSelectedLanguage;
     window.gbLoadSelectedLanguage = gbLoadSelectedLanguage;
     window.gbApplyLanguageToUserAccountSpaces = gbApplyLanguageToUserAccountSpaces;
-    window.gbResetToDefaultEnglish = gbResetToDefaultEnglish;
+    window.gbResetToDefaultEnglish = gbOpenFullLanguageListOnDefaultClick;
     window.gbMountLanguageOption = gbMountLanguageOption;
 
     if (document.readyState === 'loading') {
@@ -3141,4 +3234,3 @@
 </script>
 </body>
 </html>
-  
