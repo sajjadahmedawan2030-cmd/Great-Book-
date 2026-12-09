@@ -2345,8 +2345,286 @@
       cursor: pointer;
       text-align: center;
     }
+    /* ===== MOBILE-FIRST FRIENDS SCREEN (REFERENCE MATCH) ===== */
+.gb-friends-screen-card {
+  background: #ffffff;
+  border: 1px solid #e4e6eb;
+  border-radius: 14px;
+  padding: 12px 14px 16px;
+  box-shadow: var(--gb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gb-friends-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gb-friends-screen-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #050505;
+}
+
+.gb-friends-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: #f0f2f5;
+  color: #050505;
+  font-size: 17px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gb-friends-icon-btn:hover {
+  background: #e4e6eb;
+}
+
+.gb-friends-search-wrap {
+  padding-top: 2px;
+}
+
+.gb-friends-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gb-friends-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #e4e6eb;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gb-friends-pill-btn.is-active {
+  background: var(--gb-primary-dark);
+  color: #ffffff;
+}
+
+.gb-friends-pill-badge {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #050505;
+}
+
+.gb-friends-subpanel {
+  background: #f8fafc;
+  border: 1px solid #e4e6eb;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gb-friends-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gb-friends-section-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: #050505;
+}
+
+.gb-friends-pymk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gb-pymk-row-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+.gb-pymk-row-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e4e6eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: #084c46;
+  cursor: pointer;
+}
+
+.gb-pymk-row-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gb-pymk-row-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #050505;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gb-pymk-row-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gb-pymk-btn-add {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--gb-primary-dark);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.gb-pymk-btn-add.is-pending {
+  background: #ccfbf1;
+  color: #084c46;
+}
+
+.gb-pymk-btn-remove {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  background: #e4e6eb;
+  color: #050505;
+  cursor: pointer;
+}
+
+/* ===== PROFILE 3-COLUMN FRIENDS GRID (REFERENCE MATCH) ===== */
+.gb-fb-friends-card {
+  background: #ffffff;
+  border: 1px solid #e4e6eb;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--gb-shadow-sm);
+}
+
+.gb-fb-friends-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gb-fb-friends-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gb-fb-friends-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #050505;
+}
+
+.gb-fb-friends-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: #65676b;
+}
+
+.gb-fb-see-all-btn {
+  border: none;
+  background: transparent;
+  color: var(--gb-primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.gb-fb-see-all-btn:hover {
+  background: #f0fdfa;
+}
+
+.gb-fb-friends-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+.gb-friend-tile-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.gb-friend-tile-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #084c46;
+  overflow: hidden;
+}
+
+.gb-friend-tile-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #050505;
+  line-height: 1.25;
+  word-break: break-word;
+}
   </style>
 </head>
+
 <body>
 
   <!-- FLOATING STATUS / NOTICE BANNER -->
@@ -2841,12 +3119,12 @@
           </div>
 
           <button type="button" id="openHomeProfileSettingsBtn" class="gb-btn gb-btn-primary" style="width:100%;padding:8px 12px;font-size:12px;justify-content:space-between;">
-            <span>👤 Profile Settings (Privacy &amp; Lock Profile)</span>
+            <span>👤 Profile &amp; Friends Settings (Privacy &amp; Lock Profile)</span>
             <span>▾</span>
           </button>
 
           <div id="homeProfileSettingsSubPanel" class="hidden gb-home-profile-settings-panel">
-            <strong style="font-size:13px;font-weight:900;color:#084c46;">Profile &amp; Privacy Settings</strong>
+            <strong style="font-size:13px;font-weight:900;color:#084c46;">Profile &amp; Friends Privacy Settings</strong>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff;border:1px solid #99f6e4;border-radius:8px;padding:8px 10px;">
               <div>
@@ -2881,6 +3159,15 @@
                   <option value="public">Public</option>
                   <option value="friends">Friends</option>
                   <option value="onlyme">Only me</option>
+                </select>
+              </label>
+
+              <label style="display:flex;flex-direction:column;gap:4px;">
+                <span>Who Can Send Friend Requests</span>
+                <select id="homeSettingsFriendRequestPrivacySelect" class="gb-select" style="padding:6px 8px;font-size:12px;">
+                  <option value="everyone">Everyone</option>
+                  <option value="friends_of_friends">Friends of friends</option>
+                  <option value="no_one">No one</option>
                 </select>
               </label>
             </div>
@@ -3118,7 +3405,7 @@
             </div>
           </div>
 
-          <!-- TAB 3: FRIENDS (ACCEPTED FRIENDS LIST IN USER PROFILE) -->
+          <!-- TAB 3: FRIENDS (3-COLUMN PHOTO GRID CARD) -->
           <div id="gbProfilePanelFriends" class="gb-ptab-panel hidden">
             <div id="gbProfileFriendsCard" class="gb-fb-friends-card">
               <div class="gb-fb-friends-header">
@@ -3151,20 +3438,53 @@
           </div>
         </div>
 
-        <!-- FRIENDS VIEW (FRIEND REQUESTS & SUGGESTED PEOPLE) -->
+        <!-- FRIENDS VIEW (MOBILE-FIRST LAYOUT MATCHING REFERENCE) -->
         <div id="view-friends" class="view-section hidden" style="width:100%;">
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div id="incomingFriendRequestsBox" class="gb-card hidden" style="display:flex;flex-direction:column;gap:10px;">
-              <strong style="font-size:15px;font-weight:900;">Friend Requests</strong>
-              <div id="incomingFriendRequestsGrid" class="gb-midfeed-suggest-grid"></div>
+          <div class="gb-friends-screen-card">
+            <div class="gb-friends-top-header">
+              <button type="button" id="friendsBackToFeedBtn" class="gb-friends-icon-btn" title="Back to Home">‹</button>
+              <h2 class="gb-friends-screen-title">Friends</h2>
+              <button type="button" id="friendsToggleSearchBtn" class="gb-friends-icon-btn" title="Search People">🔍</button>
             </div>
 
-            <div id="friendsTabSuggestBox" class="gb-card" style="display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <strong style="font-size:15px;font-weight:900;">People You May Know</strong>
-                <button type="button" id="openAcceptedFriendsInProfileBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:11px;">View Accepted Friends in Profile</button>
+            <div id="friendsSearchBarWrap" class="gb-friends-search-wrap hidden">
+              <input id="friendsSearchInput" type="text" class="gb-input" placeholder="Search friend requests, friends, or people..." />
+            </div>
+
+            <div class="gb-friends-pill-row">
+              <button type="button" id="friendsPillRequestsBtn" class="gb-friends-pill-btn">
+                Friend requests <span id="friendsRequestsPillCount" class="gb-friends-pill-badge">0</span>
+              </button>
+              <button type="button" id="friendsPillYourFriendsBtn" class="gb-friends-pill-btn">
+                Your friends <span id="friendsYourListPillCount" class="gb-friends-pill-badge">0</span>
+              </button>
+              <button type="button" id="openAcceptedFriendsInProfileBtn" class="gb-friends-pill-btn">
+                Profile Grid
+              </button>
+            </div>
+
+            <!-- EXPANDABLE INCOMING REQUESTS SECTION -->
+            <div id="incomingFriendRequestsBox" class="gb-friends-subpanel hidden">
+              <div class="gb-friends-section-head">
+                <h3 class="gb-friends-section-title">Friend requests</h3>
               </div>
-              <div id="allSuggestedFriendsGrid" class="gb-midfeed-suggest-grid"></div>
+              <div id="incomingFriendRequestsGrid" class="gb-friends-pymk-list"></div>
+            </div>
+
+            <!-- EXPANDABLE YOUR FRIENDS SECTION -->
+            <div id="yourFriendsPanelBox" class="gb-friends-subpanel hidden">
+              <div class="gb-friends-section-head">
+                <h3 class="gb-friends-section-title">Your friends</h3>
+              </div>
+              <div id="yourFriendsPanelList" class="gb-friends-pymk-list"></div>
+            </div>
+
+            <!-- PEOPLE YOU MAY KNOW SECTION -->
+            <div id="friendsTabSuggestBox" class="gb-friends-pymk-wrap">
+              <div class="gb-friends-section-head">
+                <h3 class="gb-friends-section-title">People you may know</h3>
+              </div>
+              <div id="allSuggestedFriendsGrid" class="gb-friends-pymk-list"></div>
             </div>
           </div>
         </div>
@@ -3467,7 +3787,10 @@
       </div>
     </footer>
   </div>
+</body>
 <script>
+                    
+    <script>
     document.addEventListener('DOMContentLoaded', function () {
       const EMAILJS_CONFIG = {
         serviceId: 'service_s6h1x4j',
@@ -3818,6 +4141,7 @@
         const socialPayload = Object.assign({}, userObj.social || {}, {
           avatarPrivacy: userObj.avatarPrivacy || 'public',
           friendsListPrivacy: userObj.friendsListPrivacy || 'public',
+          friendRequestPrivacy: userObj.friendRequestPrivacy || 'everyone',
           profileLocked: Boolean(userObj.profileLocked)
         });
         await sbRequest('gb_users', 'POST', '', [{
@@ -4075,6 +4399,7 @@
           avatarPhoto: '',
           avatarPrivacy: soc.avatarPrivacy || 'public',
           friendsListPrivacy: soc.friendsListPrivacy || 'public',
+          friendRequestPrivacy: soc.friendRequestPrivacy || 'everyone',
           profileLocked: Boolean(soc.profileLocked),
           coverPhoto: '',
           social: {
@@ -4092,6 +4417,7 @@
           coverPhoto: (base.coverPhoto && String(base.coverPhoto).trim()) ? base.coverPhoto : (cachedMedia.coverPhoto || ''),
           avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
           friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
+          friendRequestPrivacy: base.friendRequestPrivacy || soc.friendRequestPrivacy || 'everyone',
           profileLocked: Boolean(base.profileLocked || soc.profileLocked),
           social: {
             friends: Array.isArray(soc.friends) ? Array.from(new Set(soc.friends.map(normalizeEmail).filter(Boolean))) : [],
@@ -4399,6 +4725,10 @@
       let longPressTimer = null;
       let longPressFiredForKey = '';
       let alertTimer = null;
+
+      // Friends screen state (reference match)
+      let friendsScreenActivePanel = 'none'; // 'none' | 'requests' | 'friends'
+      let friendsScreenSearchQuery = '';
 
       function getEntityCircleHtml(name, photoUrl, sizePx = 36, fontSizePx = 12, extraClass = '') {
         const safeSize = Number(sizePx) || 36;
@@ -5227,6 +5557,9 @@
         const friendsPrivSel = document.getElementById('homeSettingsFriendsPrivacySelect');
         if (friendsPrivSel) friendsPrivSel.value = currentUser.friendsListPrivacy || 'public';
 
+        const reqPrivSel = document.getElementById('homeSettingsFriendRequestPrivacySelect');
+        if (reqPrivSel) reqPrivSel.value = currentUser.friendRequestPrivacy || 'everyone';
+
         ['headerAvatar', 'mindSmallCircleAvatar', 'composerUserAvatar', 'fbProfileAvatar'].forEach(elId => {
           const el = document.getElementById(elId);
           if (!el) return;
@@ -5318,12 +5651,15 @@
         const defPriv = document.getElementById('homeSettingsDefaultPrivacySelect').value || 'public';
         const photoPriv = document.getElementById('homeSettingsPhotoPrivacySelect').value || 'public';
         const friendsPriv = document.getElementById('homeSettingsFriendsPrivacySelect').value || 'public';
+        const reqPrivEl = document.getElementById('homeSettingsFriendRequestPrivacySelect');
+        const reqPriv = reqPrivEl ? (reqPrivEl.value || 'everyone') : 'everyone';
 
         activePrivacy = defPriv;
         savePersistentPrivacy(defPriv);
         document.getElementById('composerPrivacySelect').value = defPriv;
         currentUser.avatarPrivacy = photoPriv;
         currentUser.friendsListPrivacy = friendsPriv;
+        currentUser.friendRequestPrivacy = reqPriv;
         persistAccount();
         syncUserAvatarsEverywhere();
         renderUserProfileView();
@@ -5504,6 +5840,46 @@
           setActiveTab('profile');
           const friendsTabBtn = document.querySelector('#gbProfileTabsBar .gb-ptab-btn[data-ptab="friends"]');
           if (friendsTabBtn) friendsTabBtn.click();
+        });
+      }
+
+      /* FRIENDS SCREEN CONTROLS (BACK, SEARCH, PILLS) */
+      const friendsBackToFeedBtn = document.getElementById('friendsBackToFeedBtn');
+      if (friendsBackToFeedBtn) {
+        friendsBackToFeedBtn.addEventListener('click', () => setActiveTab('feed'));
+      }
+
+      const friendsToggleSearchBtn = document.getElementById('friendsToggleSearchBtn');
+      const friendsSearchBarWrap = document.getElementById('friendsSearchBarWrap');
+      const friendsSearchInput = document.getElementById('friendsSearchInput');
+      if (friendsToggleSearchBtn && friendsSearchBarWrap) {
+        friendsToggleSearchBtn.addEventListener('click', () => {
+          friendsSearchBarWrap.classList.toggle('hidden');
+          if (!friendsSearchBarWrap.classList.contains('hidden') && friendsSearchInput) {
+            friendsSearchInput.focus();
+          }
+        });
+      }
+      if (friendsSearchInput) {
+        friendsSearchInput.addEventListener('input', e => {
+          friendsScreenSearchQuery = e.target.value || '';
+          renderFriendSuggestions();
+        });
+      }
+
+      const friendsPillRequestsBtn = document.getElementById('friendsPillRequestsBtn');
+      if (friendsPillRequestsBtn) {
+        friendsPillRequestsBtn.addEventListener('click', () => {
+          friendsScreenActivePanel = friendsScreenActivePanel === 'requests' ? 'none' : 'requests';
+          renderFriendSuggestions();
+        });
+      }
+
+      const friendsPillYourFriendsBtn = document.getElementById('friendsPillYourFriendsBtn');
+      if (friendsPillYourFriendsBtn) {
+        friendsPillYourFriendsBtn.addEventListener('click', () => {
+          friendsScreenActivePanel = friendsScreenActivePanel === 'friends' ? 'none' : 'friends';
+          renderFriendSuggestions();
         });
       }
 
@@ -6064,7 +6440,7 @@
           friendsHtml = `<div style="font-size:12px;color:var(--gb-text-muted);font-style:italic;background:#f8fafc;padding:8px 10px;border-radius:8px;">No friends listed yet.</div>`;
         } else {
           friendsHtml = `
-            <div style="display:flex;flex-direction:wrap;gap:6px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
               ${friendEmails.slice(0, 12).map(fEm => {
                 const fInfo = resolveUserPhotoAndName(fEm, fEm);
                 return `<span style="background:#f0fdfa;border:1px solid #99f6e4;color:#084c46;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;">${escapeHtml(fInfo.name)}</span>`;
@@ -6834,8 +7210,20 @@
       function renderFriendSuggestions() {
         const members = getLiveMemberAccountsList();
         const friendsSet = new Set((currentUser.social.friends || []).map(normalizeEmail));
+        const sentSet = new Set((currentUser.social.sentRequests || []).map(normalizeEmail));
         const dismissedSet = new Set((currentUser.social.dismissedSuggestions || []).map(normalizeEmail));
         const incomingEmails = Array.from(new Set((currentUser.social.incomingRequests || []).map(normalizeEmail)));
+        const q = String(friendsScreenSearchQuery || '').trim().toLowerCase();
+
+        const reqPillCount = document.getElementById('friendsRequestsPillCount');
+        const yourPillCount = document.getElementById('friendsYourListPillCount');
+        if (reqPillCount) reqPillCount.textContent = String(incomingEmails.length);
+        if (yourPillCount) yourPillCount.textContent = String(friendsSet.size);
+
+        const pillReqBtn = document.getElementById('friendsPillRequestsBtn');
+        const pillYourBtn = document.getElementById('friendsPillYourFriendsBtn');
+        if (pillReqBtn) pillReqBtn.classList.toggle('is-active', friendsScreenActivePanel === 'requests');
+        if (pillYourBtn) pillYourBtn.classList.toggle('is-active', friendsScreenActivePanel === 'friends');
 
         // Right rail on Home Feed: only suggested (non-friends)
         const rightSuggestions = members.filter(acc => {
@@ -6861,31 +7249,106 @@
           }
         }
 
-        // Friends Tab: Incoming Friend Requests + Suggested People (Accepted friends live in Profile -> Friends)
+        // Friends Tab: Incoming Requests Panel
         const incomingBox = document.getElementById('incomingFriendRequestsBox');
         const incomingGrid = document.getElementById('incomingFriendRequestsGrid');
         if (incomingBox && incomingGrid) {
+          const showReq = friendsScreenActivePanel === 'requests' || incomingEmails.length > 0;
+          incomingBox.classList.toggle('hidden', !showReq);
           const incomingUsers = incomingEmails
             .map(em => accountsRegistry[em] ? makeUserRecord(accountsRegistry[em]) : null)
-            .filter(Boolean);
-          if (incomingUsers.length) {
-            incomingBox.classList.remove('hidden');
-            incomingGrid.innerHTML = incomingUsers.map(acc => renderSuggestionCardHtml(acc, 'incoming')).join('');
-          } else {
-            incomingBox.classList.add('hidden');
-            incomingGrid.innerHTML = '';
-          }
+            .filter(Boolean)
+            .filter(acc => !q || (acc.name || '').toLowerCase().includes(q) || (acc.email || '').toLowerCase().includes(q));
+
+          incomingGrid.innerHTML = incomingUsers.length
+            ? incomingUsers.map(acc => {
+                const em = normalizeEmail(acc.email);
+                const res = resolveUserPhotoAndName(em, acc.name);
+                return `
+                  <div class="gb-pymk-row-item">
+                    <div class="view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}">
+                      ${getEntityCircleHtml(res.name, res.photo, 64, 18)}
+                    </div>
+                    <div class="gb-pymk-row-content">
+                      <div class="gb-pymk-row-name view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}">${escapeHtml(res.name)}</div>
+                      <div class="gb-pymk-row-actions">
+                        <button type="button" data-accept-email="${escapeHtml(em)}" class="accept-friend-btn gb-pymk-btn-add">Confirm</button>
+                        <button type="button" data-reject-email="${escapeHtml(em)}" class="reject-friend-btn gb-pymk-btn-remove">Delete</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : `<div style="font-size:13px;color:#65676b;padding:4px 2px;">No pending friend requests.</div>`;
         }
 
+        // Friends Tab: Your Friends Panel
+        const yourBox = document.getElementById('yourFriendsPanelBox');
+        const yourList = document.getElementById('yourFriendsPanelList');
+        if (yourBox && yourList) {
+          yourBox.classList.toggle('hidden', friendsScreenActivePanel !== 'friends');
+          const myFriendsList = Array.from(friendsSet)
+            .map(em => {
+              const acc = accountsRegistry[em] ? makeUserRecord(accountsRegistry[em]) : null;
+              const res = resolveUserPhotoAndName(em, acc ? acc.name : em);
+              return { email: em, name: res.name || em, photo: res.photo || '' };
+            })
+            .filter(item => !q || item.name.toLowerCase().includes(q) || item.email.toLowerCase().includes(q));
+
+          yourList.innerHTML = myFriendsList.length
+            ? myFriendsList.map(item => `
+                <div class="gb-pymk-row-item">
+                  <div class="view-member-profile-btn" data-view-profile-email="${escapeHtml(item.email)}">
+                    ${getEntityCircleHtml(item.name, item.photo, 64, 18)}
+                  </div>
+                  <div class="gb-pymk-row-content">
+                    <div class="gb-pymk-row-name view-member-profile-btn" data-view-profile-email="${escapeHtml(item.email)}">${escapeHtml(item.name)}</div>
+                    <div class="gb-pymk-row-actions">
+                      <button type="button" data-message-peer="${escapeHtml(item.email)}" class="open-peer-chat-btn gb-pymk-btn-add">Message</button>
+                      <button type="button" data-view-profile-email="${escapeHtml(item.email)}" class="view-member-profile-btn gb-pymk-btn-remove">Profile</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')
+            : `<div style="font-size:13px;color:#65676b;padding:4px 2px;">No friends in your list yet.</div>`;
+        }
+
+        // Friends Tab: People You May Know (Reference Vertical Row Layout)
         const allGrid = document.getElementById('allSuggestedFriendsGrid');
         if (allGrid) {
           const discoverList = members.filter(acc => {
             const em = normalizeEmail(acc.email);
-            return !friendsSet.has(em) && !incomingEmails.includes(em) && !dismissedSet.has(em);
+            if (friendsSet.has(em) || incomingEmails.includes(em)) return false;
+            if (!q && dismissedSet.has(em)) return false;
+            if (q && !(acc.name || '').toLowerCase().includes(q) && !em.includes(q)) return false;
+            return true;
           });
+
           allGrid.innerHTML = discoverList.length
-            ? discoverList.map(acc => renderSuggestionCardHtml(acc, 'discover')).join('')
-            : `<div style="font-size:13px;color:var(--gb-text-muted);">No new friend suggestions. View your accepted friends in your Profile!</div>`;
+            ? discoverList.map(acc => {
+                const em = normalizeEmail(acc.email);
+                const isSent = sentSet.has(em);
+                const res = resolveUserPhotoAndName(em, acc.name);
+                return `
+                  <div class="gb-pymk-row-item">
+                    <div class="view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}">
+                      ${getEntityCircleHtml(res.name, res.photo, 64, 18)}
+                    </div>
+                    <div class="gb-pymk-row-content">
+                      <div class="gb-pymk-row-name view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}">${escapeHtml(res.name)}</div>
+                      <div class="gb-pymk-row-actions">
+                        <button type="button" data-add-email="${escapeHtml(em)}" class="send-friend-req-btn gb-pymk-btn-add ${isSent ? 'is-pending' : ''}">
+                          ${isSent ? 'Request sent' : 'Add friend'}
+                        </button>
+                        <button type="button" data-remove-suggest-email="${escapeHtml(em)}" class="remove-suggest-btn gb-pymk-btn-remove">
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : `<div style="font-size:13px;color:var(--gb-text-muted);padding:6px 2px;">No new friend suggestions. View your accepted friends in your Profile!</div>`;
         }
 
         renderHomeSuggestedFriendsCarousel();
@@ -7910,7 +8373,7 @@
           ? (targetUser.bio || [targetUser.gender, targetUser.dob].filter(Boolean).join(' • ') || 'GREAT BOOK Profile')
           : '🔒 Locked Profile • Limited details visible';
 
-        // Accepted Friends in User Profile
+        // Accepted Friends in User Profile (3-Column Grid)
         const friendsPriv = isLocked ? 'friends' : (targetUser.friendsListPrivacy || 'public');
         const canSeeFriends = canViewerSeeField(friendsPriv, rel);
         const friendEmails = Array.isArray(targetUser.social.friends) ? targetUser.social.friends : [];
@@ -7993,6 +8456,9 @@
 
         if (!document.getElementById('view-profile').classList.contains('hidden')) {
           renderUserProfileView();
+        }
+        if (!document.getElementById('view-friends').classList.contains('hidden')) {
+          renderFriendSuggestions();
         }
         if (activePageId && !document.getElementById('view-pages').classList.contains('hidden')) {
           openActivePageWorkspace(activePageId);
@@ -8120,5 +8586,3 @@
   </script>
 </body>
 </html>
-
-
