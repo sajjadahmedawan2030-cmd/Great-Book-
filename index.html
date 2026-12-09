@@ -10419,30 +10419,63 @@
           return;
         }
 
-        const acceptBtn = e.target.closest('.accept-friend-btn');
+                const acceptBtn = e.target.closest('.accept-friend-btn');
         if (acceptBtn) {
           accountsRegistry = loadAccountsRegistry();
           const requesterEm = normalizeEmail(acceptBtn.getAttribute('data-accept-email'));
           const me = ensureActiveAccountEmail();
-          if (!requesterEm || !me) return;
+          if (!requesterEm || !me || requesterEm === me) return;
 
+          currentUser.social = currentUser.social || {};
           const myIncoming = new Set((currentUser.social.incomingRequests || []).map(normalizeEmail));
+          const mySent = new Set((currentUser.social.sentRequests || []).map(normalizeEmail));
           const myFriends = new Set((currentUser.social.friends || []).map(normalizeEmail));
+          const myDismissed = new Set((currentUser.social.dismissedSuggestions || []).map(normalizeEmail));
+
           myIncoming.delete(requesterEm);
+          mySent.delete(requesterEm);
+          myDismissed.delete(requesterEm);
           myFriends.add(requesterEm);
+
           currentUser.social.incomingRequests = Array.from(myIncoming);
+          currentUser.social.sentRequests = Array.from(mySent);
+          currentUser.social.dismissedSuggestions = Array.from(myDismissed);
           currentUser.social.friends = Array.from(myFriends);
 
           const reqAcc = accountsRegistry[requesterEm] ? makeUserRecord(accountsRegistry[requesterEm]) : null;
           if (reqAcc) {
+            reqAcc.social = reqAcc.social || {};
             const reqSent = new Set((reqAcc.social.sentRequests || []).map(normalizeEmail));
+            const reqIncoming = new Set((reqAcc.social.incomingRequests || []).map(normalizeEmail));
             const reqFriends = new Set((reqAcc.social.friends || []).map(normalizeEmail));
+
             reqSent.delete(me);
+            reqIncoming.delete(me);
             reqFriends.add(me);
+
             reqAcc.social.sentRequests = Array.from(reqSent);
+            reqAcc.social.incomingRequests = Array.from(reqIncoming);
             reqAcc.social.friends = Array.from(reqFriends);
+
             accountsRegistry[requesterEm] = reqAcc;
-            syncUserToSupabase(reqAcc);
+            if (typeof syncUserToSupabase === 'function') {
+              syncUserToSupabase(reqAcc);
+            }
+          }
+
+          if (accountsRegistry[me]) {
+            const meRec = makeUserRecord(accountsRegistry[me]);
+            meRec.social = {
+              ...(meRec.social || {}),
+              friends: [...currentUser.social.friends],
+              incomingRequests: [...currentUser.social.incomingRequests],
+              sentRequests: [...currentUser.social.sentRequests],
+              dismissedSuggestions: [...currentUser.social.dismissedSuggestions]
+            };
+            accountsRegistry[me] = meRec;
+            if (typeof syncUserToSupabase === 'function') {
+              syncUserToSupabase(meRec);
+            }
           }
 
           persistAccount();
