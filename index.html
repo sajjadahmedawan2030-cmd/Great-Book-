@@ -107,7 +107,7 @@
 
     .gb-top-icon-btn:hover { background: rgba(255, 255, 255, 0.26); }
 
-    /* Main Nav Strip (Home -> Profile -> Friends -> Pages -> Groups -> Great Messenger) */
+    /* Main Nav Strip: Home -> Profile -> Friends -> Pages -> Groups -> Great Messenger */
     .gb-nav-strip {
       position: sticky;
       top: 48px;
@@ -226,7 +226,6 @@
       border-color: var(--gb-teal-600);
     }
 
-    /* Avatar & Circle */
     .gb-circle-av {
       border-radius: 50%;
       overflow: hidden;
@@ -244,7 +243,6 @@
       object-fit: cover;
     }
 
-    /* Auth Screen */
     .gb-auth-shell {
       min-height: 100vh;
       display: flex;
@@ -265,7 +263,6 @@
 
     .gb-auth-step { display: flex; flex-direction: column; gap: 10px; }
 
-    /* Stories & Reels */
     .gb-stories-row {
       display: flex;
       gap: 10px;
@@ -352,7 +349,6 @@
       font-weight: 700;
     }
 
-    /* Post Composer Trigger */
     .gb-mind-bar {
       display: flex;
       align-items: center;
@@ -372,7 +368,6 @@
       cursor: pointer;
     }
 
-    /* Post Cards */
     .gb-post-card {
       background: var(--gb-surface);
       border: 1px solid var(--gb-border);
@@ -582,7 +577,6 @@
     .gb-three-dots-item:hover { background: #f1f5f9; }
     .gb-three-dots-item.is-danger { color: var(--gb-danger); }
 
-    /* Comments */
     .gb-comments-drawer {
       margin-top: 8px;
       padding-top: 8px;
@@ -783,7 +777,6 @@
       cursor: pointer;
     }
 
-    /* Home Horizontal Suggested Friends Carousel */
     .gb-pymk-track {
       display: flex;
       gap: 10px;
@@ -854,7 +847,6 @@
       cursor: pointer;
     }
 
-    /* Pages & Groups */
     .gb-fb-entity-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -902,7 +894,6 @@
       border-color: var(--gb-teal-700);
     }
 
-    /* Messenger */
     .gb-messenger-layout {
       display: grid;
       grid-template-columns: 230px minmax(0, 1fr);
@@ -1117,7 +1108,6 @@
     .gb-about-row-label { font-weight: 700; color: #475569; }
     .gb-about-row-val { color: #0f172a; text-align: right; }
 
-    /* Drawers & Modals */
     .gb-settings-backdrop {
       position: fixed;
       inset: 0;
@@ -1297,7 +1287,7 @@
     <div id="gbNoticeBody" class="gb-notice-body"></div>
   </div>
 
-  <!-- AUTH SCREEN -->
+  <!-- AUTH SCREEN (Preserved) -->
   <section id="authScreen" class="gb-auth-shell">
     <div class="gb-auth-card">
       <h1 style="margin:0 0 6px;font-size:24px;font-weight:900;color:var(--gb-teal-800);">GREAT BOOK</h1>
@@ -1395,7 +1385,6 @@
 
   <!-- MAIN APP -->
   <div id="mainApp" class="hidden">
-    <!-- Top Bar (Policies button removed from header; moved inside Settings) -->
     <header class="gb-topbar">
       <div class="gb-brand-wrap">
         <span class="gb-brand-title">GREAT BOOK</span>
@@ -1409,7 +1398,6 @@
       </div>
     </header>
 
-    <!-- Nav Strip: Home right after Profile, followed by Friends, Pages, Groups, Great Messenger -->
     <nav class="gb-nav-strip" aria-label="Main Navigation">
       <button type="button" data-tab="feed" class="gb-nav-btn is-active">🏠 Home</button>
       <button type="button" data-tab="profile" class="gb-nav-btn">👤 Profile</button>
@@ -1420,7 +1408,6 @@
     </nav>
 
     <main class="gb-page-wrap">
-      <!-- HOME FEED VIEW -->
       <section id="view-feed" class="gb-view-section">
         <div class="gb-three-col">
           <aside class="gb-left-rail">
@@ -1437,13 +1424,11 @@
           </aside>
 
           <div class="gb-center-col">
-            <!-- Stories -->
             <div class="gb-card">
               <div id="topStoriesRow" class="gb-stories-row"></div>
               <input id="storyMediaInput" type="file" accept="image/*,video/*" class="hidden" />
             </div>
 
-            <!-- Create Post Bar -->
             <div class="gb-card">
               <div class="gb-mind-bar">
                 <span id="feedMindAvatar" class="gb-circle-av" style="width:38px;height:38px;font-size:13px;">GB</span>
@@ -1456,10 +1441,8 @@
               </div>
             </div>
 
-            <!-- Feed Posts -->
             <div id="homeFeedStream"></div>
 
-            <!-- Suggested Friends Carousel -->
             <div id="homeSuggestedFriendsCard" class="gb-card hidden">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
                 <strong style="font-size:14px;">People You May Know</strong>
@@ -1467,7 +1450,6 @@
               <div id="homeSuggestedFriendsTrack" class="gb-pymk-track"></div>
             </div>
 
-            <!-- Great Shots Reels -->
             <div class="gb-card">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
                 <strong style="font-size:14px;">Great Shots</strong>
@@ -1477,7 +1459,6 @@
               <div id="greatReelsGrid" class="gb-reels-grid"></div>
             </div>
 
-            <!-- Suggested Pages & Groups -->
             <div class="gb-card">
               <strong style="display:block;font-size:14px;margin-bottom:8px;">Suggested Pages</strong>
               <div id="homeSuggestedPagesBox" class="gb-fb-entity-grid"></div>
@@ -1501,7 +1482,6 @@
         </div>
       </section>
 
-      <!-- PROFILE VIEW (No Posts/About/Friends tabs; Friends square grid box in Image 2 style; About moved to Home Settings) -->
       <section id="view-profile" class="gb-view-section hidden">
         <div id="viewingOtherProfileBanner" class="gb-card hidden" style="display:flex;align-items:center;justify-content:space-between;">
           <span id="viewingOtherProfileLabel" style="font-size:13px;font-weight:800;"></span>
@@ -1528,7 +1508,6 @@
           </div>
         </div>
 
-        <!-- Friends Square Box (Image 2 layout: "Friends" + count on left, "SEE ALL FRIENDS" on right, up to 6 square friend tiles) -->
         <div id="profileFriendsBoxCard" class="gb-fb-friends-box-card">
           <div class="gb-fb-friends-box-header">
             <div>
@@ -1540,11 +1519,9 @@
           <div id="profileFriendsListRow" class="gb-fb-friend-grid-6"></div>
         </div>
 
-        <!-- Profile Posts Feed -->
         <div id="profilePostsList"></div>
       </section>
 
-      <!-- FRIENDS VIEW (Facebook-style interface as in Image 3) -->
       <section id="view-friends" class="gb-view-section hidden">
         <div class="gb-fb-friends-page">
           <div class="gb-fb-friends-top-bar">
@@ -1579,7 +1556,6 @@
         </div>
       </section>
 
-      <!-- PAGES VIEW -->
       <section id="view-pages" class="gb-view-section hidden">
         <div id="pagesDirectoryCard" class="gb-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
@@ -1667,7 +1643,6 @@
         </div>
       </section>
 
-      <!-- GROUPS VIEW -->
       <section id="view-groups" class="gb-view-section hidden">
         <div id="groupsDirectoryCard" class="gb-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
@@ -1755,7 +1730,6 @@
         </div>
       </section>
 
-      <!-- MESSENGER VIEW -->
       <section id="view-messenger" class="gb-view-section hidden">
         <div class="gb-card">
           <strong style="display:block;font-size:16px;margin-bottom:10px;">Great Messenger</strong>
@@ -1791,7 +1765,7 @@
       </section>
     </main>
   </div>
- <!-- SETTINGS DRAWER (Includes Home About section & Policies) -->
+ <!-- SETTINGS DRAWER (Includes Home About section & Policies inside Settings) -->
   <div id="settingsDrawerBackdrop" class="gb-settings-backdrop hidden">
     <aside class="gb-settings-drawer">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -1855,8 +1829,8 @@
         </form>
       </div>
 
-      <!-- Policies moved inside Settings -->
-      <div class="gb-card">
+      <!-- Policies placed inside Settings -->
+      <div id="settingsPoliciesSection" class="gb-card">
         <strong style="display:block;font-size:13px;margin-bottom:6px;">Policies</strong>
         <p style="margin:0;font-size:12px;color:var(--gb-text-muted);line-height:1.45;">
           GREAT BOOK community guidelines apply to all posts, comments, stories, reels, pages, groups, and messages. Respect privacy, keep content lawful, and report harmful material.
@@ -2377,7 +2351,6 @@
         if (sumEl) sumEl.textContent = `${name} (${currentUser.email || 'No email'})`;
       }
 
-      /* AUTH FLOW */
       const authSteps = {
         welcome: document.getElementById('authStepWelcome'),
         signupName: document.getElementById('authStepSignupName'),
