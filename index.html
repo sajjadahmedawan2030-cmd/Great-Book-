@@ -6464,8 +6464,9 @@
             </div>`
           : '';
 
-        const bodyEl = document.getElementById('gbUserProfileBody');
+                const bodyEl = document.getElementById('gbUserProfileBody');
         if (bodyEl) {
+          bodyEl.setAttribute('data-user-account-space', '');
           bodyEl.innerHTML = `
             <div class="gb-profile-hero-row">
               ${getEntityCircleHtml(displayName, avatarUrl, 62, 22)}
@@ -6495,6 +6496,7 @@
             </div>
           `;
         }
+
 
         const profileModal = document.getElementById('gbUserProfileModal');
         if (profileModal) profileModal.classList.add('is-open');
@@ -6789,15 +6791,20 @@
               </button>
             </div>
 
+         
             ${commentsHtml}
-          <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const EMAILJS_CONFIG = {
-        serviceId: 'service_s6h1x4j',
-        templateId: 'template_up4ucub',
-        publicKey: 'COcrs9v_ohD0x3_yj'
-      };
+          </article>
+        `;
+      }
+    </script>
 
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const EMAILJS_CONFIG = {
+          serviceId: 'service_s6h1x4j',
+          templateId: 'template_up4ucub',
+          publicKey: 'COcrs9v_ohD0x3_yj'
+        };
       const SUPABASE_CONFIG = {
         url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
         anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
@@ -11627,6 +11634,414 @@
         }
       })();
     });
+      /* =====================================================================
+   GREAT BOOK COMPLETE USER LANGUAGE SYSTEM (DEFAULT EN + RESET BUTTON)
+   ===================================================================== */
+(function () {
+  const GB_DEFAULT_LANGUAGE = 'en';
+  const GB_USER_LANG_STORAGE_KEY = 'gb_account_selected_language_v2';
+  const GB_LANG_CACHE = new Map();
+
+  const GB_LANGUAGES_LIST = [
+    { code: 'en', name: 'English', native: 'English', dir: 'ltr' },
+    { code: 'ur', name: 'Urdu', native: 'اردو', dir: 'rtl' },
+    { code: 'ar', name: 'Arabic', native: 'العربية', dir: 'rtl' },
+    { code: 'hi', name: 'Hindi', native: 'हिन्दी', dir: 'ltr' },
+    { code: 'es', name: 'Spanish', native: 'Español', dir: 'ltr' },
+    { code: 'fr', name: 'French', native: 'Français', dir: 'ltr' },
+    { code: 'de', name: 'German', native: 'Deutsch', dir: 'ltr' },
+    { code: 'tr', name: 'Turkish', native: 'Türkçe', dir: 'ltr' },
+    { code: 'pt', name: 'Portuguese', native: 'Português', dir: 'ltr' },
+    { code: 'ru', name: 'Russian', native: 'Русский', dir: 'ltr' },
+    { code: 'zh-CN', name: 'Chinese (Simplified)', native: '简体中文', dir: 'ltr' },
+    { code: 'ja', name: 'Japanese', native: '日本語', dir: 'ltr' },
+    { code: 'ko', name: 'Korean', native: '한국어', dir: 'ltr' },
+    { code: 'fa', name: 'Persian', native: 'فارسی', dir: 'rtl' },
+    { code: 'bn', name: 'Bengali', native: 'বাংলা', dir: 'ltr' },
+    { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia', dir: 'ltr' },
+    { code: 'ms', name: 'Malay', native: 'Bahasa Melayu', dir: 'ltr' },
+    { code: 'it', name: 'Italian', native: 'Italiano', dir: 'ltr' },
+    { code: 'nl', name: 'Dutch', native: 'Nederlands', dir: 'ltr' },
+    { code: 'sw', name: 'Swahili', native: 'Kiswahili', dir: 'ltr' }
+  ];
+
+  const GB_CORE_TRANSLATIONS = {
+    ur: {
+      'Profile': 'پروفائل',
+      'Groups': 'گروپس',
+      'Pages': 'پیجز',
+      'Messenger': 'میسنجر',
+      'Edit Profile': 'پروفائل میں ترمیم',
+      'Create Group': 'گروپ بنائیں',
+      'Create Page': 'پیج بنائیں',
+      'Send Message': 'پیغام بھیجیں',
+      'Friends': 'دوست',
+      'Posts': 'پوسٹس',
+      'About': 'تعارف',
+      'Settings': 'سیٹنگز'
+    },
+    ar: {
+      'Profile': 'الملف الشخصي',
+      'Groups': 'المجموعات',
+      'Pages': 'الصفحات',
+      'Messenger': 'المراسلة',
+      'Edit Profile': 'تعديل الملف الشخصي',
+      'Create Group': 'إنشاء مجموعة',
+      'Create Page': 'إنشاء صفحة',
+      'Send Message': 'إرسال رسالة',
+      'Friends': 'الأصدقاء',
+      'Posts': 'المنشورات',
+      'About': 'حول',
+      'Settings': 'الإعدادات'
+    },
+    hi: {
+      'Profile': 'प्रोफ़ाइल',
+      'Groups': 'ग्रुप्स',
+      'Pages': 'पेज',
+      'Messenger': 'मैसेंजर',
+      'Edit Profile': 'प्रोफ़ाइल संपादित करें',
+      'Create Group': 'ग्रुप बनाएं',
+      'Create Page': 'पेज बनाएं',
+      'Send Message': 'संदेश भेजें',
+      'Friends': 'दोस्त',
+      'Posts': 'पोस्ट',
+      'About': 'परिचय',
+      'Settings': 'सेटिंग्स'
+    },
+    es: {
+      'Profile': 'Perfil',
+      'Groups': 'Grupos',
+      'Pages': 'Páginas',
+      'Messenger': 'Mensajero',
+      'Edit Profile': 'Editar perfil',
+      'Create Group': 'Crear grupo',
+      'Create Page': 'Crear página',
+      'Send Message': 'Enviar mensaje',
+      'Friends': 'Amigos',
+      'Posts': 'Publicaciones',
+      'About': 'Acerca de',
+      'Settings': 'Configuración'
+    },
+    fr: {
+      'Profile': 'Profil',
+      'Groups': 'Groupes',
+      'Pages': 'Pages',
+      'Messenger': 'Messagerie',
+      'Edit Profile': 'Modifier le profil',
+      'Create Group': 'Créer un groupe',
+      'Create Page': 'Créer une page',
+      'Send Message': 'Envoyer un message',
+      'Friends': 'Amis',
+      'Posts': 'Publications',
+      'About': 'À propos',
+      'Settings': 'Paramètres'
+    },
+    tr: {
+      'Profile': 'Profil',
+      'Groups': 'Gruplar',
+      'Pages': 'Sayfalar',
+      'Messenger': 'Mesajlaşma',
+      'Edit Profile': 'Profili Düzenle',
+      'Create Group': 'Grup Oluştur',
+      'Create Page': 'Sayfa Oluştur',
+      'Send Message': 'Mesaj Gönder',
+      'Friends': 'Arkadaşlar',
+      'Posts': 'Gönderiler',
+      'About': 'Hakkında',
+      'Settings': 'Ayarlar'
+    }
+  };
+
+  function gbGetCurrentUserKey() {
+    try {
+      if (typeof currentUser !== 'undefined' && currentUser && currentUser.email) {
+        return String(currentUser.email).trim().toLowerCase();
+      }
+      if (typeof ensureActiveAccountEmail === 'function') {
+        const em = String(ensureActiveAccountEmail() || '').trim().toLowerCase();
+        if (em) return em;
+      }
+    } catch (e) {}
+    return '_new_account_';
+  }
+
+  function gbGetLangMeta(code) {
+    return GB_LANGUAGES_LIST.find(item => item.code === code) || GB_LANGUAGES_LIST[0];
+  }
+
+  function gbSaveSelectedLanguage(langCode) {
+    const meta = gbGetLangMeta(langCode || GB_DEFAULT_LANGUAGE);
+    const userKey = gbGetCurrentUserKey();
+
+    try {
+      const store = JSON.parse(localStorage.getItem(GB_USER_LANG_STORAGE_KEY) || '{}');
+      store[userKey] = meta.code;
+      store['_last_selected_'] = meta.code;
+      localStorage.setItem(GB_USER_LANG_STORAGE_KEY, JSON.stringify(store));
+    } catch (e) {}
+
+    try {
+      if (
+        typeof accountsRegistry === 'object' &&
+        accountsRegistry &&
+        userKey !== '_new_account_' &&
+        accountsRegistry[userKey]
+      ) {
+        accountsRegistry[userKey].language = meta.code;
+        if (typeof saveAccountsRegistry === 'function') {
+          saveAccountsRegistry(accountsRegistry);
+        }
+      }
+    } catch (e) {}
+
+    return meta;
+  }
+
+  function gbLoadSelectedLanguage() {
+    const userKey = gbGetCurrentUserKey();
+    try {
+      if (
+        typeof accountsRegistry === 'object' &&
+        accountsRegistry &&
+        userKey !== '_new_account_' &&
+        accountsRegistry[userKey] &&
+        accountsRegistry[userKey].language
+      ) {
+        return gbGetLangMeta(accountsRegistry[userKey].language).code;
+      }
+    } catch (e) {}
+
+    try {
+      const store = JSON.parse(localStorage.getItem(GB_USER_LANG_STORAGE_KEY) || '{}');
+      if (userKey && store[userKey]) return gbGetLangMeta(store[userKey]).code;
+      if (store['_last_selected_']) return gbGetLangMeta(store['_last_selected_']).code;
+    } catch (e) {}
+
+    return GB_DEFAULT_LANGUAGE;
+  }
+
+  async function gbTranslateString(text, targetLang) {
+    const clean = String(text || '').trim();
+    if (!clean || !targetLang || targetLang === GB_DEFAULT_LANGUAGE) return clean;
+
+    if (GB_CORE_TRANSLATIONS[targetLang] && GB_CORE_TRANSLATIONS[targetLang][clean]) {
+      return GB_CORE_TRANSLATIONS[targetLang][clean];
+    }
+
+    const cacheKey = `${targetLang}::${clean}`;
+    if (GB_LANG_CACHE.has(cacheKey)) {
+      return GB_LANG_CACHE.get(cacheKey);
+    }
+
+    try {
+      const apiLang = targetLang === 'zh-CN' ? 'zh' : targetLang;
+      const res = await fetch(
+        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|${encodeURIComponent(apiLang)}`
+      );
+      if (!res.ok) return clean;
+      const data = await res.json();
+      const translated =
+        data && data.responseData && data.responseData.translatedText
+          ? String(data.responseData.translatedText).trim()
+          : clean;
+      GB_LANG_CACHE.set(cacheKey, translated);
+      return translated;
+    } catch (e) {
+      return clean;
+    }
+  }
+
+  function gbGetUserAccountContainers() {
+    const selectors = [
+      '[data-user-account-space]',
+      '#profileSection', '#profileView', '.gb-profile-section', '.profile-container',
+      '#groupsSection', '#groupsView', '.gb-groups-section', '.groups-container',
+      '#pagesSection', '#pagesView', '.gb-pages-section', '.pages-container',
+      '#messengerSection', '#messengerView', '.gb-messenger-section', '#greatDreamsMessenger', '.messenger-container'
+    ];
+    const set = new Set();
+    selectors.forEach(sel => {
+      try {
+        document.querySelectorAll(sel).forEach(el => set.add(el));
+      } catch (e) {}
+    });
+    return Array.from(set);
+  }
+
+  async function gbApplyLanguageToUserAccountSpaces(langCode) {
+    const meta = gbGetLangMeta(langCode || gbLoadSelectedLanguage());
+    const containers = gbGetUserAccountContainers();
+
+    for (const box of containers) {
+      box.setAttribute('lang', meta.code);
+      box.setAttribute('dir', meta.dir);
+
+      const textNodes = Array.from(
+        box.querySelectorAll('button, a, h1, h2, h3, h4, h5, h6, p, label, span, li')
+      ).filter(el => {
+        if (el.closest('#gbLanguageOptionBar, script, style, svg, path')) return false;
+        if (el.children.length > 0) return false;
+        const t = (el.textContent || '').trim();
+        return t.length > 0 && t.length <= 220;
+      });
+
+      for (const el of textNodes) {
+        if (!el.dataset.gbOrigLabel) {
+          el.dataset.gbOrigLabel = (el.textContent || '').trim();
+        }
+        const orig = el.dataset.gbOrigLabel;
+        el.textContent = meta.code === GB_DEFAULT_LANGUAGE ? orig : await gbTranslateString(orig, meta.code);
+      }
+
+      const inputs = Array.from(box.querySelectorAll('input[placeholder], textarea[placeholder]'));
+      for (const inp of inputs) {
+        if (!inp.dataset.gbOrigPlaceholder) {
+          inp.dataset.gbOrigPlaceholder = inp.getAttribute('placeholder') || '';
+        }
+        const origPh = inp.dataset.gbOrigPlaceholder;
+        if (!origPh) continue;
+        inp.setAttribute(
+          'placeholder',
+          meta.code === GB_DEFAULT_LANGUAGE ? origPh : await gbTranslateString(origPh, meta.code)
+        );
+      }
+    }
+  }
+
+  function gbResetToDefaultEnglish() {
+    const select = document.getElementById('gbUserLanguageSelect');
+    if (select) {
+      select.value = GB_DEFAULT_LANGUAGE;
+    }
+    const meta = gbSaveSelectedLanguage(GB_DEFAULT_LANGUAGE);
+    gbApplyLanguageToUserAccountSpaces(meta.code);
+  }
+
+  function gbMountLanguageOption(targetContainerId = '') {
+    if (document.getElementById('gbLanguageOptionBar')) return;
+
+    const host =
+      (targetContainerId && document.getElementById(targetContainerId)) ||
+      document.getElementById('auth-panel-welcome') ||
+      document.getElementById('authScreen') ||
+      document.body;
+
+    if (!host) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'gbLanguageOptionBar';
+    bar.style.cssText =
+      'display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px auto;padding:6px 10px;max-width:380px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:16px;';
+
+    const label = document.createElement('span');
+    label.textContent = '🌐';
+    label.style.cssText = 'font-size:15px;line-height:1;';
+
+    const select = document.createElement('select');
+    select.id = 'gbUserLanguageSelect';
+    select.setAttribute('aria-label', 'Choose your language');
+    select.style.cssText =
+      'flex:1;min-width:140px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;outline:none;cursor:pointer;';
+
+    GB_LANGUAGES_LIST.forEach(lang => {
+      const opt = document.createElement('option');
+      opt.value = lang.code;
+      opt.textContent =
+        lang.code === GB_DEFAULT_LANGUAGE
+          ? `${lang.native} (${lang.name} - Default)`
+          : `${lang.native} (${lang.name})`;
+      select.appendChild(opt);
+    });
+
+    const defaultBtn = document.createElement('button');
+    defaultBtn.type = 'button';
+    defaultBtn.id = 'gbDefaultLangBtn';
+    defaultBtn.textContent = 'Default (EN)';
+    defaultBtn.title = 'Reset language to default English';
+    defaultBtn.style.cssText =
+      'background:#0f766e;color:#ffffff;border:none;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;';
+
+    const currentLang = gbLoadSelectedLanguage() || GB_DEFAULT_LANGUAGE;
+    select.value = currentLang;
+
+    bar.appendChild(label);
+    bar.appendChild(select);
+    bar.appendChild(defaultBtn);
+
+    if (host.firstChild) {
+      host.insertBefore(bar, host.firstChild);
+    } else {
+      host.appendChild(bar);
+    }
+
+    select.addEventListener('change', function () {
+      const chosen = gbSaveSelectedLanguage(select.value);
+      gbApplyLanguageToUserAccountSpaces(chosen.code);
+    });
+
+    defaultBtn.addEventListener('click', gbResetToDefaultEnglish);
+
+    gbApplyLanguageToUserAccountSpaces(currentLang);
+  }
+
+  window.gbSaveSelectedLanguage = gbSaveSelectedLanguage;
+  window.gbLoadSelectedLanguage = gbLoadSelectedLanguage;
+  window.gbApplyLanguageToUserAccountSpaces = gbApplyLanguageToUserAccountSpaces;
+  window.gbResetToDefaultEnglish = gbResetToDefaultEnglish;
+  window.gbMountLanguageOption = gbMountLanguageOption;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => gbMountLanguageOption());
+  } else {
+    gbMountLanguageOption();
+  }
+})();
+      /* =====================================================================
+   AUTO-WATCHER FOR USER SPACES (NO MANUAL CALLS NEEDED)
+   ===================================================================== */
+(function () {
+  if (window.__gbUserSpaceAutoWatcherAttached) return;
+  window.__gbUserSpaceAutoWatcherAttached = true;
+
+  let gbAutoLangTimer = null;
+
+  function gbScheduleUserSpaceLang() {
+    clearTimeout(gbAutoLangTimer);
+    gbAutoLangTimer = setTimeout(() => {
+      if (typeof window.gbApplyLanguageToUserAccountSpaces === 'function') {
+        const currentLang =
+          typeof window.gbLoadSelectedLanguage === 'function'
+            ? window.gbLoadSelectedLanguage()
+            : 'en';
+        window.gbApplyLanguageToUserAccountSpaces(currentLang);
+      }
+    }, 120);
+  }
+
+  // جب بھی پیج پر کسی ٹیب، پروفائل، گروپ، پیج یا میسنجر بٹن پر کلک ہو
+  document.addEventListener('click', function () {
+    gbScheduleUserSpaceLang();
+  });
+
+  // جب بھی کسی سیکشن یا ڈائنامک کنٹینر کا مواد بدلے
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    const observer = new MutationObserver(mutations => {
+      for (const m of mutations) {
+        if (m.target && m.target.id === 'gbLanguageOptionBar') return;
+        if (m.type === 'childList' && (m.addedNodes.length > 0 || m.removedNodes.length > 0)) {
+          gbScheduleUserSpaceLang();
+          break;
+        }
+      }
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+})();
+
   </script>
 </body>
 </html>
