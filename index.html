@@ -601,7 +601,2012 @@ body {
     <div id="gbAllFriendsModalList"></div>
   </div>
 </div>
-<script>
+</body>
+ 
+   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const EMAILJS_CONFIG = {
+        serviceId: 'service_s6h1x4j',
+        templateId: 'template_up4ucub',
+        publicKey: 'COcrs9v_ohD0x3_yj'
+      };
+
+      const SUPABASE_CONFIG = {
+        url: 'https://iwxxvprwcmvjcqfcgwlm.supabase.co',
+        anonKey: 'Sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws'
+      };
+
+      const REMEMBER_LOGIN_KEY = 'gb_login_remember_data';
+
+      if (window.emailjs && EMAILJS_CONFIG.publicKey) {
+        try {
+          window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+        } catch (e) {
+          try { window.emailjs.init(EMAILJS_CONFIG.publicKey); } catch (e2) {}
+        }
+      }
+
+      const GREAT_BOOK_POLICIES = {
+        terms: `
+          <h4>1. Acceptance of Terms</h4>
+          <p>Welcome to <strong>GREAT BOOK</strong>. By creating an account, browsing feeds, creating Pages or Groups, or using Great Messenger, you agree to comply with these Terms of Service and all applicable local and international laws.</p>
+          <h4>2. Eligibility &amp; Account Security (13+ Policy)</h4>
+          <p>You must be at least <strong>13 years old</strong> to register on GREAT BOOK. You are responsible for maintaining the confidentiality of your password and verification codes, and for all activity under your account.</p>
+          <h4>3. User Content Ownership &amp; License</h4>
+          <p>You retain full ownership of the photos, videos, text, Pages, and Groups you create on GREAT BOOK. You grant GREAT BOOK a non-exclusive license to host, display, and deliver your content according to your chosen privacy settings (Public, Friends, or Only me).</p>
+          <h4>4. Account &amp; Data Retention</h4>
+          <p>Your user profile, posts, Pages, and Groups remain permanently saved until you explicitly choose to delete them.</p>
+        `,
+        privacy: `
+          <h4>1. Information We Collect</h4>
+          <p>GREAT BOOK collects only the information needed to operate your social account: your name, Gmail or mobile number, date of birth, gender, profile/cover media, posts, messages, and optional synced contacts (only when you tap Allow).</p>
+          <h4>2. How We Use Your Data</h4>
+          <p>Your data is used strictly to authenticate your account via OTP, display your posts to your selected audience, suggest friends, and synchronize your Pages and Groups across sessions. <strong>GREAT BOOK never sells your personal data to third parties.</strong></p>
+          <h4>3. Granular Privacy Controls</h4>
+          <p>You control who sees your posts, profile photo, and friends list (Public, Friends, or Only me), and you can lock your profile at any time in Home Settings.</p>
+          <h4>4. Your Deletion &amp; Access Rights</h4>
+          <p>You may delete any post, Page, Group, or your entire account and associated data at any time in Home Settings.</p>
+        `,
+        community: `
+          <h4>1. Zero Tolerance for Harmful Content</h4>
+          <p>To keep GREAT BOOK safe for families and communities worldwide, the following content is strictly prohibited:</p>
+          <ul style="padding-left:18px;margin:6px 0;">
+            <li>Hate speech, discrimination, bullying, or targeted harassment.</li>
+            <li>Violence, terrorism, self-harm promotion, or illegal activities.</li>
+            <li>Sexually explicit content, nudity, or child exploitation.</li>
+            <li>Financial scams, phishing links, malware, or impersonation.</li>
+            <li>Copyright or trademark infringement without owner permission.</li>
+          </ul>
+          <h4>2. Enforcement &amp; Reporting</h4>
+          <p>Posts violating these standards may be blocked automatically or removed upon user report. Repeated violations result in permanent account suspension.</p>
+        `,
+        safety: `
+          <h4>1. Reporting Violations</h4>
+          <p>Every post on GREAT BOOK includes a <strong>Report Post</strong> option in its three-dot (•••) menu. Reported content is logged and can be hidden immediately from your feed.</p>
+          <h4>2. Blocking &amp; Profile Lock</h4>
+          <p>Use <strong>Lock Profile</strong> in Home → Settings → Profile Settings to restrict profile access, and set default post privacy to Friends or Only me.</p>
+          <h4>3. Account &amp; Data Deletion</h4>
+          <p>You can permanently erase your account, posts, and stored profile data anytime from <strong>Home → Settings → Profile Settings → Delete Account</strong>.</p>
+        `
+      };
+
+      const BLOCKED_POLICY_TERMS = [
+        'child porn', 'csam', 'terrorist attack', 'kill yourself', 'suicide bomb', 'credit card dump', 'phishing login'
+      ];
+
+      function checkContentPolicyCompliance(text) {
+        const lower = String(text || '').toLowerCase();
+        if (!lower) return { allowed: true };
+        for (const term of BLOCKED_POLICY_TERMS) {
+          if (lower.includes(term)) {
+            return {
+              allowed: false,
+              reason: 'This content violates GREAT BOOK Community Guidelines & Safety Policy and cannot be published.'
+            };
+          }
+        }
+        return { allowed: true };
+      }
+
+      const STORAGE_ACCOUNTS_KEY = 'gb_accounts_registry_v50';
+      const STORAGE_SESSION_EMAIL_KEY = 'gb_active_session_email_v50';
+      const STORAGE_SESSION_ACTIVE_KEY = 'gb_session_active_v50';
+      const STORAGE_POSTS_KEY = 'gb_live_posts_v50';
+      const STORAGE_PAGES_KEY = 'gb_live_pages_v50';
+      const STORAGE_GROUPS_KEY = 'gb_live_groups_v50';
+      const STORAGE_REELS_KEY = 'gb_great_reels_v50';
+      const STORAGE_STORIES_KEY = 'gb_top_stories_v50';
+      const STORAGE_MESSAGES_KEY = 'gb_great_messenger_threads_v50';
+      const STORAGE_PERSISTENT_PRIVACY_KEY = 'gb_persistent_privacy_v50';
+      const STORAGE_SCANNED_CONTACTS_KEY = 'gb_scanned_contacts_v50';
+      const STORAGE_POLICY_REPORTS_KEY = 'gb_policy_reports_v1';
+      const STORAGE_MEDIA_ASSETS_KEY = 'gb_media_assets_v50';
+      const STORAGE_ENTITY_MEDIA_KEY = 'gb_entity_media_v50';
+
+      const IDB_NAME = 'GREATBOOK_DB_v10';
+      const IDB_STORE = 'kv_store';
+
+      const ALL_COUNTRIES_AZ = [
+        { name: 'Afghanistan', flag: '🇦🇫', dial: '+93' },
+        { name: 'Albania', flag: '🇦🇱', dial: '+355' },
+        { name: 'Algeria', flag: '🇩🇿', dial: '+213' },
+        { name: 'Andorra', flag: '🇦🇩', dial: '+376' },
+        { name: 'Angola', flag: '🇦🇴', dial: '+244' },
+        { name: 'Argentina', flag: '🇦🇷', dial: '+54' },
+        { name: 'Armenia', flag: '🇦🇲', dial: '+374' },
+        { name: 'Australia', flag: '🇦🇺', dial: '+61' },
+        { name: 'Austria', flag: '🇦🇹', dial: '+43' },
+        { name: 'Azerbaijan', flag: '🇦🇿', dial: '+994' },
+        { name: 'Bahrain', flag: '🇧🇭', dial: '+973' },
+        { name: 'Bangladesh', flag: '🇧🇩', dial: '+880' },
+        { name: 'Belarus', flag: '🇧🇾', dial: '+375' },
+        { name: 'Belgium', flag: '🇧🇪', dial: '+32' },
+        { name: 'Bhutan', flag: '🇧🇹', dial: '+975' },
+        { name: 'Bolivia', flag: '🇧🇴', dial: '+591' },
+        { name: 'Bosnia and Herzegovina', flag: '🇧🇦', dial: '+387' },
+        { name: 'Brazil', flag: '🇧🇷', dial: '+55' },
+        { name: 'Brunei', flag: '🇧🇳', dial: '+673' },
+        { name: 'Bulgaria', flag: '🇧🇬', dial: '+359' },
+        { name: 'Cambodia', flag: '🇰🇭', dial: '+855' },
+        { name: 'Cameroon', flag: '🇨🇲', dial: '+237' },
+        { name: 'Canada', flag: '🇨🇦', dial: '+1' },
+        { name: 'Chile', flag: '🇨🇱', dial: '+56' },
+        { name: 'China', flag: '🇨🇳', dial: '+86' },
+        { name: 'Colombia', flag: '🇨🇴', dial: '+57' },
+        { name: 'Costa Rica', flag: '🇨🇷', dial: '+506' },
+        { name: 'Croatia', flag: '🇭🇷', dial: '+385' },
+        { name: 'Cuba', flag: '🇨🇺', dial: '+53' },
+        { name: 'Cyprus', flag: '🇨🇾', dial: '+357' },
+        { name: 'Czech Republic', flag: '🇨🇿', dial: '+420' },
+        { name: 'Denmark', flag: '🇩🇰', dial: '+45' },
+        { name: 'Dominican Republic', flag: '🇩🇴', dial: '+1' },
+        { name: 'Ecuador', flag: '🇪🇨', dial: '+593' },
+        { name: 'Egypt', flag: '🇪🇬', dial: '+20' },
+        { name: 'El Salvador', flag: '🇸🇻', dial: '+503' },
+        { name: 'Estonia', flag: '🇪🇪', dial: '+372' },
+        { name: 'Ethiopia', flag: '🇪🇹', dial: '+251' },
+        { name: 'Finland', flag: '🇫🇮', dial: '+358' },
+        { name: 'France', flag: '🇫🇷', dial: '+33' },
+        { name: 'Georgia', flag: '🇬🇪', dial: '+995' },
+        { name: 'Germany', flag: '🇩🇪', dial: '+49' },
+        { name: 'Ghana', flag: '🇬🇭', dial: '+233' },
+        { name: 'Greece', flag: '🇬🇷', dial: '+30' },
+        { name: 'Guatemala', flag: '🇬🇹', dial: '+502' },
+        { name: 'Honduras', flag: '🇭🇳', dial: '+504' },
+        { name: 'Hong Kong', flag: '🇭🇰', dial: '+852' },
+        { name: 'Hungary', flag: '🇭🇺', dial: '+36' },
+        { name: 'Iceland', flag: '🇮🇸', dial: '+354' },
+        { name: 'India', flag: '🇮🇳', dial: '+91' },
+        { name: 'Indonesia', flag: '🇮🇩', dial: '+62' },
+        { name: 'Iran', flag: '🇮🇷', dial: '+98' },
+        { name: 'Iraq', flag: '🇮🇶', dial: '+964' },
+        { name: 'Ireland', flag: '🇮🇪', dial: '+353' },
+        { name: 'Italy', flag: '🇮🇹', dial: '+39' },
+        { name: 'Jamaica', flag: '🇯🇲', dial: '+1' },
+        { name: 'Japan', flag: '🇯🇵', dial: '+81' },
+        { name: 'Jordan', flag: '🇯🇴', dial: '+962' },
+        { name: 'Kazakhstan', flag: '🇰🇿', dial: '+7' },
+        { name: 'Kenya', flag: '🇰🇪', dial: '+254' },
+        { name: 'Kuwait', flag: '🇰🇼', dial: '+965' },
+        { name: 'Kyrgyzstan', flag: '🇰🇬', dial: '+996' },
+        { name: 'Laos', flag: '🇱🇦', dial: '+856' },
+        { name: 'Latvia', flag: '🇱🇻', dial: '+371' },
+        { name: 'Lebanon', flag: '🇱🇧', dial: '+961' },
+        { name: 'Libya', flag: '🇱🇾', dial: '+218' },
+        { name: 'Lithuania', flag: '🇱🇹', dial: '+370' },
+        { name: 'Luxembourg', flag: '🇱🇺', dial: '+352' },
+        { name: 'Malaysia', flag: '🇲🇾', dial: '+60' },
+        { name: 'Maldives', flag: '🇲🇻', dial: '+960' },
+        { name: 'Malta', flag: '🇲🇹', dial: '+356' },
+        { name: 'Mexico', flag: '🇲🇽', dial: '+52' },
+        { name: 'Moldova', flag: '🇲🇩', dial: '+373' },
+        { name: 'Monaco', flag: '🇲🇨', dial: '+377' },
+        { name: 'Mongolia', flag: '🇲🇳', dial: '+976' },
+        { name: 'Morocco', flag: '🇲🇦', dial: '+212' },
+        { name: 'Myanmar', flag: '🇲🇲', dial: '+95' },
+        { name: 'Nepal', flag: '🇳🇵', dial: '+977' },
+        { name: 'Netherlands', flag: '🇳🇱', dial: '+31' },
+        { name: 'New Zealand', flag: '🇳🇿', dial: '+64' },
+        { name: 'Nigeria', flag: '🇳🇬', dial: '+234' },
+        { name: 'North Macedonia', flag: '🇲🇰', dial: '+389' },
+        { name: 'Norway', flag: '🇳🇴', dial: '+47' },
+        { name: 'Oman', flag: '🇴🇲', dial: '+968' },
+        { name: 'Pakistan', flag: '🇵🇰', dial: '+92' },
+        { name: 'Palestine', flag: '🇵🇸', dial: '+970' },
+        { name: 'Panama', flag: '🇵🇦', dial: '+507' },
+        { name: 'Paraguay', flag: '🇵🇾', dial: '+595' },
+        { name: 'Peru', flag: '🇵🇪', dial: '+51' },
+        { name: 'Philippines', flag: '🇵🇭', dial: '+63' },
+        { name: 'Poland', flag: '🇵🇱', dial: '+48' },
+        { name: 'Portugal', flag: '🇵🇹', dial: '+351' },
+        { name: 'Qatar', flag: '🇶🇦', dial: '+974' },
+        { name: 'Romania', flag: '🇷🇴', dial: '+40' },
+        { name: 'Russia', flag: '🇷🇺', dial: '+7' },
+        { name: 'Saudi Arabia', flag: '🇸🇦', dial: '+966' },
+        { name: 'Senegal', flag: '🇸🇳', dial: '+221' },
+        { name: 'Serbia', flag: '🇷🇸', dial: '+381' },
+        { name: 'Singapore', flag: '🇸🇬', dial: '+65' },
+        { name: 'Slovakia', flag: '🇸🇰', dial: '+421' },
+        { name: 'Slovenia', flag: '🇸🇮', dial: '+386' },
+        { name: 'Somalia', flag: '🇸🇴', dial: '+252' },
+        { name: 'South Africa', flag: '🇿🇦', dial: '+27' },
+        { name: 'South Korea', flag: '🇰🇷', dial: '+82' },
+        { name: 'Spain', flag: '🇪🇸', dial: '+34' },
+        { name: 'Sri Lanka', flag: '🇱🇰', dial: '+94' },
+        { name: 'Sudan', flag: '🇸🇩', dial: '+249' },
+        { name: 'Sweden', flag: '🇸🇪', dial: '+46' },
+        { name: 'Switzerland', flag: '🇨🇭', dial: '+41' },
+        { name: 'Syria', flag: '🇸🇾', dial: '+963' },
+        { name: 'Taiwan', flag: '🇹🇼', dial: '+886' },
+        { name: 'Tajikistan', flag: '🇹🇯', dial: '+992' },
+        { name: 'Tanzania', flag: '🇹🇿', dial: '+255' },
+        { name: 'Thailand', flag: '🇹🇭', dial: '+66' },
+        { name: 'Tunisia', flag: '🇹🇳', dial: '+216' },
+        { name: 'Turkey', flag: '🇹🇷', dial: '+90' },
+        { name: 'Turkmenistan', flag: '🇹🇲', dial: '+993' },
+        { name: 'Uganda', flag: '🇺🇬', dial: '+256' },
+        { name: 'Ukraine', flag: '🇺🇦', dial: '+380' },
+        { name: 'United Arab Emirates', flag: '🇦🇪', dial: '+971' },
+        { name: 'United Kingdom', flag: '🇬🇧', dial: '+44' },
+        { name: 'United States', flag: '🇺🇸', dial: '+1' },
+        { name: 'Uruguay', flag: '🇺🇾', dial: '+598' },
+        { name: 'Uzbekistan', flag: '🇺🇿', dial: '+998' },
+        { name: 'Venezuela', flag: '🇻🇪', dial: '+58' },
+        { name: 'Vietnam', flag: '🇻🇳', dial: '+84' },
+        { name: 'Yemen', flag: '🇾🇪', dial: '+967' },
+        { name: 'Zambia', flag: '🇿🇲', dial: '+260' },
+        { name: 'Zimbabwe', flag: '🇿🇼', dial: '+263' }
+      ];
+
+      function openGbIdb() {
+        return new Promise(resolve => {
+          if (!window.indexedDB) { resolve(null); return; }
+          try {
+            const req = window.indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      async function gbIdbSet(key, val) {
+        const db = await openGbIdb();
+        if (!db) return false;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) { resolve(false); }
+        });
+      }
+
+      async function gbIdbGet(key) {
+        const db = await openGbIdb();
+        if (!db) return undefined;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(undefined);
+          } catch (e) { resolve(undefined); }
+        });
+      }
+
+      function compressImageDataUrl(dataUrl, maxDim = 720, quality = 0.68) {
+        return new Promise(resolve => {
+          if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+            resolve(dataUrl || '');
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            let w = img.naturalWidth || img.width || 600;
+            let h = img.naturalHeight || img.height || 600;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            try {
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (e) {
+              resolve(dataUrl);
+            }
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+      function isSupabaseReady() {
+        return Boolean(
+          SUPABASE_CONFIG.url &&
+          SUPABASE_CONFIG.anonKey &&
+          SUPABASE_CONFIG.url.startsWith('https://') &&
+          !SUPABASE_CONFIG.anonKey.startsWith('Sb_publishable_') &&
+          SUPABASE_CONFIG.anonKey.length > 20
+        );
+      }
+
+      async function sbRequest(table, method = 'GET', query = '', bodyObj = null) {
+        if (!isSupabaseReady()) return null;
+        try {
+          const baseUrl = SUPABASE_CONFIG.url.replace(/\/+$/, '');
+          const res = await fetch(`${baseUrl}/rest/v1/${table}${query}`, {
+            method,
+            headers: {
+              'apikey': SUPABASE_CONFIG.anonKey,
+              'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates,return=representation'
+            },
+            body: bodyObj ? JSON.stringify(bodyObj) : undefined
+          });
+          if (!res.ok) return null;
+          if (method === 'DELETE') return true;
+          return await res.json();
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function syncUserToSupabase(userObj) {
+        if (!userObj || !userObj.email || !isSupabaseReady()) return;
+        const em = normalizeEmail(userObj.email);
+        const socialPayload = Object.assign({}, userObj.social || {}, {
+          avatarPrivacy: userObj.avatarPrivacy || 'public',
+          friendsListPrivacy: userObj.friendsListPrivacy || 'public',
+          friendRequestPrivacy: userObj.friendRequestPrivacy || 'everyone',
+          profileLocked: Boolean(userObj.profileLocked)
+        });
+        await sbRequest('gb_users', 'POST', '', [{
+          id: userObj.id || ('u-' + em),
+          email: em,
+          full_name: userObj.name || em,
+          password_hash: userObj.password || '',
+          dob: userObj.dob || '',
+          gender: userObj.gender || '',
+          avatar_photo: userObj.avatarPhoto || '',
+          cover_photo: userObj.coverPhoto || '',
+          social_json: socialPayload,
+          updated_at: new Date().toISOString()
+        }]);
+      }
+
+      async function syncPageToSupabase(pg, ownerEmail) {
+        if (!pg || !pg.id || !isSupabaseReady()) return;
+        await sbRequest('gb_pages', 'POST', '', [{
+          id: String(pg.id),
+          owner_email: normalizeEmail(ownerEmail || pg.owner_email || currentUser.email),
+          name: pg.name,
+          category: pg.category,
+          bio: pg.bio || '',
+          phone: pg.phone || '',
+          website: pg.website || '',
+          avatar_photo: pg.avatarPhoto || '',
+          cover_photo: pg.coverPhoto || '',
+          posts_json: Array.isArray(pg.posts) ? pg.posts : [],
+          updated_at: new Date().toISOString()
+        }]);
+      }
+
+      async function deletePageFromSupabase(pageId) {
+        if (!pageId || !isSupabaseReady()) return;
+        await sbRequest('gb_pages', 'DELETE', `?id=eq.${encodeURIComponent(String(pageId))}`);
+      }
+
+      async function syncGroupToSupabase(grp, ownerEmail) {
+        if (!grp || !grp.id || !isSupabaseReady()) return;
+        await sbRequest('gb_groups', 'POST', '', [{
+          id: String(grp.id),
+          owner_email: normalizeEmail(ownerEmail || grp.owner_email || currentUser.email),
+          name: grp.name,
+          privacy: grp.privacy || 'Public',
+          description: grp.desc || '',
+          member_approval: Boolean(grp.memberApproval),
+          post_approval: Boolean(grp.postApproval),
+          avatar_photo: grp.avatarPhoto || '',
+          cover_photo: grp.coverPhoto || '',
+          posts_json: Array.isArray(grp.posts) ? grp.posts : [],
+          updated_at: new Date().toISOString()
+        }]);
+      }
+
+      async function deleteGroupFromSupabase(groupId) {
+        if (!groupId || !isSupabaseReady()) return;
+        await sbRequest('gb_groups', 'DELETE', `?id=eq.${encodeURIComponent(String(groupId))}`);
+      }
+
+      const LIKE_TRAY_EMOJIS = ['👍', '❤️', '😍', '😡', '😂'];
+      const ALL_REACTION_EMOJIS = [
+        '👍', '❤️', '😍', '😂', '😡', '🤗', '🔥', '👏', '😢', '🎉', '🤲', '😊',
+        '🤩', '🥰', '😎', '🤔', '🙌', '💯', '✨', '🌹', '💐', '🎶', '💖', '🙏'
+      ];
+      const BG_COLOR_RANGE = ['#ffffff', '#ccfbf1', '#99f6e4', '#e0f2fe', '#fef3c7', '#fbcfe8', '#e9d5ff', '#f1f5f9'];
+      const TEXT_COLOR_RANGE = ['#050505', '#084c46', '#0f766e', '#1d4ed8', '#be123c', '#7e22ce', '#b45309', '#ffffff'];
+
+      let sharedReactionAudioCtx = null;
+
+      function getReactionAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sharedReactionAudioCtx) {
+          sharedReactionAudioCtx = new AudioCtx();
+        }
+        if (sharedReactionAudioCtx.state === 'suspended') {
+          sharedReactionAudioCtx.resume().catch(() => {});
+        }
+        return sharedReactionAudioCtx;
+      }
+
+      function playReactionSound(reactionType = 'default') {
+        try {
+          const ctx = getReactionAudioContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime;
+          const type = String(reactionType || 'default').toLowerCase().trim();
+
+          function playTone({
+            startFreq,
+            endFreq,
+            startTime = 0,
+            duration = 0.15,
+            peakGain = 0.25,
+            wave = 'sine'
+          }) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t0 = now + startTime;
+            const t1 = t0 + duration;
+
+            osc.type = wave;
+            osc.frequency.setValueAtTime(startFreq, t0);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(45, endFreq), t1);
+
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(peakGain, t0 + Math.min(0.02, duration * 0.2));
+            gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(t0);
+            osc.stop(t1 + 0.02);
+          }
+
+          if (type.includes('like') || type.includes('👍')) {
+            playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.15, peakGain: 0.22 });
+          } else if (type.includes('love') || type.includes('❤️') || type.includes('❤')) {
+            playTone({ startFreq: 523.25, endFreq: 659.25, startTime: 0, duration: 0.12, peakGain: 0.20 });
+            playTone({ startFreq: 659.25, endFreq: 880.0, startTime: 0.085, duration: 0.15, peakGain: 0.22 });
+          } else if (type.includes('haha') || type.includes('😂')) {
+            playTone({ startFreq: 587.33, endFreq: 740.0, startTime: 0, duration: 0.08, peakGain: 0.19 });
+            playTone({ startFreq: 659.25, endFreq: 830.61, startTime: 0.065, duration: 0.08, peakGain: 0.19 });
+            playTone({ startFreq: 783.99, endFreq: 987.77, startTime: 0.13, duration: 0.10, peakGain: 0.20 });
+          } else {
+            playTone({ startFreq: 523.25, endFreq: 783.99, duration: 0.14, peakGain: 0.20 });
+            playTone({ startFreq: 1046.5, endFreq: 1174.66, startTime: 0.045, duration: 0.12, peakGain: 0.11 });
+          }
+        } catch (e) {}
+      }
+
+      document.addEventListener('pointerdown', function () {
+        getReactionAudioContext();
+      }, { passive: true });
+
+      function normalizeEmail(em) { return String(em || '').trim().toLowerCase(); }
+      function isValidGmailAddress(em) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(em || '').trim()); }
+
+      function makeFirstLastInitials(name) {
+        const parts = String(name || 'GB').trim().split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return 'GB';
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function writeStorageSafe(key, serializedVal) {
+        try {
+          localStorage.setItem(key, serializedVal);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function stripHeavyMediaForLocalStorage(items) {
+        if (!Array.isArray(items)) return [];
+        return items.map(item => {
+          if (!item || typeof item !== 'object') return item;
+          const copy = Object.assign({}, item);
+          if (copy.avatarPhoto && copy.avatarPhoto.length > 60000) copy.avatarPhoto = '';
+          if (copy.coverPhoto && copy.coverPhoto.length > 60000) copy.coverPhoto = '';
+          if (copy.author_avatar && copy.author_avatar.length > 60000) copy.author_avatar = '';
+          if (copy.url && copy.url.length > 60000) copy.url = '';
+          if (Array.isArray(copy.media)) {
+            copy.media = copy.media.map(m => (m && m.url && m.url.length > 60000) ? Object.assign({}, m, { url: '' }) : m);
+          }
+          if (Array.isArray(copy.posts)) {
+            copy.posts = stripHeavyMediaForLocalStorage(copy.posts);
+          }
+          return copy;
+        });
+      }
+
+      function loadJsonArray(key) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(key) || '[]');
+          return Array.isArray(raw) ? raw : [];
+        } catch (e) { return []; }
+      }
+      function saveJsonArray(key, arr) {
+        const safeArr = Array.isArray(arr) ? arr : [];
+        gbIdbSet(key, safeArr);
+        if (key === STORAGE_PAGES_KEY || key === STORAGE_GROUPS_KEY) {
+          saveEntityMediaCacheFromLists();
+        }
+        const ok = writeStorageSafe(key, JSON.stringify(safeArr));
+        if (!ok) {
+          writeStorageSafe(key, JSON.stringify(stripHeavyMediaForLocalStorage(safeArr)));
+        }
+      }
+
+      function loadJsonObject(key) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(key) || '{}');
+          return raw && typeof raw === 'object' ? raw : {};
+        } catch (e) { return {}; }
+      }
+      function saveJsonObject(key, obj) {
+        const safeObj = (obj && typeof obj === 'object') ? obj : {};
+        gbIdbSet(key, safeObj);
+        writeStorageSafe(key, JSON.stringify(safeObj));
+      }
+
+      function loadPersistentPrivacy() {
+        try {
+          const v = localStorage.getItem(STORAGE_PERSISTENT_PRIVACY_KEY);
+          return (v === 'public' || v === 'friends' || v === 'onlyme') ? v : 'public';
+        } catch (e) { return 'public'; }
+      }
+      function savePersistentPrivacy(val) {
+        if (val !== 'public' && val !== 'friends' && val !== 'onlyme') return;
+        gbIdbSet(STORAGE_PERSISTENT_PRIVACY_KEY, val);
+        writeStorageSafe(STORAGE_PERSISTENT_PRIVACY_KEY, val);
+      }
+
+      let accountsRegistry = {};
+      let mediaAssetsCache = loadJsonObject(STORAGE_MEDIA_ASSETS_KEY);
+      let entityMediaCache = loadJsonObject(STORAGE_ENTITY_MEDIA_KEY);
+
+      function makeUserRecord(override = {}) {
+        const base = (override && typeof override === 'object') ? override : {};
+        const soc = (base.social && typeof base.social === 'object') ? base.social : {};
+        const em = normalizeEmail(base.email || '');
+        const cachedMedia = (em && mediaAssetsCache[em]) ? mediaAssetsCache[em] : {};
+        return Object.assign({
+          id: '',
+          name: 'GREAT BOOK Member',
+          email: '',
+          mobile: '',
+          password: '',
+          dob: '',
+          dobPrivacy: 'friends',
+          gender: '',
+          bio: '',
+          work: '',
+          education: '',
+          location: '',
+          relationship: '',
+          about: {},
+          policyAcceptedAt: '',
+          contactsAllowed: false,
+          rememberLogin: true,
+          avatarPhoto: '',
+          avatarPrivacy: soc.avatarPrivacy || 'public',
+          friendsListPrivacy: soc.friendsListPrivacy || 'public',
+          friendRequestPrivacy: soc.friendRequestPrivacy || 'everyone',
+          profileLocked: Boolean(soc.profileLocked),
+          coverPhoto: '',
+          social: {
+            friends: [],
+            sentRequests: [],
+            incomingRequests: [],
+            dismissedSuggestions: [],
+            followedPages: [],
+            joinedGroups: [],
+            savedPosts: [],
+            hiddenPosts: []
+          }
+        }, base, {
+          avatarPhoto: (base.avatarPhoto && String(base.avatarPhoto).trim()) ? base.avatarPhoto : (cachedMedia.avatarPhoto || ''),
+          coverPhoto: (base.coverPhoto && String(base.coverPhoto).trim()) ? base.coverPhoto : (cachedMedia.coverPhoto || ''),
+          avatarPrivacy: base.avatarPrivacy || soc.avatarPrivacy || 'public',
+          friendsListPrivacy: base.friendsListPrivacy || soc.friendsListPrivacy || 'public',
+          friendRequestPrivacy: base.friendRequestPrivacy || soc.friendRequestPrivacy || 'everyone',
+          profileLocked: Boolean(base.profileLocked || soc.profileLocked),
+          social: {
+            friends: Array.isArray(soc.friends) ? Array.from(new Set(soc.friends.map(normalizeEmail).filter(Boolean))) : [],
+            sentRequests: Array.isArray(soc.sentRequests) ? Array.from(new Set(soc.sentRequests.map(normalizeEmail).filter(Boolean))) : [],
+            incomingRequests: Array.isArray(soc.incomingRequests) ? Array.from(new Set(soc.incomingRequests.map(normalizeEmail).filter(Boolean))) : [],
+            dismissedSuggestions: Array.isArray(soc.dismissedSuggestions) ? Array.from(new Set(soc.dismissedSuggestions.map(normalizeEmail).filter(Boolean))) : [],
+            followedPages: Array.isArray(soc.followedPages) ? soc.followedPages.slice() : [],
+            joinedGroups: Array.isArray(soc.joinedGroups) ? soc.joinedGroups.slice() : [],
+            savedPosts: Array.isArray(soc.savedPosts) ? soc.savedPosts.slice() : [],
+            hiddenPosts: Array.isArray(soc.hiddenPosts) ? soc.hiddenPosts.slice() : []
+          }
+        });
+      }
+
+      let currentUser = makeUserRecord();
+      let viewedProfileEmail = '';
+      let posts = loadJsonArray(STORAGE_POSTS_KEY);
+      let pages = [];
+      let groups = [];
+      let greatReels = loadJsonArray(STORAGE_REELS_KEY);
+      let topStories = loadJsonArray(STORAGE_STORIES_KEY);
+      let messengerThreads = loadJsonObject(STORAGE_MESSAGES_KEY);
+      let scannedContacts = loadJsonArray(STORAGE_SCANNED_CONTACTS_KEY);
+      let policyReports = loadJsonArray(STORAGE_POLICY_REPORTS_KEY);
+
+      function saveEntityMediaCacheFromLists() {
+        (Array.isArray(pages) ? pages : []).forEach(pg => {
+          if (pg && pg.id) {
+            const k = 'page:' + String(pg.id);
+            const prev = entityMediaCache[k] || {};
+            entityMediaCache[k] = {
+              avatarPhoto: pg.avatarPhoto || prev.avatarPhoto || '',
+              coverPhoto: pg.coverPhoto || prev.coverPhoto || ''
+            };
+          }
+        });
+        (Array.isArray(groups) ? groups : []).forEach(gp => {
+          if (gp && gp.id) {
+            const k = 'group:' + String(gp.id);
+            const prev = entityMediaCache[k] || {};
+            entityMediaCache[k] = {
+              avatarPhoto: gp.avatarPhoto || prev.avatarPhoto || '',
+              coverPhoto: gp.coverPhoto || prev.coverPhoto || ''
+            };
+          }
+        });
+        gbIdbSet(STORAGE_ENTITY_MEDIA_KEY, entityMediaCache);
+      }
+
+      function hydratePagesAndGroupsMedia(list, prefix) {
+        if (!Array.isArray(list)) return [];
+        return list.map(item => {
+          if (!item || !item.id) return item;
+          const cached = entityMediaCache[prefix + ':' + String(item.id)] || {};
+          return Object.assign({}, item, {
+            avatarPhoto: item.avatarPhoto || cached.avatarPhoto || '',
+            coverPhoto: item.coverPhoto || cached.coverPhoto || ''
+          });
+        });
+      }
+
+      pages = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_PAGES_KEY), 'page');
+      groups = hydratePagesAndGroupsMedia(loadJsonArray(STORAGE_GROUPS_KEY), 'group');
+
+      async function saveUserMediaAssets(email, avatarUrl, coverUrl) {
+        const em = normalizeEmail(email);
+        if (!em) return;
+        const prev = mediaAssetsCache[em] || {};
+        const nextEntry = {
+          avatarPhoto: avatarUrl !== undefined ? avatarUrl : (prev.avatarPhoto || ''),
+          coverPhoto: coverUrl !== undefined ? coverUrl : (prev.coverPhoto || '')
+        };
+        mediaAssetsCache[em] = nextEntry;
+        await gbIdbSet(STORAGE_MEDIA_ASSETS_KEY, mediaAssetsCache);
+      }
+
+      function normalizeAccountsMap(rawObj) {
+        const normalized = {};
+        if (!rawObj || typeof rawObj !== 'object') return normalized;
+        Object.keys(rawObj).forEach(k => {
+          const rec = rawObj[k];
+          if (rec && typeof rec === 'object') {
+            const em = normalizeEmail(rec.email || k);
+            if (em) {
+              const cachedMedia = mediaAssetsCache[em] || {};
+              const existingInMem = (typeof accountsRegistry === 'object' && accountsRegistry[em]) ? accountsRegistry[em] : {};
+              normalized[em] = makeUserRecord(Object.assign({}, existingInMem, rec, {
+                email: em,
+                avatarPhoto: rec.avatarPhoto || cachedMedia.avatarPhoto || existingInMem.avatarPhoto || '',
+                coverPhoto: rec.coverPhoto || cachedMedia.coverPhoto || existingInMem.coverPhoto || ''
+              }));
+            }
+          }
+        });
+        return normalized;
+      }
+
+      function loadAccountsRegistry() {
+        const fromLs = loadJsonObject(STORAGE_ACCOUNTS_KEY);
+        const merged = Object.assign({}, (typeof accountsRegistry === 'object' ? accountsRegistry : {}), fromLs);
+        return normalizeAccountsMap(merged);
+      }
+
+      accountsRegistry = loadAccountsRegistry();
+
+      function saveAccountsRegistry(reg) {
+        const cleanReg = normalizeAccountsMap(reg);
+        Object.keys(cleanReg).forEach(em => {
+          const u = cleanReg[em];
+          if (u.avatarPhoto || u.coverPhoto) {
+            mediaAssetsCache[em] = {
+              avatarPhoto: u.avatarPhoto || (mediaAssetsCache[em] && mediaAssetsCache[em].avatarPhoto) || '',
+              coverPhoto: u.coverPhoto || (mediaAssetsCache[em] && mediaAssetsCache[em].coverPhoto) || ''
+            };
+          }
+        });
+        gbIdbSet(STORAGE_MEDIA_ASSETS_KEY, mediaAssetsCache);
+        gbIdbSet(STORAGE_ACCOUNTS_KEY, cleanReg);
+
+        const savedLs = writeStorageSafe(STORAGE_ACCOUNTS_KEY, JSON.stringify(cleanReg));
+        if (!savedLs) {
+          const lightReg = {};
+          Object.keys(cleanReg).forEach(em => {
+            const u = cleanReg[em];
+            lightReg[em] = Object.assign({}, u, {
+              avatarPhoto: u.avatarPhoto && u.avatarPhoto.length > 60000 ? '' : u.avatarPhoto,
+              coverPhoto: u.coverPhoto && u.coverPhoto.length > 60000 ? '' : u.coverPhoto
+            });
+          });
+          writeStorageSafe(STORAGE_ACCOUNTS_KEY, JSON.stringify(lightReg));
+        }
+      }
+
+      function setSessionUrlMarker(email) {
+        try {
+          const clean = normalizeEmail(email);
+          const nextHash = clean ? `#gb-session=${encodeURIComponent(clean)}` : '';
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+          }
+        } catch (e) {}
+      }
+
+      function getSessionUrlMarker() {
+        try {
+          const m = String(window.location.hash || '').match(/gb-session=([^&]+)/i);
+          return m ? normalizeEmail(decodeURIComponent(m[1])) : '';
+        } catch (e) { return ''; }
+      }
+
+      function saveActiveSession(email) {
+        const clean = normalizeEmail(email);
+        if (!clean) return;
+        writeStorageSafe(STORAGE_SESSION_EMAIL_KEY, clean);
+        writeStorageSafe(STORAGE_SESSION_ACTIVE_KEY, '1');
+        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, clean);
+        gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '1');
+        setSessionUrlMarker(clean);
+      }
+
+      function clearActiveSessionOnly() {
+        try {
+          localStorage.removeItem(STORAGE_SESSION_EMAIL_KEY);
+          localStorage.removeItem(STORAGE_SESSION_ACTIVE_KEY);
+        } catch (e) {}
+        gbIdbSet(STORAGE_SESSION_EMAIL_KEY, '');
+        gbIdbSet(STORAGE_SESSION_ACTIVE_KEY, '');
+        setSessionUrlMarker('');
+      }
+
+      let pendingReportPostId = null;
+
+      /* POLICY MODAL HANDLERS */
+      function openPolicyModal(tabKey = 'terms') {
+        const validKey = GREAT_BOOK_POLICIES[tabKey] ? tabKey : 'terms';
+        document.querySelectorAll('.policy-tab-btn').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-policy-tab') === validKey);
+        });
+        document.getElementById('policyTabContentBox').innerHTML = GREAT_BOOK_POLICIES[validKey];
+        document.getElementById('policyCenterModal').classList.remove('hidden');
+      }
+
+      document.addEventListener('click', e => {
+        const policyBtn = e.target.closest('.open-policy-btn');
+        if (policyBtn) {
+          openPolicyModal(policyBtn.getAttribute('data-open-policy') || 'terms');
+          return;
+        }
+        const tabBtn = e.target.closest('.policy-tab-btn');
+        if (tabBtn) {
+          openPolicyModal(tabBtn.getAttribute('data-policy-tab') || 'terms');
+        }
+      });
+
+      document.getElementById('closePolicyCenterBtn').addEventListener('click', () => {
+        document.getElementById('policyCenterModal').classList.add('hidden');
+      });
+
+      document.getElementById('acceptPolicyFromModalBtn').addEventListener('click', () => {
+        const agreeBox = document.getElementById('signupPolicyAgreeCheck');
+        if (agreeBox) agreeBox.checked = true;
+        document.getElementById('policyCenterModal').classList.add('hidden');
+        showNotice('Policies Accepted', 'Thank you for reviewing GREAT BOOK Terms, Privacy Policy & Community Guidelines.', 3500, 'success');
+      });
+
+      /* REPORT POST MODAL HANDLERS */
+      function openReportModalForPost(postId) {
+        pendingReportPostId = String(postId || '');
+        document.getElementById('reportPostModal').classList.remove('hidden');
+      }
+
+      document.getElementById('closeReportPostModalBtn').addEventListener('click', () => {
+        pendingReportPostId = null;
+        document.getElementById('reportPostModal').classList.add('hidden');
+      });
+
+      document.getElementById('cancelReportPostBtn').addEventListener('click', () => {
+        pendingReportPostId = null;
+        document.getElementById('reportPostModal').classList.add('hidden');
+      });
+
+      document.getElementById('submitReportPostBtn').addEventListener('click', () => {
+        if (!pendingReportPostId) return;
+        const reason = (document.querySelector('input[name="reportReasonRadio"]:checked') || {}).value || 'Policy Violation';
+        const shouldHide = document.getElementById('hideReportedPostCheck').checked;
+
+        policyReports.unshift({
+          id: 'rep-' + Date.now(),
+          postId: pendingReportPostId,
+          reporter: ensureActiveAccountEmail() || 'member',
+          reason,
+          createdAt: new Date().toISOString()
+        });
+        saveJsonArray(STORAGE_POLICY_REPORTS_KEY, policyReports);
+
+        if (shouldHide) {
+          const h = new Set(currentUser.social.hiddenPosts || []);
+          h.add(pendingReportPostId);
+          currentUser.social.hiddenPosts = Array.from(h);
+          persistAccount();
+        }
+
+        pendingReportPostId = null;
+        document.getElementById('reportPostModal').classList.add('hidden');
+        refreshAllPostViews();
+        showNotice('Report Submitted', `Thank you. Content reported for "${reason}" under GREAT BOOK Safety Policy.`, 5000, 'success');
+      });
+
+      let selectedMessengerPeerId = '';
+      let draftMessengerPhotoUrl = '';
+      let draftMessengerVoiceUrl = '';
+      let activeMediaRecorder = null;
+      let recordedVoiceChunks = [];
+
+      let currentAuthStep = 'welcome';
+      let signupWizardState = {
+        firstName: '',
+        surname: '',
+        fullName: '',
+        contactsAllowed: false,
+        gender: '',
+        dob: '',
+        password: '',
+        policyAcceptedAt: '',
+        rememberLogin: true,
+        countryFlag: '🇵🇰',
+        countryDial: '+92',
+        mobileNumber: '',
+        email: ''
+      };
+      let generatedOtpCode = '';
+      let otpExpiresAt = 0;
+
+      let draftPageAvatar = '';
+      let draftPageCover = '';
+      let draftGroupCover = '';
+      let activePageId = null;
+      let activePageSubtab = 'posts';
+      let activeGroupId = null;
+      let activeGroupSubtab = 'posts';
+
+      let activeComposerContext = 'feed';
+      let avatarPickerTarget = 'user';
+
+      let studioFontSizePx = 18;
+      let studioBgColor = '#ffffff';
+      let studioTextColor = '#050505';
+      let studioBoldEnabled = false;
+      let studioFrameClass = 'gb-frame-none';
+      let studioDraftMedia = [];
+      let activePrivacy = loadPersistentPrivacy();
+
+      let openThreeDotsPostKey = '';
+      let openTrayPostKey = '';
+      let openAllEmojisPostKey = '';
+      let poppedReactionPostId = '';
+      let openCommentBoxPostKey = '';
+      let activeReplyTargetCommentId = null;
+      let activeReplyTargetName = '';
+      let pendingSharePostId = null;
+      let pendingDeleteTarget = null;
+      let editingPostId = null;
+      let editingPostBg = '#ffffff';
+      let rightSuggestExpanded = false;
+      let longPressTimer = null;
+      let longPressFiredForKey = '';
+      let alertTimer = null;
+
+      // Friends screen state (reference match)
+      let friendsScreenActivePanel = 'none'; // 'none' | 'requests' | 'friends'
+      let friendsScreenSearchQuery = '';
+
+      function getEntityCircleHtml(name, photoUrl, sizePx = 36, fontSizePx = 12, extraClass = '') {
+        const safeSize = Number(sizePx) || 36;
+        const safeFont = Number(fontSizePx) || 12;
+        const hasPhoto = Boolean(photoUrl && String(photoUrl).trim());
+        const initials = makeFirstLastInitials(name || 'GB');
+        return `<div class="gb-avatar-circle ${escapeHtml(extraClass)}" style="width:${safeSize}px;height:${safeSize}px;font-size:${safeFont}px;cursor:default;">${
+          hasPhoto
+            ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(name || 'Avatar')}" />`
+            : escapeHtml(initials)
+        }</div>`;
+      }
+
+      function resolveUserPhotoAndName(emailOrName, fallbackName = '') {
+        accountsRegistry = loadAccountsRegistry();
+        const key = normalizeEmail(emailOrName);
+        const me = ensureActiveAccountEmail();
+        if (key && key === me) {
+          return {
+            name: currentUser.name || fallbackName || key,
+            photo: currentUser.avatarPhoto || (mediaAssetsCache[me] && mediaAssetsCache[me].avatarPhoto) || '',
+            email: me
+          };
+        }
+        const acc = key && accountsRegistry[key] ? makeUserRecord(accountsRegistry[key]) : null;
+        if (acc) {
+          return {
+            name: acc.name || fallbackName || key,
+            photo: acc.avatarPhoto || (mediaAssetsCache[key] && mediaAssetsCache[key].avatarPhoto) || '',
+            email: key
+          };
+        }
+        return {
+          name: fallbackName || emailOrName || 'GREAT BOOK Member',
+          photo: '',
+          email: key
+        };
+      }
+
+      function ensureActiveAccountEmail() {
+        if (currentUser && currentUser.email) return normalizeEmail(currentUser.email);
+        const stored = normalizeEmail(localStorage.getItem(STORAGE_SESSION_EMAIL_KEY) || '') || getSessionUrlMarker();
+        if (stored) {
+          currentUser.email = stored;
+          return stored;
+        }
+        return '';
+      }
+
+      function persistAllPermanentData() {
+        const em = ensureActiveAccountEmail();
+        if (em) {
+          currentUser.email = em;
+          const cached = mediaAssetsCache[em] || {};
+          if (!currentUser.avatarPhoto && cached.avatarPhoto) currentUser.avatarPhoto = cached.avatarPhoto;
+          if (!currentUser.coverPhoto && cached.coverPhoto) currentUser.coverPhoto = cached.coverPhoto;
+          currentUser = makeUserRecord(currentUser);
+          accountsRegistry[em] = makeUserRecord(currentUser);
+          saveAccountsRegistry(accountsRegistry);
+          saveActiveSession(em);
+          syncUserToSupabase(currentUser);
+        }
+        saveJsonArray(STORAGE_PAGES_KEY, pages);
+        saveJsonArray(STORAGE_GROUPS_KEY, groups);
+        saveJsonArray(STORAGE_POSTS_KEY, posts);
+        saveJsonArray(STORAGE_REELS_KEY, greatReels);
+        saveJsonArray(STORAGE_STORIES_KEY, topStories);
+        saveJsonObject(STORAGE_MESSAGES_KEY, messengerThreads);
+      }
+
+      function openDeleteConfirmModal(kind, id, titleText, descText) {
+        pendingDeleteTarget = { kind, id: String(id || '') };
+        document.getElementById('deleteConfirmTitle').textContent = titleText || 'Delete Item?';
+        document.getElementById('deleteConfirmDesc').textContent = descText || 'This item is permanently saved unless you confirm delete here.';
+        document.getElementById('profileDeleteConfirmModal').classList.remove('hidden');
+      }
+
+      /* PASSWORD EYE TOGGLES (SIGNUP & LOGIN) */
+      const signupPassInput = document.getElementById('signupPass');
+      const toggleSignupPassEye = document.getElementById('toggleSignupPassEye');
+      if (signupPassInput && toggleSignupPassEye) {
+        toggleSignupPassEye.addEventListener('click', () => {
+          const isHidden = signupPassInput.type === 'password';
+          signupPassInput.type = isHidden ? 'text' : 'password';
+          toggleSignupPassEye.textContent = isHidden ? '🙈' : '👁️';
+        });
+      }
+
+      const loginEmailInput = document.getElementById('loginEmail');
+      const loginPassInput = document.getElementById('loginPass');
+      const toggleLoginPassEye = document.getElementById('toggleLoginPassEye');
+      const rememberLoginCheckbox = document.getElementById('rememberLoginCheckbox');
+
+      if (loginPassInput && toggleLoginPassEye) {
+        toggleLoginPassEye.addEventListener('click', () => {
+          const isHidden = loginPassInput.type === 'password';
+          loginPassInput.type = isHidden ? 'text' : 'password';
+          toggleLoginPassEye.textContent = isHidden ? '🙈' : '👁️';
+        });
+      }
+
+      try {
+        const savedRememberRaw = localStorage.getItem(REMEMBER_LOGIN_KEY);
+        if (savedRememberRaw) {
+          const savedRemember = JSON.parse(savedRememberRaw);
+          if (savedRemember && savedRemember.remember) {
+            if (loginEmailInput && savedRemember.identifier) loginEmailInput.value = savedRemember.identifier;
+            if (loginPassInput && savedRemember.password) loginPassInput.value = savedRemember.password;
+            if (rememberLoginCheckbox) rememberLoginCheckbox.checked = true;
+          }
+        }
+      } catch (e) {}
+
+      /* MULTI-STEP SIGNUP WIZARD NAVIGATION */
+      const STEP_BACK_MAP = {
+        'name': 'welcome',
+        'gender': 'name',
+        'dob': 'gender',
+        'password': 'dob',
+        'contact': 'password',
+        'otp': 'contact',
+        'login': 'welcome',
+        'find': 'dob'
+      };
+
+      function showAuthStep(stepName) {
+        currentAuthStep = stepName;
+        document.querySelectorAll('.auth-panel').forEach(p => p.classList.add('hidden'));
+        const panel = document.getElementById('auth-panel-' + stepName);
+        if (panel) panel.classList.remove('hidden');
+
+        const backBtn = document.getElementById('authGlobalBackBtn');
+        if (backBtn) backBtn.classList.toggle('hidden', stepName === 'welcome');
+      }
+
+      document.getElementById('authGlobalBackBtn').addEventListener('click', () => {
+        showAuthStep(STEP_BACK_MAP[currentAuthStep] || 'welcome');
+      });
+
+      document.getElementById('welcomeGetStartedBtn').addEventListener('click', () => {
+        showAuthStep('name');
+        document.getElementById('contactsPermissionSheet').classList.remove('hidden');
+      });
+
+      document.getElementById('welcomeAlreadyProfileBtn').addEventListener('click', () => {
+        showAuthStep('login');
+      });
+
+      function addScannedContacts(items) {
+        if (!Array.isArray(items) || !items.length) return;
+        const map = new Map();
+        scannedContacts.forEach(c => map.set((c.phone || c.email || c.name).toLowerCase(), c));
+        items.forEach(c => {
+          const key = String(c.phone || c.email || c.name || '').trim().toLowerCase();
+          if (key) map.set(key, c);
+        });
+        scannedContacts = Array.from(map.values());
+        saveJsonArray(STORAGE_SCANNED_CONTACTS_KEY, scannedContacts);
+      }
+
+      document.getElementById('allowContactsBtn').addEventListener('click', async () => {
+        signupWizardState.contactsAllowed = true;
+        const statusEl = document.getElementById('contactsSyncStatusText');
+        statusEl.textContent = 'Scanning contacts for GREAT BOOK friend suggestions...';
+
+        if ('contacts' in navigator && 'select' in navigator.contacts) {
+          try {
+            const picked = await navigator.contacts.select(['name', 'tel', 'email'], { multiple: true });
+            if (Array.isArray(picked) && picked.length) {
+              const formatted = picked.map(p => ({
+                name: (p.name && p.name[0]) || 'Contact',
+                phone: (p.tel && p.tel[0]) || '',
+                email: (p.email && p.email[0]) || ''
+              }));
+              addScannedContacts(formatted);
+              statusEl.textContent = `${formatted.length} contact(s) scanned and saved!`;
+              showNotice('Contacts Allowed', `${formatted.length} contact(s) synced to Great Book.`, 4500, 'success');
+              document.getElementById('contactsPermissionSheet').classList.add('hidden');
+              return;
+            }
+          } catch (err) {}
+        }
+
+        const existingProfiles = Object.values(accountsRegistry || {}).map(acc => ({
+          name: acc.name || acc.email,
+          phone: acc.mobile || '',
+          email: acc.email || ''
+        }));
+        addScannedContacts(existingProfiles);
+        statusEl.textContent = 'Contacts access allowed. Great Book will match your contacts.';
+        document.getElementById('contactsPermissionSheet').classList.add('hidden');
+        document.getElementById('manualContactsScanModal').classList.remove('hidden');
+      });
+
+      document.getElementById('dontAllowContactsBtn').addEventListener('click', () => {
+        signupWizardState.contactsAllowed = false;
+        document.getElementById('contactsPermissionSheet').classList.add('hidden');
+        showNotice('Contacts Not Allowed', 'You can turn on contact syncing later in settings.', 4000, 'info');
+      });
+
+      document.getElementById('closeManualContactsBtn').addEventListener('click', () => {
+        document.getElementById('manualContactsScanModal').classList.add('hidden');
+      });
+
+      document.getElementById('saveManualContactBtn').addEventListener('click', () => {
+        const cName = document.getElementById('manualContactNameInp').value.trim();
+        const cVal = document.getElementById('manualContactPhoneInp').value.trim();
+        if (!cName && !cVal) return;
+        addScannedContacts([{ name: cName || cVal, phone: cVal.includes('@') ? '' : cVal, email: cVal.includes('@') ? cVal : '' }]);
+        document.getElementById('manualContactNameInp').value = '';
+        document.getElementById('manualContactPhoneInp').value = '';
+        document.getElementById('manualContactsScanModal').classList.add('hidden');
+        showNotice('Contact Synced', `${cName || cVal} saved to Great Book contacts.`, 4000, 'success');
+      });
+
+      document.getElementById('vcfContactsFileInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const text = String(reader.result || '');
+          const cards = text.split(/BEGIN:VCARD/i).slice(1);
+          const parsed = [];
+          cards.forEach(card => {
+            const fnMatch = card.match(/FN[^:]*:([^\r\n]+)/i);
+            const telMatch = card.match(/TEL[^:]*:([^\r\n]+)/i);
+            const emailMatch = card.match(/EMAIL[^:]*:([^\r\n]+)/i);
+            if (fnMatch || telMatch || emailMatch) {
+              parsed.push({
+                name: fnMatch ? fnMatch[1].trim() : 'Contact',
+                phone: telMatch ? telMatch[1].trim() : '',
+                email: emailMatch ? emailMatch[1].trim() : ''
+              });
+            }
+          });
+          addScannedContacts(parsed);
+          document.getElementById('manualContactsScanModal').classList.add('hidden');
+          showNotice('Contacts Imported', `${parsed.length} contact(s) scanned from VCF file.`, 4500, 'success');
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('stepNameNextBtn').addEventListener('click', () => {
+        const fn = document.getElementById('signupFirstName').value.trim();
+        const ln = document.getElementById('signupSurname').value.trim();
+        if (!fn || !ln) {
+          showNotice('Name Required', 'Please enter your First name and Last name.', 5000, 'error');
+          return;
+        }
+        signupWizardState.firstName = fn;
+        signupWizardState.surname = ln;
+        signupWizardState.fullName = `${fn} ${ln}`;
+        showAuthStep('gender');
+      });
+
+      document.getElementById('stepGenderNextBtn').addEventListener('click', () => {
+        const genderRadio = document.querySelector('input[name="signupGender"]:checked');
+        if (!genderRadio) {
+          showNotice('Gender Required', 'Please select a gender option to continue.', 5000, 'error');
+          return;
+        }
+        signupWizardState.gender = genderRadio.value;
+        showAuthStep('dob');
+      });
+
+      (function populateDobSelects() {
+        const daySel = document.getElementById('signupDobDay');
+        daySel.innerHTML = `<option value="">Day</option>` + Array.from({ length: 31 }, (_, i) => {
+          const d = String(i + 1).padStart(2, '0');
+          return `<option value="${d}">${d}</option>`;
+        }).join('');
+
+        const yearSel = document.getElementById('signupDobYear');
+        const currentYear = new Date().getFullYear();
+        yearSel.innerHTML = `<option value="">Year</option>` + Array.from({ length: 85 }, (_, i) => {
+          const y = currentYear - 13 - i;
+          return `<option value="${y}">${y}</option>`;
+        }).join('');
+      })();
+
+      document.getElementById('stepDobNextBtn').addEventListener('click', () => {
+        const d = document.getElementById('signupDobDay').value;
+        const m = document.getElementById('signupDobMonth').value;
+        const y = document.getElementById('signupDobYear').value;
+        if (!d || !m || !y) {
+          showNotice('Date of Birth Required', 'Please choose Day, Month, and Year.', 5000, 'error');
+          return;
+        }
+        signupWizardState.dob = `${d} ${m} ${y}`;
+        showAuthStep('password');
+      });
+
+      document.getElementById('openFindMyAccountBtn').addEventListener('click', () => showAuthStep('find'));
+      document.getElementById('loginFindAccountLinkBtn').addEventListener('click', () => showAuthStep('find'));
+      document.getElementById('loginCreateNewBtn').addEventListener('click', () => showAuthStep('welcome'));
+
+      document.getElementById('searchAccountSubmitBtn').addEventListener('click', () => {
+        accountsRegistry = loadAccountsRegistry();
+        const q = document.getElementById('findAccountQueryInput').value.trim().toLowerCase();
+        const resultsEl = document.getElementById('findAccountResultsList');
+        if (!q) {
+          showNotice('Enter Details', 'Type your mobile number, Gmail, or name to search.', 5000, 'error');
+          return;
+        }
+        const matches = Object.values(accountsRegistry || {}).filter(acc => {
+          if (!acc) return false;
+          const em = String(acc.email || '').toLowerCase();
+          const nm = String(acc.name || '').toLowerCase();
+          const mb = String(acc.mobile || '').toLowerCase();
+          return em.includes(q) || nm.includes(q) || mb.includes(q);
+        });
+
+        if (!matches.length) {
+          resultsEl.innerHTML = `<div class="gb-inline-status-box is-error">No matching account found. You can create a new account.</div>`;
+          return;
+        }
+
+        resultsEl.innerHTML = matches.map(acc => `
+          <div style="border:1.5px solid #0b5d56;border-radius:12px;padding:10px 12px;background:#f0fdfa;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              ${getEntityCircleHtml(acc.name, acc.avatarPhoto, 38, 12)}
+              <div style="min-width:0;">
+                <strong style="font-size:14px;color:#050505;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(acc.name || 'GREAT BOOK Member')}</strong>
+                <span style="font-size:12px;color:#084c46;">${escapeHtml(acc.mobile || acc.email || '')}</span>
+              </div>
+            </div>
+            <button type="button" data-recover-email="${escapeHtml(acc.email)}" class="recover-found-acc-btn gb-btn gb-btn-primary" style="padding:7px 12px;font-size:12px;">Log In</button>
+          </div>
+        `).join('');
+      });
+
+      document.getElementById('findAccountResultsList').addEventListener('click', e => {
+        const btn = e.target.closest('.recover-found-acc-btn');
+        if (!btn) return;
+        const em = btn.getAttribute('data-recover-email') || '';
+        if (loginEmailInput) loginEmailInput.value = em;
+        showAuthStep('login');
+        showNotice('Account Found', 'Enter your password to sign in to your profile.', 5000, 'success');
+      });
+
+      document.getElementById('stepPasswordNextBtn').addEventListener('click', () => {
+        const pass = document.getElementById('signupPass').value.trim();
+        const policyChecked = document.getElementById('signupPolicyAgreeCheck').checked;
+        if (pass.length < 6) {
+          showNotice('Password Too Short', 'Create a password with at least 6 letters or numbers.', 5000, 'error');
+          return;
+        }
+        if (!policyChecked) {
+          showNotice('Policy Agreement Required', 'Please check the box to accept GREAT BOOK Terms, Privacy Policy & Community Guidelines.', 6000, 'error');
+          return;
+        }
+        signupWizardState.password = pass;
+        signupWizardState.policyAcceptedAt = new Date().toISOString();
+        signupWizardState.rememberLogin = document.getElementById('rememberLoginInfoCheck').checked;
+        showAuthStep('contact');
+      });
+
+      function renderCountryCodeOptions(filterText = '') {
+        const container = document.getElementById('countryCodeListContainer');
+        if (!container) return;
+        const q = String(filterText || '').trim().toLowerCase();
+        const filtered = ALL_COUNTRIES_AZ.filter(c =>
+          !q || c.name.toLowerCase().includes(q) || c.dial.includes(q)
+        );
+        container.innerHTML = filtered.map(c => `
+          <button type="button" data-flag="${escapeHtml(c.flag)}" data-dial="${escapeHtml(c.dial)}" class="pick-country-code-btn gb-country-option-row">
+            <span>${escapeHtml(c.flag)} ${escapeHtml(c.name)}</span>
+            <strong style="color:#0b5d56;">${escapeHtml(c.dial)}</strong>
+          </button>
+        `).join('');
+      }
+      renderCountryCodeOptions('');
+
+      document.getElementById('countryCodePlusBtn').addEventListener('click', () => {
+        const dd = document.getElementById('countryCodeDropdown');
+        dd.classList.toggle('hidden');
+        if (!dd.classList.contains('hidden')) document.getElementById('countryCodeSearchInput').focus();
+      });
+
+      document.getElementById('countryCodeSearchInput').addEventListener('input', e => {
+        renderCountryCodeOptions(e.target.value);
+      });
+
+      document.getElementById('countryCodeListContainer').addEventListener('click', e => {
+        const row = e.target.closest('.pick-country-code-btn');
+        if (!row) return;
+        const flag = row.getAttribute('data-flag') || '🇵🇰';
+        const dial = row.getAttribute('data-dial') || '+92';
+        signupWizardState.countryFlag = flag;
+        signupWizardState.countryDial = dial;
+        document.getElementById('selectedCountryFlag').textContent = flag;
+        document.getElementById('selectedCountryDial').textContent = dial;
+        document.getElementById('countryCodeDropdown').classList.add('hidden');
+      });
+
+      document.getElementById('openEmailSignupBoxBtn').addEventListener('click', () => {
+        document.getElementById('emailSignupExpandBox').classList.remove('hidden');
+        document.getElementById('signupEmail').focus();
+      });
+
+      function finalizeNewAccountCreation(draft) {
+        accountsRegistry = loadAccountsRegistry();
+        const primaryKey = normalizeEmail(draft.email || (draft.fullMobile ? draft.fullMobile.replace(/\D+/g, '') + '@mobile.greatbook' : 'user' + Date.now() + '@gmail.com'));
+        currentUser = makeUserRecord({
+          id: 'u-' + Date.now(),
+          name: draft.fullName,
+          email: primaryKey,
+          mobile: draft.fullMobile || '',
+          password: draft.password,
+          dob: draft.dob,
+          gender: draft.gender,
+          policyAcceptedAt: draft.policyAcceptedAt || new Date().toISOString(),
+          contactsAllowed: Boolean(draft.contactsAllowed),
+          rememberLogin: Boolean(draft.rememberLogin)
+        });
+        viewedProfileEmail = '';
+        generatedOtpCode = '';
+        otpExpiresAt = 0;
+        persistAccount();
+        enterApp();
+      }
+
+      document.getElementById('mobileStepNextBtn').addEventListener('click', () => {
+        const rawNum = document.getElementById('signupMobileInput').value.trim().replace(/\s+/g, '');
+        if (!rawNum || rawNum.length < 6) {
+          showNotice('Mobile Number Required', 'Enter your mobile number or tap Sign up with Email.', 5000, 'error');
+          return;
+        }
+        signupWizardState.mobileNumber = rawNum;
+        signupWizardState.fullMobile = `${signupWizardState.countryDial} ${rawNum}`;
+        finalizeNewAccountCreation(signupWizardState);
+      });
+
+      async function sendEmailJsOtpCode(draft, isResend = false) {
+        generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+        otpExpiresAt = Date.now() + 10 * 60 * 1000;
+
+        const actionText = isResend ? 'Resending' : 'Sending';
+        document.getElementById('otpSentToNotice').textContent = `${actionText} 6-digit OTP to ${draft.email}...`;
+        setAuthLiveStatus(`${actionText} 6-digit OTP to ${draft.email}...`, 'info');
+
+        if (!window.emailjs || !EMAILJS_CONFIG.serviceId || !EMAILJS_CONFIG.templateId || !EMAILJS_CONFIG.publicKey) {
+          document.getElementById('otpSentToNotice').textContent = `Enter the 6-digit code sent to ${draft.email}. Code: ${generatedOtpCode}`;
+          showNotice('OTP Code', `Gmail: ${draft.email} | Code: ${generatedOtpCode}`, 15000, 'info');
+          return;
+        }
+
+        const templateParams = {
+          to_email: draft.email,
+          email: draft.email,
+          to_name: draft.fullName,
+          user_name: draft.fullName,
+          otp_code: generatedOtpCode,
+          otp: generatedOtpCode,
+          passcode: generatedOtpCode,
+          code: generatedOtpCode
+        };
+
+        try {
+          await window.emailjs.send(
+            EMAILJS_CONFIG.serviceId,
+            EMAILJS_CONFIG.templateId,
+            templateParams,
+            { publicKey: EMAILJS_CONFIG.publicKey }
+          );
+          document.getElementById('otpSentToNotice').textContent = `We sent a 6-digit confirmation code to ${draft.email}. Paste it below and tap Verify the code.`;
+          showNotice('OTP Sent', `6-digit verification code sent to ${draft.email}.`, 9000, 'success');
+        } catch (err) {
+          const errDetail = (err && (err.text || err.message)) ? String(err.text || err.message) : 'EmailJS send error';
+          document.getElementById('otpSentToNotice').textContent = `Fallback OTP for ${draft.email}: ${generatedOtpCode}`;
+          showNotice('OTP Fallback Code', `${errDetail} | Enter code: ${generatedOtpCode}`, 15000, 'error');
+        }
+      }
+
+      document.getElementById('sendGmailOtpBtn').addEventListener('click', async () => {
+        const sendBtn = document.getElementById('sendGmailOtpBtn');
+        const email = normalizeEmail(document.getElementById('signupEmail').value);
+        if (!isValidGmailAddress(email)) {
+          showNotice('Valid Gmail Required', 'Please enter a valid @gmail.com address.', 6000, 'error');
+          return;
+        }
+        const rawNum = document.getElementById('signupMobileInput').value.trim().replace(/\s+/g, '');
+        if (rawNum) {
+          signupWizardState.mobileNumber = rawNum;
+          signupWizardState.fullMobile = `${signupWizardState.countryDial} ${rawNum}`;
+        }
+        signupWizardState.email = email;
+
+        sendBtn.disabled = true;
+        try {
+          document.getElementById('signupOtpCodeInput').value = '';
+          showAuthStep('otp');
+          await sendEmailJsOtpCode(signupWizardState, false);
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+
+      document.getElementById('resendOtpBtn').addEventListener('click', async () => {
+        if (!signupWizardState.email) { showAuthStep('contact'); return; }
+        const btn = document.getElementById('resendOtpBtn');
+        btn.disabled = true;
+        try { await sendEmailJsOtpCode(signupWizardState, true); } finally { btn.disabled = false; }
+      });
+
+      document.getElementById('verifyOtpAndCreateBtn').addEventListener('click', () => {
+        const enteredCode = document.getElementById('signupOtpCodeInput').value.trim();
+        if (!/^\d{6}$/.test(enteredCode)) { showNotice('Invalid Code', 'Please paste the 6-digit code.', 6000, 'error'); return; }
+        if (!generatedOtpCode || Date.now() > otpExpiresAt) { showNotice('Code Expired', 'Tap Resend 6-Digit Code for a fresh OTP.', 7000, 'error'); return; }
+        if (enteredCode !== generatedOtpCode) { showNotice('Code Mismatch', 'The 6-digit OTP entered does not match.', 7000, 'error'); return; }
+        finalizeNewAccountCreation(signupWizardState);
+      });
+
+      /* UNIFIED LOGIN & REMEMBER ME HANDLER */
+      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+        const idbMedia = await gbIdbGet(STORAGE_MEDIA_ASSETS_KEY);
+        if (idbMedia && typeof idbMedia === 'object') {
+          mediaAssetsCache = Object.assign({}, mediaAssetsCache, idbMedia);
+        }
+        const idbAccounts = await gbIdbGet(STORAGE_ACCOUNTS_KEY);
+        if (idbAccounts && typeof idbAccounts === 'object') {
+          accountsRegistry = normalizeAccountsMap(Object.assign({}, accountsRegistry, idbAccounts));
+        } else {
+          accountsRegistry = loadAccountsRegistry();
+        }
+
+        const identifier = loginEmailInput ? loginEmailInput.value.trim() : '';
+        const pass = loginPassInput ? loginPassInput.value.trim() : '';
+        const shouldRemember = Boolean(rememberLoginCheckbox && rememberLoginCheckbox.checked);
+
+        if (!identifier || !pass) {
+          showNotice('Sign In Failed', 'Enter your Gmail/Mobile and password.', 6000, 'error');
+          return;
+        }
+
+        const normId = normalizeEmail(identifier);
+        let acc = accountsRegistry[normId];
+        if (!acc) {
+          acc = Object.values(accountsRegistry || {}).find(item =>
+            item && (normalizeEmail(item.email) === normId || String(item.mobile || '').replace(/\s+/g, '') === identifier.replace(/\s+/g, ''))
+          );
+        }
+
+        if (!acc || (acc.password && acc.password !== pass)) {
+          showNotice('Sign In Failed', 'Account not found or wrong password.', 6000, 'error');
+          return;
+        }
+
+        if (shouldRemember) {
+          writeStorageSafe(REMEMBER_LOGIN_KEY, JSON.stringify({
+            remember: true,
+            identifier,
+            password: pass
+          }));
+        } else {
+          try { localStorage.removeItem(REMEMBER_LOGIN_KEY); } catch (e) {}
+        }
+
+        const em = normalizeEmail(acc.email);
+        const cached = mediaAssetsCache[em] || {};
+        currentUser = makeUserRecord(Object.assign({}, acc, {
+          rememberLogin: shouldRemember,
+          avatarPhoto: acc.avatarPhoto || cached.avatarPhoto || '',
+          coverPhoto: acc.coverPhoto || cached.coverPhoto || ''
+        }));
+        viewedProfileEmail = '';
+        persistAccount();
+        enterApp();
+      });
+
+      document.getElementById('headerLogoutBtn').addEventListener('click', () => {
+        persistAllPermanentData();
+        clearActiveSessionOnly();
+        currentUser = makeUserRecord();
+        viewedProfileEmail = '';
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+        setAuthLiveStatus('Logged out safely. Your User ID, Posts, Pages, and Groups remain permanently saved.', 'success');
+        showAuthStep('welcome');
+      });
+
+      document.getElementById('deleteMyAccountBtn').addEventListener('click', () => {
+        openDeleteConfirmModal(
+          'account',
+          ensureActiveAccountEmail(),
+          'Delete Your Account Permanently?',
+          'This will permanently remove your user account and stored profile data.'
+        );
+      });
+
+      const lightboxModal = document.getElementById('mediaLightboxModal');
+      const lightboxStage = document.getElementById('mediaLightboxStage');
+
+      function openMediaLightbox(type, url) {
+        if (!url) return;
+        if (type === 'video') {
+          lightboxStage.innerHTML = `<video src="${escapeHtml(url)}" controls autoplay playsinline class="gb-lightbox-media-video"></video>`;
+        } else {
+          lightboxStage.innerHTML = `<img src="${escapeHtml(url)}" alt="Full view" class="gb-lightbox-media-img" />`;
+        }
+        lightboxModal.classList.remove('hidden');
+      }
+
+      function closeMediaLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxStage.innerHTML = '';
+      }
+
+      document.getElementById('closeMediaLightboxBtn').addEventListener('click', closeMediaLightbox);
+      lightboxModal.addEventListener('click', e => {
+        if (e.target === lightboxModal || e.target === lightboxStage) closeMediaLightbox();
+      });
+
+      function setAuthLiveStatus(message, state = 'info') {
+        const box = document.getElementById('authLiveStatusBox');
+        if (!box) return;
+        box.className = 'gb-inline-status-box';
+        if (state === 'error') box.classList.add('is-error');
+        if (state === 'success') box.classList.add('is-success');
+        box.textContent = message;
+      }
+
+      function showNotice(title, body, ms = 6500, state = 'info') {
+        document.getElementById('emailAlertTitle').textContent = title;
+        document.getElementById('emailAlertBody').textContent = body;
+        document.getElementById('emailAlertBanner').classList.remove('hidden');
+        setAuthLiveStatus(`${title}: ${body}`, state);
+        if (alertTimer) clearTimeout(alertTimer);
+        if (ms > 0) alertTimer = setTimeout(() => document.getElementById('emailAlertBanner').classList.add('hidden'), ms);
+      }
+
+      document.getElementById('closeEmailAlertBtn').addEventListener('click', () => {
+        document.getElementById('emailAlertBanner').classList.add('hidden');
+      });
+
+      document.getElementById('closeReactionsListBtn').addEventListener('click', () => {
+        document.getElementById('reactionsListModal').classList.add('hidden');
+      });
+
+      function persistAccount() {
+        const em = ensureActiveAccountEmail();
+        if (!em) return;
+        currentUser.email = em;
+        const cached = mediaAssetsCache[em] || {};
+        if (!currentUser.avatarPhoto && cached.avatarPhoto) currentUser.avatarPhoto = cached.avatarPhoto;
+        if (!currentUser.coverPhoto && cached.coverPhoto) currentUser.coverPhoto = cached.coverPhoto;
+        currentUser = makeUserRecord(currentUser);
+        accountsRegistry = loadAccountsRegistry();
+        accountsRegistry[em] = makeUserRecord(currentUser);
+        saveAccountsRegistry(accountsRegistry);
+        saveUserMediaAssets(em, currentUser.avatarPhoto, currentUser.coverPhoto);
+        saveActiveSession(em);
+        syncUserToSupabase(currentUser);
+      }
+
+      /* EDIT POST MODAL */
+      (function buildEditSwatches() {
+        const wrap = document.getElementById('editPostBgSwatches');
+        wrap.innerHTML = BG_COLOR_RANGE.map(hex =>
+          `<button type="button" data-edit-bg="${escapeHtml(hex)}" class="edit-post-bg-btn gb-fb-bg-dot" style="width:24px;height:24px;background:${escapeHtml(hex)};"></button>`
+        ).join('');
+        wrap.addEventListener('click', e => {
+          const btn = e.target.closest('.edit-post-bg-btn');
+          if (!btn) return;
+          editingPostBg = btn.getAttribute('data-edit-bg') || '#ffffff';
+          document.getElementById('editPostTextarea').style.backgroundColor = editingPostBg;
+        });
+      })();
+
+      function openEditPostModalForId(postId) {
+        const postObj = findPostLikeEntryById(postId);
+        if (!postObj) return;
+        editingPostId = String(postId);
+        editingPostBg = postObj.bgColor || '#ffffff';
+        const ta = document.getElementById('editPostTextarea');
+        ta.value = postObj.body || '';
+        ta.style.backgroundColor = editingPostBg;
+        document.getElementById('editPostModal').classList.remove('hidden');
+        ta.focus();
+      }
+
+      document.getElementById('closeEditPostModalBtn').addEventListener('click', () => {
+        editingPostId = null;
+        document.getElementById('editPostModal').classList.add('hidden');
+      });
+      document.getElementById('cancelEditPostBtn').addEventListener('click', () => {
+        editingPostId = null;
+        document.getElementById('editPostModal').classList.add('hidden');
+      });
+      document.getElementById('saveEditPostBtn').addEventListener('click', () => {
+        if (!editingPostId) return;
+        const nextText = document.getElementById('editPostTextarea').value;
+        const policyCheck = checkContentPolicyCompliance(nextText);
+        if (!policyCheck.allowed) {
+          showNotice('Policy Restriction', policyCheck.reason, 6000, 'error');
+          return;
+        }
+        mutatePostEverywhere(editingPostId, item => ({ ...item, body: nextText, bgColor: editingPostBg }));
+        editingPostId = null;
+        document.getElementById('editPostModal').classList.add('hidden');
+        refreshAllPostViews();
+        showNotice('Post Updated', 'Your post changes have been permanently saved.', 4000, 'success');
+      });
+
+      /* STORIES */
+      document.getElementById('storyMediaUploadInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const isVid = String(file.type || '').startsWith('video/');
+        const reader = new FileReader();
+        reader.onload = async () => {
+          let rawUrl = String(reader.result || '');
+          if (!isVid) rawUrl = await compressImageDataUrl(rawUrl, 720, 0.7);
+          const mediaObj = { type: isVid ? 'video' : 'image', url: rawUrl };
+          const storyId = 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+          const storyItem = {
+            id: storyId,
+            author: currentUser.name,
+            author_email: ensureActiveAccountEmail(),
+            author_avatar: currentUser.avatarPhoto || '',
+            type: mediaObj.type,
+            url: mediaObj.url,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          };
+          topStories.unshift(storyItem);
+          saveJsonArray(STORAGE_STORIES_KEY, topStories);
+
+          publishToHomeFeedAndProfile({
+            authorName: currentUser.name,
+            authorEmail: ensureActiveAccountEmail(),
+            authorAvatar: currentUser.avatarPhoto || '',
+            sourceLabel: 'Home Feed',
+            body: isVid ? 'Shared a video story' : 'Shared a photo story',
+            media: [mediaObj],
+            privacy: 'public'
+          });
+          renderTopStories();
+          showNotice('Story Saved', 'Your story and photo have been saved.', 3500, 'success');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      function renderTopStories() {
+        const row = document.getElementById('topStoriesRow');
+        if (!row) return;
+        if (!topStories.length) {
+          row.innerHTML = `<div style="font-size:12px;color:var(--gb-text-muted);padding:4px 0;">Tap + Story to add a photo or video story to the feed.</div>`;
+          return;
+        }
+        row.innerHTML = topStories.map(st => {
+          const isMine = normalizeEmail(st.author_email) === ensureActiveAccountEmail();
+          const mediaHtml = st.type === 'video'
+            ? `<video src="${escapeHtml(st.url)}" controls playsinline preload="metadata" class="gb-story-media-video"></video>`
+            : `<img src="${escapeHtml(st.url)}" alt="${escapeHtml(st.author)}" data-lightbox-type="image" data-lightbox-url="${escapeHtml(st.url)}" class="gb-lightbox-trigger gb-story-media-img" />`;
+          return `
+            <article class="gb-story-chip-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                <strong style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(st.author)}</strong>
+                ${isMine ? `<button type="button" data-del-story-id="${escapeHtml(st.id)}" class="delete-story-btn" style="background:none;border:none;color:#dc2626;font-size:11px;font-weight:900;cursor:pointer;padding:0;">✕</button>` : ''}
+              </div>
+              ${mediaHtml}
+              <span style="font-size:10px;opacity:0.85;">${escapeHtml(st.time || '')}</span>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* GREAT REELS */
+      function renderGreatReels() {
+        const section = document.getElementById('greatReelsFeedSection');
+        const row = document.getElementById('greatReelsRow');
+        if (!section || !row) return;
+        if (!greatReels.length) {
+          section.classList.add('hidden');
+          row.innerHTML = '';
+          return;
+        }
+        section.classList.remove('hidden');
+        row.innerHTML = greatReels.map(reel => {
+          const isMine = normalizeEmail(reel.author_email) === ensureActiveAccountEmail();
+          return `
+            <article class="gb-reel-card">
+              <video src="${escapeHtml(reel.url)}" controls playsinline preload="metadata" class="gb-reel-video"></video>
+              <div style="padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                <strong style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(reel.author)}</strong>
+                ${isMine ? `<button type="button" data-del-reel-id="${escapeHtml(reel.id)}" class="delete-reel-btn" style="background:none;border:none;color:#dc2626;font-size:11px;font-weight:900;cursor:pointer;padding:0;">✕</button>` : ''}
+              </div>
+              <span style="padding:0 6px;font-size:10px;color:var(--gb-text-muted);">${escapeHtml(reel.caption || 'Great Reel')}</span>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* PROFILE, COVER, PAGE & GROUP AVATAR SYNC */
+      function syncUserAvatarsEverywhere() {
+        const em = ensureActiveAccountEmail();
+        const cached = em ? (mediaAssetsCache[em] || {}) : {};
+        if (!currentUser.avatarPhoto && cached.avatarPhoto) currentUser.avatarPhoto = cached.avatarPhoto;
+        if (!currentUser.coverPhoto && cached.coverPhoto) currentUser.coverPhoto = cached.coverPhoto;
+
+        const name = currentUser.name || 'GREAT BOOK Member';
+        const initials = makeFirstLastInitials(name);
+        const hasPhoto = Boolean(currentUser.avatarPhoto);
+
+        document.getElementById('headerUserName').textContent = name;
+        document.getElementById('homeHeroUsernameLabel').textContent = name;
+        document.getElementById('fbProfileName').textContent = name;
+        document.getElementById('fbProfileBio').textContent = currentUser.bio || [currentUser.gender, currentUser.dob].filter(Boolean).join(' • ') || 'GREAT BOOK Profile';
+
+        const lockBadge = document.getElementById('profileLockPillBadge');
+        if (lockBadge) lockBadge.classList.toggle('hidden', !currentUser.profileLocked);
+
+        const homeLockBtn = document.getElementById('homeToggleProfileLockBtn');
+        if (homeLockBtn) {
+          homeLockBtn.textContent = currentUser.profileLocked ? '🔓 Unlock Profile' : '🔒 Lock Profile';
+        }
+
+        const defPrivSel = document.getElementById('homeSettingsDefaultPrivacySelect');
+        if (defPrivSel) defPrivSel.value = activePrivacy || 'public';
+
+        const photoPrivSel = document.getElementById('homeSettingsPhotoPrivacySelect');
+        if (photoPrivSel) photoPrivSel.value = currentUser.avatarPrivacy || 'public';
+
+        const friendsPrivSel = document.getElementById('homeSettingsFriendsPrivacySelect');
+        if (friendsPrivSel) friendsPrivSel.value = currentUser.friendsListPrivacy || 'public';
+
+        const reqPrivSel = document.getElementById('homeSettingsFriendRequestPrivacySelect');
+        if (reqPrivSel) reqPrivSel.value = currentUser.friendRequestPrivacy || 'everyone';
+
+        ['headerAvatar', 'mindSmallCircleAvatar', 'composerUserAvatar', 'fbProfileAvatar'].forEach(elId => {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          el.innerHTML = hasPhoto
+            ? `<img src="${escapeHtml(currentUser.avatarPhoto)}" alt="${escapeHtml(name)}" />`
+            : escapeHtml(initials);
+        });
+
+        const coverCircle = document.getElementById('homeCoverLargeCircle');
+        if (coverCircle) {
+          coverCircle.innerHTML = hasPhoto
+            ? `<img src="${escapeHtml(currentUser.avatarPhoto)}" alt="${escapeHtml(name)}" />`
+            : escapeHtml(initials);
+        }
+
+        const coverUrl = currentUser.coverPhoto || '';
+        ['homeCoverBanner', 'fbProfileCover'].forEach(coverId => {
+          const cEl = document.getElementById(coverId);
+          if (!cEl) return;
+          if (coverUrl) {
+            cEl.style.backgroundImage = `url("${coverUrl}")`;
+          } else {
+            cEl.style.backgroundImage = 'linear-gradient(135deg, #14b8a6, #0f766e)';
+          }
+        });
+
+        if (em) {
+          let changedPosts = false;
+          posts.forEach(p => {
+            if (normalizeEmail(p.author_email) === em && p.author_avatar !== currentUser.avatarPhoto) {
+              p.author_avatar = currentUser.avatarPhoto || '';
+              changedPosts = true;
+            }
+          });
+          if (changedPosts) saveJsonArray(STORAGE_POSTS_KEY, posts);
+
+          let changedStories = false;
+          topStories.forEach(s => {
+            if (normalizeEmail(s.author_email) === em && s.author_avatar !== currentUser.avatarPhoto) {
+              s.author_avatar = currentUser.avatarPhoto || '';
+              changedStories = true;
+            }
+          });
+          if (changedStories) saveJsonArray(STORAGE_STORIES_KEY, topStories);
+        }
+      }
+
+      /* HOME TOP SETTINGS DRAWER */
+      document.getElementById('homeTopSettingsToggleBtn').addEventListener('click', () => {
+        document.getElementById('homeTopSettingsDrawer').classList.toggle('hidden');
+      });
+
+      document.getElementById('leftRailOpenSettingsBtn').addEventListener('click', () => {
+        setActiveTab('feed');
+        document.getElementById('homeTopSettingsDrawer').classList.remove('hidden');
+        document.getElementById('homeProfileSettingsSubPanel').classList.remove('hidden');
+      });
+
+      document.getElementById('closeHomeTopSettingsDrawerBtn').addEventListener('click', () => {
+        document.getElementById('homeTopSettingsDrawer').classList.add('hidden');
+      });
+
+      document.getElementById('openHomeProfileSettingsBtn').addEventListener('click', () => {
+        document.getElementById('homeProfileSettingsSubPanel').classList.toggle('hidden');
+      });
+
+      document.getElementById('homeToggleProfileLockBtn').addEventListener('click', () => {
+        currentUser.profileLocked = !currentUser.profileLocked;
+        if (currentUser.profileLocked) {
+          currentUser.avatarPrivacy = 'friends';
+          currentUser.friendsListPrivacy = 'friends';
+          activePrivacy = 'friends';
+          savePersistentPrivacy('friends');
+        }
+        persistAccount();
+        syncUserAvatarsEverywhere();
+        renderUserProfileView();
+        showNotice(
+          currentUser.profileLocked ? 'Profile Locked' : 'Profile Unlocked',
+          currentUser.profileLocked
+            ? 'Your profile photos, friends list, and new posts are now restricted to Friends only.'
+            : 'Your profile is now unlocked.',
+          4500,
+          'success'
+        );
+      });
+
+      document.getElementById('saveHomeProfilePrivacyBtn').addEventListener('click', () => {
+        const defPriv = document.getElementById('homeSettingsDefaultPrivacySelect').value || 'public';
+        const photoPriv = document.getElementById('homeSettingsPhotoPrivacySelect').value || 'public';
+        const friendsPriv = document.getElementById('homeSettingsFriendsPrivacySelect').value || 'public';
+        const reqPrivEl = document.getElementById('homeSettingsFriendRequestPrivacySelect');
+        const reqPriv = reqPrivEl ? (reqPrivEl.value || 'everyone') : 'everyone';
+
+        activePrivacy = defPriv;
+        savePersistentPrivacy(defPriv);
+        document.getElementById('composerPrivacySelect').value = defPriv;
+        currentUser.avatarPrivacy = photoPriv;
+        currentUser.friendsListPrivacy = friendsPriv;
+        currentUser.friendRequestPrivacy = reqPriv;
+        persistAccount();
+        syncUserAvatarsEverywhere();
+        renderUserProfileView();
+        showNotice('Profile Settings Saved', 'Your privacy settings have been saved permanently.', 4000, 'success');
+      });
+
+      document.getElementById('restoreHiddenPostsBtn').addEventListener('click', () => {
+        currentUser.social.hiddenPosts = [];
+        persistAccount();
+        refreshAllPostViews();
+        showNotice('Hidden Posts Restored', 'All hidden posts are visible again.', 3500, 'success');
+      });
+
+      function openAvatarPickerModal(target = 'user') {
+        avatarPickerTarget = target;
+        const titleEl = document.getElementById('avatarModalTitle');
+        if (titleEl) {
+          if (target === 'page') titleEl.textContent = 'Update Page Photo';
+          else if (target === 'group') titleEl.textContent = 'Update Group Photo';
+          else titleEl.textContent = 'Update Profile Photo';
+        }
+        document.getElementById('headerAvatarModal').classList.remove('hidden');
+      }
+
+      document.getElementById('homeCoverAvatarCamBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        openAvatarPickerModal('user');
+      });
+      document.getElementById('homeCoverLargeCircle').addEventListener('click', () => {
+        viewedProfileEmail = '';
+        setActiveTab('profile');
+      });
+      document.getElementById('bigProfileCameraBtn').addEventListener('click', () => openAvatarPickerModal('user'));
+      document.getElementById('activePageCameraBtn').addEventListener('click', () => openAvatarPickerModal('page'));
+      document.getElementById('activeGroupCameraBtn').addEventListener('click', () => openAvatarPickerModal('group'));
+      document.getElementById('closeAvatarModalBtn').addEventListener('click', () => document.getElementById('headerAvatarModal').classList.add('hidden'));
+      document.getElementById('pickAvatarGalleryBtn').addEventListener('click', () => document.getElementById('topAvatarGalleryInput').click());
+      document.getElementById('pickAvatarCameraBtn').addEventListener('click', () => document.getElementById('topAvatarCameraInput').click());
+
+      function handleSelectedEntityAvatarFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const compressedUrl = await compressImageDataUrl(String(reader.result || ''), 560, 0.72);
+          document.getElementById('headerAvatarModal').classList.add('hidden');
+
+          if (avatarPickerTarget === 'page' && activePageId) {
+            const pg = pages.find(item => item.id === activePageId);
+            if (pg) {
+              pg.avatarPhoto = compressedUrl;
+              saveJsonArray(STORAGE_PAGES_KEY, pages);
+              syncPageToSupabase(pg);
+              renderPagesDirectory();
+              openActivePageWorkspace(pg.id);
+              showNotice('Page Photo Saved', `${pg.name} profile photo has been updated.`, 4000, 'success');
+            }
+            return;
+          }
+
+          if (avatarPickerTarget === 'group' && activeGroupId) {
+            const grp = groups.find(item => item.id === activeGroupId);
+            if (grp) {
+              grp.avatarPhoto = compressedUrl;
+              saveJsonArray(STORAGE_GROUPS_KEY, groups);
+              syncGroupToSupabase(grp);
+              renderGroupsDirectory();
+              openActiveGroupWorkspace(grp.id);
+              showNotice('Group Photo Saved', `${grp.name} photo has been updated.`, 4000, 'success');
+            }
+            return;
+          }
+
+          currentUser.avatarPhoto = compressedUrl;
+          await saveUserMediaAssets(ensureActiveAccountEmail(), compressedUrl, undefined);
+          persistAccount();
+          syncUserAvatarsEverywhere();
+
+          publishToHomeFeedAndProfile({
+            authorName: currentUser.name,
+            authorEmail: ensureActiveAccountEmail(),
+            authorAvatar: currentUser.avatarPhoto,
+            sourceLabel: 'Profile Photo',
+            body: 'Updated profile picture.',
+            media: [{ type: 'image', url: compressedUrl }],
+            privacy: currentUser.avatarPrivacy || activePrivacy || 'public'
+          });
+          showNotice('Profile Photo Saved', 'Your profile photo is permanently saved and synced across sessions.', 4000, 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('topAvatarGalleryInput').addEventListener('change', e => {
+        handleSelectedEntityAvatarFile(e.target.files && e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('topAvatarCameraInput').addEventListener('change', e => {
+        handleSelectedEntityAvatarFile(e.target.files && e.target.files[0]);
+        e.target.value = '';
+      });
+
+      document.getElementById('homeEditCoverBtn').addEventListener('click', () => {
+        document.getElementById('profileCoverInput').click();
+      });
+
+      document.getElementById('profileCoverUploadLabel').addEventListener('click', () => {
+        document.getElementById('profileCoverInput').click();
+      });
+
+      document.getElementById('profileCoverInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const compressedCover = await compressImageDataUrl(String(reader.result || ''), 900, 0.72);
+          currentUser.coverPhoto = compressedCover;
+          await saveUserMediaAssets(ensureActiveAccountEmail(), undefined, compressedCover);
+          persistAccount();
+          syncUserAvatarsEverywhere();
+
+          publishToHomeFeedAndProfile({
+            authorName: currentUser.name,
+            authorEmail: ensureActiveAccountEmail(),
+            authorAvatar: currentUser.avatarPhoto || '',
+            sourceLabel: 'Cover Photo',
+            body: 'Updated cover photo.',
+            media: [{ type: 'image', url: compressedCover }],
+            privacy: activePrivacy || 'public'
+          });
+          showNotice('Cover Photo Saved', 'Your cover photo has been permanently saved.', 4000, 'success');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
 /* =====================================================================
    CORE STATE, STORAGE & HELPERS
    ===================================================================== */
