@@ -2623,6 +2623,471 @@
   word-break: break-word;
 }
   </style>
+<!-- =====================================================================
+     GREAT BOOK COMPLETE CODE — PART 4 OF 6 (HTML + CSS + JS)
+===================================================================== -->
+<style>
+  .gb-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+    padding: 16px;
+  }
+  .gb-modal-box {
+    background: #ffffff;
+    border: 1px solid var(--gb-border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+  }
+  .post-three-dot-menu {
+    position: absolute;
+    right: 0;
+    top: 28px;
+    background: #ffffff;
+    border: 1px solid var(--gb-border);
+    border-radius: 12px;
+    padding: 6px;
+    min-width: 140px;
+    z-index: 50;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  }
+  .post-menu-action-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .post-menu-action-btn:hover {
+    background: #f1f5f9;
+  }
+</style>
+
+<div id="gbPolicyModal" class="gb-modal-backdrop hidden">
+  <div class="gb-modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <h3 id="gbPolicyModalTitle" style="margin:0;font-size:16px;font-weight:900;">GREAT BOOK Policy</h3>
+      <button type="button" id="closePolicyModalBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:12px;">✕</button>
+    </div>
+    <div id="gbPolicyModalBody" style="font-size:13px;line-height:1.5;"></div>
+  </div>
+</div>
+
+<div id="gbReportPostModal" class="gb-modal-backdrop hidden">
+  <div class="gb-modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:16px;font-weight:900;">Report Post</h3>
+      <button type="button" id="closeReportPostModalBtn" class="gb-btn gb-btn-soft" style="padding:5px 10px;font-size:12px;">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <button type="button" class="report-reason-btn gb-btn gb-btn-soft" data-reason="Spam">Spam</button>
+      <button type="button" class="report-reason-btn gb-btn gb-btn-soft" data-reason="Harassment">Harassment</button>
+      <button type="button" class="report-reason-btn gb-btn gb-btn-soft" data-reason="Inappropriate Content">Inappropriate Content</button>
+    </div>
+  </div>
+</div>
+
+<div id="gbDeleteConfirmModal" class="gb-modal-backdrop hidden">
+  <div class="gb-modal-box">
+    <h3 id="gbDeleteConfirmTitle" style="margin:0 0 6px;font-size:16px;font-weight:900;">Confirm Delete</h3>
+    <p id="gbDeleteConfirmDesc" style="margin:0 0 14px;font-size:13px;color:var(--gb-text-muted);"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" id="cancelDeleteConfirmBtn" class="gb-btn gb-btn-soft">Cancel</button>
+      <button type="button" id="confirmDeleteBtn" class="gb-btn gb-btn-primary">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPolicyModal(title, bodyHtml) {
+    const modal = document.getElementById('gbPolicyModal');
+    const tEl = document.getElementById('gbPolicyModalTitle');
+    const bEl = document.getElementById('gbPolicyModalBody');
+    if (tEl) tEl.textContent = title || 'GREAT BOOK Policy';
+    if (bEl) bEl.innerHTML = bodyHtml || '';
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  const closePolicyModalBtn = document.getElementById('closePolicyModalBtn');
+  if (closePolicyModalBtn) {
+    closePolicyModalBtn.addEventListener('click', () => {
+      const modal = document.getElementById('gbPolicyModal');
+      if (modal) modal.classList.add('hidden');
+    });
+  }
+
+  function openReportPostModal(postId) {
+    pendingReportPostId = String(postId || '');
+    const modal = document.getElementById('gbReportPostModal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  const closeReportPostModalBtn = document.getElementById('closeReportPostModalBtn');
+  if (closeReportPostModalBtn) {
+    closeReportPostModalBtn.addEventListener('click', () => {
+      pendingReportPostId = null;
+      const modal = document.getElementById('gbReportPostModal');
+      if (modal) modal.classList.add('hidden');
+    });
+  }
+
+  document.querySelectorAll('.report-reason-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const reason = btn.getAttribute('data-reason') || 'Inappropriate content';
+      const modal = document.getElementById('gbReportPostModal');
+      if (modal) modal.classList.add('hidden');
+      if (typeof showNotice === 'function') showNotice('Report Submitted', reason, 3500, 'success');
+      pendingReportPostId = null;
+    });
+  });
+
+  const toggleComposerBtn = document.getElementById('toggleComposerBtn');
+  if (toggleComposerBtn) {
+    toggleComposerBtn.addEventListener('click', () => {
+      const box = document.getElementById('composerCardBox');
+      if (box) box.classList.toggle('hidden');
+    });
+  }
+
+  const closeComposerBtn = document.getElementById('closeComposerBtn');
+  if (closeComposerBtn) {
+    closeComposerBtn.addEventListener('click', () => {
+      const box = document.getElementById('composerCardBox');
+      if (box) box.classList.add('hidden');
+    });
+  }
+
+  function handleComposerMediaFile(file) {
+    if (!file) return;
+    const isVideo = String(file.type || '').startsWith('video/');
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const rawUrl = String(reader.result || '');
+      if (isVideo) {
+        draftComposerMedia = { type: 'video', url: rawUrl, name: file.name || 'video' };
+      } else {
+        const compressed = await compressImageDataUrl(rawUrl, 900, 0.74);
+        draftComposerMedia = { type: 'image', url: compressed, name: file.name || 'photo' };
+      }
+      const st = document.getElementById('composerMediaStatus');
+      if (st) st.textContent = draftComposerMedia.type;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  const composerPhotoInput = document.getElementById('composerPhotoInput');
+  if (composerPhotoInput) {
+    composerPhotoInput.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleComposerMediaFile(f);
+      e.target.value = '';
+    });
+  }
+
+  const composerVideoInput = document.getElementById('composerVideoInput');
+  if (composerVideoInput) {
+    composerVideoInput.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleComposerMediaFile(f);
+      e.target.value = '';
+    });
+  }
+
+  const publishPostBtn = document.getElementById('publishPostBtn');
+  if (publishPostBtn) {
+    publishPostBtn.addEventListener('click', () => {
+      const textEl = document.getElementById('postComposerText');
+      const privEl = document.getElementById('postPrivacySelect');
+      const text = textEl ? textEl.value.trim() : '';
+      const privacy = privEl ? (privEl.value || activePrivacy || 'public') : (activePrivacy || 'public');
+      if (!text && !draftComposerMedia) return;
+
+      const me = ensureActiveAccountEmail();
+      const newPost = {
+        id: 'post-' + Date.now(),
+        author_email: me,
+        authorName: (currentUser && currentUser.name) || me || 'Member',
+        authorAvatar: (currentUser && currentUser.avatarPhoto) || '',
+        text,
+        privacy,
+        createdAt: Date.now(),
+        timeLabel: 'Just now',
+        media: draftComposerMedia ? Object.assign({}, draftComposerMedia) : null,
+        reactions: {},
+        comments: []
+      };
+
+      if (Array.isArray(posts)) posts.unshift(newPost);
+      if (textEl) textEl.value = '';
+      draftComposerMedia = null;
+      const st = document.getElementById('composerMediaStatus');
+      if (st) st.textContent = '';
+      const box = document.getElementById('composerCardBox');
+      if (box) box.classList.add('hidden');
+
+      if (typeof saveJsonArray === 'function') saveJsonArray(STORAGE_POSTS_KEY, posts);
+      if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+      syncPostToSupabase(newPost);
+      refreshAllPostViews();
+    });
+  }
+
+  function locatePostRecord(postId, contextType) {
+    const pid = String(postId || '');
+    if (!pid) return { post: null, list: null, ownerObj: null };
+    if (contextType === 'page' && activePageId) {
+      const pg = (pages || []).find(item => item.id === activePageId);
+      if (pg && Array.isArray(pg.posts)) {
+        const found = pg.posts.find(p => String(p.id) === pid);
+        if (found) return { post: found, list: pg.posts, ownerObj: pg };
+      }
+    }
+    if (contextType === 'group' && activeGroupId) {
+      const grp = (groups || []).find(item => item.id === activeGroupId);
+      if (grp && Array.isArray(grp.posts)) {
+        const found = grp.posts.find(p => String(p.id) === pid);
+        if (found) return { post: found, list: grp.posts, ownerObj: grp };
+      }
+    }
+    if (Array.isArray(posts)) {
+      const found = posts.find(p => String(p.id) === pid);
+      if (found) return { post: found, list: posts, ownerObj: null };
+    }
+    for (const pg of (pages || [])) {
+      if (Array.isArray(pg.posts)) {
+        const found = pg.posts.find(p => String(p.id) === pid);
+        if (found) return { post: found, list: pg.posts, ownerObj: pg };
+      }
+    }
+    for (const grp of (groups || [])) {
+      if (Array.isArray(grp.posts)) {
+        const found = grp.posts.find(p => String(p.id) === pid);
+        if (found) return { post: found, list: grp.posts, ownerObj: grp };
+      }
+    }
+    return { post: null, list: null, ownerObj: null };
+  }
+
+  function persistPostMutation(contextType, ownerObj) {
+    if (contextType === 'page' && ownerObj && typeof saveJsonArray === 'function') {
+      saveJsonArray(STORAGE_PAGES_KEY, pages);
+      syncPageToSupabase(ownerObj);
+    } else if (contextType === 'group' && ownerObj && typeof saveJsonArray === 'function') {
+      saveJsonArray(STORAGE_GROUPS_KEY, groups);
+      syncGroupToSupabase(ownerObj);
+    } else if (typeof saveJsonArray === 'function') {
+      saveJsonArray(STORAGE_POSTS_KEY, posts);
+    }
+    if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+  }
+
+  document.addEventListener('click', e => {
+    const menuToggle = e.target.closest('.post-menu-toggle-btn');
+    if (menuToggle) {
+      e.stopPropagation();
+      const card = menuToggle.closest('[data-post-id]');
+      if (!card) return;
+      const menu = card.querySelector('.post-three-dot-menu');
+      document.querySelectorAll('.post-three-dot-menu').forEach(m => { if (m !== menu) m.classList.add('hidden'); });
+      if (menu) menu.classList.toggle('hidden');
+      return;
+    }
+
+    const menuActionBtn = e.target.closest('.post-menu-action-btn');
+    if (menuActionBtn) {
+      e.stopPropagation();
+      const act = menuActionBtn.getAttribute('data-action');
+      const card = menuActionBtn.closest('[data-post-id]');
+      const pid = card ? card.getAttribute('data-post-id') : '';
+      const ctxType = card ? (card.getAttribute('data-post-context') || 'feed') : 'feed';
+      document.querySelectorAll('.post-three-dot-menu').forEach(m => m.classList.add('hidden'));
+
+      if (act === 'report') { openReportPostModal(pid); return; }
+      if (act === 'hide') {
+        gbEnsureFriendLists(currentUser);
+        const hSet = new Set((currentUser.social.hiddenPosts || []).map(String));
+        hSet.add(String(pid));
+        currentUser.social.hiddenPosts = Array.from(hSet);
+        if (typeof persistAccount === 'function') persistAccount();
+        refreshAllPostViews();
+        return;
+      }
+      if (act === 'delete') {
+        openDeleteConfirmModal('post', pid, 'Delete Post', 'Confirm delete', ctxType);
+        return;
+      }
+    }
+
+    const reactBtn = e.target.closest('.post-reaction-btn, [data-reaction]');
+    if (reactBtn) {
+      const card = reactBtn.closest('[data-post-id]');
+      if (!card) return;
+      const pid = card.getAttribute('data-post-id');
+      const ctxType = card.getAttribute('data-post-context') || 'feed';
+      const rType = reactBtn.getAttribute('data-reaction') || 'Like';
+      const { post, ownerObj } = locatePostRecord(pid, ctxType);
+      if (!post) return;
+
+      const me = ensureActiveAccountEmail() || 'guest';
+      post.reactions = (post.reactions && typeof post.reactions === 'object') ? post.reactions : {};
+      if (post.reactions[me] === rType) delete post.reactions[me];
+      else { post.reactions[me] = rType; playReactionFeedbackSound(rType); }
+
+      persistPostMutation(ctxType, ownerObj);
+      refreshAllPostViews();
+      return;
+    }
+
+    if (!e.target.closest('.post-three-dot-menu')) {
+      document.querySelectorAll('.post-three-dot-menu').forEach(m => m.classList.add('hidden'));
+    }
+  });
+
+  document.addEventListener('submit', e => {
+    const cForm = e.target.closest('.post-comment-form');
+    if (!cForm) return;
+    e.preventDefault();
+    const card = cForm.closest('[data-post-id]');
+    if (!card) return;
+    const pid = card.getAttribute('data-post-id');
+    const ctxType = card.getAttribute('data-post-context') || 'feed';
+    const inp = cForm.querySelector('input[type="text"], input:not([type])');
+    const text = inp ? inp.value.trim() : '';
+    if (!text) return;
+
+    const { post, ownerObj } = locatePostRecord(pid, ctxType);
+    if (!post) return;
+    const me = ensureActiveAccountEmail();
+    post.comments = Array.isArray(post.comments) ? post.comments : [];
+    post.comments.push({ id: 'cmt-' + Date.now(), author_email: me, authorName: (currentUser && currentUser.name) || me || 'Member', text, time: 'Just now' });
+    if (inp) inp.value = '';
+    persistPostMutation(ctxType, ownerObj);
+    refreshAllPostViews();
+  });
+
+  function openDeleteConfirmModal(targetType, targetId, title, desc, contextType = 'feed') {
+    pendingDeleteTarget = { type: targetType, id: String(targetId || ''), contextType };
+    const modal = document.getElementById('gbDeleteConfirmModal');
+    const tEl = document.getElementById('gbDeleteConfirmTitle');
+    const dEl = document.getElementById('gbDeleteConfirmDesc');
+    if (tEl) tEl.textContent = title || 'Confirm Delete';
+    if (dEl) dEl.textContent = desc || '';
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function closeDeleteConfirmModal() {
+    pendingDeleteTarget = null;
+    const modal = document.getElementById('gbDeleteConfirmModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  const cancelDeleteConfirmBtn = document.getElementById('cancelDeleteConfirmBtn');
+  if (cancelDeleteConfirmBtn) cancelDeleteConfirmBtn.addEventListener('click', closeDeleteConfirmModal);
+
+  const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+  if (confirmDeleteBtn) {
+    confirmDeleteBtn.addEventListener('click', () => {
+      if (!pendingDeleteTarget) return;
+      const { type, id, contextType } = pendingDeleteTarget;
+      if (type === 'post') {
+        const { list, ownerObj } = locatePostRecord(id, contextType);
+        if (Array.isArray(list)) {
+          const idx = list.findIndex(p => String(p.id) === String(id));
+          if (idx !== -1) list.splice(idx, 1);
+        }
+        if (Array.isArray(posts)) posts = posts.filter(p => String(p.id) !== String(id));
+        persistPostMutation(contextType, ownerObj);
+        refreshAllPostViews();
+      } else if (type === 'page') {
+        pages = (pages || []).filter(pg => String(pg.id) !== String(id));
+        if (activePageId === id) activePageId = null;
+        if (typeof saveJsonArray === 'function') saveJsonArray(STORAGE_PAGES_KEY, pages);
+        if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+        const ws = document.getElementById('activePageWorkspace');
+        const dir = document.getElementById('pagesDirectoryCard');
+        if (ws) ws.classList.add('hidden');
+        if (dir) dir.classList.remove('hidden');
+        if (typeof renderPagesDirectory === 'function') renderPagesDirectory();
+      } else if (type === 'group') {
+        groups = (groups || []).filter(grp => String(grp.id) !== String(id));
+        if (activeGroupId === id) activeGroupId = null;
+        if (typeof saveJsonArray === 'function') saveJsonArray(STORAGE_GROUPS_KEY, groups);
+        if (typeof persistAllPermanentData === 'function') persistAllPermanentData();
+        const ws = document.getElementById('activeGroupWorkspace');
+        const dir = document.getElementById('groupsDirectoryCard');
+        if (ws) ws.classList.add('hidden');
+        if (dir) dir.classList.remove('hidden');
+        if (typeof renderGroupsDirectory === 'function') renderGroupsDirectory();
+      }
+      closeDeleteConfirmModal();
+    });
+  }
+
+  function getLiveMemberAccountsList() {
+    accountsRegistry = loadAccountsRegistry();
+    const me = ensureActiveAccountEmail();
+    return Object.keys(accountsRegistry).filter(k => k && k !== me).map(k => accountsRegistry[k]);
+  }
+
+  function renderFriendSuggestions() {
+    const box = document.getElementById('friendSuggestionsList');
+    if (!box) return;
+    gbEnsureFriendLists(currentUser);
+    const friendsSet = new Set((currentUser.social.friends || []).map(normalizeEmail));
+    const members = getLiveMemberAccountsList();
+    if (!members.length) {
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = members.map(m => {
+      const em = normalizeEmail(m.email);
+      const isFr = friendsSet.has(em);
+      return `
+        <div class="gb-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;">
+          <div class="view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}" style="display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer;">
+            ${getEntityCircleHtml(m.name || em, m.avatarPhoto || '', 40, 14)}
+            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.name || em)}</div>
+          </div>
+          <button type="button" data-send-friend-email="${escapeHtml(em)}" class="send-friend-req-btn gb-btn ${isFr ? 'gb-btn-soft' : 'gb-btn-primary'}" style="padding:7px 12px;font-size:12px;">${isFr ? '✓' : '+'}</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderHomeSuggestedFriendsCarousel() {
+    const row = document.getElementById('homeSuggestedFriendsRow');
+    if (!row) return;
+    gbEnsureFriendLists(currentUser);
+    const friendsSet = new Set((currentUser.social.friends || []).map(normalizeEmail));
+    const members = getLiveMemberAccountsList();
+    if (!members.length) { row.innerHTML = ''; return; }
+    row.innerHTML = members.slice(0, 10).map(m => {
+      const em = normalizeEmail(m.email);
+      const isFr = friendsSet.has(em);
+      return `
+        <div class="gb-card" style="min-width:130px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0;">
+          <div class="view-member-profile-btn" data-view-profile-email="${escapeHtml(em)}" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;">
+            ${getEntityCircleHtml(m.name || em, m.avatarPhoto || '', 48, 16)}
+            <div style="font-size:12px;font-weight:800;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.name || em)}</div>
+          </div>
+          <button type="button" data-send-friend-email="${escapeHtml(em)}" class="send-friend-req-btn gb-btn ${isFr ? 'gb-btn-soft' : 'gb-btn-primary'}" style="width:100%;padding:6px 8px;font-size:11px;">${isFr ? '✓' : '+'}</button>
+        </div>
+      `;
+    }).join('');
+  }
+</script>
 </head>
 
 <body>
@@ -12045,3 +12510,4 @@
   </script>
 </body>
 </html>
+
